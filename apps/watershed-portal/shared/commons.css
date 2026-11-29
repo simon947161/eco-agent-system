@@ -36,3 +36,7 @@
 .blowing dl{display:grid;grid-template-columns:minmax(8rem,auto) 1fr;gap:.55rem 1rem;margin:.6rem 0}
 .blowing dt{font-weight:650}.blowing dd{margin:0}
 @media(max-width:600px){.blowing dl{grid-template-columns:1fr;gap:.1rem}.blowing dd{margin-bottom:.5rem}}
+
+.release-list{margin:.5rem 0 1rem;padding-left:1.2rem}.release-list li{margin:.75rem 0}
+.release-list time{font:.84rem ui-monospace,monospace;color:var(--mute);margin-right:.35rem}
+.release-list a{font-weight:650}.release-list p{margin:.2rem 0}.feed-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem}

@@ -112,6 +112,15 @@
       const link=el(id); link.href='?lang='+lang+location.hash;
       if(lang===(en?'en':'zh'))link.setAttribute('aria-current','true');
     }
+    el('copy-feed').addEventListener('click',async()=>{
+      const address=new URL('/updates.atom',location.origin).href;
+      try {
+        await navigator.clipboard.writeText(address);
+        el('feed-status').textContent=t('已复制，可粘贴到订阅阅读器。','Address copied. Paste it into your feed reader.');
+      } catch {
+        el('feed-status').textContent=address;
+      }
+    });
     function append(tag,parent,text){
       const item=doc.createElement(tag); if(text!==undefined)item.textContent=text;
       parent.append(item); return item;

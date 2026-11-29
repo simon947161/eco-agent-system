@@ -24,3 +24,14 @@ export function buildFeed(items) {
     '<link rel="alternate" href="'+portal+'/commons/"/>',
     '<updated>'+new Date(entries[0].published).toISOString()+'</updated>', ...body,'</feed>',''].join('\n');
 }
+
+// The web page and subscription are built from the same public, reviewed entries.
+export function renderUpdates(items) {
+  const date = new Intl.DateTimeFormat('en-CA',{timeZone:'Australia/Sydney',year:'numeric',month:'2-digit',day:'2-digit'});
+  return '<ul class="release-list">' + [...items].sort((a,b)=>Date.parse(b.published)-Date.parse(a.published)).map(item=>{
+    const [zh,en=zh]=item.title.split(' · ');
+    const [note,noteEn=note]=item.summary.split(' / ');
+    return '<li><time datetime="'+xml(item.published)+'">'+date.format(new Date(item.published))+'</time> '+
+      '<a href="'+xml(item.link)+'" data-en="'+xml(en)+'">'+xml(zh)+'</a><p data-en="'+xml(noteEn)+'">'+xml(note)+'</p></li>';
+  }).join('') + '</ul>';
+}
