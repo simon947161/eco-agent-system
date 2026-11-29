@@ -37,6 +37,18 @@ const TOPICS = [
    method:/gaug|discharge|streamflow|uncertaint/i, methodLabel:"gauge, streamflow or discharge measurement",
    en:"Which water abstraction and return-flow records correspond to the gauging periods?",
    zh:"同期有哪些取水量和回流水记录能与水文站对照？"},
+  {match:/aquacultur|fish pond|fish farm|aerat|dissolved oxygen|鱼塘|池塘|曝气|溶氧|增氧|养殖/i,
+   words:"fish pond aeration dissolved oxygen", verify:"aquaculture pond aeration dissolved oxygen measurement", coverage:"fish pond aeration dissolved oxygen spatial variation",
+   domain:/pond|aquacultur|fish|shrimp/i, domainLabel:"fish ponds or aquaculture",
+   method:/aerat|dissolved oxygen|oxygen transfer/i, methodLabel:"aeration or dissolved oxygen",
+   en:"At comparable stocking, output and water temperature, what oxygen and power measurements are available?",
+   zh:"同等放养密度、产量和水温下，有哪些同期溶氧读数与曝气用电记录？"},
+  {match:/forestr|timber|logging|wood harvest|harvest(?:er|ing) machin|林场|采运|林业|集运|木材|采伐/i,
+   words:"forest harvesting machinery fuel consumption", verify:"forestry harvesting fuel consumption machine measurement", coverage:"forest machinery fuel consumption terrain operating conditions",
+   domain:/forest|logging|wood harvest|timber harvest|harvester|forwarder/i, domainLabel:"forestry machinery or timber harvesting",
+   method:/machin|diesel|fuel consumption|decarbon|energy use/i, methodLabel:"machinery, energy or fuel use",
+   en:"With similar timber volume and terrain, what measured machine fuel and stream conditions can be compared?",
+   zh:"在材积和地形相近时，可以比较哪些实测机具油耗及溪流水况？"},
   {match:/irrigat|withdraw|pump|abstract|return.flow|灌溉|抽水|灌区|回流|取水/i,
    words:"irrigation return flow water withdrawals", verify:"irrigation return flows measurement water balance", coverage:"irrigation return flow river basin",
    method:/irrigat|withdrawal|return flow|water balance/i, methodLabel:"irrigation, withdrawal, return flow or water balance",
@@ -172,7 +184,7 @@ async function discover(topic, fetcher) {
   u.search = new URLSearchParams({"query.title":topic.words,rows:"16",select:"DOI,title,published,type"}).toString();
   const report = {status:"unavailable",query:topic.words,url:u.href,retrieved_at:now(),source:"Crossref",
     scope:"bibliographic_metadata_only",rights:META_POLICY,candidates:[],
-    screening:{pass:topic.pass??"discovery",field:"title",domain:topic.domain?"industrial heat or receiving water":"water or watershed",
+    screening:{pass:topic.pass??"discovery",field:"title",domain:topic.domainLabel??(topic.domain?"industrial heat or receiving water":"water or watershed"),
       method:topic.methodLabel,examined:0,excluded:0,duplicates:0,qualified:0,shown:0}};
   try {
     const res = await crossref(u.href,fetcher,9000,report);

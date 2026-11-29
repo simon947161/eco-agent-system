@@ -154,3 +154,20 @@ test("Crossref retries a brief 429 once and honours a longer backoff",async()=>{
  const other=await(await send(env,{...defaultJob,id:"later"},()=>{hits++;return new Response("",{status:429,headers:{"Retry-After":"60"}});})).json();
  assert.equal(other.discovery.status,"unavailable");assert.equal(hits,3);
 });
+
+test('each industry notebook keeps its public research subject in both languages',()=>{
+  const fixtures=[
+    ['研究把冷凝余热用于预热洗水','哪些公开资料说明可用温度、流量和同期热水需求应怎样核对？','industrial waste heat recovery refrigeration'],
+    ['Study heat recovery for wash-water preheating','Which sources explain how to check temperature, flow and coincident demand?','industrial waste heat recovery refrigeration'],
+    ['调整灌溉时间','如何核对取水、回流水和作物用水？','irrigation return flow water withdrawals'],
+    ['Irrigation scheduling','How are withdrawals and return flows distinguished?','irrigation return flow water withdrawals'],
+    ['按溶氧读数调整曝气时段','怎样核对用电和鱼类需要的溶氧？','fish pond aeration dissolved oxygen'],
+    ['Study aeration schedules','Which records demonstrate adequate dissolved oxygen?','fish pond aeration dissolved oxygen'],
+    ['调整木材集运路线','怎样比较采运机械油耗以及临近溪流的径流风险？','forest harvesting machinery fuel consumption'],
+    ['Study alternative timber extraction routes','How can diesel use and stream runoff risks be assessed?','forest harvesting machinery fuel consumption']
+  ];
+  for(const [change,question,words] of fixtures){
+    assert.equal(selectTopic({change,question,service:''}).words,words);
+    assert.notEqual(selectTopic({change,question:'Verify evidence: '+question,service:''}).words,words);
+  }
+});
