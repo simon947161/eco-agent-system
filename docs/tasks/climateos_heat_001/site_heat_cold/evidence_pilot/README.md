@@ -25,6 +25,7 @@ python run.py --candidate-receipt agent/offline_receipt.json
 - [任务书](TASK.md) · [双数据集回执](receipt.json)
 - [Hardwick 来源与算式](hardwick/HARDWICK_CN.md) · [逐期结果](hardwick/hardwick_result.json)
 - [挪威数据出处、许可与清洗方法](fish/SOURCE.md) · [原始数据](fish/source/04_hourly_energy_data.txt) · [清洗表](fish/cleaned.csv) · [比较结果](fish/receipt.json)
+- [后续时序实验与 Founder 验收报告](fish/timing/RESULTS_CN.md) · [预登记](fish/timing/PROTOCOL_CN.md) · [复算回执](fish/timing/timing_receipt.json)。控制日期与钟点后，十天内的反向关联仍在；全年日表可核对这段时间的锅炉负荷水平。
 - [代理离线回执](agent/offline_receipt.json)。另筛到 [R717 热泵研究数据](https://doi.org/10.5281/zenodo.7627820)，包含两种压力条件下的表。尚未准入，不能替代任何一家工厂的同期热水计量。
 
 本轮执行和证据重放均已完成。代理筛选与费用拦截在离线样例及模拟接口测试中验证，组织 Project 尚待小额在线联测。试点未产生组织 API 调用，不含全系统迁移、自动合并或现场控制。
