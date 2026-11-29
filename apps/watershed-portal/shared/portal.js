@@ -46,7 +46,7 @@ const catalog={
  pond:[['养殖池','Pond'],['增氧机用电可以记账。要评估服务是否足够，还需同期的溶氧和养殖负荷。','Aeration electricity can be counted. Oxygen measurements and stocking load help judge the service delivered.'],['进水与增氧机','Inlet and aerators'],['池水与出水口','Pond water and outlet']],
  outlet:[['出水口','Outlet'],['排水温度、流量和水质能帮助比较上下游；实际影响还取决于受纳水体。','Outlet temperature, flow and quality help compare upstream and downstream conditions. The receiving water matters.'],['养殖池排水','Pond discharge'],['受纳水体','Receiving water']]},
  phases:[['凌晨查看增氧运行与最低溶氧。','Check overnight aeration and oxygen lows.'],['晨间巡池，核对进水与投喂。','Inspect inlet flow and feeding in the morning.'],['午后记录池温与设备运行。','Record pond temperature and equipment hours.'],['夜前复查增氧和出水状态。','Recheck aeration and the outlet before night.']]},
- forest:{title:['林场','Working forest'],color:'#39634e',wash:'#dce8d8',subtitle:['林分、作业道与河岸','Stand, tracks & river buffer'],intro:['从林分走到作业道和河岸，交叉查看机具用油、雨天和运输。','Walk from the stand to the track and stream buffer; compare fuel use, rain and haulage.'],obj:{
+ forest:{title:['林场','Working forest'],color:'#39634e',wash:'#dce8d8',subtitle:['高地林分、林道与河岸缓冲带','Upland forest, track & riparian buffer'],intro:['从高地经营林沿林道下坡，到河边的缓冲林带；分别查看机械用油和进入溪流的径流。','Follow the track down from the managed upland forest to the riparian strip. Check machinery fuel on the slope and runoff at the stream.'],obj:{
  stand:[['林分','Forest stand'],['林分记录说明作业位置、时间与强度。估算机具油耗时，先界定本期作业。','Stand records describe the location and timing of work. Bound the job before estimating machinery fuel.'],['场地、天气与人工作业','Site, weather and crews'],['采运作业道','Extraction and haul tracks']],
  track:[['作业道','Haul track'],['运输耗油与里程、载重和路况有关。雨后的径流也是需要记录的另一条线索。','Haul fuel depends on distance, load and road condition. Runoff after rain is a separate observation.'],['机具和车辆','Machinery and vehicles'],['装运点与路边排水','Loading area and roadside drainage']],
  buffer:[['河岸缓冲带','Stream buffer'],['河岸缓冲带是观察泥沙、遮阴与水温的地点。用油记录不能直接给出河流水质。','A buffer is a place to observe sediment, shade and water temperature. Fuel records alone do not measure stream quality.'],['坡面与道路来水','Hillslope and track runoff'],['下游河段','Downstream reach']]},
@@ -57,27 +57,51 @@ const NOTESECT=notebook&&ids.includes(given)?sector:'';
 const sectorPath=s=>'/places/'+s+'/';
 function renderNav(){
  const getSwitch=l=>{const u=new URL(location.href);if(l==='en')u.searchParams.set('lang','en');else u.searchParams.set('lang','zh');return u.pathname+u.search+u.hash};
- $('#mast').innerHTML='<div class="mast"><a class="brand" href="'+link('/')+'">'+branding+'ClimateOS</a><nav aria-label="'+t('主导航','Main navigation')+'"><a '+(!notebook?'aria-current="page"':'')+' href="'+link('/')+'">'+t('流域地图','Atlas')+'</a><a '+(notebook?'aria-current="page"':'')+' href="'+link('/notebook/',routeId?{sector}:{} )+'">'+t('研究手记','Notebook')+'</a></nav><div class="language" aria-label="'+t('语言','Language')+'"><a lang="zh-CN" '+(!en?'aria-current="true"':'')+' href="'+safe(getSwitch('zh'))+'">中</a><a lang="en" '+(en?'aria-current="true"':'')+' href="'+safe(getSwitch('en'))+'">EN</a></div></div>';
+ $('#mast').innerHTML='<div class="mast"><a class="brand" href="'+link('/')+'">'+branding+'ClimateOS</a><nav aria-label="'+t('主导航','Main navigation')+'"><a '+(!notebook?'aria-current="page"':'')+' href="'+link('/')+'">'+t('流域地图','Atlas')+'</a><a '+(notebook?'aria-current="page"':'')+' href="'+link('/notebook/',routeId?{sector}:{} )+'">'+t('研究手记','Notebook')+'</a><a href="'+link('/commons/')+'">'+t('共建流域','Participate')+'</a></nav><div class="language" aria-label="'+t('语言','Language')+'"><a lang="zh-CN" '+(!en?'aria-current="true"':'')+' href="'+safe(getSwitch('zh'))+'">中</a><a lang="en" '+(en?'aria-current="true"':'')+' href="'+safe(getSwitch('en'))+'">EN</a></div></div>';
  $('#foot').innerHTML='<div class="footer"><a class="brand" href="'+link('/')+'">'+branding+'ClimateOS</a><span>'+t('流域图志 · 场地与环境共建','Watershed Atlas · Places and their environment')+'</span></div>';
 }
 function title(h,p,tag=''){return '<div class="intro"><div><h1>'+h+'</h1><p>'+p+'</p></div>'+(tag?'<span class="context-label">'+icon('pin')+tag+'</span>':'')+'</div>'}
 function crumb(){return '<a class="crumb" href="'+link('/')+'">'+icon('back')+t('返回流域地图','Back to the atlas')+'</a>'}
 function mapPanel(detail){
- return '<div class="mapplate"><div class="map-hd"><strong>'+icon('map')+t('空间地图','Spatial map')+'</strong><span class="mapstatus">'+t('概念场景','Illustrative scene')+'</span></div><div class="scene-box"><canvas id="world" tabindex="0" aria-label="'+t('可点击场景，可用旁边的按钮选择','Interactive scene. Use the adjacent buttons to select a place.')+'"></canvas></div>'+(detail?'<div class="timebar"><label for="hour">'+t('场地时间','Site time')+'</label><input id="hour" type="range" min="0" max="23" value="8"><output id="site-hour" class="clock-value">08:00</output></div>':'')+'<div class="map-ft"><span>'+icon('layers')+' '+t('等距视图 · 空间示意','Isometric view · illustrative geography')+'</span><button class="quiet" id="motion" type="button"></button></div></div>';
+ return '<div class="mapplate"><div class="map-hd"><strong>'+icon('map')+t('空间地图','Spatial map')+'</strong><span class="mapstatus">'+t('概念场景','Illustrative scene')+'</span></div><div class="scene-box"><canvas id="world" tabindex="0" aria-label="'+t('可点击场景，可用旁边的按钮选择','Interactive scene. Use the adjacent buttons to select a place.')+'"></canvas></div>'+(detail?'<div class="timebar"><label for="hour">'+t('场地时间','Site time')+'</label><input id="hour" type="range" min="0" max="23" value="8"><output id="site-hour" class="clock-value">08:00</output></div>':'')+(!detail?'<details class="valley-section" id="valley-section"><summary>'+t('看山脊到河岸的剖面','See the ridge-to-river section')+'</summary><div id="profile-body"></div></details>':'')+'<div class="map-ft"><span>'+icon('layers')+' '+t('等高距 5 米 · 高程为示意值','5 m contours · illustrative elevations')+'</span><button class="quiet" id="motion" type="button"></button></div></div>';
 }
 function notebookHref(s){return link('/notebook/',s?{sector:s}:{})}
 function notebookCta(s){return '<section class="home-note"><div><strong>'+icon('book')+' '+t('这个场地让你想到什么问题？','What would you like to investigate?')+'</strong><p>'+t('把问题和所属行业记在自己的浏览器里。','Keep a question and its sector in your own browser.')+'</p></div><a class="btn" href="'+notebookHref(s)+'">'+t('打开研究手记','Open notebook')+'</a></section>'}
+function commonsInvite(){
+ return '<section class="home-note commons-invite"><div><strong>'+t('这条河要为枯水季留多少水？','How much water should we carry into a dry season?')+'</strong><p>'+t('带一个场地问题、比较三个月的供水情景，或贡献一份公开资料。','Bring a site question, compare three months of water supply, or contribute a public source.')+'</p></div><a class="btn" href="'+link('/commons/')+'">'+t('参与流域共建','Join the watershed project')+'</a></section>';
+}
 function renderHome(){
  document.title=t('流域图志','Watershed Atlas')+' · ClimateOS';
- $('#main').innerHTML='<div class="page">'+title(t('走进一个流域','Explore a watershed'),t('点选一个场地，跟着水、热和能源，看一看这里的一天。','Choose a place and follow water, heat and energy through its working day.'),t('区域场景探索','Regional field atlas'))+'<div class="overview">'+mapPanel(false)+'<section class="panel sectors"><h2>'+t('选择一个场地','Choose a place')+'</h2><div class="sector-list">'+ids.map(k=>{const s=catalog[k];return '<a class="sector-row" href="'+link(sectorPath(k))+'" style="--sector:'+s.color+';--wash:'+s.wash+'"><span class="iconbox">'+icon(k)+'</span><span><span class="row-title">'+phrase(s.title)+'</span><span class="row-sub">'+phrase(s.subtitle)+'</span></span><span class="go">'+icon('arrow')+'</span></a>'}).join('')+'</div><div class="panel-bottom">'+t('地图上的场地也可以直接点开。','You can also open a place directly on the map.')+'</div></section></div>'+notebookCta('')+'</div>';
+ $('#main').innerHTML='<div class="page">'+title(t('走进一个流域','Explore a watershed'),t('从山脊顺坡到河岸，选一个熟悉的场地，看看它怎样用水、用热，又给下游留下什么问题。','Follow the slope from ridge to river. Choose a place to see how it uses water and heat, and what that might mean downstream.'),'')+'<div class="overview">'+mapPanel(false)+'<section class="panel sectors"><h2>'+t('选择一个场地','Choose a place')+'</h2><div class="sector-list">'+ids.map(k=>{const s=catalog[k];return '<a class="sector-row" href="'+link(sectorPath(k))+'" style="--sector:'+s.color+';--wash:'+s.wash+'"><span class="iconbox">'+icon(k)+'</span><span><span class="row-title">'+phrase(s.title)+'</span><span class="row-sub">'+phrase(s.subtitle)+'</span></span><span class="go">'+icon('arrow')+'</span></a>'}).join('')+'</div><div class="panel-bottom">'+t('地图上的场地也可以直接点开。','You can also open a place directly on the map.')+'</div></section></div>'+commonsInvite()+notebookCta('')+'</div>';
  mountScene('overview',key=>{if(ids.includes(key))location.assign(link(sectorPath(key)))});
 }
 let scene=null,isPaused=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches),active='',hour=8,imported=null,lastWeather=null;
 function mountScene(s,onSelect){
  if(window.WatershedScene)scene=window.WatershedScene.mount($('#world'),{sector:s,lang,onSelect});
  else $('#world').insertAdjacentHTML('afterend','<span class="no-scene">'+t('可通过场地按钮浏览。','Explore using the place buttons.')+'</span>');
+ const section=$('#valley-section');
+ if(section){
+   section.ontoggle=()=>{scene?.setSection?.(section.open);if(section.open)drawSection()};
+ }
  const motion=$('#motion');function setMotion(){scene?.setPaused?.(isPaused);motion.textContent=isPaused?t('开启动画','Start motion'):t('暂停动画','Pause motion');motion.setAttribute('aria-pressed',String(isPaused))}
  motion.onclick=()=>{isPaused=!isPaused;setMotion()};setMotion();
+}
+function drawSection(){
+ const box=$('#profile-body'), section=window.WatershedScene?.section;
+ if(!box||!section?.points?.length)return;
+ const pts=section.points, last=pts[pts.length-1];
+ const floor=Math.floor(Math.min(...pts.map(p=>p.elevation))/5)*5;
+ const ceiling=Math.ceil(Math.max(...pts.map(p=>p.elevation))/5)*5;
+ const X=d=>42+408*d/last.distance, Y=h=>108-77*(h-floor)/Math.max(5,ceiling-floor);
+ const path=pts.map((p,i)=>(i?'L':'M')+X(p.distance).toFixed(1)+' '+Y(p.elevation).toFixed(1)).join(' ');
+ const river=pts.reduce((prev,p)=>Math.abs(p.distance-section.riverDistance)<Math.abs(prev.distance-section.riverDistance)?p:prev);
+ const svg='<svg viewBox="0 0 485 140" role="img" aria-label="'+t('A 到 B 的地形剖面，含示意高程与河道。','Terrain section A to B, with illustrative elevations and the river.')+'">'+
+ '<path d="'+path+' L450 110 L42 110 Z" fill="#e1ead8"/><path d="'+path+'" fill="none" stroke="#426e4d" stroke-width="2.8"/>'+
+ [floor,ceiling].map(h=>'<path d="M42 '+Y(h)+' H450" stroke="#708175" opacity=".3" stroke-dasharray="3 5"/><text x="36" y="'+(Y(h)+4)+'" text-anchor="end">'+format(h)+' m</text>').join('')+
+ '<circle cx="'+X(river.distance)+'" cy="'+Y(river.elevation)+'" r="4" fill="#176985"/><text x="'+X(river.distance)+'" y="'+(Y(river.elevation)-10)+'" text-anchor="middle">'+t('河道','River')+'</text>'+
+ '<text x="42" y="20">A · '+t('高地','Upland')+'</text><text x="450" y="20" text-anchor="end">B · '+t('对岸','Far bank')+'</text><text x="42" y="130">0 m</text><text x="450" y="130" text-anchor="end">'+format(Math.round(last.distance))+' m</text></svg>';
+ const levels='A '+format(pts[0].elevation)+' m · '+t('河道','River')+' '+format(river.elevation)+' m · B '+format(last.elevation)+' m';
+ box.innerHTML=svg+'<p><strong>'+levels+'</strong></p><p>'+t('剖面与等高线取自同一个示意地形。横轴读距离，纵轴读高程，两轴比例不同。','The section and contours use the same illustrative surface. Distance and elevation use separate scales.')+'</p>';
 }
 function objects(){
  const data=current.obj[active];if(!data)return;

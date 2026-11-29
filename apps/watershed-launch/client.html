@@ -393,7 +393,7 @@ const validJob=j=>Boolean(j&&typeof j.id==='string'&&uu.test(j.id)&&modes.includ
 let pending=storage.read('pending');if(!validJob(pending))pending=null;
 let lastCompleted=storage.read('completed');if(!validJob(lastCompleted))lastCompleted=null;
 let ready=null,receipt=null,cycle=null,recent=[],historyState='loading',busy=false,reported=null,selection=0,historySequence=0;
-const statusName=s=>({pending:t('pendingState'),processing:t('pendingState'),running:t('pendingState'),retry_available:t('retry'),reserved:t('pendingState'),needs_reconciliation:t('needsReconciliation'),skipped_discovery_unavailable:t('skippedModel'),incomplete:t('modelIncomplete'),input_limit:t('modelIncomplete'),partial:t('partial'),completed:t('complete'),complete:t('complete'),succeeded:t('complete'),failed:t('failure'),error:t('failure'),found:t('found'),empty:t('empty'),unavailable:t('unavailable')})[s]||s||'—';
+const statusName=s=>({pending:t('pendingState'),processing:t('pendingState'),running:t('pendingState'),retry_available:t('retry'),reserved:t('pendingState'),needs_reconciliation:t('needsReconciliation'),skipped_discovery_unavailable:t('skippedModel'),skipped_no_candidates:lang==='zh'?'未找到合适资料，已跳过模型':'No eligible sources; model call skipped',incomplete:t('modelIncomplete'),input_limit:t('modelIncomplete'),partial:t('partial'),completed:t('complete'),complete:t('complete'),succeeded:t('complete'),failed:t('failure'),error:t('failure'),found:t('found'),empty:t('empty'),unavailable:t('unavailable')})[s]||s||'—';
 function markCompleted(job){
   lastCompleted=job;
   storage.write('completed',job);

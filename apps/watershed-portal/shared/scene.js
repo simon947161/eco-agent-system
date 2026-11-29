@@ -3,28 +3,97 @@
 (() => {
   'use strict';
   const VILLAGES = {
-    factory: {x:-177,y:-76,zh:'冷热联供工厂',en:'Thermal works',color:'#946749'},
-    farm:    {x:133,y:-90,zh:'灌溉农场',en:'Irrigation farm',color:'#6f8645'},
-    fishery: {x:-158,y:96,zh:'淡水鱼塘',en:'Fish ponds',color:'#347e8b'},
-    forest:  {x:168,y:105,zh:'河岸林场',en:'Riparian forest',color:'#477b61'}
+    factory: {x:162,y:97,zh:'食品工厂',en:'Food factory',color:'#946749'},
+    farm:    {x:-143,y:-83,zh:'灌溉农场',en:'Irrigation farm',color:'#6f8645'},
+    fishery: {x:-145,y:39,zh:'淡水鱼塘',en:'Fish ponds',color:'#347e8b'},
+    forest:  {x:137,y:-109,zh:'山地林场',en:'Upland forest',color:'#477b61'}
   };
   const FACILITIES = {
     factory:{cold:[-26,10,-18,'制冷车间','Cold store'],tank:[32,-12,-20,'储热罐','Heat store'],wash:[48,22,-11,'清洗车间','Wash house']},
     farm:{intake:[-64,32,-5,'取水泵站','Intake pump'],field:[2,-4,0,'灌溉田块','Crop field'],drain:[60,21,-1,'排水沟','Drain']},
     fishery:{inlet:[-82,-15,0,'进水口','Inlet'],pond:[-2,-5,0,'养殖塘','Fish pond'],outlet:[64,12,0,'出水口','Outlet']},
-    forest:{stand:[32,18,-13,'林分','Tree stand'],track:[-7,-2,0,'林道','Forest track'],buffer:[-64,-51,-8,'河岸缓冲带','River buffer']}
+    forest:{stand:[18,-1,-13,'山脊林分','Ridge stand'],track:[13,46,0,'坡面林道','Slope track'],buffer:[-37,106,-5,'河岸缓冲带','Riparian buffer']}
   };
   const PATHS = {
     factory:[[-26,12],[-13,19],[8,7],[26,-5],[32,-12],[41,-5],[34,1],[53,12],[48,22]],
     farm:[[-64,32],[-48,23],[-42,13],[-10,0],[2,-4],[16,-3],[39,9],[60,21]],
     fishery:[[-82,-15],[-57,-27],[-32,-10],[-2,-5],[23,8],[44,20],[64,12]],
-    forest:[[32,18],[16,12],[-7,-2],[-14,-16],[-35,-21],[-48,-39],[-64,-51]]
+    forest:[[18,-1],[19,10],[23,22],[19,34],[13,46],[11,54],[1,62],[-6,72],[-9,82],[-17,91],[-26,97],[-37,106]]
   };
   const iso=(u,v,z=0)=>[(u-v)*.87,(u+v)*.43-z];
   const rnd=seed=>()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296);
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-  const river=x=>11+.085*x+12*Math.sin(x/70)+8*Math.sin(x/134+.9);
-  const half=x=>13.5+2.8*Math.cos(x/99+.2);
+  // All ground geometry shares this illustrative local plane in metres. The river
+  // surface falls to the right; the same field supplies tint, hillshade and contours.
+  const river=x=>-4+.055*x+11*Math.sin(x/65)+4.8*Math.sin(x/113);
+  const riverSlope=x=>.055+11/65*Math.cos(x/65)+4.8/113*Math.cos(x/113);
+  const half=x=>11.5+1.8*Math.cos(x/99+.2);
+  const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1); return t*t*(3-2*t)};
+  const mound=(a,b)=>Math.exp(-a*a-b*b);
+  function elevation(x,y){
+    const offset=y-river(x), bank=Math.max(0, Math.abs(offset)-half(x));
+    const channel=103-.022*x;
+    if(offset<0){
+      const hills=49*mound((x-141)/84,(bank-117)/46)+19*mound((x-237)/100,(bank-131)/60)
+        +10.6*mound((x+246)/94,(bank-119)/58);
+      return channel+.049*bank+.065*Math.max(0,bank-88)+smooth(8,45,bank)*hills;
+    }
+    const eastBench=.9+6.7*smooth(-18,85,x);
+    return channel+.021*bank+eastBench*smooth(10,43,bank)+
+      12*mound((x-360)/110,(bank-161)/60)*smooth(37,88,bank);
+  }
+  // A cross-section normal to the local channel tangent also fixes the geometry
+  // of the bridge, planking, abutments and the two approach centrelines.
+  const crossingX=-18, tangentLength=Math.hypot(1,riverSlope(crossingX));
+  const tangent=[1/tangentLength,riverSlope(crossingX)/tangentLength];
+  const normal=[-tangent[1],tangent[0]], crossing=[crossingX,river(crossingX)];
+  const crossingPoint=d=>[crossing[0]+normal[0]*d,crossing[1]+normal[1]*d];
+  const span=half(crossingX)+4, bridge=[crossingPoint(-span),crossingPoint(span)];
+  // This gently climbing forest road traverses the lower wooded slope. Its
+  // elevation varies smoothly instead of riding an index contour exactly.
+  function slopeTrackY(x){
+    const level=elevation(28,-68)+9.6*smooth(28,185,x)-7.5*smooth(194,313,x);
+    let near=river(x)-half(x),far=near-112;
+    for(let i=0;i<28;i++){
+      const m=(near+far)/2;
+      if(elevation(x,m)<level)near=m;else far=m;
+    }
+    return (near+far)/2;
+  }
+  const track=[];
+  for(let x=28;x<=310;x+=3)track.push([x,slopeTrackY(x)]);
+  // Trace a hillside swale downhill until it enters the main river. Its path is
+  // generated from the gradient rather than a decorative line across contours.
+  const swale=[[184,-108]];
+  for(let i=0;i<230;i++){
+    const [x,y]=swale[swale.length-1];
+    if(y>=river(x)-half(x)+.5)break;
+    const dx=elevation(x+.5,y)-elevation(x-.5,y),dy=elevation(x,y+.5)-elevation(x,y-.5);
+    const length=Math.hypot(dx,dy);
+    if(length<.000001)break;
+    swale.push([x-dx*1.2/length,y-dy*1.2/length]);
+  }
+  const forestTrackPoint=[150,slopeTrackY(150)];
+  FACILITIES.forest.track[1]=forestTrackPoint[1]-VILLAGES.forest.y;
+  PATHS.forest[4][1]=FACILITIES.forest.track[1];
+  const riverBufferPoint=[100,river(100)-half(100)-5];
+  FACILITIES.forest.buffer[1]=riverBufferPoint[1]-VILLAGES.forest.y;
+  PATHS.forest[PATHS.forest.length-1][1]=FACILITIES.forest.buffer[1];
+  // A straight cross-valley transect crosses this illustrative high point and
+  // the river centre before terminating on the opposite industrial terrace.
+  const sectionX=146, bankB=100;
+  let crestY=-150;
+  for(let y=-149;y<-72;y+=.25)if(elevation(sectionX,y)>elevation(sectionX,crestY))crestY=y;
+  const sectionEnds=[[sectionX,crestY],[sectionX,bankB]];
+  const riverDistance=river(sectionX)-crestY, sectionLength=bankB-crestY;
+  const distances=[0,riverDistance,sectionLength];
+  for(let d=2;d<sectionLength;d+=2)distances.push(d);
+  const section=Object.freeze({
+    unit:'m',riverDistance,
+    points:Object.freeze([...new Set(distances)].sort((a,b)=>a-b).map(distance=>Object.freeze({
+      distance, elevation:elevation(sectionX,crestY+distance)
+    })))
+  });
   const project=(s,k)=>{const n=FACILITIES[s][k],o=VILLAGES[s];return [o.x+n[0],o.y+n[1]+n[2]]};
   function primitives(c) {
     function path(points,close=false){
@@ -49,63 +118,124 @@
     }
     return {poly,line,oval,panel,p3,cube};
   }
-  function terrain(c){
-    const {poly,line,oval}=primitives(c),random=rnd(981),tones=['#b9c6a6','#bdc8a6','#b3c5a4','#c1cba8','#c7cda9','#bfccad','#b7c5a9'];
-    c.fillStyle='#c4cdad';c.fillRect(-1300,-850,2600,1700);
-    const vertices=new Map();
-    function vertex(i,j){
-      const key=i+','+j;if(!vertices.has(key))vertices.set(key,[i*67+random()*31,j*55+random()*29]);return vertices.get(key);
+  const groundGrid=7, tileMemo=new Map(), lineMemo=new Map();
+  const terrainPalette=[[0,[195,200,157]],[4,[211,208,161]],[9,[212,205,154]],[17,[198,191,143]],
+    [28,[180,174,130]],[42,[157,158,116]],[60,[135,144,108]],[83,[123,133,106]]];
+  function tilePoint(x,y){
+    const key=x+','+y;
+    if(!tileMemo.has(key))tileMemo.set(key,elevation(x,y));
+    return tileMemo.get(key);
+  }
+  function shaded(x,y,z){
+    const relief=Math.max(0,z-(103-.022*x));
+    let i=1;while(i<terrainPalette.length-1&&terrainPalette[i][0]<relief)i++;
+    const [z0,a]=terrainPalette[i-1],[z1,b]=terrainPalette[i],t=clamp((relief-z0)/(z1-z0),0,1);
+    const dx=(elevation(x+2,y)-elevation(x-2,y))/4,dy=(elevation(x,y+2)-elevation(x,y-2))/4;
+    const light=clamp((-dx*.50-dy*.87)*22,-20,20);
+    return 'rgb('+a.map((v,j)=>Math.round(v+(b[j]-v)*t+light)).join(',')+')';
+  }
+  function groundTiles(c,bounds){
+    const {poly}=primitives(c),[left,top,right,bottom]=bounds,n=groundGrid;
+    for(let y=Math.floor(top/n)*n;y<bottom;y+=n)for(let x=Math.floor(left/n)*n;x<right;x+=n){
+      const key=x+','+y;
+      let tile=lineMemo.get(key);
+      if(!tile){
+        const pts=[[x,y],[x+n,y],[x+n,y+n],[x,y+n]];
+        const h=pts.map(([px,py])=>tilePoint(px,py)),segments=[];
+        // Marching triangles has no ambiguous saddle case. Both triangles
+        // interpolate the identical height at their shared diagonal.
+        for(const ids of [[0,1,2],[0,2,3]]){
+          const low=Math.min(...ids.map(i=>h[i])),high=Math.max(...ids.map(i=>h[i]));
+          for(let level=Math.ceil(low/5)*5;level<=high;level+=5){
+            const hits=[];
+            for(let a=0;a<3;a++){const i=ids[a],j=ids[(a+1)%3];
+              if((h[i]<level)===(h[j]<level))continue;
+              const f=(level-h[i])/(h[j]-h[i]);
+              hits.push([pts[i][0]+f*(pts[j][0]-pts[i][0]),pts[i][1]+f*(pts[j][1]-pts[i][1])]);
+            }
+            if(hits.length===2)segments.push([hits[0],hits[1],level]);
+          }
+        }
+        tile={color:shaded(x+n/2,y+n/2,elevation(x+n/2,y+n/2)),segments};lineMemo.set(key,tile);
+      }
+      c.fillStyle=tile.color;c.fillRect(x-.09,y-.09,n+.18,n+.18);
     }
-    for(let j=-11;j<11;j++)for(let i=-15;i<15;i++){
-      const a=vertex(i,j),b=vertex(i+1,j),d=vertex(i,j+1),e=vertex(i+1,j+1);
-      poly([a,b,d],tones[Math.floor(random()*tones.length)]);poly([d,b,e],tones[Math.floor(random()*tones.length)]);
+    for(const step of [false,true]){
+      c.beginPath();
+      for(let y=Math.floor(top/n)*n;y<bottom;y+=n)for(let x=Math.floor(left/n)*n;x<right;x+=n)
+        for(const [a,b,level] of lineMemo.get(x+','+y).segments){
+          if((level%10===0)!==step)continue;c.moveTo(...a);c.lineTo(...b);
+        }
+      c.strokeStyle=step?'#807c56b0':'#89836196';c.lineWidth=step?.83:.50;c.stroke();
     }
-    // Bent contour lines follow valley slopes rather than a uniform ground grid.
-    for(let band=-32;band<32;band++){
-      const pts=[];for(let x=-1050;x<=1050;x+=9)pts.push([x,river(x)+band*12+Math.sin(x/84+band*.18)*7+Math.sin(x/166+band*.5)*4]);
-      line(pts,'#758b6645',band%5===0?.62:.34);
-    }
-    for(let i=0;i<9300;i++){
-      const x=random()*1900-950,y=random()*980-490,l=random()*3.8+.4;
-      line([[x,y],[x+l,y-l*.16]],random()>.43?'#798b6b55':'#f7ebbb81',.55);
-    }
+  }
+  function terrain(c,bounds){
+    const {poly,line,oval}=primitives(c),random=rnd(981);
+    groundTiles(c,bounds);
+    // Water has its own directional texture, floodplain and a vegetated margin.
     const upper=[],lower=[];
-    for(let x=-1200;x<=1200;x+=6){upper.push([x,river(x)-half(x)]);lower.push([x,river(x)+half(x)])}
-    const bankTop=upper.map(([x,y])=>[x,y-1.4]),bankBase=lower.map(([x,y])=>[x,y+2.4]);
-    poly([...bankTop,...bankBase.slice().reverse()],'#c2b893','#a3b190',.9);
-    poly([...upper,...lower.slice().reverse()],'#74a8a7');
+    for(let x=-1250;x<=1250;x+=5){upper.push([x,river(x)-half(x)]);lower.push([x,river(x)+half(x)])}
+    poly([...upper.map(([x,y])=>[x,y-4.4]),...lower.map(([x,y])=>[x,y+4]).reverse()],'#8caa80');
+    poly([...upper.map(([x,y])=>[x,y-1.4]),...lower.map(([x,y])=>[x,y+1.8]).reverse()],'#d3c499');
+    poly([...upper,...lower.slice().reverse()],'#5b9e9e');
+    line(swale,'#9ca980',2.8);line(swale,'#769e93',.9);
     for(let k=0;k<6;k++){
-      const pts=[];for(let x=-1100;x<1100;x+=6)pts.push([x,river(x)+half(x)*(-.92+k*.37)+Math.sin(x/17+k)*1.7]);
-      line(pts,k===5?'#adcfc0':'#5a969860',k===5?.88:.65);
+      const pts=[];for(let x=-1100;x<1100;x+=6)pts.push([x,river(x)+half(x)*(-.90+k*.36)+Math.sin(x/19+k)*.52]);
+      line(pts,k===5?'#b8d8c5':'#40858a72',k===5?.88:.65);
     }
-    const water=()=>{const x=random()*2000-1000;return [x,river(x)+(random()*1.75-.875)*half(x)]};
-    for(let i=0;i<1500;i++){const [x,y]=water(),w=random()*5+.6;line([[x,y],[x+w,y+.1*w]],random()>.42?'#c2dfca8c':'#60959690',.53)}
-    for(let i=0;i<520;i++){const x=random()*1400-700,y=river(x)+(random()>.5?1:-1)*(half(x)+random()*1.9);
-      oval(x,y,.7+random()*1.4,.4+random()*.5,random()>.45?'#c7c5a0':'#829b88');}
+    for(let i=0;i<950;i++){
+      const x=random()*1550-775,y=river(x)+(random()*1.68-.84)*half(x),width=random()*4+.6;
+      line([[x,y],[x+width,y+riverSlope(x)*width]],random()>.42?'#c5e2cfaa':'#45888c90',.49);
+    }
+    for(let i=0;i<610;i++){
+      const x=random()*1550-775,y=river(x)+(random()>.5?1:-1)*(half(x)+random()*2);
+      oval(x,y,.5+random()*1,.25+random()*.4,random()>.45?'#c1bd90':'#75967b');
+    }
   }
   function road(c,pts,width,main=false){
-    const {line}=primitives(c);line(pts,main?'#9aa18c':'#abb397',width+2.1);
-    line(pts,main?'#d4d0b7':'#d3c8a9',width);
-    if(main)line(pts,'#ede6cb',.6,[3.5,6]);
+    const {line}=primitives(c);line(pts,main?'#897f6b':'#9c9276',width+1.8);
+    line(pts,main?'#d6c9a7':'#d5be98',width);
+    if(main)line(pts,'#f4e3bd',.56,[3.5,6]);
   }
-  const bX=-18;
+  // Valley roads stay above the relevant bank. The north approach reaches a
+  // fork on a low terrace; the south approach curves into the valley road.
+  const northApproach=[...bridge.slice(0,1),crossingPoint(-30),crossingPoint(-39),[-4,-59],[9,-66],[28,-68]];
+  const southApproach=[bridge[1],crossingPoint(31),crossingPoint(41),[-21,44],[-11,51],[4,54],[26,53]];
+  const farmLane=[[-540,-82],[-345,-74],[-274,-70],[-244,-66],[-224,-62],[-207,-54],[-188,-48],[-158,-45],[-129,-43],[-95,-41],[-66,-40],[-46,-41],[-24,-47],northApproach[2]];
+  const southRoad=[[-600,62],[-401,68],[-318,77],[-276,84],[-239,88],[-181,90],[-140,88],[-105,79],[-67,68],[-41,58],[-14,55],[4,54],[26,53],[54,50],[78,49],[107,46],[150,44],[190,44],[230,48],[279,56],[302,61],[390,69],[660,66]];
+  
+  const factoryLane=[[302,61],[283,65],[267,72],[257,84],[252,96],[235,103],[216,108]];
+  const fishLane=[[-105,79],[-109,76],[-103,69],[-101,62],[-104,56]];
   function landscapeRoads(c){
     const {line,poly}=primitives(c);
-    road(c,[[-900,-80],[-450,-70],[-312,-55],[-214,-27],[-110,-45],[-58,-43],[bX,-21],[45,-48],[116,-59],[195,-56],[290,-31],[560,-40],[850,0]],6.6,true);
-    road(c,[[bX,-22],[bX+4,-2],[bX+12,37],[60,71],[112,80],[156,101],[230,145],[420,149],[700,182]],5.4,true);
-    road(c,[[52,69],[-20,96],[-61,117],[-117,136],[-194,131],[-330,153],[-720,201]],4.6);
-    const r=river(bX);const span=[[bX+2,r-20],[bX+12,r+19]];
-    line(span,'#757f72',9.1);line(span,'#c1b398',6.2);
-    for(let i=0;i<11;i++){const f=i/10,x=bX+2+10*f,y=r-20+39*f;line([[x-3.1,y+.75],[x+3.1,y-.75]],'#957f67',.6)}
-    for(const side of [-1,1]){const p=span.map(([x,y])=>[x+side*4,y-1]);
-      line(p,'#596f69',.7);
-      for(let i=0;i<5;i++){const f=i/4,x=p[0][0]+10*f,y=p[0][1]+39*f;line([[x,y],[x,y-2.6]],'#68776c',.8)}
-      line(p.map(([x,y])=>[x,y-2.6]),'#828a78',1);}
-    // Gravel paths feed individual sites from the shared road.
-    road(c,[[-206,-30],[-184,-48],[-150,-52]],3);
-    road(c,[[128,-58],[97,-73],[78,-60]],3);
-    road(c,[[-144,134],[-127,119],[-113,115]],2.6);
-    poly([[53,66],[56,66],[56,60],[54,59]],'#a2967b');
+    road(c,southRoad,5.2,true);road(c,northApproach,4.7,true);road(c,southApproach,4.7,true);
+    road(c,farmLane,3.7);road(c,track,3.05);road(c,factoryLane,3.05);road(c,fishLane,2.5);
+    // Retain the intermittent waterway's passage under the unsealed forest track.
+    const culvert=swale.reduce((a,b)=>Math.abs(b[1]-slopeTrackY(b[0]))<Math.abs(a[1]-slopeTrackY(a[0]))?b:a);
+    const [cx,cy]=culvert;
+    for(const sign of [-1,1])line([[cx-1.8,cy+sign*2],[cx+2,cy+sign*1.2]],'#77867a',.9);
+    const along=(d,t)=>[crossing[0]+d*normal[0]+t*tangent[0],crossing[1]+d*normal[1]+t*tangent[1]];
+    for(const sign of [-1,1]){
+      const d=sign*(span-.8);poly([along(d-1.2,-5),along(d-1.2,5),along(d+1.2,5),along(d+1.2,-5)],'#9b9b89');
+    }
+    line(bridge,'#667b71',8);line(bridge,'#c1ad8b',6.4);
+    for(let d=-span+1;d<span;d+=3.2)line([along(d,-3.2),along(d,3.2)],'#947e60',.57);
+    for(const side of [-3.8,3.8]){
+      const rail=bridge.map((v,i)=>along((i?1:-1)*span,side));
+      for(let i=0;i<=4;i++){const [x,y]=along(-span+2*span*i/4,side);line([[x,y],[x,y-2.3]],'#6f7767',.7)}
+      line(rail.map(([x,y])=>[x,y-2.3]),'#657b71',.82);
+    }
+  }
+  const routeSegments=[northApproach,southApproach,farmLane,southRoad,factoryLane,fishLane,track]
+    .flatMap(points=>points.slice(1).map((b,i)=>[points[i],b]));
+  function nearRoad(x,y,radius){
+    for(const [[ax,ay],[bx,by]] of routeSegments){
+      if(x<Math.min(ax,bx)-radius||x>Math.max(ax,bx)+radius||y<Math.min(ay,by)-radius||y>Math.max(ay,by)+radius)continue;
+      const dx=bx-ax,dy=by-ay;
+      const t=clamp(((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy),0,1);
+      if(Math.hypot(x-ax-dx*t,y-ay-dy*t)<radius)return true;
+    }
+    return false;
   }
   const trees=[];
   function tree(x,y,height,seed,type='gum'){
@@ -134,14 +264,16 @@
   (()=>{const random=rnd(528);
     for(let i=0;i<2900;i++){
       const x=random()*1700-850,y=random()*800-400,dist=Math.abs(y-river(x)),r=half(x);
-      if(dist<r+3||Math.abs(x-bX)<15&&dist<40)continue;
+      if(dist<r+3||Math.abs(x-crossingX)<15&&dist<40||nearRoad(x,y,4.8))continue;
       if(Object.values(VILLAGES).some(v=>Math.abs(x-v.x)<91&&Math.abs(y-v.y)<48))continue;
-      const woodland=Math.sin(x/53)*Math.sin(y/28)+Math.sin((x+y)/43)*.55;
+      const woodland=(elevation(x,y)-(103-.022*x))>18?1.45:Math.sin(x/53)*Math.sin(y/28)*.70;
       if(dist<r+10&&random()>.3||woodland>.97&&random()>.25)
         trees.push(tree(x,y,6+random()*13,i+434,random()>.78?'pine':'gum'));
     }
     // Tree rows have permeable gaps at the inlet and drainage crossings.
-    for(let i=0;i<26;i++){const x=92+i*5.3,y=river(x)+half(x)+5+random()*7;trees.push(tree(x,y,8+random()*7,i+62))}
+    for(let i=0;i<126;i++){const x=-329+i*5.1+random()*3,y=river(x)+(i%4===0?1:-1)*(half(x)+4+random()*4);
+      if(Math.abs(x-crossingX)>11&&Math.abs(x+196)>9&&Math.abs(x+55)>9)trees.push(tree(x,y,4+random()*5,i+62));
+    }
   })();
   function building(x,y,w,d,h,style='shed') {
     return {depth:y+(w+d)*.43,draw(c){
@@ -203,7 +335,7 @@
     }};
   }
   const deco=[],grounds={};
-  const addTree=(x,y,h,seed,type)=>deco.push(tree(x,y,h,seed,type));
+  const addTree=(x,y,h,seed,type)=>{if(!nearRoad(x,y,3))deco.push(tree(x,y,h,seed,type))};
   function campus(){
     const {x,y}=VILLAGES.factory;
     grounds.factory=c=>{
@@ -233,7 +365,7 @@
           for(let v=3;v<43;v+=4.6){const [px,py]=p3(bx,by,row,v);line([[px-.6,py],[px,py-1.15],[px+.8,py-.6]],'#83985d',.48)}
         }
       }
-      const pts=[[x+44,y+8],[x+61,y+18],[x+71,y+16],[x+77,y+29],[x+88,river(x+88)-half(x+88)]];
+      const pts=[[x+44,y+8],[x+61,y+18],[x+71,y+22],[x+83,y+35],[x+88,river(x+88)-half(x+88)]];
       line(pts,'#9ba580',3);line(pts,'#81a9a0',1.55);
       const take=[[x-64,y+32],[x-56,y+45],[x-63,river(x-63)-half(x-63)]];
       line(take,'#9fab8c',3);line(take,'#89b1a4',1.6);
@@ -272,8 +404,8 @@
     const {x,y}=VILLAGES.forest,random=rnd(871);
     grounds.forest=c=>{
       const {poly,line}=primitives(c);
-      poly([[x-16,y-26],[x+45,y-44],[x+92,y-6],[x+23,y+56],[x-44,y+21]],'#a1b28e','#94a782',.65);
-      road(c,[[x-82,y-32],[x-46,y-23],[x-33,y-11],[x-7,y-2],[x+19,y+15],[x+31,y+32],[x+53,y+44]],3.2);
+      // Sparse hatching and trees allow the real ridge contours to remain visible.
+      for(let j=0;j<8;j++){const px=x-38+j*6;line([[px,y-8],[px+8,y-14]],'#64815c5e',.65);}
       for(let j=0;j<4;j++)line([[x-25+j*.7,y+17+j*1.6],[x-12+j*.7,y+22+j*1.6]],'#9c8665',1.5);
     };
     for(let i=0;i<10;i++)for(let j=0;j<7;j++){
@@ -282,13 +414,13 @@
       addTree(px,py,11+random()*9.5,200+i*13+j,'pine');
     }
     for(let i=0;i<22;i++){
-      const px=x-87+i*4.7,py=river(px)+half(px)+7+random()*9;addTree(px,py,7+random()*10,i+887,'gum');
+      const px=x-70+i*5.4,py=river(px)-half(px)-4-random()*4;addTree(px,py,5+random()*6,i+887,'gum');
     }
-    deco.push(building(x-28,y+14,13,7,5,'house'),vehicle(x-17,y+7,7,'#b9a479'));
+    deco.push(vehicle(forestTrackPoint[0]+7,forestTrackPoint[1]-1.9,7,'#b9a479'));
   }
   campus();farm();fishery();forestry();
-  for(const [x,y] of [[-14,-68],[9,-66],[22,-54],[-27,-83],[51,104],[68,117],[77,101],[-321,6],[-347,-7]])
-    deco.push(building(x,y,12,8,6.5,'house'));
+  for(const [x,y] of [[-45,-56],[-54,-62],[-56,75],[-43,78],[280,78],[-325,95]])
+    deco.push(building(x,y,10,7,5.4,'house'));
   const items=[...trees,...deco].sort((a,b)=>a.depth-b.depth);
   function mount(canvas,options={}){
     const lang=options.lang==='en'?'en':'zh',sector=Object.hasOwn(VILLAGES,options.sector)?options.sector:'overview';
@@ -296,7 +428,7 @@
     const ctx=canvas.getContext('2d'),back=document.createElement('canvas'),base=back.getContext('2d');
     const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
     let w=0,h=0,dpr=1,scale=1,ox=0,oy=0,hour=13,paused=false,visible=true,dead=false,time=0,frame=0,last=null,rendered=null;
-    let selected='',focus='',boxes=[];
+    let selected='',focus='',boxes=[],showSection=false;
     function location(k){if(overview){const v=VILLAGES[k];return [v.x,v.y]}return project(sector,k)}
     function display(k){if(overview)return VILLAGES[k][lang];const f=FACILITIES[sector][k];return f[lang==='en'?4:3]}
     function toScreen(x,y){return [ox+x*scale,oy+y*scale]}
@@ -305,11 +437,12 @@
       if(dead)return;
       const box=canvas.getBoundingClientRect();w=box.width;h=box.height;if(w<=0||h<=0)return;
       dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=back.width=Math.round(w*dpr);canvas.height=back.height=Math.round(h*dpr);
-      const site=VILLAGES[sector]||{x:0,y:0};
-      scale=overview?Math.min(w/571,h/298):Math.min(w/236,h/135);
+      const site=sector==='forest'?{x:145,y:-66}:VILLAGES[sector]||{x:0,y:-1};
+      scale=overview?Math.min(w/571,h/336):Math.min(w/240,h/(sector==='forest'?188:156));
       ox=w*.5-site.x*scale;oy=h*.5-site.y*scale+(overview?2:1)*scale;
-      transform(base);terrain(base);landscapeRoads(base);
+      transform(base);terrain(base,[(-ox/scale)-3,(-oy/scale)-3,((w-ox)/scale)+3,((h-oy)/scale)+3]);
       for(const f of Object.values(grounds))f(base);
+      landscapeRoads(base);
       for(const obj of items){if(obj.depth<(0-oy)/scale-10||obj.depth>(h-oy)/scale+62)continue;obj.draw(base)}
       draw();
     }
@@ -364,17 +497,65 @@
       c.beginPath();c.moveTo(x+r,y);c.arcTo(x+bw,y,x+bw,y+bh,r);c.arcTo(x+bw,y+bh,x,y+bh,r);
       c.arcTo(x,y+bh,x,y,r);c.arcTo(x,y,x+bw,y,r);c.closePath();
     }
+    function geographyLabels(){
+      const occupied=[];
+      if(!overview)return occupied;
+      const en=lang==='en',font=w<410?10.3:11.6;
+      ctx.save();ctx.font='600 '+font+'px system-ui, sans-serif';ctx.textBaseline='middle';
+      // The scale uses the same interval as the marching triangles.
+      const key=en?'5 m contours':'等高距 5 m',kw=Math.ceil(ctx.measureText(key).width)+33;
+      const drawKey=()=>{
+        round(ctx,6,6,kw,22,4);ctx.fillStyle='#f6f2dded';ctx.fill();ctx.strokeStyle='#8e927b';ctx.lineWidth=.7;ctx.stroke();
+        const {line}=primitives(ctx);for(let i=0;i<3;i++)line([[11,15+i*2.1],[14,12+i*2.1],[20,12+i*2.1]],i===1?'#766e4e':'#a69970',.95);
+        ctx.fillStyle='#45543f';ctx.fillText(key,25,17);occupied.push([6,6,kw,22]);
+      };
+      drawKey();
+      // The flow arrow is drawn in plan on the channel itself, not along the
+      // edge of the frame; a contrasting halo keeps it legible on a small map.
+      const {line}=primitives(ctx),x=34;
+      const a=toScreen(x,river(x)),b=toScreen(x+29,river(x+29));
+      const dir=Math.atan2(b[1]-a[1],b[0]-a[0]);
+      ctx.save();ctx.translate(a[0],a[1]);ctx.rotate(dir);
+      const len=Math.hypot(b[0]-a[0],b[1]-a[1]);line([[0,0],[len,0]],'#e3f3dd',2.4);
+      line([[len-4.7,-3.2],[len,0],[len-4.7,3.2]],'#e3f3dd',2.1);ctx.restore();
+      if(w>=435){
+        ctx.font='650 '+font+'px system-ui, sans-serif';ctx.fillStyle='#eef9e9';ctx.strokeStyle='#477d79';ctx.lineWidth=2.6;
+        const label=en?'Downstream':'下游',p=toScreen(32,river(32));
+        ctx.textAlign='right';ctx.strokeText(label,p[0]-4,p[1]+.2);ctx.fillText(label,p[0]-4,p[1]+.2);ctx.textAlign='left';
+      }
+      if(w>=500){
+        const spot=(pt,name,above=false)=>{
+          const [sx,sy]=toScreen(...pt),text=name+' '+Math.round(elevation(...pt))+' m';
+          const tw=ctx.measureText(text).width,xt=sx+5,yt=sy+(above?-5:4);
+          ctx.fillStyle='#4e634c';ctx.beginPath();ctx.arc(sx,sy,2.2,0,Math.PI*2);ctx.fill();
+          ctx.strokeStyle='#f6f2db';ctx.lineWidth=3.4;ctx.strokeText(text,xt,yt);ctx.fillText(text,xt,yt);
+          occupied.push([sx-2,yt-8,tw+9,16]);
+        };
+        spot([sectionX,crestY],en?'Ridge':'山脊',true);
+        spot([-112,river(-112)],en?'River':'河面');
+      }
+      if(showSection){
+        const a=toScreen(...sectionEnds[0]),b=toScreen(...sectionEnds[1]);
+        line([a,b],'#f9f0d4',2.9);line([a,b],'#643f4b',1.2,[4,3]);
+        for(const [idx,[x,y]] of [a,b].entries()){
+          ctx.beginPath();ctx.arc(x,y,7.1,0,Math.PI*2);ctx.fillStyle='#644652';ctx.fill();
+          ctx.textAlign='center';ctx.font='bold 10px system-ui, sans-serif';ctx.fillStyle='#fff9dc';ctx.fillText(idx?'B':'A',x,y+.2);
+          occupied.push([x-8,y-8,16,16]);
+        }
+      }
+      ctx.restore();return occupied;
+    }
     function labels(){
       boxes=[];
       const fontSize=w<380?11:12.5;
       ctx.font='600 '+fontSize+'px system-ui, "PingFang SC", "Microsoft YaHei", sans-serif';ctx.textBaseline='middle';
-      const occupied=[],seq=keys.slice().sort((a,b)=>Number(a===selected)-Number(b===selected));
+      const occupied=geographyLabels(),seq=keys.slice().sort((a,b)=>Number(a===selected)-Number(b===selected));
       for(const k of seq){
         const anchor=toScreen(...location(k)),[ax,ay]=anchor,col=VILLAGES[overview?k:sector].color,active=selected===k||focus===k;
         const name=display(k),bw=Math.ceil(ctx.measureText(name).width)+25,bh=overview?26:25;
         const offset=overview?Math.min(44,35*scale):16;
         const x=clamp(ax-bw/2,4,Math.max(4,w-bw-4));
-        const above=overview?k==='farm'||k==='factory':k!=='drain'&&k!=='outlet'&&k!=='track'&&k!=='wash';
+        const above=overview?k==='farm'||k==='forest':k!=='drain'&&k!=='outlet'&&k!=='track'&&k!=='wash';
         const yc=above?ay-offset-bh:ay+offset;
         const pos=[[x,yc],[x,ay+offset],[x,ay-offset-bh-15],[ax+9,ay-7],[ax-bw-9,ay-7],[x,ay+offset+20]];
         let best,smallest=Infinity;
@@ -445,6 +626,7 @@
     document.addEventListener('visibilitychange',schedule);motion.addEventListener('change',schedule);
     resize();schedule();
     return {
+      setSection(value){showSection=!!value;draw()},
       setTime(value){const t=Number(value);if(Number.isFinite(t)){hour=clamp(t,0,23.99);draw()}},
       setActive(k){selected=keys.includes(k)?k:'';draw()},
       setPaused(v){paused=!!v;schedule();draw()},
@@ -454,5 +636,10 @@
         document.removeEventListener('visibilitychange',schedule);motion.removeEventListener('change',schedule);}
     };
   }
-  window.WatershedScene={mount};
+  if(typeof window!=='undefined')window.WatershedScene={mount,section};
+  if(typeof module!=='undefined'&&module.exports)module.exports={
+    elevation,river,riverSlope,half,bridge,tangent,normal,section,sectionEnds,crossing,
+    roads:{northApproach,southApproach,farmLane,southRoad,factoryLane,fishLane,track},swale,
+    villages:VILLAGES,facilities:FACILITIES,pondPools,iso,project
+  };
 })();

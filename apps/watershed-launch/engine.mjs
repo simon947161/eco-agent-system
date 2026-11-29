@@ -17,6 +17,12 @@ const TOPICS = [
    method:/data.{0,28}(?:shar|governan|privac|consent|access|right)|(?:shar|governan|privac|consent|access).{0,28}data/i, methodLabel:"data sharing, governance or access",
    en:"Can another group replicate the public result using only fields approved for sharing?",
    zh:"另一组人能否只用获准共享的字段独立复核同一结果？"},
+  {match:/reservoir.{0,36}(?:storag|operat|reliabil|drought)|flood (?:reserve|headroom|storage)|regional water storage|水库调度|目标储量|区域[储蓄]水|防洪[空预]库容|防洪空库容/i,
+   words:"reservoir storage reliability drought flood", verify:"reservoir storage reliability streamflow drought sequences", coverage:"reservoir flood control storage water supply tradeoffs",
+   domain:/reservoir|water storag|water supply system/i, domainLabel:"reservoir water storage or water supply",
+   method:/storag|reliabil|drought|flood|operation|trade.?off/i, methodLabel:"storage reliability, dry periods or flood operating space",
+   en:"What sequences of inflows, losses and downstream demand could meet the same reliability target while keeping flood headroom?",
+   zh:"连续枯水期有哪些同期来水、损失和下游需求记录，能同时检验供水可靠性和防洪空库容？"},
   {match:/replicat|reproduc|independent review|quality control|calibrat|复现|复核|重算|质控|校准/i,
    words:"water quality monitoring citizen science data quality", verify:"volunteer water quality monitoring quality assurance", coverage:"water quality citizen science spatial coverage",
    method:/quality assurance|quality control|data quality|validat|calibrat|compar|reliab|accurac|spatial coverage|sampling bias|volunteer|citizen science/i, methodLabel:"monitoring quality, validation or citizen science",
@@ -358,9 +364,9 @@ async function post(request,env,db,fetcher) {
     receipt.contribution.parent_id=job.parent_id;
     receipt.discovery.source_check=check;
   }
-  if (paid && receipt.discovery.status==="unavailable") {
+  if (paid && receipt.discovery.status!=="found") {
     receipt.billing.held_micro_usd=0;
-    receipt.model={status:"skipped_discovery_unavailable"};
+    receipt.model={status:receipt.discovery.status==="empty"?"skipped_no_candidates":"skipped_discovery_unavailable"};
   } else if (paid) {
     // Durable copy of all acquired evidence before any billable side effect.
     await db.prepare("UPDATE watershed_runs SET receipt=? WHERE id=?").bind(JSON.stringify(receipt),job.id).run();

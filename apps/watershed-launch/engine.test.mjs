@@ -171,3 +171,20 @@ test('each industry notebook keeps its public research subject in both languages
     assert.notEqual(selectTopic({change,question:'Verify evidence: '+question,service:''}).words,words);
   }
 });
+
+test('reservoir storage questions keep their regional scope across discovery and verification',()=>{
+ for(const question of ['怎样独立复核区域蓄水情景？','区域蓄水如何平衡灌溉、防洪空库容和供水可靠性？','How should reservoir storage meet water supply and flood needs?']){
+   const job={...defaultJob,question};
+   assert.equal(selectTopic(job).words,'reservoir storage reliability drought flood');
+   assert.equal(selectTopic({...job,question:'Verify evidence: '+question}).words,'reservoir storage reliability streamflow drought sequences');
+ }
+});
+test('paid plan with an empty screened source list releases its hold without a model call',async()=>{
+ const result=await (await send(configured(),modelJob,async url=>{
+   assert.equal(new URL(url).hostname,'api.crossref.org');
+   return Response.json({status:'ok',message:{items:[]}});
+ })).json();
+ assert.equal(result.model.status,'skipped_no_candidates');
+ assert.equal(result.billing.held_micro_usd,0);
+ assert.equal(result.billing.estimated_micro_usd,0);
+});
