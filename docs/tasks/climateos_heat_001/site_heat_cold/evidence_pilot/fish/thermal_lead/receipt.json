@@ -1,0 +1,114 @@
+{
+  "release": "10.5281/zenodo.6563580 v1",
+  "readme_md5": "2521e433cfec94060c94e286eb171688",
+  "preregistered_commit": "eaf69e5a7cd55127542bc1ec9cadf334967ceb64",
+  "release_files_including_readme": 15,
+  "numeric_tables": {
+    "01_misc_data.txt": {
+      "md5": "4b425b2d071f23ab5f37f2172d25899d",
+      "sha256": "a47302c25e6e4f24459860bb74ddb975dd6289703e036b94968552d10479a91d",
+      "rows": 62,
+      "field_roles": {
+        "variable": "metric",
+        "subvariable": "section",
+        "period": "period",
+        "unit": "unit",
+        "value": "aggregate_value"
+      },
+      "variable_counts": {
+        "average_monthly_production_normalised": 12,
+        "monthly_production_relative": 12,
+        "peak_power": 12,
+        "power_consumption_by_section": 18,
+        "product_category": 3,
+        "sec_annual": 5
+      },
+      "annual_sec_period_labels_in_file_order": [
+        "2017",
+        "2019",
+        "2019",
+        "2020",
+        "2021"
+      ]
+    },
+    "02_SEC_monthly_data.txt": {
+      "md5": "66cbb3ba07e895456d9147143e19af49",
+      "sha256": "f6980a3ab0348b04a073b7cb4ae363079a3a56ac0a4b08cd05af2ccec1a5d88f",
+      "rows": 46,
+      "field_roles": {
+        "production_volume(tonnes)": "production",
+        "fillet_share(-)": "product_mix",
+        "SEC(kWh/tonnes)": "specific_electricity",
+        "TEC(kWh)": "plant_electricity"
+      }
+    },
+    "03_daily_energy_data.txt": {
+      "md5": "fcc3c636c1f559c59053f5fa2c4446ec",
+      "sha256": "67438225a41820c4079b7b2d7a32448bfd4a9b3e05e0e95225bca99c09efdef0",
+      "rows": 365,
+      "field_roles": {
+        "date (dd.mm.yyyy)": "date",
+        "TEC_daily (MWh)": "plant_electricity",
+        "temperature_type": "ambient_flag",
+        "avg_ambient_temperature (°C)": "ambient_temp",
+        "load_elboiler_relative (-)": "relative_boiler_electricity"
+      },
+      "unique_dates": 365,
+      "date_range": [
+        "2021-01-01",
+        "2021-12-31"
+      ]
+    },
+    "04_hourly_energy_data.txt": {
+      "md5": "0efd66fb0300e1c2bc9554ad0a831913",
+      "sha256": "c5753f3b888c4f92e14bac9684f76f0f68b87fa22cf9bb0a146a80bdc41d4b37",
+      "rows": 240,
+      "field_roles": {
+        "date (dd.mm.yyyy)": "date",
+        "time (hh:mm)": "clock",
+        "ref_sys_1 (kW)": "refrigeration_electric_kw",
+        "el_boiler (kW)": "boiler_electric_kw"
+      },
+      "source_clock_range": [
+        "2021-01-05T00:00",
+        "2021-01-14T23:00"
+      ]
+    }
+  },
+  "illustrations_as_named_in_readme": [
+    "05_Figure_1.png",
+    "06_Table_1.png",
+    "07_Figure_2.png",
+    "08_Figure_3.png",
+    "09_Figure_4.png",
+    "10_Figure_5.png",
+    "11_Figure_6.png",
+    "12_Figure_7.png",
+    "13_Figure_8.png",
+    "14_Figure_9.png"
+  ],
+  "target_hours": 240,
+  "thermal_coverage": {
+    "hours_by_required_channel": {
+      "recovery_flow": 0,
+      "recovery_hot_temp": 0,
+      "recovery_cold_temp": 0,
+      "hot_water_draw": 0,
+      "mains_inlet_temp": 0,
+      "draw_delivery_or_target_temp": 0,
+      "source_heat_meter": 0,
+      "source_grade": 0,
+      "existing_uses_and_bypass": 0,
+      "interlogger_alignment": 0
+    },
+    "source_calorimetry_with_grade_hours": 0,
+    "hot_water_demand_hours": 0,
+    "source_and_demand_hours_before_allocation_and_clock_checks": 0,
+    "qualified_pair_hours": 0,
+    "hours_with_both_electric_meters": 240
+  },
+  "verdict": "DATA_NOT_READY",
+  "matched_event_count": null,
+  "leading_duration_hours": null,
+  "surplus_heat_kwh": null
+}

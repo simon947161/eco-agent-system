@@ -1,6 +1,6 @@
 # 挪威鱼加工厂分时负荷
 
-Eirik S. Svendsen、Kristina N. Widell、Håkon Selvnes、Alexis Sevault、Armin Hafner、Tom Ståle Nordtvedt，2022，版本 v1。数据及说明由作者按 CC BY 4.0 发布。source/ 保存作者说明、逐时电表和本轮新增的全年日表，三份文件均按发布者 MD5 核对。cleaned.csv 是本项目转换的派生表。[数据与归属](https://doi.org/10.5281/zenodo.6563580) · [许可](https://creativecommons.org/licenses/by/4.0/)
+Eirik S. Svendsen、Kristina N. Widell、Håkon Selvnes、Alexis Sevault、Armin Hafner、Tom Ståle Nordtvedt，2022，版本 v1。数据及说明由作者按 CC BY 4.0 发布。source/ 保存作者说明及原版全部四张数值表，五份文件均按发布者 MD5 核对。cleaned.csv 是本项目转换的派生表。[数据与归属](https://doi.org/10.5281/zenodo.6563580) · [许可](https://creativecommons.org/licenses/by/4.0/) · [逐表核查](thermal_lead/SOURCES_CN.md)
 
 2021-01-05 00:00 至 01-14 23:00，作者已将传感器数据整理为制冷系统 1 与电锅炉的分时电功率。时间保留来源时钟，未给时区。本次解码制表符、十进制逗号，统一成 ISO 格式，仅检查完整连续小时并保留原精度。240 行、无重复、无插值。按制冷电功率排序比较最高与最低各 60 小时；边界没有同值。算术均值的单位为 kW。窗口限于十天，可能同时受加工班表、锅炉控制和储水量影响。
 
