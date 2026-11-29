@@ -17,7 +17,7 @@ const entry = [
   `export default { async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname.startsWith('/api/')) return researchCycle.cycleApi(request, env, researchEngine.api);
-    if (url.pathname !== '/' || !['GET', 'HEAD'].includes(request.method))
+    if (!['/', '/research', '/research/'].includes(url.pathname) || !['GET', 'HEAD'].includes(request.method))
       return new Response('Not found', {status:404});
     const headers = {'content-type':'text/html; charset=utf-8','cache-control':'no-store',
       'referrer-policy':'no-referrer','x-content-type-options':'nosniff',

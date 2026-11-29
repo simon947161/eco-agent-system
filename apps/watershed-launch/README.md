@@ -1,6 +1,6 @@
 # ClimateOS 流域研究手记
 
-用手机或电脑打开[发起人的双语工作台](https://climateos-watershed-launch.minshu.chatgpt.site)。登录拥有此站点的 ChatGPT 账号，保留或改写示例，点 **开始研究**。选“检索公开资料”即可开始，结果和中英文界面在同一网址。每次研究可以导出一篇 Markdown 文章以及可独立检查的 JSON。公众可通过[流域共建倡议](../../docs/research/watershed-commons/JOIN_THE_WATERSHED.md)参与讨论。
+从[公众流域图志](https://climateos-thermal-atlas.minshu.chatgpt.site/)选择行业、试算用量，或直接使用[免费公开研究手记](https://climateos-thermal-atlas.minshu.chatgpt.site/notebook/)。发起人可用手机或电脑进入[双语研究工作区](https://climateos-watershed-launch.minshu.chatgpt.site/research)。登录拥有此站点的 ChatGPT 账号，保留或改写示例，点 **开始研究**。选“检索公开资料”即可开始，结果和中英文界面在同一网址。每次研究可以导出一篇 Markdown 文章以及可独立检查的 JSON。公众可通过[流域共建倡议](../../docs/research/watershed-commons/JOIN_THE_WATERSHED.md)参与讨论。
 
 ## 一次研究怎样完成
 

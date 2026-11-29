@@ -101,10 +101,19 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:1rem 0 2rem;f
 .history{margin-top:1.15rem}}
 @media(prefers-reduced-motion:no-preference){button{transition:background .14s,border-color .14s}}
 </style>
-</head>
+<script>
+if (location.hostname === 'climateos-watershed-launch.minshu.chatgpt.site' && location.pathname === '/' && !location.hash) {
+  let unfinished = false;
+  try { unfinished = !!JSON.parse(localStorage.getItem('watershed-v1-pending')); } catch {}
+  if (!unfinished) {
+    const language = new URLSearchParams(location.search).get('lang');
+    location.replace('https://climateos-thermal-atlas.minshu.chatgpt.site/' + (language === 'en' ? '?lang=en' : ''));
+  }
+}
+</script></head>
 <body>
 <a class="skip" href="#main" data-t="skip"></a>
-<header><div class="frame mast"><div class="brand" lang="en"><span class="mark" aria-hidden="true"></span>ClimateOS</div><nav class="nav"><a href="https://github.com/simon947161/eco-agent-system/pull/195" data-t="charter"></a><button class="lang" type="button" id="language"></button></nav></div></header>
+<header><div class="frame mast"><div class="brand" lang="en"><span class="mark" aria-hidden="true"></span>ClimateOS</div><nav class="nav"><a id="portalBack" href="https://climateos-thermal-atlas.minshu.chatgpt.site/notebook/">流域手记</a><a href="https://github.com/simon947161/eco-agent-system/pull/195" data-t="charter"></a><button class="lang" type="button" id="language"></button></nav></div></header>
 <main class="frame" id="main">
 <section class="intro"><div><h1 data-t="title"></h1><p data-t="subtitle"></p></div><div class="states" aria-live="polite"><span class="status" id="publicState"></span><span class="status" id="modelState"></span></div></section>
 <div class="workspace"><section class="pane sheet" aria-labelledby="newHead"><div class="sheet-head"><h2 data-t="newHead" id="newHead"></h2></div>
@@ -354,6 +363,28 @@ Object.assign(strings.en,{
 });
 const by=id=>document.getElementById(id),fields=['site','service','change','question'],modes=['public','model'];
 const storage={read(k){try{return JSON.parse(localStorage.getItem('watershed-v1-'+k))}catch{return null}},write(k,v){try{localStorage.setItem('watershed-v1-'+k,JSON.stringify(v));return true}catch{return false}}};
+const portal = 'https://climateos-thermal-atlas.minshu.chatgpt.site';
+const sectorParam = new URLSearchParams(location.search).get('sector');
+const sector = ['factory','farm','fishery','forest'].includes(sectorParam) ? sectorParam : '';
+const draftKey = sector ? 'draft-' + sector : 'draft';
+const sectorExamples = {
+  factory: {
+    zh:['食品加工示例场地','保持冷藏温度、产量与清洗用水温度','研究把冷凝余热用于预热洗水','哪些公开资料说明可用温度、流量和同期热水需求应怎样核对？'],
+    en:['Example food factory','Maintain cold-room temperature, output and wash-water temperature','Study heat recovery for wash-water preheating','Which sources explain how to check temperature, flow and coincident demand?']
+  },
+  farm:{
+    zh:['灌溉农场示例','保持作物、灌地面积和产出目标','研究按土壤水分调整灌溉时间','如何核对取水、回流水和作物用水，判断对下游的影响？'],
+    en:['Example irrigated farm','Maintain crop, irrigated area and target yield','Study irrigation timing using soil moisture','How are withdrawals, return flows and crop use distinguished when assessing downstream effects?']
+  },
+  fishery:{
+    zh:['养殖池塘示例','保持养殖密度、产量目标和溶氧要求','研究按溶氧读数调整曝气时段','哪些记录能说明用电改变，同时鱼类需要的溶氧仍得到满足？'],
+    en:['Example fish pond','Maintain stocking density, target output and oxygen requirements','Study aeration schedules informed by oxygen readings','Which records show a change in electricity use while dissolved-oxygen requirements are met?']
+  },
+  forest:{
+    zh:['生产林地示例','保持采运材积、作业条件和河岸缓冲要求','研究调整木材集运路线','怎样比较相同作业服务下的柴油用量以及临近溪流的径流风险？'],
+    en:['Example working forest','Maintain timber volume, operating conditions and riparian buffer requirements','Study alternative timber extraction routes','How can diesel use for the same service and stream runoff risks be assessed?']
+  }
+};
 const languageParam=new URLSearchParams(location.search).get('lang');
 let lang=['zh','en'].includes(languageParam)?languageParam:(storage.read('language')==='en'?'en':'zh');
 const t=k=>strings[lang][k]||k;
@@ -384,9 +415,14 @@ function link(label,href){try{const u=new URL(href);if(u.protocol!=='https:')ret
 function note(key,err=false,detail=''){reported=key?{key,err,detail}:null;renderNote()}
 function renderNote(){const box=by('notice');box.hidden=!reported;if(reported){box.className='message'+(reported.err?' error':'');box.textContent=t(reported.key)+(reported.detail?' · '+reported.detail:'')}}
 function setValues(data){for(const f of fields)by(f).value=data[f]||'';by('mode').value=modes.includes(data.mode)?data.mode:'public'}
-function useExample(){setValues({site:t('draft'),service:t('serviceEx'),change:t('changeEx'),question:t('questionEx')})}
+function exampleFor(language){
+  const values = sector ? sectorExamples[sector][language] :
+    ['draft','serviceEx','changeEx','questionEx'].map(key => strings[language][key]);
+  return Object.fromEntries(fields.map((key,i) => [key,values[i]]));
+}
+function useExample(){setValues(exampleFor(lang))}
 function formValues(){return Object.fromEntries(fields.map(f=>[f,by(f).value.replace(/\s+/g,' ').trim()]))}
-function saveDraft(){if(!pending)storage.write('draft',{...formValues(),mode:by('mode').value,lang})}
+function saveDraft(){if(!pending)storage.write(draftKey,{...formValues(),mode:by('mode').value,lang})}
 function updateControls(){
   const active=pending||busy;
   by('inputs').disabled=Boolean(active);
@@ -403,7 +439,11 @@ function updateControls(){
   modelStatus.textContent=t(!ready||ready.error?'unknown':ready.model_ready?'modelOn':'modelOff');
   modelStatus.dataset.state=ready?.model_ready?'on':'off';
 }
-function applyLanguage(){document.documentElement.lang=lang==='zh'?'zh-CN':'en';document.title=t('title')+' · ClimateOS';document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));by('language').textContent=lang==='zh'?'English':'中文';by('language').lang=lang==='zh'?'en':'zh';updateControls();renderNote();renderReceipt();renderHistory()}
+function applyLanguage(){
+  const back=by('portalBack');
+  back.href=portal+'/notebook/?lang='+lang+(sector?'&sector='+sector:'');
+  back.textContent=lang==='en'?'Watershed notebook':'流域手记';
+  document.documentElement.lang=lang==='zh'?'zh-CN':'en';document.title=t('title')+' · ClimateOS';document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));by('language').textContent=lang==='zh'?'English':'中文';by('language').lang=lang==='zh'?'en':'zh';updateControls();renderNote();renderReceipt();renderHistory()}
 function renderHistory(){by('historyStatus').textContent=historyState?t(historyState):'';const list=by('historyList');list.replaceChildren();for(const run of recent){if(!run||typeof run.id!=='string'||!uu.test(run.id))continue;const li=elem('li'),button=elem('button',null,'history-item');button.type='button';button.setAttribute('aria-current',String(receipt?.id===run.id));const title=run.question||run.site?.alias||(typeof run.site==='string'?run.site:'')||t('siteFallback');button.append(elem('strong',title),elem('small',[typeof run.site==='string'?run.site:run.site?.alias,statusName(run.status),labelTime(run.created_at)].filter(Boolean).join(' · ')));button.addEventListener('click',()=>selectRun(run.id,true));li.append(button);list.append(li)}}
 function block(parent,title,content,cls){if(!content||(Array.isArray(content)&&!content.length))return;const b=elem('section',null,'receipt-block'+(cls?' '+cls:''));b.append(elem('h3',title));if(Array.isArray(content)){const ul=elem('ul',null,'detail-list');content.forEach(v=>ul.append(elem('li',valueText(v))));b.append(ul)}else b.append(elem('p',valueText(content)));parent.append(b)}
 function renderReceipt(){const box=by('receipt');box.replaceChildren();by('download').hidden=!receipt;by('article').hidden=!receipt;if(receipt){by('article').href='/api/runs/'+encodeURIComponent(receipt.id)+'/article.md';by('article').download='climateos-'+receipt.id+'.md'}if(!receipt){box.append(elem('p',t('emptyReceipt'),'empty'));return}const r=receipt;if(cycle?.first?.id===r.id)block(box,t('cycle'),t(cycle.stop_reason));box.append(elem('p',statusName(r.status)+(r.created_at?' · '+labelTime(r.created_at):''),'meta'),elem('p',t('id')+' · '+r.id,'meta'));block(box,t('profile'),[r.site?.alias||((typeof r.site==='string')?r.site:null),r.site?.service].filter(Boolean));block(box,t('question'),r.proposal?.question||r.question);block(box,t('change'),r.proposal?.change);block(box,t('comparison'),r.proposal?.comparison);if(r.discovery){const d=r.discovery,b=elem('section',null,'receipt-block provenance');b.append(elem('h3',t('candidate')),elem('p',t('sourceNote'),'tiny'));const candidates=Array.isArray(d.candidates)?d.candidates:[];if(candidates.length){const ul=elem('ul',null,'detail-list');for(const c of candidates){const li=elem('li');if(c&&typeof c==='object'){li.append(link(c.title||c.doi||c.url||'—',c.url||''));if(c.year)li.append(document.createTextNode(' ('+c.year+')'))}else li.textContent=valueText(c);ul.append(li)}b.append(ul)}else b.append(elem('p',d.status==='empty'?t('noCandidates'):statusName(d.status),'meta'));if(d.query)b.append(elem('p',t('query')+' · '+d.query,'meta'));if(d.url){const row=elem('p',null,'meta');row.append(link(t('searchResults'),d.url));b.append(row)}box.append(b)}block(box,t('evidence'),r.environment?.conclusion==='DATA_NOT_READY'?t('notReadySite'):r.environment?.conclusion);if(r.contribution?.input_sha256){
@@ -486,12 +526,12 @@ by('intake').addEventListener('submit',async event=>{event.preventDefault();if(b
   }
 });
 by('pendingCheck').addEventListener('click',()=>pending&&selectRun(pending.id,true));
-by('language').addEventListener('click',()=>{const prev=lang;const sample=fields.every((f,i)=>by(f).value===strings[prev][['draft','serviceEx','changeEx','questionEx'][i]]);lang=lang==='zh'?'en':'zh';storage.write('language',lang);const url=new URL(location.href);if(url.searchParams.has('lang')){url.searchParams.set('lang',lang);history.replaceState(null,'',url)}if(sample&&!pending){useExample();saveDraft()}applyLanguage()});
+by('language').addEventListener('click',()=>{const prev=lang;const sample=fields.every(f=>by(f).value===exampleFor(prev)[f]);lang=lang==='zh'?'en':'zh';storage.write('language',lang);const url=new URL(location.href);if(url.searchParams.has('lang')){url.searchParams.set('lang',lang);history.replaceState(null,'',url)}if(sample&&!pending){useExample();saveDraft()}applyLanguage()});
 by('refresh').addEventListener('click',()=>{refreshHistory();refreshStatus();if(pending)selectRun(pending.id)});
 by('mode').addEventListener('change',()=>{updateControls();saveDraft()});
 by('intake').addEventListener('input',saveDraft);
 by('download').addEventListener('click',()=>{if(!receipt)return;const url=URL.createObjectURL(new Blob([JSON.stringify(cycle?.first?.id===receipt.id?cycle:receipt,null,2)+'\n'],{type:'application/json'})),a=elem('a');a.href=url;a.download='climateos-'+receipt.id+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)});
 window.addEventListener('hashchange',()=>{const id=hashID();if(id)selectRun(id)});
-const draft=storage.read('draft');if(pending)setValues(pending);else if(draft&&fields.every(f=>typeof draft[f]==='string')){setValues({...draft,mode:'public'})}else useExample();applyLanguage();if(pending)note('pending');refreshStatus();refreshHistory();const target=hashID()||pending?.id;if(target)selectRun(target);
+const draft=storage.read(draftKey);if(pending)setValues(pending);else if(draft&&fields.every(f=>typeof draft[f]==='string')){setValues({...draft,mode:'public'})}else useExample();applyLanguage();if(pending)note('pending');refreshStatus();refreshHistory();const target=hashID()||pending?.id;if(target)selectRun(target);
 </script>
 </body></html>
