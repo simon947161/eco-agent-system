@@ -4,6 +4,8 @@
 
 给发起人、准备参与的流域伙伴和接手系统的开发者。本文从 Codex 的「开放场地档案」提案、发起人与助手随后几轮讨论以及[流域共建公约 v0.1](CHARTER_ZH.md)发展而来。公约是讨论稿。本文中的经营路径、金额示例和验收条件是待检验的建议。
 
+**工程进展**　[打开流域研究工作台](https://climateos-watershed-launch.minshu.chatgpt.site) · [程序与客户端接口](../../../apps/watershed-launch/README.md) · [首轮可复核文章](../../../apps/watershed-launch/evidence/first-article.md)。下文保留最初研究基线和当时已知的缺口。
+
 [第一次来？从《一条河，大家一起来画》参加网上讨论。](JOIN_THE_WATERSHED.md)
 
 延伸阅读：[谁能对 ClimateOS 说“你们错了”？](CONSTITUTION_PRECEDENTS_ZH.md) 核对联合国和流域实践，提出约束平台、处理伤害与修章的讨论条款，列出未来涉及具体责任时可查的问题。
