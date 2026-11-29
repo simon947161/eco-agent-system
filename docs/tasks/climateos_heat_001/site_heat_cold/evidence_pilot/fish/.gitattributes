@@ -1,4 +1,5 @@
 # Preserve publisher byte hashes and the byte-compared derived receipts on every checkout.
 source/*.txt -text whitespace=trailing-space,cr-at-eol
 timing/timing_receipt.json text eol=lf
+thermal_lead/receipt.json text eol=lf
 cleaned.csv text eol=lf
