@@ -1,0 +1,116 @@
+{
+  "roros": {
+    "monthly_volume_comparison": {
+      "jan_feb": {
+        "chart_units_2024": 493,
+        "chart_units_2025": 293,
+        "change_percent_of_2024": -40.57
+      },
+      "jan_mar": {
+        "chart_units_2024": 807,
+        "chart_units_2025": 395,
+        "change_percent_of_2024": -51.05
+      }
+    },
+    "fig_6_8_common_days": 13,
+    "occluded_dates": [
+      "2025-01-23",
+      "2025-01-28"
+    ],
+    "measured_T_and_fixed_T_approx_kWh": [
+      2916,
+      2549
+    ],
+    "fixed_minus_measured_pct_of_measured_T": -12.6,
+    "measured_minus_fixed_pct_of_fixed_T": 14.4
+  },
+  "old_caz": {
+    "paired_operating_points": [
+      {
+        "point": 1,
+        "cold_out_C": 86.4,
+        "positive_transfer_on_both_sides": true,
+        "hot_release_kW": 20.97,
+        "cold_gain_kW": 18.78,
+        "hot_minus_cold_kW": 2.19,
+        "cold_minus_reported_kW": 0.18
+      },
+      {
+        "point": 2,
+        "cold_out_C": 74.2,
+        "positive_transfer_on_both_sides": true,
+        "hot_release_kW": 37.84,
+        "cold_gain_kW": 31.12,
+        "hot_minus_cold_kW": 6.72,
+        "cold_minus_reported_kW": 0.22
+      },
+      {
+        "point": 3,
+        "cold_out_C": 60.5,
+        "positive_transfer_on_both_sides": true,
+        "hot_release_kW": 36.26,
+        "cold_gain_kW": 36.16,
+        "hot_minus_cold_kW": 0.11,
+        "cold_minus_reported_kW": 0.36
+      },
+      {
+        "point": 4,
+        "cold_out_C": 66.8,
+        "positive_transfer_on_both_sides": true,
+        "hot_release_kW": 12.01,
+        "cold_gain_kW": 13.61,
+        "hot_minus_cold_kW": -1.6,
+        "cold_minus_reported_kW": 0.11
+      },
+      {
+        "point": 5,
+        "cold_out_C": 68.1,
+        "positive_transfer_on_both_sides": true,
+        "hot_release_kW": 30.13,
+        "cold_gain_kW": 27.9,
+        "hot_minus_cold_kW": 2.23,
+        "cold_minus_reported_kW": 0.2
+      }
+    ],
+    "points_positive_on_both_sides": 5,
+    "points_with_outlet_at_or_above_illustrative_C": {
+      "70": 2,
+      "80": 1
+    },
+    "rows_with_published_timestamps": 0
+  },
+  "public_event_coverage": {
+    "Roros_HW04": {
+      "status": "DATA_NOT_READY",
+      "lag_minutes": null,
+      "windows": {
+        "Vhile Fig 6.7, 2025-01-17 to 2025-02-03 axis": [
+          "calibrated_source_flow",
+          "cleaning_net_draw",
+          "phase_delivery_target",
+          "all_required_tags_synchronised"
+        ]
+      },
+      "source_first_episodes": null,
+      "overlap_minutes": null,
+      "draw_first_episodes": null,
+      "qualified_kWh": null
+    },
+    "Old_Caz": {
+      "status": "DATA_NOT_READY",
+      "lag_minutes": null,
+      "windows": {
+        "CEC Table 4, five paired exchanger operating points": [
+          "calibrated_source_flow",
+          "cleaning_net_draw",
+          "phase_delivery_target",
+          "all_required_tags_synchronised"
+        ]
+      },
+      "source_first_episodes": null,
+      "overlap_minutes": null,
+      "draw_first_episodes": null,
+      "qualified_kWh": null
+    }
+  }
+}
