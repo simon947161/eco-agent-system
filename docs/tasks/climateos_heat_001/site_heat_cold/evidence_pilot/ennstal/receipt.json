@@ -1,0 +1,241 @@
+{
+  "site": "Ennstal Milch KG, Stainach, Austria / ENOUGH Demo 3",
+  "protocol_sha": "161c0c857b32fbf54434785f1fa48ad7cd99faa7",
+  "zenodo": {
+    "counts_by_file": {
+      "10286918/02_Transient_operation_simulation_and_experiment.csv": 8970,
+      "7405056/03_Steady_operation_simulation_and_experiment.csv": 8,
+      "7405056/07_Transient_Operation_simulation_and_experiments.csv": 4270,
+      "7405056/09_Medium_pressure_variation_steady.csv": 9,
+      "7405056/11_Medium_pressure_variation_transient.csv": 6,
+      "7627820/02_data_CIP_inlet_temperature_at_13_5_bar.csv": 400,
+      "7627820/03_data_CIP_inlet_temperature_at_18_bar.csv": 748
+    },
+    "standalone_operating_points_14802917": {
+      "index": "OP-Nr.",
+      "operating_points": 30,
+      "common_time_axis": null,
+      "chiller_cold_water_flow_m3_h": [
+        159.5,
+        193.0
+      ]
+    },
+    "transient_experiment_10286918": {
+      "first_last_s": [
+        0.0,
+        44845.0
+      ],
+      "step_s": 5,
+      "intervals": 8969,
+      "hp_output_kw": [
+        0.0,
+        499.4
+      ],
+      "hp_output_kwh_trapezoids": 1823.775,
+      "cip_heating_loop_inlet_c": [
+        70.47,
+        90.01
+      ],
+      "tes_level_2_c": [
+        63.68,
+        87.33
+      ],
+      "tes_level_3_c": [
+        72.34,
+        87.96
+      ]
+    },
+    "standalone_steady_points_7405056": {
+      "t_CH,SO,in": [
+        2.9,
+        4.3
+      ],
+      "t_CH,SO,out": [
+        0.9,
+        1.1
+      ],
+      "V_dot_CH,SO,in": [
+        159.5,
+        175.9
+      ],
+      "V_dot_HP,SI,DESUP,in": [
+        9.2,
+        26.8
+      ],
+      "p_CH,2": [
+        13.5,
+        15.5
+      ],
+      "Q_dot_h,HP,exp": [
+        196.0,
+        567.0
+      ]
+    },
+    "separate_mixed_transient_7405056": {
+      "rows": 4270,
+      "unique_relative_times": 2143,
+      "repeated_time_rows": 2127,
+      "first_last_s": [
+        0.0,
+        44795.0
+      ]
+    },
+    "simulation_only_files": [
+      "7405056/09_Medium_pressure_variation_steady.csv",
+      "7405056/11_Medium_pressure_variation_transient.csv",
+      "7627820/02_data_CIP_inlet_temperature_at_13_5_bar.csv",
+      "7627820/03_data_CIP_inlet_temperature_at_18_bar.csv"
+    ]
+  },
+  "same_day_2026_paper": {
+    "threshold_kw": 50,
+    "reading_time_error_h": 0.06,
+    "vertical_reading_error_px": 4,
+    "points": {
+      "noon_cip_low": {
+        "series": "cip1_kw",
+        "h": 11.8957,
+        "value": 10.0962,
+        "lower": -16.6346,
+        "upper": 36.8269
+      },
+      "noon_cip_high": {
+        "series": "cip1_kw",
+        "h": 12.1957,
+        "value": 109.375,
+        "lower": 82.6442,
+        "upper": 136.1058
+      },
+      "noon_hp_low": {
+        "series": "hp_output_kw",
+        "h": 12.5418,
+        "value": 0.0,
+        "lower": -23.0588,
+        "upper": 23.0588
+      },
+      "noon_hp_high": {
+        "series": "hp_output_kw",
+        "h": 12.8126,
+        "value": 280.5882,
+        "lower": 257.5294,
+        "upper": 303.6471
+      },
+      "afternoon_hp_low": {
+        "series": "hp_output_kw",
+        "h": 14.1941,
+        "value": 0.0,
+        "lower": -23.0588,
+        "upper": 23.0588
+      },
+      "afternoon_hp_high": {
+        "series": "hp_output_kw",
+        "h": 14.4108,
+        "value": 262.9412,
+        "lower": 239.8824,
+        "upper": 286.0
+      },
+      "afternoon_cip_low": {
+        "series": "cip1_kw",
+        "h": 14.8174,
+        "value": 13.4615,
+        "lower": -13.2692,
+        "upper": 40.1923
+      },
+      "afternoon_cip_high": {
+        "series": "cip1_kw",
+        "h": 15.0522,
+        "value": 281.0096,
+        "lower": 254.2788,
+        "upper": 307.7404
+      },
+      "overlap_cip": {
+        "series": "cip1_kw",
+        "h": 17.2043,
+        "value": 498.0769,
+        "lower": 471.3462,
+        "upper": 524.8077
+      },
+      "overlap_hp": {
+        "series": "hp_output_kw",
+        "h": 17.2009,
+        "value": 536.4706,
+        "lower": 513.4118,
+        "upper": 559.5294
+      },
+      "acid_window_hp": {
+        "series": "hp_output_kw",
+        "h": 18.6907,
+        "value": 340.5882,
+        "lower": 317.5294,
+        "upper": 363.6471
+      },
+      "acid_window_cip": {
+        "series": "cip1_kw",
+        "h": 18.7043,
+        "value": 129.5673,
+        "lower": 102.8365,
+        "upper": 156.2981
+      },
+      "acid_start": {
+        "series": "acid_inventory_m3",
+        "h": 18.3982,
+        "value": 16.0875,
+        "lower": 15.8625,
+        "upper": 16.3125
+      },
+      "acid_end": {
+        "series": "acid_inventory_m3",
+        "h": 19.0023,
+        "value": 11.0813,
+        "lower": 10.8563,
+        "upper": 11.3063
+      }
+    },
+    "bracketed_rises": {
+      "noon": {
+        "hp_rise_h": [
+          12.4818,
+          12.8726
+        ],
+        "cip1_rise_h": [
+          11.8357,
+          12.2557
+        ],
+        "order": "CIP1_HEAT_RECEIPT_FIRST"
+      },
+      "afternoon": {
+        "hp_rise_h": [
+          14.1341,
+          14.4708
+        ],
+        "cip1_rise_h": [
+          14.7574,
+          15.1122
+        ],
+        "order": "HP_OUTPUT_FIRST"
+      }
+    },
+    "overlap_at_chart_resolution_h": 17.2026,
+    "both_hot_side_meters_above_threshold_within_inventory_window_h": 18.6975,
+    "acid_net_inventory_change_m3": -5.0063,
+    "inventory_change_reading_only_bounds_m3": [
+      -5.4563,
+      -4.5563
+    ]
+  },
+  "published_day_kwh": {
+    "cip1_cip2_cheese": [
+      1059,
+      1465,
+      592
+    ],
+    "total_delivered": 3116,
+    "hp_output": 3168,
+    "output_minus_delivered": 52
+  },
+  "available_source_vs_net_cleaning_draw": "DATA_NOT_READY",
+  "raw_source_to_net_draw_paired_events": null,
+  "allocable_source_heat_kwh": null,
+  "raw_source_to_net_draw_lag_hours": null,
+  "net_water_draw_m3": null
+}

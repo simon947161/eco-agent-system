@@ -1,0 +1,4 @@
+source/**/*.csv -text whitespace=trailing-space,cr-at-eol
+# Keep publisher READMEs byte-identical to the Zenodo checksums.
+source/**/00_README.txt -text -whitespace
+receipt.json text eol=lf
