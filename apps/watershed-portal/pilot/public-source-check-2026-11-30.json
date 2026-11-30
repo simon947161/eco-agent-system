@@ -1,0 +1,43 @@
+{
+  "scope": "Public source discovery and readback of an explicitly public question about reservoir storage. No paid model was requested. Bibliographic results only.",
+  "first": {
+    "status": "completed",
+    "mode": "public",
+    "id": "watershed-storage-public-check-20261130",
+    "query": "reservoir storage reliability drought flood",
+    "lookup_status": "found",
+    "http_status": 200,
+    "timestamp_utc": "2026-11-29T23:10:23.426Z",
+    "source_url": "https://api.crossref.org/works?query.title=reservoir+storage+reliability+drought+flood&rows=16&select=DOI%2Ctitle%2Cpublished%2Ctype",
+    "candidate_dois": [
+      "10.1680/mdctc.40991.0032",
+      "10.1680/mdctc.40991.0031",
+      "10.1680/mdam.60340.029",
+      "10.1029/2008wr007519"
+    ],
+    "source_check_status": null,
+    "model_status": "not_requested",
+    "estimated_micro_usd": 0
+  },
+  "followup": {
+    "status": "completed",
+    "mode": "public",
+    "id": "9d00962b-f84e-802a-b241-f677810f3304",
+    "query": "reservoir storage reliability streamflow drought sequences",
+    "lookup_status": "found",
+    "http_status": 200,
+    "timestamp_utc": "2026-11-29T23:10:24.651Z",
+    "source_url": "https://api.crossref.org/works?query.title=reservoir+storage+reliability+streamflow+drought+sequences&rows=16&select=DOI%2Ctitle%2Cpublished%2Ctype",
+    "candidate_dois": [
+      "10.1016/j.advwatres.2007.02.003",
+      "10.1061/(asce)0733-9496(2006)132:5(395)",
+      "10.1130/abs/2020se-345279",
+      "10.22541/essoar.174349852.24680389/v1"
+    ],
+    "source_check_status": "record_matched",
+    "model_status": "not_requested",
+    "estimated_micro_usd": 0
+  },
+  "stop_reason": "two_round_limit",
+  "first_receipt_readback_equal": true
+}

@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f7f3">
+<title>后台研究 · ClimateOS</title>
+<style>
+:root{color-scheme:light;--paper:#f5f7f3;--ink:#172e38;--muted:#4c6269;--line:#c6d3d0;--blue:#07586d;--deep:#073d50;--tint:#e4f0ed;--error:#8b3525;--serif:Georgia,"Songti SC","STSong","SimSun",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 Inter,system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+h1,h2,h3,p{margin:0}a{color:var(--blue);text-underline-offset:.19em}
+button,input,textarea{font:inherit;color:inherit} button{cursor:pointer}
+button:disabled{cursor:default;opacity:.54} :focus-visible{outline:3px solid #078a98;outline-offset:3px}
+[hidden]{display:none!important}.frame{max-width:76rem;margin-inline:auto;padding-inline:clamp(1rem,4vw,3rem)}
+header{background:white;border-bottom:1px solid var(--line)}
+.bar,.actions,.row-title,.nav{display:flex;align-items:center;justify-content:space-between;gap:.85rem}
+.bar{min-height:4.15rem}.brand{display:flex;align-items:center;gap:.62rem;font-size:1.22rem;font-weight:760;letter-spacing:-.035em}
+.mark{position:relative;display:block;width:1.75rem;height:1.75rem;border-radius:50%;overflow:hidden;background:var(--deep)}
+.mark:before,.mark:after{content:"";position:absolute;border:2px solid #b5e5d8;border-radius:50%;width:2.6rem;height:1.2rem;transform:rotate(-32deg);left:-.8rem;top:.15rem}
+.mark:after{top:.74rem}.nav{font-size:.94rem}.nav a{padding-block:.4rem}
+.hero{border-bottom:1px solid var(--line);padding:clamp(1.9rem,5vw,3.8rem) 0 1.4rem}
+h1{font:500 clamp(2.2rem,5vw,4rem)/1.16 var(--serif);letter-spacing:-.04em}
+.hero p{margin-top:.65rem;color:var(--muted);max-width:55ch}
+.workspace{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:start;gap:clamp(1.2rem,3vw,2.5rem);padding-block:1.6rem 3rem}
+.sheet{background:white;border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:.35rem;padding:clamp(1rem,2.3vw,1.6rem);min-width:0}
+h2{font:560 1.53rem/1.25 var(--serif)}h3{font-size:1rem}
+.stack>*+*{margin-top:1rem}.section-title{border-bottom:1px solid var(--line);padding-bottom:.7rem}
+.field{display:grid;gap:.32rem}.field label,.field legend{font-weight:640}
+.hint,.muted{color:var(--muted);font-size:.92rem}
+textarea,input[type=number]{width:100%;border:1px solid #91aaa8;border-radius:.32rem;padding:.58rem .7rem;background:#fcfdfb}
+textarea{resize:vertical;min-height:6.5rem}input[type=number]{max-width:11rem}
+.check{display:flex;align-items:flex-start;gap:.65rem;font-size:.94rem}
+.check input{margin-top:.25rem;flex:none;width:1.1rem;height:1.1rem;accent-color:var(--blue)}
+.actions{justify-content:flex-start;flex-wrap:wrap}
+.primary,.subtle{border-radius:.35rem;min-height:2.65rem;padding:.45rem .82rem;font-weight:600}
+.primary{border:1px solid var(--blue);color:white;background:var(--blue);padding:.6rem 1.13rem}
+.primary:hover:enabled{background:var(--deep)}.subtle{background:white;border:1px solid var(--line)}
+.link{border:0;background:transparent;color:var(--blue);text-decoration:underline;text-underline-offset:.19em;padding:.36rem .08rem;font-size:.92rem}
+.message{background:var(--tint);border-inline-start:3px solid var(--blue);padding:.65rem .75rem}
+.error{background:#fbefeb;color:var(--error);border-color:var(--error)}
+.history{margin-top:1.5rem}.plain-list{margin:.45rem 0 0;padding:0;list-style:none}
+.item{display:block;width:100%;text-align:start;background:transparent;border:0;border-bottom:1px solid var(--line);padding:.65rem .35rem}
+.item:hover,.item[aria-current=true]{background:var(--tint)}
+.item strong,.item small{display:block;overflow-wrap:anywhere}.item small{color:var(--muted);font-size:.88rem}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:.35rem .9rem;margin:0;font-size:.94rem}
+.facts dt{color:var(--muted)}.facts dd{margin:0;overflow-wrap:anywhere}.body-text{white-space:pre-wrap;overflow-wrap:anywhere}
+.result-list{margin:.3rem 0 0;padding-inline-start:1.3rem;overflow-wrap:anywhere}
+.buttonbar{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}
+.skip{position:absolute;top:-6rem;left:.5rem;background:white;padding:.5rem}.skip:focus{top:.2rem}
+@media(max-width:760px){.workspace{grid-template-columns:1fr}.output{grid-row:2}.bar{min-height:3.75rem}.nav{gap:.55rem}.brand{font-size:1.08rem}.history{margin-top:1.1rem}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-t="skip"></a>
+<header><div class="frame bar"><div class="brand" lang="en"><span class="mark" aria-hidden="true"></span>ClimateOS</div><nav class="nav"><a id="back" href="/research" data-t="back"></a><button id="lang" class="subtle" type="button"></button></nav></div></header>
+<main id="main" class="frame">
+  <section class="hero"><h1 data-t="title"></h1><p data-t="intro"></p></section>
+  <div class="workspace">
+    <div>
+      <section class="sheet stack" aria-labelledby="compose"><h2 id="compose" class="section-title" data-t="compose"></h2>
+        <div id="configuration" class="message" role="status" aria-live="polite"></div>
+        <form id="form" class="stack">
+          <div class="field"><label for="question" data-t="question"></label>
+            <textarea id="question" required maxlength="4000" rows="4" aria-describedby="scope"></textarea>
+            <p id="scope" class="hint" data-t="scope"></p>
+          </div>
+          <div class="field"><label for="budget" data-t="budget"></label>
+            <input id="budget" type="number" inputmode="decimal" step=".01" min=".01" required aria-describedby="pricing">
+            <p id="pricing" class="hint" data-t="pricing"></p>
+          </div>
+          <label class="check"><input type="checkbox" id="consent" required><span data-t="consent"></span></label>
+          <div class="actions"><button id="start" class="primary" type="submit" disabled data-t="start"></button>
+            <button id="checkSubmission" class="subtle" type="button" data-t="checkSubmission" hidden></button>
+          </div>
+          <p id="formNote" role="status" aria-live="polite" hidden></p>
+        </form>
+      </section>
+    </div>
+    <div class="output">
+      <section class="sheet stack" aria-labelledby="result"><div class="row-title section-title"><h2 id="result" data-t="result"></h2>
+        <button type="button" id="refreshRun" class="link" data-t="refresh" hidden></button></div>
+        <div id="receipt" class="stack"></div><p id="requestError" class="message error" role="status" hidden></p>
+      </section>
+      <section class="history"><div class="row-title"><h2 data-t="history"></h2><button id="refreshList" class="link" type="button" data-t="refresh"></button></div>
+        <p id="historyNote" class="muted" role="status"></p><ul id="history" class="plain-list"></ul>
+      </section>
+    </div>
+  </div>
+</main>
+<script>
+'use strict';
+const copy = {
+ zh:{
+  skip:'跳到研究',back:'研究工作台',title:'后台研究',intro:'交代一个公开问题。取得云端会话编号后，可以关闭页面，稍后从研究记录查看成果。',
+  compose:'发起一次研究',question:'研究问题',scope:'请使用公开资料或已获授权的摘要。说明地区、时段和希望比较的方案。',
+  placeholder:'例如，比较 Tumut 与 Cooma 在少雨夏季的供水风险，注明数据日期并列出可复算的数字。',
+  budget:'本次支出目标（美元）',pricing:'按美分填写。OpenAI 依据已记录的用量检查这个金额。计费有延迟，实际支出可能超过填写值。',
+  consent:'我理解这项支出控制可能超额，并授权本次付费研究。',start:'开始研究',checkSubmission:'核对上次提交',
+  result:'研究成果',history:'我的研究记录',refresh:'刷新',checking:'正在检查云端连接…',ready:'已配置云端研究。',
+  keyNeeded:'请在 ChatGPT 中通过受保护的授权流程，将 ClimateOS Watershed Commons 项目密钥配置到此私有站点。密钥只在服务器端保存。',
+  budgetNeeded:'站点负责人还需配置云端研究的累计预算，保存后在本页刷新。',unavailable:'暂时无法读取站点设置。请刷新重试。',
+  waiting:'正在提交。请等到页面显示云端会话编号。',linked:'任务已登记，可在研究记录中查看。',
+  pending:'上一份提交尚待核对。使用“核对上次提交”查看回执，或原样重试同一任务。',
+  mismatch:'请先核对上一份提交，再提出新的问题。',retry:'服务端尚未找到这次登记。点击“开始研究”可用同一编号重试。',
+  loadFail:'暂时无法读取这次研究。请点击刷新。',historyFail:'读取历史记录失败。请稍后刷新。',emptyList:'还没有后台研究记录。',
+  empty:'这里会显示任务状态、来源、复算和研究成果。',unknown:'尚未返回',status:'执行状态',questionTitle:'问题',session:'云端会话编号',
+  local:'本站任务编号',runBudget:'本次支出目标',spend:'已记录支出（暂估）',billingNote:'平台按已知用量向下取整到美分，费用可能延迟更新。最终账单以 Platform Usage 为准。',
+  tokens:'用量（输入 / 输出 / 总 token）',sources:'来源',calculations:'复算',report:'研究手记',details:'执行说明',logs:'打开 OpenAI Agents 日志',
+  logsHint:'在日志中选择本项目，搜索上方的云端会话编号。',cancel:'请求停止',downloadReport:'下载手记',downloadReceipt:'下载回执 JSON',downloadCalc:'下载计算 CSV',
+  stopSent:'已发送停止请求。平台最终状态将在此更新。',stopFail:'停止请求尚未确认。请刷新状态。',questionInvalid:'请输入问题和有效的美元金额，最小单位为一美分。',
+  recordError:'提交结果尚未确认。请核对上次提交。',state_admitting:'正在登记',state_submitting:'正在创建云端会话',state_running:'云端运行中',
+  state_needs_reconciliation:'等待与平台核对',state_completed:'已完成',state_partial:'部分完成',state_cancelled:'已停止',state_canceled:'已停止',state_failed:'执行失败',
+  state_requires_action:'需要处理',state_budget_reached:'已达支出目标',state_cancel_requested:'已请求停止',state_budget_exceeded:'已超出支出目标',state_rejected:'未受理',
+  noSources:'尚无来源记录。',noCalculation:'尚无复算记录。',noReport:'研究手记尚未返回。',issued:'创建时间',processing:'正在读取任务…',
+  defaultSource:'打开来源',declined:'本次提交未被受理',checkFailed:'暂时无法核对上次提交。请稍后重试。',scopeBudget:'站点剩余预算可能限制受理。',amountHint:'例如 0.50',
+  statusQueue:'正在查找已登记的研究。',detailsGeneric:'服务端详情',recheck:'重新核对配置'
+ },
+ en:{
+  skip:'Skip to research',back:'Research workspace',title:'Background research',intro:'Assign one public question. Once a cloud session ID appears, you can close this page and return to the saved run.',
+  compose:'Start a study',question:'Research question',scope:'Use public records or summaries you have permission to share. Specify the place, dates and alternatives.',
+  placeholder:'For example, compare dry-summer water supply risks in Tumut and Cooma. Date the records and show reproducible calculations.',
+  budget:'Spending target for this study (USD)',pricing:'Enter an amount in cents or dollars. OpenAI checks recorded usage against this amount. Charges can arrive late and actual spend can exceed your target.',
+  consent:'I understand spending can exceed this target and authorize this paid study.',start:'Start research',checkSubmission:'Check previous submission',
+  result:'Research results',history:'My research runs',refresh:'Refresh',checking:'Checking cloud connection…',ready:'Cloud research is configured.',
+  keyNeeded:'The owner must connect the ClimateOS Watershed Commons project key to this private site using the protected authorization flow in ChatGPT. The server holds the key.',
+  budgetNeeded:'The site owner must set the cloud research budget. Refresh here after saving it.',unavailable:'Site settings are temporarily unavailable. Refresh to retry.',
+  waiting:'Submitting. Wait until a cloud session ID appears.',linked:'Your task has been registered and can be opened from run history.',
+  pending:'A previous submission needs checking. Retrieve its receipt or retry the same task.',mismatch:'Check the previous submission before sending a different question.',
+  retry:'The server has no record of this submission yet. Start research again to retry with the same ID.',loadFail:'This run is temporarily unavailable. Select Refresh to retry.',
+  historyFail:'Could not load run history. Please refresh.',emptyList:'No background studies yet.',empty:'Run status, sources, calculations and findings will appear here.',
+  unknown:'Pending',status:'Run status',questionTitle:'Question',session:'Cloud session ID',local:'Site task ID',runBudget:'Spending target',
+  spend:'Recorded spend (provisional)',billingNote:'The platform rounds recorded spend down to whole cents. Charges may arrive later. See Platform Usage for final billing.',
+  tokens:'Tokens (input / output / total)',sources:'Sources',calculations:'Calculations',report:'Research note',details:'Execution notes',logs:'Open OpenAI Agents logs',
+  logsHint:'Choose this project in Logs and search for the cloud session ID above.',cancel:'Request stop',downloadReport:'Download note',downloadReceipt:'Download JSON receipt',
+  downloadCalc:'Download calculations CSV',stopSent:'Stop requested. The final status will appear here.',stopFail:'Stop request unconfirmed. Refresh the run status.',
+  questionInvalid:'Enter a question and a valid dollar amount in multiples of one cent.',recordError:'Submission unconfirmed. Check the previous submission.',
+  state_admitting:'Registering',state_submitting:'Creating cloud session',state_running:'Running in cloud',state_needs_reconciliation:'Awaiting reconciliation',
+  state_completed:'Completed',state_partial:'Partially complete',state_cancelled:'Stopped',state_canceled:'Stopped',state_failed:'Failed',state_requires_action:'Needs attention',
+  state_budget_reached:'Spending target reached',state_cancel_requested:'Stop requested',state_budget_exceeded:'Spending target exceeded',state_rejected:'Declined',
+  noSources:'No sources recorded yet.',noCalculation:'No calculations recorded yet.',noReport:'The research note is pending.',issued:'Created',processing:'Loading task…',
+  defaultSource:'Open source',declined:'Submission declined',checkFailed:'Could not check this submission. Try again later.',scopeBudget:'Site funding may also limit admission.',
+  amountHint:'For example, 0.50',statusQueue:'Checking for registered studies.',detailsGeneric:'Server details',recheck:'Recheck configuration'
+ }
+};
+const $ = id => document.getElementById(id);
+const api = '/api/agent-jobs';
+const logsURL = 'https://platform.openai.com/logs?api=agents';
+const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const active = new Set(['admitting','submitting','running','needs_reconciliation','cancel_requested','queued','in_progress']);
+const storageKey = 'watershed-agent-unconfirmed';
+let lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh';
+let configuration, list = [], listError = false, run, activeID = '', checkSerial = 0, listSerial = 0;
+let busy = false, stopBusy = false, timer, pending, note = '', noteDetail = '', refreshError = false;
+try {
+ const stored = JSON.parse(localStorage.getItem(storageKey));
+ if (stored && uuid.test(stored.id) && typeof stored.question === 'string' && Number.isSafeInteger(stored.budget_cents)) pending = stored;
+} catch {}
+const t = k => copy[lang][k] ?? k;
+const display = val => val === null || val === undefined || val === '' ? t('unknown') : String(val);
+const stateName = status => copy[lang]['state_'+status] ?? display(status);
+function el(tag, content, className) {
+ const node = document.createElement(tag);
+ if (content !== undefined) node.textContent = content;
+ if (className) node.className = className;
+ return node;
+}
+function link(href, title) {
+ const a = el('a', title); a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a;
+}
+function publicURL(value) {
+ try { const u = new URL(value); return ['https:','http:'].includes(u.protocol) && !u.username && !u.password ? u.href : null; }
+ catch { return null; }
+}
+function message(key, detail = '') {
+ note = key; noteDetail = detail; $('formNote').textContent = key ? t(key) + (detail ? ' · '+detail : '') : '';
+ $('formNote').hidden = !key;
+}
+function savePending(value) {
+ pending = value;
+ try { if (value) localStorage.setItem(storageKey,JSON.stringify(value)); else localStorage.removeItem(storageKey); } catch {}
+ controls();
+}
+function date(value) {
+ if (!value) return t('unknown');
+ const date = new Date(value);
+ return Number.isNaN(date.getTime()) ? display(value) : new Intl.DateTimeFormat(lang === 'en'?'en-AU':'zh-CN',{dateStyle:'short',timeStyle:'short'}).format(date);
+}
+function usd(cents) { return Number.isFinite(cents) ? 'US$'+(cents/100).toFixed(2) : t('unknown'); }
+function amount() {
+ const raw = $('budget').value.trim();
+ if (!/^(?:\d+(?:\.\d{1,2})?|\.\d{1,2})$/.test(raw)) return null;
+ const [d=0,c=''] = raw.split('.');
+ const cents = Number(d)*100+Number(c.padEnd(2,'0'));
+ return Number.isSafeInteger(cents) && cents>0 ? cents : null;
+}
+function controls() {
+ $('start').disabled = busy || !configuration?.configured || !$('consent').checked || !amount() || !$('question').value.trim();
+ $('checkSubmission').hidden = !pending; $('checkSubmission').disabled = busy;
+}
+function redraw() {
+ document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+ document.title = t('title')+' · ClimateOS';
+ document.querySelectorAll('[data-t]').forEach(n=>{n.textContent=t(n.dataset.t)});
+ $('question').placeholder=t('placeholder'); $('budget').placeholder=t('amountHint');
+ $('lang').textContent = lang === 'zh'?'English':'中文'; $('back').href = '/research?lang='+lang;
+ message(note,noteDetail); showConfig(); showHistory(); showRun(); controls();
+}
+function showConfig() {
+ let msg;
+ if (!configuration) msg = t(listError?'unavailable':'checking');
+ else if (configuration.configured) msg = t('ready');
+ else {
+   const reasons=[];
+   if (!configuration.key_ready) reasons.push(t('keyNeeded'));
+   if (!configuration.budget_ready) reasons.push(t('budgetNeeded'));
+   msg=reasons.join(' ') || t('unavailable');
+ }
+ const box=$('configuration');box.textContent=msg;
+ if (!configuration?.configured) {
+   box.append(' ',action('recheck',()=>loadList()));
+ }
+}
+function action(key,callback) {
+ const button=el('button',t(key),'link');button.type='button';button.addEventListener('click',callback);return button;
+}
+function showHistory() {
+ const node=$('history'); node.replaceChildren();
+ $('historyNote').textContent=listError?t('historyFail'):!configuration?t('statusQueue'):list.length?'':t('emptyList');
+ for(const j of list) {
+   if(!uuid.test(j.id)) continue;
+   const li=el('li'),button=el('button',undefined,'item');
+   button.type='button';button.setAttribute('aria-current',String(j.id===activeID));
+   button.append(el('strong',display(j.question)),el('small',date(j.created_at)+' · '+stateName(j.status)));
+   button.addEventListener('click',()=>select(j.id));li.append(button);node.append(li);
+ }
+}
+function download(name,content,type) {
+ const url=URL.createObjectURL(new Blob([content],{type}));
+ const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
+ window.setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+function cell(value) {
+ const text=String(value??'');
+ const safe=typeof value==='string' && /^[\s]*[=+@-]/.test(text) ? "'"+text : text;
+ return '"'+safe.replaceAll('"','""')+'"';
+}
+function calculationsCSV(calcs) {
+ const rows=[['label','operation','inputs','result','unit','verified','source_url','detail']];
+ for(const c of calcs)rows.push([c.label,c.operation,JSON.stringify(c.values??[]),c.result,c.unit,c.verified,c.source_url,c.detail]);
+ return '\ufeff'+rows.map(row=>row.map(cell).join(',')).join('\r\n');
+}
+function section(box,key,content) {
+ const sec=el('div');sec.append(el('h3',t(key)),content);box.append(sec);
+}
+function fact(dl,key,value) {
+ dl.append(el('dt',t(key)),el('dd',value));
+}
+function showRun() {
+ const box=$('receipt');box.replaceChildren();
+ $('refreshRun').hidden=!activeID; $('requestError').hidden=!refreshError; $('requestError').textContent=refreshError?t('loadFail'):'';
+ if (!run) {box.append(el('p',t(activeID?'processing':'empty'),'muted'));return;}
+ const entry=run;
+ box.append(el('p',display(entry.question),'body-text'));
+ const facts=el('dl',undefined,'facts');
+ fact(facts,'status',stateName(entry.status));fact(facts,'issued',date(entry.created_at));fact(facts,'local',entry.id);
+ if(entry.session_id)fact(facts,'session',entry.session_id);
+ fact(facts,'runBudget',usd(entry.budget_cents));fact(facts,'spend',usd(entry.consumed_cents));
+ const us=entry.usage;fact(facts,'tokens',us?[us.input_tokens,us.output_tokens,us.total_tokens].map(display).join(' / '):t('unknown'));
+ box.append(facts,el('p',t('billingNote'),'muted'));
+ if(entry.session_id){
+   const p=el('p');p.append(link(logsURL,t('logs')),document.createTextNode(' · '+t('logsHint')));box.append(p);
+ }
+ if(entry.detail)section(box,'details',el('p',String(entry.detail),'body-text'));
+ if(entry.report || !active.has(entry.status))section(box,'report',el('p',entry.report||t('noReport'),'body-text'));
+ const sources=Array.isArray(entry.sources)?entry.sources:[],calcs=Array.isArray(entry.calculations)?entry.calculations:[];
+ if(sources.length) {
+    const ul=el('ul',undefined,'result-list');
+    for(const s of sources) {
+      const url=publicURL(s?.url); if(!url)continue;
+      const li=el('li');li.append(link(url,s.title||url));
+      const trace=s.opened===true?(lang==='zh'?'日志记录已打开':'Page open recorded'):(lang==='zh'?'已列为来源，打开情况待核对':'Listed source; page open unconfirmed');
+      li.append(el('p',trace,'muted'));ul.append(li);
+    }
+    section(box,'sources',ul);
+ }
+ if(calcs.length){
+    const ul=el('ul',undefined,'result-list');
+    for(const c of calcs){
+      const li=el('li');li.append(el('strong',String(c.label??'')));
+      const operands=Array.isArray(c.values)?c.values.join(', '):'';
+      li.append(el('p',display(c.operation)+' ('+operands+') = '+display(c.result)+' '+(c.unit||''),'body-text'));
+      if(c.reported_result!==undefined && c.reported_result!==c.result)li.append(el('p',(lang==='zh'?'智能体报告值':'Agent reported')+' · '+display(c.reported_result),'muted'));
+      const verification=c.verified===true?(lang==='zh'?'本站已用所列输入复算；原始输入仍需对照来源。':'Arithmetic checked on these inputs. Check input values against the source.'):(lang==='zh'?'算术待核对。':'Arithmetic unverified.');
+      li.append(el('p',verification,'muted'));if(c.detail)li.append(el('p',String(c.detail),'muted'));
+      const url=publicURL(c.source_url);if(url)li.append(link(url,t('defaultSource')));ul.append(li);
+    }
+    section(box,'calculations',ul);
+ }
+ const actions=el('div',undefined,'buttonbar');
+ const prefix='climateos-'+entry.id;
+ if(entry.report)actions.append(action('downloadReport',()=>{
+   const note=['# '+entry.question,entry.report];
+   if(sources.length)note.push('## '+t('sources'),...sources.filter(s=>publicURL(s.url)).map(s=>'• '+(s.title || s.url)+' — '+s.url));
+   if(calcs.length)note.push('## '+t('calculations'),...calcs.map(c=>String(c.label)+' · '+String(c.operation)+' ('+(Array.isArray(c.values)?c.values.join(', '):'')+') = '+display(c.result)+' '+(c.unit||'')));
+   download(prefix+'.md',note.join('\n\n'),'text/markdown;charset=utf-8');
+ }));
+ if(calcs.length)actions.append(action('downloadCalc',()=>download(prefix+'.csv',calculationsCSV(calcs),'text/csv;charset=utf-8')));
+ actions.append(action('downloadReceipt',()=>download(prefix+'.json',JSON.stringify(entry,null,2),'application/json')));
+ if(entry.session_id && !entry.cancel_requested && ['running','queued','in_progress','requires_action'].includes(entry.status)){
+   const stop=action('cancel',()=>cancelJob(entry.id));stop.disabled=stopBusy;actions.append(stop);
+ }
+ box.append(actions);
+}
+async function call(path,options={}) {
+ const abort=new AbortController(),handle=setTimeout(()=>abort.abort(),30000);
+ try{
+   const res=await fetch(path,{credentials:'same-origin',cache:'no-store',...options,signal:abort.signal});
+   const data=await res.json();
+   if(!res.ok){const err=new Error(typeof data?.error==='string'?data.error:'HTTP '+res.status);err.status=res.status;throw err;}
+   return data;
+ }finally{clearTimeout(handle);}
+}
+function post(path,data) {
+ return call(path,{method:'POST',headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)});
+}
+async function loadList(){
+ const sequence=++listSerial;
+ try {
+   const data=await call(api);if(sequence!==listSerial)return;
+   configuration=data;list=Array.isArray(data.jobs)?data.jobs:[];listError=false;
+ }catch {if(sequence!==listSerial)return;listError=true;configuration=null;}
+ showConfig();showHistory();controls();
+}
+function idInAddress() {
+ const id=new URLSearchParams(location.hash.slice(1)).get('run');return uuid.test(id||'')?id:'';
+}
+function select(id){
+ if(!uuid.test(id))return;
+ location.hash='run='+id;
+ if(activeID!==id)openSelected();else refresh();
+}
+function openSelected(){
+ clearTimeout(timer);checkSerial++;const id=idInAddress();
+ if(id!==activeID){activeID=id;run=null;refreshError=false;}
+ showHistory();showRun();if(id)refresh();
+}
+async function refresh(){
+ const id=activeID,seq=++checkSerial;clearTimeout(timer);
+ if(!id)return;
+ try{
+   const data=await call(api+'/'+id);if(seq!==checkSerial||id!==activeID)return;
+   const prior=run?.status;run=data;refreshError=false;
+   if(pending?.id===id && data.id===id){savePending(null);message('linked');}
+   if(prior!==data.status)loadList();
+ }catch{
+   if(seq!==checkSerial||id!==activeID)return;
+   refreshError=true;
+ }
+ showRun();
+ if((refreshError || active.has(run?.status))&&!document.hidden){
+   const delay=refreshError||run?.status==='needs_reconciliation'?25000:6500;
+   timer=setTimeout(refresh,delay);
+ }
+}
+async function submit(ev){
+ ev.preventDefault();if(busy || !configuration?.configured || !$('consent').checked)return;
+ const cents=amount(),question=$('question').value.trim();
+ if(!cents||!question){message('questionInvalid');return;}
+ if(pending&&(pending.question!==question||pending.budget_cents!==cents)){message('mismatch');return;}
+ const payload={id:pending?.id||crypto.randomUUID(),question,budget_cents:cents,accept_soft_limit:true};
+ savePending(payload);busy=true;controls();message('waiting');
+ try{
+   const res=await post(api,payload);
+   if(res.id!==payload.id)throw new Error('Unconfirmed receipt');
+   savePending(null);$('consent').checked=false;message('linked');select(res.id);
+   await loadList();
+ }catch(e){
+   if([400,401,403,402,409,413,415,422].includes(e.status)){
+     savePending(null);const messages={
+       budget_exhausted:lang==='zh'?'本次金额超过站点当前可用的累计预算。请调整金额，或由负责人核对预算。':'The requested amount exceeds available site funding. Adjust it or ask the owner to check the budget.',
+       agent_not_configured:lang==='zh'?'项目密钥或累计预算尚待配置。':'The project key or site budget has not been configured.',
+       invalid_job_or_consent:t('questionInvalid')
+     };message('declined',messages[e.message]||e.message);loadList();
+   }else message('recordError');
+ }finally{busy=false;controls();}
+}
+async function checkPending(){
+ if(!pending||busy)return;
+ const id=pending.id;busy=true;controls();
+ try{
+   const data=await call(api+'/'+id);
+   if(data.id!==id)throw new Error();
+   savePending(null);$('consent').checked=false;message('linked');select(id);await loadList();
+ }catch(err){
+   if(err.status===404 && pending?.id===id){
+     $('question').value=pending.question;$('budget').value=(pending.budget_cents/100).toFixed(2);
+     message('retry');
+   }else message('checkFailed');
+ }finally{busy=false;controls();}
+}
+async function cancelJob(id){
+ if(stopBusy||id!==activeID)return;stopBusy=true;showRun();
+ try{
+   await post(api+'/'+id+'/cancel',{});
+   if(id===activeID){message('stopSent');await refresh();}
+ }catch {if(id===activeID)message('stopFail');}
+ finally{stopBusy=false;showRun();}
+}
+$('lang').addEventListener('click',()=>{
+ lang=lang==='zh'?'en':'zh';const url=new URL(location.href);url.searchParams.set('lang',lang);
+ history.replaceState(null,'',url);redraw();
+});
+$('form').addEventListener('input',controls);$('form').addEventListener('submit',submit);
+$('checkSubmission').addEventListener('click',checkPending);$('refreshList').addEventListener('click',loadList);
+$('refreshRun').addEventListener('click',refresh);window.addEventListener('hashchange',openSelected);
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden)clearTimeout(timer);else{loadList();if(activeID)refresh();}
+});
+if(pending){$('question').value=pending.question;$('budget').value=(pending.budget_cents/100).toFixed(2);note='pending';}
+redraw();loadList();openSelected();
+if(pending?.id && activeID!==pending.id)checkPending();
+</script>
+</body>
+</html>

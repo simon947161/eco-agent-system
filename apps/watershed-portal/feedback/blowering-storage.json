@@ -1,0 +1,30 @@
+{
+  "schema": "climateos.public-source.v1",
+  "place": "Blowering Dam on the Tumut River, NSW, Australia",
+  "purpose": "Identify reservoir capacity and one dated storage observation for planning research.",
+  "visibility": "Public source facts",
+  "records": [
+    {
+      "quantity": "published_storage_capacity",
+      "value": 1628000,
+      "unit": "ML",
+      "publisher": "WaterNSW",
+      "source": "https://www.waternsw.com.au/nsw-dams/regional-nsw-dams/blowering-dam",
+      "locator": "Blowering Dam overview and dam facts",
+      "note": "Published nominal capacity. A scenario using storage above dead storage requires an independently verified usable capacity."
+    },
+    {
+      "quantity": "observed_storage_approximate",
+      "value": 585,
+      "unit": "GL",
+      "observed_on": "2025-05-14",
+      "published_on": "2025-05-15",
+      "publisher": "NSW Department of Climate Change, Energy, the Environment and Water",
+      "source": "https://www.water.dcceew.nsw.gov.au/sites/default/files/2025-08/WAS-murrumbidgee-20250515.pdf",
+      "locator": "Page 2, Storage volume (as of 14 May 2025)",
+      "note": "Rounded volume for the date shown."
+    }
+  ],
+  "comparison": {"units": "1 GL = 1000 ML", "period_specific_storage_target_ML": null},
+  "missing_for_target": ["planning horizon and reliability criterion", "inflow sequence", "consumptive demand and environmental releases", "losses", "usable storage and flood operating rules", "applicable water sharing plan"]
+}

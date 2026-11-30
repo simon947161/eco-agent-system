@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f7f3">
+<title>流域研究手记 · ClimateOS</title>
+<style>
+:root{color-scheme:light;--paper:#f5f7f3;--panel:#fff;--text:#172e38;--muted:#4c6269;--line:#c6d3d0;--blue:#07586d;--blue-dark:#073d50;--soft:#e4f0ed;--error:#933c26;--serif:Georgia,"Songti SC","STSong","SimSun",serif;--sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);font:1rem/1.55 var(--sans);background:var(--paper)}
+a{color:var(--blue);text-underline-offset:.2em}
+h1,h2,h3,p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{border-radius:.38rem}
+button:disabled,select:disabled{cursor:default;opacity:.6}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #078a98;outline-offset:3px}
+button,input,textarea,select{touch-action:manipulation}
+button,a,summary{ -webkit-tap-highlight-color:rgba(35,125,121,.18)}
+[hidden]{display:none!important}
+.frame{max-width:76rem;margin:auto;padding:0 clamp(1.1rem,4vw,3.2rem)}
+header{border-bottom:1px solid var(--line);background:var(--panel)}
+.mast{display:flex;align-items:center;justify-content:space-between;min-height:4.15rem;gap:1rem}
+.brand{font-size:1.24rem;font-weight:750;letter-spacing:-.045em;display:inline-flex;align-items:center;gap:.63rem}
+.mark{position:relative;display:block;width:1.75rem;height:1.75rem;border-radius:50%;overflow:hidden;background:var(--blue-dark)}
+.mark:before,.mark:after{content:"";position:absolute;border:2px solid #b5e5d8;border-radius:50%;width:2.6rem;height:1.2rem;transform:rotate(-32deg);left:-.8rem;top:.15rem}
+.mark:after{top:.74rem}
+.nav{display:flex;align-items:center;gap:1rem}
+.nav a{font-size:.9rem}
+.lang,.subtle{border:1px solid var(--line);background:var(--panel);padding:.42rem .75rem;min-height:2.65rem;font-weight:560;font-size:.9rem}
+.lang:hover,.subtle:hover{border-color:var(--blue)}
+.intro{padding:clamp(1.8rem,4.5vw,4rem) 0 1.5rem;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:1rem}
+.intro h1{font:500 clamp(2.35rem,4.8vw,4.4rem)/1.12 var(--serif);letter-spacing:-.045em}
+.intro p{color:var(--muted);margin-top:.75rem;max-width:42rem}
+.states{display:flex;flex-wrap:wrap;gap:.55rem;max-width:21rem;justify-content:flex-end}
+.status{display:inline-flex;align-items:center;gap:.4rem;font-size:.84rem;font-weight:570;white-space:nowrap;color:var(--muted)}
+.status:before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:#819398}
+.status[data-state="on"]:before{background:#15765e}
+.status[data-state="error"]:before{background:var(--error)}
+.workspace{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);align-items:start;gap:clamp(1.3rem,3vw,3rem);padding:1.75rem 0 3.2rem}
+.pane{min-width:0}
+.sheet{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:.35rem;padding:clamp(1rem,2.4vw,1.65rem)}
+.sheet h2,.history h2{font:560 1.56rem/1.24 var(--serif);letter-spacing:-.025em}
+.sheet-head,.history-head{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem}
+.sheet-head{border-bottom:1px solid var(--line);padding-bottom:.75rem}
+.tiny{font:.875rem/1.45 var(--sans);color:var(--muted)}
+form{margin:0}
+fieldset{margin:0;border:0;padding:0;min-width:0}
+.fields{display:grid;gap:.78rem;padding-top:.95rem}
+.field{display:flex;flex-direction:column;gap:.28rem}
+.field label{font-size:.93rem;font-weight:650}
+.hint{font-size:.84rem;color:var(--muted)}
+input,textarea,select{width:100%;background:#fcfdfb;border:1px solid #9cb1af;border-radius:.3rem;min-height:2.8rem;padding:.55rem .7rem;line-height:1.4;font-size:1rem}
+textarea{resize:vertical;min-height:4.1rem}
+.field textarea#question{min-height:4.6rem}
+.mode{margin-top:.95rem;border-top:1px solid var(--line);padding-top:.9rem}
+.mode select{padding-inline-end:2.5rem;appearance:none;-webkit-appearance:none}
+.selectwrap{position:relative}
+.selectwrap:after{content:"";position:absolute;pointer-events:none;right:1.05rem;top:.98rem;width:.47rem;height:.47rem;border:solid var(--blue);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem;margin-top:.9rem}
+.primary{background:var(--blue);border:1px solid var(--blue);padding:.64rem 1.25rem;font-weight:680;min-height:2.85rem;color:#fff}
+.primary:hover:not(:disabled){background:var(--blue-dark)}
+.message{padding:.7rem .8rem;border-left:3px solid var(--blue);margin-top:.8rem;background:var(--soft);font-size:.93rem}
+.message.error{color:var(--error);border-color:var(--error);background:#fbefeb}
+.export{margin:0;gap:.65rem}
+.export a{display:inline-flex;align-items:center}
+.receipt-block{margin-top:1rem}
+.receipt-block h3{font-size:.93rem;margin-bottom:.25rem}
+.receipt-block p,.receipt-block li,.code{overflow-wrap:anywhere}
+.receipt-block p{white-space:pre-wrap}
+.detail-list{margin:.25rem 0 0;padding-inline-start:1.15rem}
+.detail-list li+li{margin-top:.35rem}
+.empty{padding:1.25rem 0 .35rem;color:var(--muted)}
+.meta{font-size:.84rem;color:var(--muted);overflow-wrap:anywhere;margin-top:.3rem}
+.provenance{border-inline-start:3px solid #7daea6;padding-inline-start:.65rem}
+.history{margin-top:1.5rem}
+.history-list{margin:.55rem 0 0;padding:0;list-style:none}
+.history-item{width:100%;color:var(--text);background:transparent;text-align:start;border:0;border-bottom:1px solid var(--line);border-radius:0;display:block;padding:.67rem .25rem;min-height:2.8rem}
+.history-item:hover,.history-item[aria-current="true"]{background:var(--soft)}
+.history-item strong,.history-item small{display:block;overflow-wrap:anywhere}
+.history-item strong{font-size:.96rem}
+.history-item small{color:var(--muted);margin-top:.15rem}
+.text-button{color:var(--blue);background:transparent;border:0;text-decoration:underline;text-underline-offset:.19em;font-size:.9rem;min-height:2.7rem;padding:.25rem .1rem}
+.raw{margin-top:.8rem;border-top:1px solid var(--line);padding-top:.65rem}
+.raw summary{cursor:pointer;font-size:.88rem;color:var(--muted)}
+pre{font: .81rem/1.5 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:19rem;overflow-y:auto}
+.skip{position:absolute;left:.5rem;top:-5rem;background:white;padding:.55rem;z-index:1}
+.skip:focus{top:.35rem}
+footer{border-top:1px solid var(--line);color:var(--muted);padding:1rem 0 2rem;font-size:.86rem}
+@media(max-width:760px){.intro{grid-template-columns:1fr}
+.states{justify-content:flex-start;max-width:none}
+.workspace{grid-template-columns:1fr}
+.intro h1{font-size:clamp(2.1rem,8vw,3.3rem)}
+.nav{gap:.7rem}
+.frame{padding-inline:max(1rem,env(safe-area-inset-left)) max(1rem,env(safe-area-inset-right))}
+.workspace{gap:1.2rem}
+.sheet{padding:1rem}
+.mast{min-height:3.7rem}
+.intro{padding-top:1.7rem}
+.history{margin-top:1.15rem}}
+@media(prefers-reduced-motion:no-preference){button{transition:background .14s,border-color .14s}}
+</style>
+<script>
+if (location.hostname === 'climateos-watershed-launch.minshu.chatgpt.site' && location.pathname === '/' && !location.hash) {
+  let unfinished = false;
+  try { unfinished = !!JSON.parse(localStorage.getItem('watershed-v1-pending')); } catch {}
+  if (!unfinished) {
+    const language = new URLSearchParams(location.search).get('lang');
+    location.replace('https://climateos-thermal-atlas.minshu.chatgpt.site/' + (language === 'en' ? '?lang=en' : ''));
+  }
+}
+</script></head>
+<body>
+<a class="skip" href="#main" data-t="skip"></a>
+<header><div class="frame mast"><div class="brand" lang="en"><span class="mark" aria-hidden="true"></span>ClimateOS</div><nav class="nav"><a id="portalBack" href="https://climateos-thermal-atlas.minshu.chatgpt.site/notebook/">流域手记</a><a href="https://github.com/simon947161/eco-agent-system/pull/195" data-t="charter"></a><button class="lang" type="button" id="language"></button></nav></div></header>
+<main class="frame" id="main">
+<section class="intro"><div><h1 data-t="title"></h1><p data-t="subtitle"></p><p><a id="agentPage" href="/research/agent" data-t="agentPage">打开后台研究</a></p></div><div class="states" aria-live="polite"><span class="status" id="publicState"></span><span class="status" id="modelState"></span></div></section>
+<div class="workspace"><section class="pane sheet" aria-labelledby="newHead"><div class="sheet-head"><h2 data-t="newHead" id="newHead"></h2></div>
+<form id="intake"><fieldset id="inputs"><div class="fields">
+<div class="field"><label for="site" data-t="site"></label><input id="site" name="site" required maxlength="90" aria-describedby="privacy"><span id="privacy" class="hint" data-t="privacy"></span></div>
+<div class="field"><label for="service" data-t="service"></label><input id="service" name="service" required maxlength="240"></div>
+<div class="field"><label for="change" data-t="change"></label><textarea id="change" name="change" required maxlength="300" rows="2"></textarea></div>
+<div class="field"><label for="question" data-t="question"></label><textarea id="question" name="question" required maxlength="400" rows="2"></textarea></div></div>
+<div class="field mode"><label for="mode" data-t="mode"></label><div class="selectwrap"><select id="mode" name="mode" aria-describedby="modeHint"><option value="public" data-t="publicMode"></option><option value="model" id="modelOption" data-t="modelMode"></option></select></div><span class="hint" id="modeHint"></span></div></fieldset>
+<div class="actions"><button class="primary" id="launch" type="submit"></button><button id="pendingCheck" class="subtle" type="button" data-t="check" hidden></button></div><div role="status" aria-live="polite" id="notice" class="message" hidden></div>
+</form></section>
+<div class="pane"><section class="sheet" id="result" aria-labelledby="receiptHead"><div class="sheet-head"><h2 id="receiptHead" data-t="receiptHead" tabindex="-1"></h2><div class="actions export"><a class="text-button" id="article" data-t="article" hidden></a><button id="download" class="text-button" data-t="download" type="button" hidden></button></div></div><div id="receipt"></div></section>
+<section class="history"><div class="history-head"><h2 data-t="history"></h2><button class="text-button" id="refresh" type="button" data-t="refresh"></button></div><div aria-live="polite" id="historyStatus" class="tiny"></div><ul id="historyList" class="history-list"></ul></section></div></div>
+</main><footer><div class="frame"><a href="https://github.com/simon947161/eco-agent-system/pull/195" data-t="join"></a></div></footer>
+<script>
+'use strict';
+const strings={
+zh:{skip:'跳到研究手记',
+  charter:'流域公约',
+  agentPage:'打开后台研究',
+  title:'流域研究手记',
+  subtitle:'记录一个场地的改变，查找公开资料，留下别人可以复核的研究回执。',
+  newHead:'发起一次研究',
+  site:'场地简称',
+  privacy:'请用可公开的简称。地址、账单和个人信息请留在自己手中。',
+  service:'比较时保持相同的服务',
+  change:'想尝试的改变',
+  question:'想验证的问题',
+  mode:'研究方式',
+  publicMode:'检索公开资料',
+  modelMode:'检索公开资料，并请模型分析',
+  publicHint:'最多做两轮公开文献检索，按第一轮结果选择追问。此方式不使用模型额度。',
+  modelHint:'第一轮可使用项目模型预算，向模型发送服务条件、改动、问题与候选资料。第二轮只检索公开文献。',
+  receiptHead:'研究回执',
+  history:'最近的研究',
+  refresh:'刷新',
+  download:'下载 JSON',
+  join:'阅读流域共建倡议，参与公开讨论',
+  checking:'正在检查连接',
+  publicOn:'公开资料检索可用',
+  publicOff:'资料检索暂不可用',
+  modelOn:'模型预算可用',
+  modelOff:'模型未开放',
+  unknown:'状态待确认',
+  launch:'开始研究',
+  retry:'重试同一笔研究',
+  working:'正在提交…',
+  waiting:'等待回执',
+  check:'查询原回执',
+  saved:'已收到研究回执。',
+  pending:'该请求已登记。可查询原回执，也可以稍后在此设备上继续。',
+  uncertain:'还未确认服务器是否完成。可先查询回执，重试会沿用原编号。',
+  notFound:'尚未找到这个编号的回执。重试会沿用同一个编号。',
+  badStorage:'此浏览器无法保存重试信息。请保留带研究编号的网址，以便查询。',
+  notReady:'暂时无法启动，请刷新后再试。',
+  formError:'请把四项内容填完整。',
+  apiError:'服务返回以下说明',
+  conflict:'此编号已关联其他内容。请先查询对应回执。',
+  emptyReceipt:'提交一个问题，或从下方选择一项已有研究。',
+  emptyHistory:'暂时没有研究回执。',
+  historyError:'暂时无法读取研究记录。',
+  readError:'暂时无法读取该回执。',
+  loading:'正在读取…',
+  profile:'场地与服务',
+  candidate:'候选资料',
+  sourceNote:'检索结果提供研究线索。关于这个场地的结论仍需现场证据验证。',
+  noCandidates:'本次没有返回候选资料。',
+  evidence:'环境后果',
+  missing:'还缺什么证据',
+  next:'可继续研究的问题',
+  model:'模型分析',
+  contri:'贡献记录',
+  raw:'原始 JSON 回执',
+  comparison:'比较条件',
+  bill:'本次模型用量估算',
+  hold:'等待核销的预算',
+  id:'研究编号',
+  time:'登记时间',
+  source:'检索来源',
+  received:'已登记',
+  siteFallback:'研究',
+  draft:'示例河段（上马兰比吉流域）',
+  serviceEx:'同一河段、每周一次相同观测',
+  changeEx:'邀请上下游居民和农户自愿记录同一河段的水况。',
+  questionEx:'社区监测怎样让居民和农户核对彼此的观察？',
+  useExample:'使用示例',
+  unavailable:'暂未取得资料',
+  empty:'未找到相关资料',
+  found:'已取得候选资料',
+  pendingState:'处理中',
+  complete:'已完成',
+  failure:'未完成',
+  linked:'打开回执',
+  free:'公开检索',
+  paid:'含模型分析',
+  status:'状态',
+  query:'检索词',
+  schema:'公开资料状态',
+  checkHelp:'再次读取原编号的结果',
+  offline:'无法连接服务',
+  newRun:'填写另一项研究',
+  failedModel:'尚未完成模型分析',
+  searchResults:'查看检索请求',
+  publicOnly:'只检索公开资料',
+  busy:'正在运行，请稍候。'},
+en:{skip:'Skip to field notebook',
+  charter:'Watershed charter',
+  agentPage:'Open background research',
+  title:'Watershed field notebook',
+  subtitle:'Record a change at one site, find public evidence and keep a receipt someone else can check.',
+  newHead:'Start a study',
+  site:'Public site alias',
+  privacy:'Use a public alias. Leave out addresses, bills and personal information.',
+  service:'Service held equal',
+  change:'Proposed change',
+  question:'Research question',
+  mode:'Research method',
+  publicMode:'Search public sources',
+  modelMode:'Search public sources and add model analysis',
+  publicHint:'Runs up to two public literature searches. The first result guides the next question. No model funds are used.',
+  modelHint:'Only the first round may use model funds. The model receives the service, change, question and candidate metadata. The follow-up uses public search only.',
+  receiptHead:'Research receipt',
+  history:'Recent studies',
+  refresh:'Refresh',
+  download:'Download JSON',
+  join:'Read the watershed invitation and join the public discussion',
+  checking:'Checking connection',
+  publicOn:'Public search available',
+  publicOff:'Public search unavailable',
+  modelOn:'Model budget available',
+  modelOff:'Model unavailable',
+  unknown:'Status unconfirmed',
+  launch:'Start study',
+  retry:'Retry this request',
+  working:'Submitting…',
+  waiting:'Awaiting receipt',
+  check:'Check original receipt',
+  saved:'Research receipt received.',
+  pending:'This request is registered. Check the original receipt now or return to this device later.',
+  uncertain:'Completion is unconfirmed. Check the receipt first. A retry keeps the original ID.',
+  notFound:'No receipt yet for this ID. Retrying will keep the same ID.',
+  badStorage:'This browser could not save the retry details. Keep this page’s URL to look up the request ID.',
+  notReady:'Unable to start. Refresh the connection and try again.',
+  formError:'Complete all four fields.',
+  apiError:'The service returned',
+  conflict:'This ID already belongs to different content. Check the original receipt.',
+  emptyReceipt:'Submit a question or choose a previous study below.',
+  emptyHistory:'No research receipts yet.',
+  historyError:'Research history is temporarily unavailable.',
+  readError:'This receipt could not be read.',
+  loading:'Loading…',
+  profile:'Site and service',
+  candidate:'Candidate sources',
+  sourceNote:'Search results are leads. A site-specific outcome still needs evidence from the site.',
+  noCandidates:'The search returned no candidate sources.',
+  evidence:'Environmental outcome',
+  missing:'Evidence still needed',
+  next:'Follow-up question',
+  model:'Model analysis',
+  contri:'Contribution record',
+  raw:'Raw JSON receipt',
+  comparison:'Comparison',
+  bill:'Estimated model cost',
+  hold:'Funds awaiting reconciliation',
+  id:'Study ID',
+  time:'Registered',
+  source:'Discovery source',
+  received:'Registered',
+  siteFallback:'Study',
+  draft:'Example reach (Upper Murrumbidgee)',
+  serviceEx:'Same reach and the same weekly observation',
+  changeEx:'Invite residents and farmers to record stream conditions voluntarily.',
+  questionEx:'How can community monitoring help residents and farmers check each other’s observations?',
+  useExample:'Use example',
+  unavailable:'Source unavailable',
+  empty:'No sources found',
+  found:'Candidate sources found',
+  pendingState:'In progress',
+  complete:'Completed',
+  failure:'Incomplete',
+  linked:'Open receipt',
+  free:'Public search',
+  paid:'With model analysis',
+  status:'Status',
+  query:'Search query',
+  schema:'Discovery status',
+  checkHelp:'Read the current result for the original ID',
+  offline:'Could not connect',
+  newRun:'Start another study',
+  failedModel:'Model analysis incomplete',
+  searchResults:'View search request',
+  publicOnly:'Public search only',
+  busy:'The study is running. Please wait.'}};
+Object.assign(strings.zh,{
+  article:'下载文章',
+  roundTwo:'第二轮追问',
+  cycle:'研究进展',
+  notReadySite:'场地环境成效尚待实测',
+  partial:'部分完成',
+  actualContribution:'谁做了什么',
+  contributionSummary:'客户端提出问题，流域研究程序记录输入版本并执行检索。',
+  searchSource:'公开文献目录',
+  modelBound:'模型只提出后续研究建议。',
+  budgetDenied:'模型额度当前不足。可改用公开资料检索。',
+  duplicate:'同一研究可从“最近的研究”重新打开。',
+  followup_source_unverified:'第二轮未能核实指定 DOI，已保留这次查证记录',
+  model_found_no_relevant_source:'第一轮未找到与问题相关的候选资料，已停止追问',
+  first_in_progress:'第一轮正在运行',
+  first_incomplete:'第一轮资料不完整，已暂停追问',
+  no_candidate_sources:'第一轮未找到候选资料，已停止追问',
+  followup_in_progress:'第二轮正在运行',
+  followup_incomplete:'第二轮尚未完整取得资料',
+  followup_no_candidates:'第二轮未找到更多候选资料',
+  two_round_limit:'已完成两轮，达到本次上限',
+  followup_unavailable:'第二轮暂时无法完成，第一轮回执已保留',
+  followup_id_conflict:'第二轮编号发生冲突，第一轮回执已保留',
+  needsReconciliation:'用量待核销',
+  skippedModel:'资料服务不可用，已跳过模型调用',
+  modelIncomplete:'模型未返回完整建议',
+  modelPending:'等待模型结果'
+});
+Object.assign(strings.en,{
+  article:'Download article',
+  roundTwo:'Follow-up search',
+  cycle:'Study progress',
+  notReadySite:'Site impact still needs measurement',
+  partial:'Partially complete',
+  actualContribution:'Contribution record',
+  contributionSummary:'The client supplied the question. The watershed worker recorded its input version and ran the search.',
+  searchSource:'Public literature catalogue',
+  modelBound:'The model suggests further research only.',
+  budgetDenied:'Model funds are currently unavailable. Public search is available.',
+  duplicate:'Reopen the study from Recent studies.',
+  followup_source_unverified:'The follow-up could not verify the specified DOI. The evidence was retained.',
+  model_found_no_relevant_source:'The first round identified no relevant candidates; follow-up stopped.',
+  first_in_progress:'The first round is running',
+  first_incomplete:'The first round was incomplete; follow-up paused',
+  no_candidate_sources:'No first-round candidate sources; follow-up stopped',
+  followup_in_progress:'The follow-up is running',
+  followup_incomplete:'The follow-up returned incomplete results',
+  followup_no_candidates:'The follow-up found no additional candidates',
+  two_round_limit:'Two rounds completed; this study has reached its limit',
+  followup_unavailable:'Follow-up is unavailable; the first receipt was retained',
+  followup_id_conflict:'The follow-up ID conflicted; the first receipt was retained',
+  needsReconciliation:'Usage awaiting reconciliation',
+  skippedModel:'Source unavailable; model call skipped',
+  modelIncomplete:'Incomplete model suggestion',
+  modelPending:'Awaiting model output'
+});
+const by=id=>document.getElementById(id),fields=['site','service','change','question'],modes=['public','model'];
+const storage={read(k){try{return JSON.parse(localStorage.getItem('watershed-v1-'+k))}catch{return null}},write(k,v){try{localStorage.setItem('watershed-v1-'+k,JSON.stringify(v));return true}catch{return false}}};
+const portal = 'https://climateos-thermal-atlas.minshu.chatgpt.site';
+const sectorParam = new URLSearchParams(location.search).get('sector');
+const sector = ['factory','farm','fishery','forest'].includes(sectorParam) ? sectorParam : '';
+const draftKey = sector ? 'draft-' + sector : 'draft';
+const sectorExamples = {
+  factory: {
+    zh:['食品加工示例场地','保持冷藏温度、产量与清洗用水温度','研究把冷凝余热用于预热洗水','哪些公开资料说明可用温度、流量和同期热水需求应怎样核对？'],
+    en:['Example food factory','Maintain cold-room temperature, output and wash-water temperature','Study heat recovery for wash-water preheating','Which sources explain how to check temperature, flow and coincident demand?']
+  },
+  farm:{
+    zh:['灌溉农场示例','保持作物、灌地面积和产出目标','研究按土壤水分调整灌溉时间','如何核对取水、回流水和作物用水，判断对下游的影响？'],
+    en:['Example irrigated farm','Maintain crop, irrigated area and target yield','Study irrigation timing using soil moisture','How are withdrawals, return flows and crop use distinguished when assessing downstream effects?']
+  },
+  fishery:{
+    zh:['养殖池塘示例','保持养殖密度、产量目标和溶氧要求','研究按溶氧读数调整曝气时段','哪些记录能说明用电改变，同时鱼类需要的溶氧仍得到满足？'],
+    en:['Example fish pond','Maintain stocking density, target output and oxygen requirements','Study aeration schedules informed by oxygen readings','Which records show a change in electricity use while dissolved-oxygen requirements are met?']
+  },
+  forest:{
+    zh:['生产林地示例','保持采运材积、作业条件和河岸缓冲要求','研究调整木材集运路线','怎样比较相同作业服务下的柴油用量以及临近溪流的径流风险？'],
+    en:['Example working forest','Maintain timber volume, operating conditions and riparian buffer requirements','Study alternative timber extraction routes','How can diesel use for the same service and stream runoff risks be assessed?']
+  }
+};
+const languageParam=new URLSearchParams(location.search).get('lang');
+let lang=['zh','en'].includes(languageParam)?languageParam:(storage.read('language')==='en'?'en':'zh');
+const t=k=>strings[lang][k]||k;
+const uu=/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$/;
+const validJob=j=>Boolean(j&&typeof j.id==='string'&&uu.test(j.id)&&modes.includes(j.mode)&&['zh','en'].includes(j.language)&&fields.every(f=>typeof j[f]==='string'));
+let pending=storage.read('pending');if(!validJob(pending))pending=null;
+let lastCompleted=storage.read('completed');if(!validJob(lastCompleted))lastCompleted=null;
+let ready=null,receipt=null,cycle=null,recent=[],historyState='loading',busy=false,reported=null,selection=0,historySequence=0;
+const statusName=s=>({pending:t('pendingState'),processing:t('pendingState'),running:t('pendingState'),retry_available:t('retry'),reserved:t('pendingState'),needs_reconciliation:t('needsReconciliation'),skipped_discovery_unavailable:t('skippedModel'),skipped_no_candidates:lang==='zh'?'未找到合适资料，已跳过模型':'No eligible sources; model call skipped',incomplete:t('modelIncomplete'),input_limit:t('modelIncomplete'),partial:t('partial'),completed:t('complete'),complete:t('complete'),succeeded:t('complete'),failed:t('failure'),error:t('failure'),found:t('found'),empty:t('empty'),unavailable:t('unavailable')})[s]||s||'—';
+function markCompleted(job){
+  lastCompleted=job;
+  storage.write('completed',job);
+  pending=null;
+  storage.write('pending',null);
+}
+function sameJob(first,second){
+  return first&&[...fields,'language','mode'].every(key=>first[key]===second[key]);
+}
+function elem(tag,txt,cls){const e=document.createElement(tag);if(txt!==undefined&&txt!==null)e.textContent=txt;if(cls)e.className=cls;return e}
+function labelTime(value){
+  if(!value)return '';
+  const date=new Date(value);
+  if(Number.isNaN(date.valueOf()))return String(value);
+  return date.toLocaleString(lang==='zh'?'zh-CN':'en-AU',{dateStyle:'medium',timeStyle:'short'});
+}
+function valueText(v){if(v===undefined||v===null)return '';return typeof v==='string'?v:typeof v==='object'?JSON.stringify(v,null,2):String(v)}
+function link(label,href){try{const u=new URL(href);if(u.protocol!=='https:')return elem('span',label);const a=elem('a',label);a.href=u.href;a.rel='noopener noreferrer';a.target='_blank';return a}catch{return elem('span',label)}}
+function note(key,err=false,detail=''){reported=key?{key,err,detail}:null;renderNote()}
+function renderNote(){const box=by('notice');box.hidden=!reported;if(reported){box.className='message'+(reported.err?' error':'');box.textContent=t(reported.key)+(reported.detail?' · '+reported.detail:'')}}
+function setValues(data){for(const f of fields)by(f).value=data[f]||'';by('mode').value=modes.includes(data.mode)?data.mode:'public'}
+function exampleFor(language){
+  const values = sector ? sectorExamples[sector][language] :
+    ['draft','serviceEx','changeEx','questionEx'].map(key => strings[language][key]);
+  return Object.fromEntries(fields.map((key,i) => [key,values[i]]));
+}
+function useExample(){setValues(exampleFor(lang))}
+function formValues(){return Object.fromEntries(fields.map(f=>[f,by(f).value.replace(/\s+/g,' ').trim()]))}
+function saveDraft(){if(!pending)storage.write(draftKey,{...formValues(),mode:by('mode').value,lang})}
+function updateControls(){
+  const active=pending||busy;
+  by('inputs').disabled=Boolean(active);
+  by('modelOption').disabled=!ready?.model_ready;
+  if(!active&&!ready?.model_ready&&by('mode').value==='model')by('mode').value='public';
+  by('modeHint').textContent=t(by('mode').value==='model'?'modelHint':'publicHint');
+  by('launch').disabled=busy||(!pending&&(!ready?.public_ready||(by('mode').value==='model'&&!ready?.model_ready)));
+  by('launch').textContent=t(busy?'working':pending?'retry':'launch');
+  by('pendingCheck').hidden=!pending;
+  by('pendingCheck').disabled=busy;
+  const publicStatus=by('publicState'),modelStatus=by('modelState');
+  publicStatus.textContent=t(ready===null?'checking':ready.error?'offline':ready.public_ready?'publicOn':'publicOff');
+  publicStatus.dataset.state=ready===null?'unknown':ready.public_ready?'on':'error';
+  modelStatus.textContent=t(!ready||ready.error?'unknown':ready.model_ready?'modelOn':'modelOff');
+  modelStatus.dataset.state=ready?.model_ready?'on':'off';
+}
+function applyLanguage(){
+  const back=by('portalBack');
+  back.href=portal+'/notebook/?lang='+lang+(sector?'&sector='+sector:'');
+  back.textContent=lang==='en'?'Watershed notebook':'流域手记';
+  document.documentElement.lang=lang==='zh'?'zh-CN':'en';document.title=t('title')+' · ClimateOS';by('agentPage').href='/research/agent?lang='+lang;document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));by('language').textContent=lang==='zh'?'English':'中文';by('language').lang=lang==='zh'?'en':'zh';updateControls();renderNote();renderReceipt();renderHistory()}
+function renderHistory(){by('historyStatus').textContent=historyState?t(historyState):'';const list=by('historyList');list.replaceChildren();for(const run of recent){if(!run||typeof run.id!=='string'||!uu.test(run.id))continue;const li=elem('li'),button=elem('button',null,'history-item');button.type='button';button.setAttribute('aria-current',String(receipt?.id===run.id));const title=run.question||run.site?.alias||(typeof run.site==='string'?run.site:'')||t('siteFallback');button.append(elem('strong',title),elem('small',[typeof run.site==='string'?run.site:run.site?.alias,statusName(run.status),labelTime(run.created_at)].filter(Boolean).join(' · ')));button.addEventListener('click',()=>selectRun(run.id,true));li.append(button);list.append(li)}}
+function block(parent,title,content,cls){if(!content||(Array.isArray(content)&&!content.length))return;const b=elem('section',null,'receipt-block'+(cls?' '+cls:''));b.append(elem('h3',title));if(Array.isArray(content)){const ul=elem('ul',null,'detail-list');content.forEach(v=>ul.append(elem('li',valueText(v))));b.append(ul)}else b.append(elem('p',valueText(content)));parent.append(b)}
+function renderReceipt(){const box=by('receipt');box.replaceChildren();by('download').hidden=!receipt;by('article').hidden=!receipt;if(receipt){by('article').href='/api/runs/'+encodeURIComponent(receipt.id)+'/article.md';by('article').download='climateos-'+receipt.id+'.md'}if(!receipt){box.append(elem('p',t('emptyReceipt'),'empty'));return}const r=receipt;if(cycle?.first?.id===r.id)block(box,t('cycle'),t(cycle.stop_reason));box.append(elem('p',statusName(r.status)+(r.created_at?' · '+labelTime(r.created_at):''),'meta'),elem('p',t('id')+' · '+r.id,'meta'));block(box,t('profile'),[r.site?.alias||((typeof r.site==='string')?r.site:null),r.site?.service].filter(Boolean));block(box,t('question'),r.proposal?.question||r.question);block(box,t('change'),r.proposal?.change);block(box,t('comparison'),r.proposal?.comparison);if(r.discovery){const d=r.discovery,b=elem('section',null,'receipt-block provenance');b.append(elem('h3',t('candidate')),elem('p',t('sourceNote'),'tiny'));const candidates=Array.isArray(d.candidates)?d.candidates:[];if(candidates.length){const ul=elem('ul',null,'detail-list');for(const c of candidates){const li=elem('li');if(c&&typeof c==='object'){li.append(link(c.title||c.doi||c.url||'—',c.url||''));if(c.year)li.append(document.createTextNode(' ('+c.year+')'))}else li.textContent=valueText(c);ul.append(li)}b.append(ul)}else b.append(elem('p',d.status==='empty'?t('noCandidates'):statusName(d.status),'meta'));if(d.query)b.append(elem('p',t('query')+' · '+d.query,'meta'));if(d.url){const row=elem('p',null,'meta');row.append(link(t('searchResults'),d.url));b.append(row)}box.append(b)}block(box,t('evidence'),r.environment?.conclusion==='DATA_NOT_READY'?t('notReadySite'):r.environment?.conclusion);if(r.contribution?.input_sha256){
+    block(box,t('actualContribution'),t('contributionSummary'));
+  }block(box,t('missing'),r.environment?.missing);block(box,t('next'),r.environment?.next_question);if(r.mode==='model'&&r.model)block(box,t('model'),r.model.text||statusName(r.model.status));if(r.billing&&r.mode==='model'){const v=r.billing;for(const [key,name] of [['held_micro_usd','hold'],['estimated_micro_usd','bill']])if(Number.isFinite(v[key])&&v[key]>0)box.append(elem('p',t(name)+' · USD '+(v[key]/1000000).toFixed(6),'meta'))}if(cycle?.first?.id===r.id&&cycle.followup){
+  const child=cycle.followup;
+  block(box,t('roundTwo'),[child.proposal?.question,statusName(child.status)].filter(Boolean));
+  const candidates=child.discovery?.candidates||[];
+  if(candidates.length){
+    const list=elem('ul',null,'detail-list');
+    for(const c of candidates){const li=elem('li');li.append(link(c.title||c.doi,c.url));list.append(li)}
+    box.append(list);
+  }
+}const raw=elem('details',null,'raw');raw.append(elem('summary',t('raw')),elem('pre',JSON.stringify(cycle?.first?.id===r.id?cycle:r,null,2)));box.append(raw)}
+async function call(path,options={},timeout=15000){
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),timeout);
+  try{
+    const response=await fetch(path,{cache:'no-store',credentials:'same-origin',...options,signal:controller.signal});
+    const content=await response.text();
+    let data;
+    try{data=JSON.parse(content)}catch{throw Object.assign(new Error('invalid_response'),{code:response.status})}
+    // The cycle can return a valid first receipt even when its follow-up fails.
+    if(!response.ok&&!data?.first?.id){
+      throw Object.assign(new Error(data.error||'request_failed'),{code:response.status});
+    }
+    return data;
+  }finally{clearTimeout(timer)}
+}
+async function refreshStatus(){try{const r=await call('/api/status');ready={public_ready:r.public_ready===true,model_ready:r.model_ready===true}}catch{ready={error:true}}updateControls()}
+async function refreshHistory(){const seq=++historySequence;try{const d=await call('/api/runs');if(seq!==historySequence)return;recent=Array.isArray(d.runs)?d.runs:[];historyState=recent.length?'':'emptyHistory'}catch{if(seq!==historySequence)return;historyState='historyError'}renderHistory()}
+function putHash(id){const u=new URL(location.href);u.hash='run='+id;history.replaceState(null,'',u)}
+function hashID(){const id=new URLSearchParams(location.hash.slice(1)).get('run');return typeof id==='string'&&uu.test(id)?id:null}
+function setReceipt(r,focus,cycleResult=null){
+  if(!r||!uu.test(r.id))throw new Error('invalid_receipt');
+  if(cycleResult){
+    cycle=cycleResult;
+    // The original run may be complete while its automatically derived follow-up is still in flight.
+    const inFlight=['first_in_progress','followup_in_progress','followup_unavailable'].includes(cycle.stop_reason);
+    if(pending?.id===r.id){
+      if(!inFlight){markCompleted(pending);note('saved')}
+      else note('pending');
+    }
+  }else if(cycle?.first?.id!==r.id){cycle=null}
+  receipt=r;
+  putHash(r.id);
+  updateControls();renderReceipt();renderHistory();
+  if(focus){by('receiptHead').focus({preventScroll:true});by('result').scrollIntoView({block:'start'})}
+}
+async function selectRun(id,focus=false){if(!uu.test(id))return;const seq=++selection;try{const r=await call('/api/runs/'+id);if(seq!==selection)return;if(r.id!==id)throw new Error('invalid_receipt');setReceipt(r,focus)}catch(e){if(seq===selection)note(e.code===404?'notFound':'readError',true)}}
+function requestId(){if(crypto.randomUUID)return crypto.randomUUID();const b=crypto.getRandomValues(new Uint8Array(16));b[6]=(b[6]&15)|64;b[8]=(b[8]&63)|128;const h=Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');return [h.slice(0,8),h.slice(8,12),h.slice(12,16),h.slice(16,20),h.slice(20)].join('-')}
+by('intake').addEventListener('submit',async event=>{event.preventDefault();if(busy)return;if(!pending){if(!ready?.public_ready||((by('mode').value==='model')&&!ready.model_ready)){note('notReady',true);return}const values=formValues();if(fields.some(k=>!values[k])){note('formError',true);return}const spec={...values,mode:by('mode').value,language:lang};
+    pending={...spec,id:sameJob(lastCompleted,spec)?lastCompleted.id:requestId()};
+    putHash(pending.id);if(!storage.write('pending',pending))note('badStorage',true);else note(null)}const job=pending;
+  busy=true;
+  const seq=++selection;
+  updateControls();
+  try{
+    const c=await call('/api/cycles',{
+      method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(job)
+    },65000);
+    if(c.first?.id!==job.id)throw new Error('invalid_cycle_receipt');
+    if(seq===selection)setReceipt(c.first,true,c);
+    else if(!['first_in_progress','followup_in_progress','followup_unavailable'].includes(c.stop_reason)&&pending?.id===job.id){
+      markCompleted(pending);note('saved');
+    }
+  }catch(e){
+    if(e.code===409&&['budget_exhausted','model_not_configured'].includes(e.message)){
+      pending=null;storage.write('pending',null);by('mode').value='public';note('budgetDenied',true);
+    }else if([400,413,415,422,403].includes(e.code)){
+      pending=null;storage.write('pending',null);note('apiError',true,e.message);
+    }else if(e.code===409){
+      note('conflict',true,e.message);
+    }else{
+      note('uncertain',true);
+    }
+  }finally{
+    busy=false;updateControls();
+    await Promise.all([refreshHistory(),refreshStatus()]);
+  }
+});
+by('pendingCheck').addEventListener('click',()=>pending&&selectRun(pending.id,true));
+by('language').addEventListener('click',()=>{const prev=lang;const sample=fields.every(f=>by(f).value===exampleFor(prev)[f]);lang=lang==='zh'?'en':'zh';storage.write('language',lang);const url=new URL(location.href);if(url.searchParams.has('lang')){url.searchParams.set('lang',lang);history.replaceState(null,'',url)}if(sample&&!pending){useExample();saveDraft()}applyLanguage()});
+by('refresh').addEventListener('click',()=>{refreshHistory();refreshStatus();if(pending)selectRun(pending.id)});
+by('mode').addEventListener('change',()=>{updateControls();saveDraft()});
+by('intake').addEventListener('input',saveDraft);
+by('download').addEventListener('click',()=>{if(!receipt)return;const url=URL.createObjectURL(new Blob([JSON.stringify(cycle?.first?.id===receipt.id?cycle:receipt,null,2)+'\n'],{type:'application/json'})),a=elem('a');a.href=url;a.download='climateos-'+receipt.id+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)});
+window.addEventListener('hashchange',()=>{const id=hashID();if(id)selectRun(id)});
+const draft=storage.read(draftKey);if(pending)setValues(pending);else if(draft&&fields.every(f=>typeof draft[f]==='string')){setValues({...draft,mode:'public'})}else useExample();applyLanguage();if(pending)note('pending');refreshStatus();refreshHistory();const target=hashID()||pending?.id;if(target)selectRun(target);
+</script>
+</body></html>

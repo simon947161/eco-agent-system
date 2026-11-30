@@ -1,0 +1,63 @@
+{
+  "schema": "climateos.monthly-rehearsal.v1",
+  "mode": "offline",
+  "month": "2026-12",
+  "topic": "regional-storage",
+  "sector": "watershed",
+  "job": {
+    "id": "watershed-monthly-2026-12",
+    "language": "zh",
+    "mode": "model",
+    "site": "Blowering 水库公开案例",
+    "service": "维持同一服务人口、时段、环境流量约束和供水可靠性目标。",
+    "change": "Blowering 公开设计库容 1,628,000 ML；2025-05-14 的历史实存约 585 GL。用连续枯水年与洪水情景检验目标储量。",
+    "question": "区域蓄水研究还需要哪些连续枯水期入流、需求、损失、供水可靠性与防洪空库容约束？请给出可检验的方法与资料缺项，避免把单日库存当作调度目标。"
+  },
+  "input_sha256": "c49d5c7ee8c5ae42437f42ec8fe054980aab1dfc684e11166a761f09f3d18eb4",
+  "network_calls": 0,
+  "model_calls": 0,
+  "estimated_micro_usd": 0,
+  "primary_records": [
+    {
+      "quantity": "published_storage_capacity",
+      "value": 1628000,
+      "unit": "ML",
+      "observed_on": null,
+      "publisher": "WaterNSW",
+      "source": "https://www.waternsw.com.au/nsw-dams/regional-nsw-dams/blowering-dam",
+      "locator": "Blowering Dam overview and dam facts"
+    },
+    {
+      "quantity": "observed_storage_approximate",
+      "value": 585,
+      "unit": "GL",
+      "observed_on": "2025-05-14",
+      "publisher": "NSW Department of Climate Change, Energy, the Environment and Water",
+      "source": "https://www.water.dcceew.nsw.gov.au/sites/default/files/2025-08/WAS-murrumbidgee-20250515.pdf",
+      "locator": "Page 2, Storage volume (as of 14 May 2025)"
+    }
+  ],
+  "historical_volume_ml": 585000,
+  "historical_percent_of_published_capacity_approx": 35.9,
+  "weather_period": "2025-01-01/2025-01-31",
+  "weather_inputs": [
+    {
+      "town": "cooma",
+      "days": 31,
+      "rain_mm": 104.4,
+      "source": "https://archive-api.open-meteo.com/v1/archive?latitude=-36.235&longitude=149.125&start_date=2025-01-01&end_date=2025-01-31&daily=temperature_2m_mean%2Cprecipitation_sum&timezone=Australia%2FSydney&models=era5&elevation=nan",
+      "source_http_sha256": "9fafbde7677460afca1c1c18068091636321aa69357f1608eb67991b39a29bab",
+      "license": "CC BY 4.0"
+    },
+    {
+      "town": "tumut",
+      "days": 31,
+      "rain_mm": 32,
+      "source": "https://archive-api.open-meteo.com/v1/archive?latitude=-35.301&longitude=148.224&start_date=2025-01-01&end_date=2025-01-31&daily=temperature_2m_mean%2Cprecipitation_sum&timezone=Australia%2FSydney&models=era5&elevation=nan",
+      "source_http_sha256": "00fe06f01c4505840279c589ff50bb22e5fc26dbbd0b223aeae73fbc93b41781",
+      "license": "CC BY 4.0"
+    }
+  ],
+  "interpretation": "Two historical regional grid-cell precipitation totals. Storage volume additionally needs catchment inflows, storage capacity, water use, environmental constraints, losses and the sequence of dry or wet periods.",
+  "next_step": "Review a licensed source and a same-service comparison before publishing any conclusion."
+}
