@@ -56,10 +56,22 @@ async function attach(db,row,session,env,provider) {
 async function start(db,input,env,provider) {
   const fingerprint = JSON.stringify(input);
   const old = await get(db,input.id);
-  if (old) return old.fingerprint === fingerprint ? json(publicRecord(old)) : fail('id_payload_conflict',409);
+  if (old) {
+    if (old.fingerprint !== fingerprint) return fail('id_payload_conflict',409);
+    const previous=read(old);
+    // A read-only reconciliation established both that the legacy call could
+    // never be dispatched and that the provider listed no matching session.
+    if (old.status !== 'needs_reconciliation' || previous.detail !== 'legacy_not_dispatched' ||
+        previous.transport_version || previous.session_id || !env.OPENAI_API_KEY || !cap(env)) return json(publicRecord(old));
+    const resumed={...previous,status:'submitting',detail:'',transport_version:2,last_check:now()};
+    const claimed=await db.prepare('UPDATE watershed_runs SET receipt=?,status=?,attempt=attempt+1 WHERE id=? AND attempt=?')
+      .bind(JSON.stringify(resumed),'submitting',old.id,old.attempt).run();
+    const changed=await get(db,input.id);
+    return claimed.meta.changes ? dispatch(db,changed,input,env,provider) : json(publicRecord(changed));
+  }
   if (!env.OPENAI_API_KEY || !cap(env)) return fail('agent_not_configured',409);
   const created_at=now();
-  const receipt = {...input,created_at,status:'submitting',session_id:null,observed_status:null,turn_status:null,
+  const receipt = {...input,created_at,transport_version:2,status:'submitting',session_id:null,observed_status:null,turn_status:null,
     report:'',sources:[],calculations:[],usage:null,consumed_cents:null,detail:''};
   const hold=input.budget_cents*10000;
   const inserted=await db.prepare(`INSERT INTO watershed_runs
@@ -71,6 +83,10 @@ async function start(db,input,env,provider) {
     if (!row) return fail('budget_exhausted',409);
     return row.fingerprint===fingerprint ? json(publicRecord(row)) : fail('id_payload_conflict',409);
   }
+  return dispatch(db,row,input,env,provider);
+}
+
+async function dispatch(db,row,input,env,provider) {
   try {
     const session=await provider.createManaged(env,input,fetch);
     row=await attach(db,row,session,env,provider);
@@ -78,9 +94,18 @@ async function start(db,input,env,provider) {
     // Release only on a definitive rejection of create. Transport failures and
     // ambiguous provider responses are reconciled with metadata, never re-POSTed.
     const rejected=[400,401,403,404,422].includes(error.status);
-    row=await save(db,row,{status:rejected?'failed':'needs_reconciliation',detail:rejected?'provider_rejected_'+error.status:'create_outcome_unknown'},rejected);
+    row=await save(db,row,{status:rejected?'failed':'needs_reconciliation',detail:rejected?'provider_rejected_'+(error.diagnostic||error.status):'create_outcome_unknown',
+      ...(error.diagnostic?{provider_diagnostic:error.diagnostic}:{})},rejected);
   }
   return json(publicRecord(row),row.status==='failed'?200:202);
+}
+
+function legacyCouldNotDispatch() {
+  if (typeof AbortSignal.timeout !== 'function') return true;
+  // Test request construction only. This never transmits a request.
+  try { new Request('https://api.openai.com/v1/agents/sessions',{method:'POST',body:'{}',redirect:'error'}); }
+  catch (error) { return error instanceof TypeError && /redirect/i.test(error.message); }
+  return false;
 }
 
 async function refresh(db,row,env,provider) {
@@ -92,7 +117,8 @@ async function refresh(db,row,env,provider) {
   if (!data.session_id) {
     const matches=await provider.lookupManaged(env,data.id,fetch);
     if (matches.length!==1) return save(db,row,{last_check:checked,status:'needs_reconciliation',
-      detail:matches.length?'multiple_matching_sessions':'awaiting_session_record'});
+      detail:matches.length?'multiple_matching_sessions':
+        !data.transport_version && legacyCouldNotDispatch() ? 'legacy_not_dispatched' : 'awaiting_session_record'});
     row=await attach(db,row,matches[0],env,provider);
     data=read(row);
     if (!data.session_id) return row;
@@ -146,7 +172,10 @@ export async function agentApi(request,env,provider=managed) {
     }
     if (parts.length!==1 || request.method!=='GET') return fail('route_not_found',404);
     try { row=await refresh(db,row,env,provider); }
-    catch { return json({...publicRecord(row),detail:'refresh_unavailable'}); }
+    catch (error) {
+      const diagnostic = error.diagnostic || (error.name === 'TypeError' ? 'TypeError' : '');
+      return json({...publicRecord(row),detail:diagnostic ? 'refresh_unavailable_' + diagnostic : 'refresh_unavailable'});
+    }
     return json(publicRecord(row));
   } catch {return fail('storage_error_retry_same_id',503);}
 }

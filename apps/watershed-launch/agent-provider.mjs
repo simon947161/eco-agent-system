@@ -35,6 +35,13 @@ function fault(status, message) {
   return Object.assign(new Error(message), { status });
 }
 
+// Only machine codes are suitable for private receipts. Raw error bodies can
+// echo request data, including the submitted Authorization header.
+function providerDetail(code) {
+  return typeof code === 'string' && /^[a-z][a-z0-9_]{0,64}$/.test(code) &&
+    !code.includes('key_') ? code : '';
+}
+
 function cleanText(value, limit) {
   if (typeof value !== 'string') return '';
   return value.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g, '').trim().slice(0, limit);
@@ -64,14 +71,32 @@ function pageKey(value) {
 
 async function request(env, fetcher, path, body) {
   if (!env.OPENAI_API_KEY) throw fault(503, 'OpenAI project key is not configured');
+  if (/[^\x21-\x7e]/.test(env.OPENAI_API_KEY)) {
+    throw Object.assign(fault(400,'Server credential contains invalid characters'), { diagnostic:'invalid_credential_characters' });
+  }
   const options = {
     method: body === undefined ? 'GET' : 'POST',
     headers: { ...HEADERS, Authorization: 'Bearer ' + env.OPENAI_API_KEY },
-    redirect: 'error', signal: AbortSignal.timeout(25000)
+    redirect: 'manual'
   };
   if (body !== undefined) options.body = JSON.stringify(body);
-  const response = await fetcher(API + path, options);
-  if (!response.ok) throw fault(response.status, 'OpenAI Agents API returned HTTP ' + response.status);
+  let response;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(),25000);
+  try {
+    response = await fetcher(API + path, { ...options, signal: controller.signal });
+  } catch (cause) {
+    const label = /invalid redirect/i.test(cause?.message) ? 'unsupported_redirect_mode'
+      : /illegal invocation/i.test(cause?.message) ? 'invalid_fetch_receiver'
+      : ['TimeoutError','AbortError','TypeError'].includes(cause?.name) ? cause.name : 'transport_error';
+    throw Object.assign(fault(502, 'Provider transport failed'), { diagnostic:label });
+  } finally { clearTimeout(timer); }
+  if (!response.ok) {
+    const failure = await response.json().catch(() => null);
+    const code = providerDetail(failure?.error?.code) || providerDetail(failure?.error?.type);
+    throw Object.assign(fault(response.status, 'OpenAI Agents API returned HTTP ' + response.status),
+      { diagnostic:'http_' + response.status + (code ? '_' + code : '') });
+  }
   if (response.status === 204 || path.endsWith('/events')) return null;
   return response.json();
 }

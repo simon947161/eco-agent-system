@@ -78,10 +78,25 @@ test('passes the typed spend target and shows a discrepancy in the arithmetic',a
   const {env}=fixture();
   await createManaged(env,input,async(endpoint,opts)=>{
     const body=JSON.parse(opts.body);
+    assert.equal(opts.redirect,'manual');
     assert.match(endpoint,/\/v1\/agents\/sessions$/);assert.equal(body.spend_control.limit,input.budget_cents);
     assert.equal(body.metadata.climateos_run,id);assert.equal(body.agent.tools[0].type,'web_search');
     return Response.json(session);
   });
   const result=await inspectManaged(env,session.id,input,history(5));
   assert.equal(result.status,'partial');assert.equal(result.calculations[0].verified,false);
+});
+
+test('a verified legacy pre-dispatch failure can be retried once on the same reservation',async()=>{
+  const {env}=fixture();let creates=0;
+  const api={createManaged:async()=>{creates++;return session;}};
+  const at='2020-01-01T00:00:00.000Z';
+  const stored={...input,created_at:at,status:'needs_reconciliation',detail:'legacy_not_dispatched',session_id:null};
+  const fingerprint=JSON.stringify(input);
+  await env.DB.prepare('INSERT INTO watershed_runs (id,payload,fingerprint,created_at,started_at,status,receipt,held_micro_usd) VALUES(?,?,?,?,?,?,?,?)')
+    .bind('@agent/'+id,fingerprint,fingerprint,at,at,stored.status,JSON.stringify(stored),200000).run();
+  await Promise.all([call(env,api,'',input),call(env,api,'',input)]);
+  const row=await env.DB.prepare('SELECT receipt,held_micro_usd FROM watershed_runs').first();
+  assert.equal(creates,1);assert.equal(JSON.parse(row.receipt).session_id,session.id);
+  assert.equal(row.held_micro_usd,200000);
 });
