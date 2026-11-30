@@ -27,6 +27,7 @@ python run.py --candidate-receipt agent/offline_receipt.json
 - [挪威数据出处、许可与清洗方法](fish/SOURCE.md) · [原始数据](fish/source/04_hourly_energy_data.txt) · [清洗表](fish/cleaned.csv) · [比较结果](fish/receipt.json)
 - [后续时序实验与 Founder 验收报告](fish/timing/RESULTS_CN.md) · [预登记](fish/timing/PROTOCOL_CN.md) · [复算回执](fish/timing/timing_receipt.json)。控制日期与钟点后，十天内的反向关联仍在；全年日表可核对这段时间的锅炉负荷水平。
 - [可用余热是否先于清洗取水](fish/thermal_lead/RESULTS_CN.md) · [同厂来源与候选记录](fish/thermal_lead/SOURCES_CN.md) · [离线覆盖回执](fish/thermal_lead/receipt.json)。原论文证实已有余热预热，公开档案在这 240 个小时中未提供可判定热源与取水先后的配对。
+- [奥地利 Ennstal Milch 独立案例](ennstal/RESULTS_CN.md) · [四组公开数据、原图及读图方法](ennstal/SOURCES_CN.md) · [离线回执](ennstal/receipt.json)。同日热泵输出与 CIP I 受热可见两种局部先后顺序及同期重叠。可用余热与实际清洗净取水仍为 DATA_NOT_READY。
 - [代理离线回执](agent/offline_receipt.json)。另筛到 [R717 热泵研究数据](https://doi.org/10.5281/zenodo.7627820)，包含两种压力条件下的表。尚未准入，不能替代任何一家工厂的同期热水计量。
 
 本轮执行和证据重放均已完成。代理筛选与费用拦截在离线样例及模拟接口测试中验证，组织 Project 尚待小额在线联测。试点未产生组织 API 调用，不含全系统迁移、自动合并或现场控制。
