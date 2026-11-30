@@ -1,0 +1,1651 @@
+{
+  "case": "Rørosmeieriet, Røros, Norway",
+  "protocol_commit": "ae1f827dfdfe6d08f5a7e9333d4da8984fd58d02",
+  "dated_source_temperature_and_net_CIP_timing": "DATA_NOT_READY",
+  "qualified_heat_lead_min": null,
+  "qualified_surplus_kwh": null,
+  "windows": {
+    "2023_winter": {
+      "clock": {
+        "rows": 10080,
+        "first": "2023-03-06T00:00",
+        "last": "2023-03-12T23:59",
+        "duplicate_or_reversed": 0,
+        "gaps_after_before_missing_minutes": [],
+        "nonfinite_by_column": {
+          "mdot_drain": 0,
+          "mdot_CIP": 0,
+          "mdot_tank": 0
+        },
+        "negative_by_column": {
+          "mdot_drain": 0,
+          "mdot_CIP": 0,
+          "mdot_tank": 0
+        }
+      },
+      "primary": {
+        "threshold": 0,
+        "branch": "combined",
+        "samples": {
+          "both_active": 1723,
+          "source_only": 824,
+          "draw_only": 6728,
+          "both_low": 805,
+          "invalid": 0
+        },
+        "episodes": {
+          "surplus_first": 2,
+          "draw_first": 5,
+          "same_minute": 6,
+          "surplus_only": 0,
+          "draw_only": 86,
+          "censored": 1
+        },
+        "onsets_over_15min_apart": {
+          "surplus_first": 0,
+          "draw_first": 4
+        },
+        "first_overlap": {
+          "t": "2023-03-06T00:31",
+          "source_value": 0.133333333,
+          "draw_value": 1.333333333
+        },
+        "first_examples_by_outcome": {
+          "same_minute": {
+            "first": "2023-03-06T00:31",
+            "last": "2023-03-06T01:14",
+            "surplus_on": "2023-03-06T00:31",
+            "draw_on": "2023-03-06T00:31",
+            "draw_minus_surplus_min": 0,
+            "outcome": "same_minute"
+          },
+          "draw_only": {
+            "first": "2023-03-06T16:01",
+            "last": "2023-03-06T18:29",
+            "surplus_on": null,
+            "draw_on": "2023-03-06T16:01",
+            "draw_minus_surplus_min": null,
+            "outcome": "draw_only"
+          },
+          "draw_first_over_15min": {
+            "first": "2023-03-08T04:31",
+            "last": "2023-03-08T15:29",
+            "surplus_on": "2023-03-08T10:01",
+            "draw_on": "2023-03-08T04:31",
+            "draw_minus_surplus_min": -330,
+            "outcome": "draw_first"
+          },
+          "surplus_first": {
+            "first": "2023-03-11T10:31",
+            "last": "2023-03-11T12:44",
+            "surplus_on": "2023-03-11T10:31",
+            "draw_on": "2023-03-11T10:46",
+            "draw_minus_surplus_min": 15,
+            "outcome": "surplus_first"
+          },
+          "draw_first": {
+            "first": "2023-03-12T03:46",
+            "last": "2023-03-12T14:14",
+            "surplus_on": "2023-03-12T04:01",
+            "draw_on": "2023-03-12T03:46",
+            "draw_minus_surplus_min": -15,
+            "outcome": "draw_first"
+          },
+          "censored": {
+            "first": "2023-03-12T21:16",
+            "last": "2023-03-12T23:59",
+            "surplus_on": "2023-03-12T21:16",
+            "draw_on": "2023-03-12T22:46",
+            "draw_minus_surplus_min": null,
+            "outcome": "censored"
+          }
+        }
+      },
+      "sensitivity": [
+        {
+          "threshold": 100,
+          "branch": "combined",
+          "samples": {
+            "both_active": 184,
+            "source_only": 2177,
+            "draw_only": 2195,
+            "both_low": 5524,
+            "invalid": 0
+          },
+          "episodes": {
+            "surplus_first": 3,
+            "draw_first": 3,
+            "same_minute": 0,
+            "surplus_only": 13,
+            "draw_only": 68,
+            "censored": 1
+          },
+          "onsets_over_15min_apart": {
+            "surplus_first": 2,
+            "draw_first": 1
+          },
+          "first_overlap": {
+            "t": "2023-03-08T11:31",
+            "source_value": 397.9333333,
+            "draw_value": 143.3333333
+          },
+          "first_examples_by_outcome": {
+            "surplus_only": {
+              "first": "2023-03-06T00:49",
+              "last": "2023-03-06T01:11",
+              "surplus_on": "2023-03-06T00:49",
+              "draw_on": null,
+              "draw_minus_surplus_min": null,
+              "outcome": "surplus_only"
+            },
+            "draw_only": {
+              "first": "2023-03-06T05:16",
+              "last": "2023-03-06T05:59",
+              "surplus_on": null,
+              "draw_on": "2023-03-06T05:16",
+              "draw_minus_surplus_min": null,
+              "outcome": "draw_only"
+            },
+            "draw_first": {
+              "first": "2023-03-08T11:24",
+              "last": "2023-03-08T12:04",
+              "surplus_on": "2023-03-08T11:31",
+              "draw_on": "2023-03-08T11:24",
+              "draw_minus_surplus_min": -7,
+              "outcome": "draw_first"
+            },
+            "draw_first_over_15min": {
+              "first": "2023-03-09T11:17",
+              "last": "2023-03-09T13:14",
+              "surplus_on": "2023-03-09T12:02",
+              "draw_on": "2023-03-09T11:17",
+              "draw_minus_surplus_min": -45,
+              "outcome": "draw_first"
+            },
+            "surplus_first": {
+              "first": "2023-03-10T10:48",
+              "last": "2023-03-10T11:27",
+              "surplus_on": "2023-03-10T10:48",
+              "draw_on": "2023-03-10T10:50",
+              "draw_minus_surplus_min": 2,
+              "outcome": "surplus_first"
+            },
+            "surplus_first_over_15min": {
+              "first": "2023-03-12T01:31",
+              "last": "2023-03-12T02:59",
+              "surplus_on": "2023-03-12T01:31",
+              "draw_on": "2023-03-12T02:16",
+              "draw_minus_surplus_min": 45,
+              "outcome": "surplus_first"
+            },
+            "censored": {
+              "first": "2023-03-12T21:18",
+              "last": "2023-03-12T23:59",
+              "surplus_on": "2023-03-12T21:18",
+              "draw_on": null,
+              "draw_minus_surplus_min": null,
+              "outcome": "censored"
+            }
+          }
+        }
+      ],
+      "branch_comparisons": [
+        {
+          "threshold": 0,
+          "branch": "process_CIP",
+          "samples": {
+            "both_active": 1707,
+            "source_only": 840,
+            "draw_only": 6516,
+            "both_low": 1017,
+            "invalid": 0
+          },
+          "episodes": {
+            "surplus_first": 2,
+            "draw_first": 5,
+            "same_minute": 6,
+            "surplus_only": 0,
+            "draw_only": 103,
+            "censored": 1
+          },
+          "onsets_over_15min_apart": {
+            "surplus_first": 0,
+            "draw_first": 4
+          },
+          "first_overlap": {
+            "t": "2023-03-06T00:31",
+            "source_value": 0.133333333,
+            "draw_value": 1.333333333
+          },
+          "first_examples_by_outcome": {
+            "same_minute": {
+              "first": "2023-03-06T00:31",
+              "last": "2023-03-06T01:14",
+              "surplus_on": "2023-03-06T00:31",
+              "draw_on": "2023-03-06T00:31",
+              "draw_minus_surplus_min": 0,
+              "outcome": "same_minute"
+            },
+            "draw_only": {
+              "first": "2023-03-06T05:01",
+              "last": "2023-03-06T15:14",
+              "surplus_on": null,
+              "draw_on": "2023-03-06T05:01",
+              "draw_minus_surplus_min": null,
+              "outcome": "draw_only"
+            },
+            "draw_first_over_15min": {
+              "first": "2023-03-08T05:16",
+              "last": "2023-03-08T15:29",
+              "surplus_on": "2023-03-08T10:01",
+              "draw_on": "2023-03-08T05:16",
+              "draw_minus_surplus_min": -285,
+              "outcome": "draw_first"
+            },
+            "surplus_first": {
+              "first": "2023-03-11T10:31",
+              "last": "2023-03-11T12:44",
+              "surplus_on": "2023-03-11T10:31",
+              "draw_on": "2023-03-11T10:46",
+              "draw_minus_surplus_min": 15,
+              "outcome": "surplus_first"
+            },
+            "draw_first": {
+              "first": "2023-03-12T03:46",
+              "last": "2023-03-12T14:14",
+              "surplus_on": "2023-03-12T04:01",
+              "draw_on": "2023-03-12T03:46",
+              "draw_minus_surplus_min": -15,
+              "outcome": "draw_first"
+            },
+            "censored": {
+              "first": "2023-03-12T21:16",
+              "last": "2023-03-12T23:59",
+              "surplus_on": "2023-03-12T21:16",
+              "draw_on": "2023-03-12T22:46",
+              "draw_minus_surplus_min": null,
+              "outcome": "censored"
+            }
+          }
+        },
+        {
+          "threshold": 0,
+          "branch": "truck_CIP",
+          "samples": {
+            "both_active": 333,
+            "source_only": 2214,
+            "draw_only": 3017,
+            "both_low": 4516,
+            "invalid": 0
+          },
+          "episodes": {
+            "surplus_first": 5,
+            "draw_first": 1,
+            "same_minute": 1,
+            "surplus_only": 8,
+            "draw_only": 60,
+            "censored": 1
+          },
+          "onsets_over_15min_apart": {
+            "surplus_first": 4,
+            "draw_first": 0
+          },
+          "first_overlap": {
+            "t": "2023-03-08T10:16",
+            "source_value": 2871.933333,
+            "draw_value": 0.066666667
+          },
+          "first_examples_by_outcome": {
+            "surplus_only": {
+              "first": "2023-03-06T00:31",
+              "last": "2023-03-06T01:14",
+              "surplus_on": "2023-03-06T00:31",
+              "draw_on": null,
+              "draw_minus_surplus_min": null,
+              "outcome": "surplus_only"
+            },
+            "draw_only": {
+              "first": "2023-03-06T04:31",
+              "last": "2023-03-06T05:14",
+              "surplus_on": null,
+              "draw_on": "2023-03-06T04:31",
+              "draw_minus_surplus_min": null,
+              "outcome": "draw_only"
+            },
+            "surplus_first": {
+              "first": "2023-03-08T10:01",
+              "last": "2023-03-08T10:59",
+              "surplus_on": "2023-03-08T10:01",
+              "draw_on": "2023-03-08T10:16",
+              "draw_minus_surplus_min": 15,
+              "outcome": "surplus_first"
+            },
+            "surplus_first_over_15min": {
+              "first": "2023-03-08T11:16",
+              "last": "2023-03-08T13:44",
+              "surplus_on": "2023-03-08T11:16",
+              "draw_on": "2023-03-08T11:46",
+              "draw_minus_surplus_min": 30,
+              "outcome": "surplus_first"
+            },
+            "draw_first": {
+              "first": "2023-03-09T11:46",
+              "last": "2023-03-09T13:14",
+              "surplus_on": "2023-03-09T12:01",
+              "draw_on": "2023-03-09T11:46",
+              "draw_minus_surplus_min": -15,
+              "outcome": "draw_first"
+            },
+            "same_minute": {
+              "first": "2023-03-10T10:16",
+              "last": "2023-03-10T11:59",
+              "surplus_on": "2023-03-10T10:16",
+              "draw_on": "2023-03-10T10:16",
+              "draw_minus_surplus_min": 0,
+              "outcome": "same_minute"
+            },
+            "censored": {
+              "first": "2023-03-12T21:16",
+              "last": "2023-03-12T23:59",
+              "surplus_on": "2023-03-12T21:16",
+              "draw_on": null,
+              "draw_minus_surplus_min": null,
+              "outcome": "censored"
+            }
+          }
+        }
+      ],
+      "meters": {
+        "finite_same_time_cold_glycol_rows": 10080,
+        "source_temp_measured_on_surplus_branch": false,
+        "flow_to_derived_kw_examples": {
+          "mdot_drain": {
+            "t": "06/03/2023 00:31",
+            "flow_field": 0.133333333,
+            "derived_kw": 0.008453416,
+            "kw_per_flow_unit": 0.063401
+          },
+          "mdot_CIP": {
+            "t": "06/03/2023 00:31",
+            "flow_field": 1.333333333,
+            "derived_kw": 0.084534162,
+            "kw_per_flow_unit": 0.063401
+          },
+          "mdot_tank": {
+            "t": "06/03/2023 04:31",
+            "flow_field": 0.866666667,
+            "derived_kw": 0.054947205,
+            "kw_per_flow_unit": 0.063401
+          }
+        }
+      },
+      "resolution_audit": {
+        "varying_channel_blocks": 911,
+        "linear_channel_blocks": 911,
+        "quarter_hour_samples": 672,
+        "anchor_sweeps": [
+          {
+            "threshold": 0,
+            "branch": "combined",
+            "samples": {
+              "both_active": 71,
+              "source_only": 82,
+              "draw_only": 372,
+              "both_low": 147,
+              "invalid": 0
+            },
+            "episodes": {
+              "surplus_first": 2,
+              "draw_first": 5,
+              "same_minute": 6,
+              "surplus_only": 0,
+              "draw_only": 86,
+              "censored": 1
+            },
+            "onsets_over_15min_apart": {
+              "surplus_first": 0,
+              "draw_first": 4
+            },
+            "first_overlap": {
+              "t": "2023-03-06T00:45",
+              "source_value": 2.0,
+              "draw_value": 20.0
+            },
+            "first_examples_by_outcome": {
+              "same_minute": {
+                "first": "2023-03-06T00:45",
+                "last": "2023-03-06T01:00",
+                "surplus_on": "2023-03-06T00:45",
+                "draw_on": "2023-03-06T00:45",
+                "draw_minus_surplus_min": 0,
+                "outcome": "same_minute"
+              },
+              "draw_only": {
+                "first": "2023-03-06T16:15",
+                "last": "2023-03-06T18:15",
+                "surplus_on": null,
+                "draw_on": "2023-03-06T16:15",
+                "draw_minus_surplus_min": null,
+                "outcome": "draw_only"
+              },
+              "draw_first_over_15min": {
+                "first": "2023-03-08T04:45",
+                "last": "2023-03-08T15:15",
+                "surplus_on": "2023-03-08T10:15",
+                "draw_on": "2023-03-08T04:45",
+                "draw_minus_surplus_min": -330,
+                "outcome": "draw_first"
+              },
+              "surplus_first": {
+                "first": "2023-03-11T10:45",
+                "last": "2023-03-11T12:30",
+                "surplus_on": "2023-03-11T10:45",
+                "draw_on": "2023-03-11T11:00",
+                "draw_minus_surplus_min": 15,
+                "outcome": "surplus_first"
+              },
+              "draw_first": {
+                "first": "2023-03-12T04:00",
+                "last": "2023-03-12T14:00",
+                "surplus_on": "2023-03-12T04:15",
+                "draw_on": "2023-03-12T04:00",
+                "draw_minus_surplus_min": -15,
+                "outcome": "draw_first"
+              },
+              "censored": {
+                "first": "2023-03-12T21:30",
+                "last": "2023-03-12T23:45",
+                "surplus_on": "2023-03-12T21:30",
+                "draw_on": "2023-03-12T23:00",
+                "draw_minus_surplus_min": null,
+                "outcome": "censored"
+              }
+            }
+          },
+          {
+            "threshold": 100,
+            "branch": "combined",
+            "samples": {
+              "both_active": 9,
+              "source_only": 133,
+              "draw_only": 118,
+              "both_low": 412,
+              "invalid": 0
+            },
+            "episodes": {
+              "surplus_first": 2,
+              "draw_first": 2,
+              "same_minute": 2,
+              "surplus_only": 13,
+              "draw_only": 68,
+              "censored": 1
+            },
+            "onsets_over_15min_apart": {
+              "surplus_first": 2,
+              "draw_first": 1
+            },
+            "first_overlap": {
+              "t": "2023-03-08T11:45",
+              "source_value": 5941.0,
+              "draw_value": 190.0
+            },
+            "first_examples_by_outcome": {
+              "surplus_only": {
+                "first": "2023-03-06T01:00",
+                "last": "2023-03-06T01:00",
+                "surplus_on": "2023-03-06T01:00",
+                "draw_on": null,
+                "draw_minus_surplus_min": null,
+                "outcome": "surplus_only"
+              },
+              "draw_only": {
+                "first": "2023-03-06T05:30",
+                "last": "2023-03-06T05:45",
+                "surplus_on": null,
+                "draw_on": "2023-03-06T05:30",
+                "draw_minus_surplus_min": null,
+                "outcome": "draw_only"
+              },
+              "draw_first": {
+                "first": "2023-03-08T11:30",
+                "last": "2023-03-08T12:00",
+                "surplus_on": "2023-03-08T11:45",
+                "draw_on": "2023-03-08T11:30",
+                "draw_minus_surplus_min": -15,
+                "outcome": "draw_first"
+              },
+              "draw_first_over_15min": {
+                "first": "2023-03-09T11:30",
+                "last": "2023-03-09T13:00",
+                "surplus_on": "2023-03-09T12:15",
+                "draw_on": "2023-03-09T11:30",
+                "draw_minus_surplus_min": -45,
+                "outcome": "draw_first"
+              },
+              "same_minute": {
+                "first": "2023-03-10T10:30",
+                "last": "2023-03-10T10:30",
+                "surplus_on": "2023-03-10T10:30",
+                "draw_on": "2023-03-10T10:30",
+                "draw_minus_surplus_min": 0,
+                "outcome": "same_minute"
+              },
+              "surplus_first_over_15min": {
+                "first": "2023-03-12T01:45",
+                "last": "2023-03-12T02:45",
+                "surplus_on": "2023-03-12T01:45",
+                "draw_on": "2023-03-12T02:30",
+                "draw_minus_surplus_min": 45,
+                "outcome": "surplus_first"
+              },
+              "censored": {
+                "first": "2023-03-12T21:30",
+                "last": "2023-03-12T23:45",
+                "surplus_on": "2023-03-12T21:30",
+                "draw_on": null,
+                "draw_minus_surplus_min": null,
+                "outcome": "censored"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "2023_summer": {
+      "clock": {
+        "rows": 10080,
+        "first": "2023-06-19T00:00",
+        "last": "2023-06-25T23:59",
+        "duplicate_or_reversed": 0,
+        "gaps_after_before_missing_minutes": [],
+        "nonfinite_by_column": {
+          "mdot_drain": 0,
+          "mdot_CIP": 0,
+          "mdot_tank": 0
+        },
+        "negative_by_column": {
+          "mdot_drain": 0,
+          "mdot_CIP": 21,
+          "mdot_tank": 0
+        }
+      },
+      "primary": {
+        "threshold": 0,
+        "branch": "combined",
+        "samples": {
+          "both_active": 4804,
+          "source_only": 1180,
+          "draw_only": 3896,
+          "both_low": 179,
+          "invalid": 21
+        },
+        "episodes": {
+          "surplus_first": 0,
+          "draw_first": 9,
+          "same_minute": 0,
+          "surplus_only": 0,
+          "draw_only": 25,
+          "censored": 23
+        },
+        "onsets_over_15min_apart": {
+          "surplus_first": 0,
+          "draw_first": 5
+        },
+        "first_overlap": {
+          "t": "2023-06-19T00:00",
+          "source_value": 456.0,
+          "draw_value": 20.0
+        },
+        "first_examples_by_outcome": {
+          "censored": {
+            "first": "2023-06-19T00:00",
+            "last": "2023-06-19T00:17",
+            "surplus_on": "2023-06-19T00:00",
+            "draw_on": "2023-06-19T00:00",
+            "draw_minus_surplus_min": null,
+            "outcome": "censored"
+          },
+          "draw_only": {
+            "first": "2023-06-19T03:46",
+            "last": "2023-06-19T03:58",
+            "surplus_on": null,
+            "draw_on": "2023-06-19T03:46",
+            "draw_minus_surplus_min": null,
+            "outcome": "draw_only"
+          },
+          "draw_first_over_15min": {
+            "first": "2023-06-19T06:02",
+            "last": "2023-06-19T07:47",
+            "surplus_on": "2023-06-19T06:47",
+            "draw_on": "2023-06-19T06:02",
+            "draw_minus_surplus_min": -45,
+            "outcome": "draw_first"
+          },
+          "draw_first": {
+            "first": "2023-06-20T01:32",
+            "last": "2023-06-20T16:19",
+            "surplus_on": "2023-06-20T01:38",
+            "draw_on": "2023-06-20T01:32",
+            "draw_minus_surplus_min": -6,
+            "outcome": "draw_first"
+          }
+        }
+      },
+      "sensitivity": [
+        {
+          "threshold": 100,
+          "branch": "combined",
+          "samples": {
+            "both_active": 1882,
+            "source_only": 3947,
+            "draw_only": 2574,
+            "both_low": 1656,
+            "invalid": 21
+          },
+          "episodes": {
+            "surplus_first": 36,
+            "draw_first": 22,
+            "same_minute": 0,
+            "surplus_only": 29,
+            "draw_only": 77,
+            "censored": 26
+          },
+          "onsets_over_15min_apart": {
+            "surplus_first": 7,
+            "draw_first": 8
+          },
+          "first_overlap": {
+            "t": "2023-06-19T01:50",
+            "source_value": 1145.0,
+            "draw_value": 120.0
+          },
+          "first_examples_by_outcome": {
+            "censored": {
+              "first": "2023-06-19T00:00",
+              "last": "2023-06-19T00:17",
+              "surplus_on": "2023-06-19T00:00",
+              "draw_on": null,
+              "draw_minus_surplus_min": null,
+              "outcome": "censored"
+            },
+            "draw_only": {
+              "first": "2023-06-19T03:52",
+              "last": "2023-06-19T03:52",
+              "surplus_on": null,
+              "draw_on": "2023-06-19T03:52",
+              "draw_minus_surplus_min": null,
+              "outcome": "draw_only"
+            },
+            "draw_first": {
+              "first": "2023-06-19T06:40",
+              "last": "2023-06-19T06:53",
+              "surplus_on": "2023-06-19T06:47",
+              "draw_on": "2023-06-19T06:40",
+              "draw_minus_surplus_min": -7,
+              "outcome": "draw_first"
+            },
+            "surplus_first": {
+              "first": "2023-06-19T06:55",
+              "last": "2023-06-19T07:45",
+              "surplus_on": "2023-06-19T06:55",
+              "draw_on": "2023-06-19T06:57",
+              "draw_minus_surplus_min": 2,
+              "outcome": "surplus_first"
+            },
+            "draw_first_over_15min": {
+              "first": "2023-06-19T10:10",
+              "last": "2023-06-19T11:05",
+              "surplus_on": "2023-06-19T10:37",
+              "draw_on": "2023-06-19T10:10",
+              "draw_minus_surplus_min": -27,
+              "outcome": "draw_first"
+            },
+            "surplus_only": {
+              "first": "2023-06-20T00:06",
+              "last": "2023-06-20T00:10",
+              "surplus_on": "2023-06-20T00:06",
+              "draw_on": null,
+              "draw_minus_surplus_min": null,
+              "outcome": "surplus_only"
+            },
+            "surplus_first_over_15min": {
+              "first": "2023-06-20T02:27",
+              "last": "2023-06-20T04:48",
+              "surplus_on": "2023-06-20T02:27",
+              "draw_on": "2023-06-20T03:24",
+              "draw_minus_surplus_min": 57,
+              "outcome": "surplus_first"
+            }
+          }
+        }
+      ],
+      "branch_comparisons": [
+        {
+          "threshold": 0,
+          "branch": "process_CIP",
+          "samples": {
+            "both_active": 4793,
+            "source_only": 1191,
+            "draw_only": 3858,
+            "both_low": 217,
+            "invalid": 21
+          },
+          "episodes": {
+            "surplus_first": 1,
+            "draw_first": 12,
+            "same_minute": 0,
+            "surplus_only": 0,
+            "draw_only": 28,
+            "censored": 23
+          },
+          "onsets_over_15min_apart": {
+            "surplus_first": 0,
+            "draw_first": 8
+          },
+          "first_overlap": {
+            "t": "2023-06-19T00:00",
+            "source_value": 456.0,
+            "draw_value": 20.0
+          },
+          "first_examples_by_outcome": {
+            "censored": {
+              "first": "2023-06-19T00:00",
+              "last": "2023-06-19T00:17",
+              "surplus_on": "2023-06-19T00:00",
+              "draw_on": "2023-06-19T00:00",
+              "draw_minus_surplus_min": null,
+              "outcome": "censored"
+            },
+            "draw_only": {
+              "first": "2023-06-19T03:46",
+              "last": "2023-06-19T03:53",
+              "surplus_on": null,
+              "draw_on": "2023-06-19T03:46",
+              "draw_minus_surplus_min": null,
+              "outcome": "draw_only"
+            },
+            "draw_first_over_15min": {
+              "first": "2023-06-19T06:02",
+              "last": "2023-06-19T07:47",
+              "surplus_on": "2023-06-19T06:47",
+              "draw_on": "2023-06-19T06:02",
+              "draw_minus_surplus_min": -45,
+              "outcome": "draw_first"
+            },
+            "draw_first": {
+              "first": "2023-06-20T00:26",
+              "last": "2023-06-20T00:49",
+              "surplus_on": "2023-06-20T00:27",
+              "draw_on": "2023-06-20T00:26",
+              "draw_minus_surplus_min": -1,
+              "outcome": "draw_first"
+            },
+            "surplus_first": {
+              "first": "2023-06-22T19:52",
+              "last": "2023-06-22T20:13",
+              "surplus_on": "2023-06-22T19:52",
+              "draw_on": "2023-06-22T19:55",
+              "draw_minus_surplus_min": 3,
+              "outcome": "surplus_first"
+            }
+          }
+        },
+        {
+          "threshold": 0,
+          "branch": "truck_CIP",
+          "samples": {
+            "both_active": 384,
+            "source_only": 5618,
+            "draw_only": 717,
+            "both_low": 3361,
+            "invalid": 0
+          },
+          "episodes": {
+            "surplus_first": 36,
+            "draw_first": 3,
+            "same_minute": 2,
+            "surplus_only": 32,
+            "draw_only": 87,
+            "censored": 2
+          },
+          "onsets_over_15min_apart": {
+            "surplus_first": 20,
+            "draw_first": 0
+          },
+          "first_overlap": {
+            "t": "2023-06-19T03:41",
+            "source_value": 306.0,
+            "draw_value": 1.0
+          },
+          "first_examples_by_outcome": {
+            "censored": {
+              "first": "2023-06-19T00:00",
+              "last": "2023-06-19T03:42",
+              "surplus_on": "2023-06-19T00:00",
+              "draw_on": "2023-06-19T03:41",
+              "draw_minus_surplus_min": null,
+              "outcome": "censored"
+            },
+            "draw_only": {
+              "first": "2023-06-19T03:52",
+              "last": "2023-06-19T03:58",
+              "surplus_on": null,
+              "draw_on": "2023-06-19T03:52",
+              "draw_minus_surplus_min": null,
+              "outcome": "draw_only"
+            },
+            "surplus_first_over_15min": {
+              "first": "2023-06-19T06:47",
+              "last": "2023-06-19T07:45",
+              "surplus_on": "2023-06-19T06:47",
+              "draw_on": "2023-06-19T07:43",
+              "draw_minus_surplus_min": 56,
+              "outcome": "surplus_first"
+            },
+            "surplus_only": {
+              "first": "2023-06-19T08:07",
+              "last": "2023-06-19T08:32",
+              "surplus_on": "2023-06-19T08:07",
+              "draw_on": null,
+              "draw_minus_surplus_min": null,
+              "outcome": "surplus_only"
+            },
+            "surplus_first": {
+              "first": "2023-06-19T11:44",
+              "last": "2023-06-19T11:55",
+              "surplus_on": "2023-06-19T11:44",
+              "draw_on": "2023-06-19T11:45",
+              "draw_minus_surplus_min": 1,
+              "outcome": "surplus_first"
+            },
+            "same_minute": {
+              "first": "2023-06-19T11:59",
+              "last": "2023-06-19T12:25",
+              "surplus_on": "2023-06-19T11:59",
+              "draw_on": "2023-06-19T11:59",
+              "draw_minus_surplus_min": 0,
+              "outcome": "same_minute"
+            },
+            "draw_first": {
+              "first": "2023-06-20T04:58",
+              "last": "2023-06-20T05:22",
+              "surplus_on": "2023-06-20T05:00",
+              "draw_on": "2023-06-20T04:58",
+              "draw_minus_surplus_min": -2,
+              "outcome": "draw_first"
+            }
+          }
+        }
+      ],
+      "meters": {
+        "finite_same_time_cold_glycol_rows": 10080,
+        "source_temp_measured_on_surplus_branch": false,
+        "flow_to_derived_kw_examples": {
+          "mdot_drain": {
+            "t": "19/06/2023 00:00",
+            "flow_field": 456.0,
+            "derived_kw": 13.21796341,
+            "kw_per_flow_unit": 0.028987
+          },
+          "mdot_CIP": {
+            "t": "19/06/2023 00:00",
+            "flow_field": 20.0,
+            "derived_kw": 1.268012433,
+            "kw_per_flow_unit": 0.063401
+          },
+          "mdot_tank": {
+            "t": "19/06/2023 03:41",
+            "flow_field": 1.0,
+            "derived_kw": 0.063400622,
+            "kw_per_flow_unit": 0.063401
+          }
+        }
+      },
+      "resolution_audit": {
+        "varying_channel_blocks": 1273,
+        "linear_channel_blocks": 0,
+        "quarter_hour_samples": 672,
+        "anchor_sweeps": [
+          {
+            "threshold": 0,
+            "branch": "combined",
+            "samples": {
+              "both_active": 322,
+              "source_only": 82,
+              "draw_only": 256,
+              "both_low": 12,
+              "invalid": 0
+            },
+            "episodes": {
+              "surplus_first": 0,
+              "draw_first": 3,
+              "same_minute": 0,
+              "surplus_only": 0,
+              "draw_only": 4,
+              "censored": 22
+            },
+            "onsets_over_15min_apart": {
+              "surplus_first": 0,
+              "draw_first": 2
+            },
+            "first_overlap": {
+              "t": "2023-06-19T00:00",
+              "source_value": 456.0,
+              "draw_value": 20.0
+            },
+            "first_examples_by_outcome": {
+              "censored": {
+                "first": "2023-06-19T00:00",
+                "last": "2023-06-19T00:15",
+                "surplus_on": "2023-06-19T00:00",
+                "draw_on": "2023-06-19T00:00",
+                "draw_minus_surplus_min": null,
+                "outcome": "censored"
+              },
+              "draw_only": {
+                "first": "2023-06-19T04:15",
+                "last": "2023-06-19T05:45",
+                "surplus_on": null,
+                "draw_on": "2023-06-19T04:15",
+                "draw_minus_surplus_min": null,
+                "outcome": "draw_only"
+              },
+              "draw_first_over_15min": {
+                "first": "2023-06-19T06:15",
+                "last": "2023-06-20T01:15",
+                "surplus_on": "2023-06-19T07:00",
+                "draw_on": "2023-06-19T06:15",
+                "draw_minus_surplus_min": -45,
+                "outcome": "draw_first"
+              },
+              "draw_first": {
+                "first": "2023-06-24T19:00",
+                "last": "2023-06-24T22:45",
+                "surplus_on": "2023-06-24T19:15",
+                "draw_on": "2023-06-24T19:00",
+                "draw_minus_surplus_min": -15,
+                "outcome": "draw_first"
+              }
+            }
+          },
+          {
+            "threshold": 100,
+            "branch": "combined",
+            "samples": {
+              "both_active": 129,
+              "source_only": 264,
+              "draw_only": 173,
+              "both_low": 106,
+              "invalid": 0
+            },
+            "episodes": {
+              "surplus_first": 6,
+              "draw_first": 7,
+              "same_minute": 4,
+              "surplus_only": 4,
+              "draw_only": 28,
+              "censored": 22
+            },
+            "onsets_over_15min_apart": {
+              "surplus_first": 4,
+              "draw_first": 4
+            },
+            "first_overlap": {
+              "t": "2023-06-19T07:00",
+              "source_value": 1361.0,
+              "draw_value": 160.0
+            },
+            "first_examples_by_outcome": {
+              "censored": {
+                "first": "2023-06-19T00:00",
+                "last": "2023-06-19T00:15",
+                "surplus_on": "2023-06-19T00:00",
+                "draw_on": null,
+                "draw_minus_surplus_min": null,
+                "outcome": "censored"
+              },
+              "draw_only": {
+                "first": "2023-06-19T04:15",
+                "last": "2023-06-19T04:15",
+                "surplus_on": null,
+                "draw_on": "2023-06-19T04:15",
+                "draw_minus_surplus_min": null,
+                "outcome": "draw_only"
+              },
+              "draw_first_over_15min": {
+                "first": "2023-06-19T06:30",
+                "last": "2023-06-19T13:30",
+                "surplus_on": "2023-06-19T07:00",
+                "draw_on": "2023-06-19T06:30",
+                "draw_minus_surplus_min": -30,
+                "outcome": "draw_first"
+              },
+              "surplus_first": {
+                "first": "2023-06-20T00:30",
+                "last": "2023-06-20T01:00",
+                "surplus_on": "2023-06-20T00:30",
+                "draw_on": "2023-06-20T00:45",
+                "draw_minus_surplus_min": 15,
+                "outcome": "surplus_first"
+              },
+              "surplus_first_over_15min": {
+                "first": "2023-06-20T01:45",
+                "last": "2023-06-20T05:30",
+                "surplus_on": "2023-06-20T01:45",
+                "draw_on": "2023-06-20T04:30",
+                "draw_minus_surplus_min": 165,
+                "outcome": "surplus_first"
+              },
+              "same_minute": {
+                "first": "2023-06-21T18:45",
+                "last": "2023-06-21T21:45",
+                "surplus_on": "2023-06-21T18:45",
+                "draw_on": "2023-06-21T18:45",
+                "draw_minus_surplus_min": 0,
+                "outcome": "same_minute"
+              },
+              "draw_first": {
+                "first": "2023-06-21T22:15",
+                "last": "2023-06-21T23:00",
+                "surplus_on": "2023-06-21T22:30",
+                "draw_on": "2023-06-21T22:15",
+                "draw_minus_surplus_min": -15,
+                "outcome": "draw_first"
+              },
+              "surplus_only": {
+                "first": "2023-06-22T21:15",
+                "last": "2023-06-22T21:15",
+                "surplus_on": "2023-06-22T21:15",
+                "draw_on": null,
+                "draw_minus_surplus_min": null,
+                "outcome": "surplus_only"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "2024": {
+      "clock": {
+        "rows": 525564,
+        "first": "2024-01-01T00:00",
+        "last": "2024-12-31T23:59",
+        "duplicate_or_reversed": 0,
+        "gaps_after_before_missing_minutes": [
+          [
+            "2024-06-02T02:19",
+            "2024-06-02T02:56",
+            36
+          ],
+          [
+            "2024-10-26T23:59",
+            "2024-10-28T00:00",
+            1440
+          ]
+        ],
+        "nonfinite_by_column": {
+          "Hot Water overproduction / preCIP [kW]": 600,
+          "Hot Water CIP [kW]": 0,
+          "Hot Water truck hall [kW]": 0
+        },
+        "negative_by_column": {
+          "Hot Water overproduction / preCIP [kW]": 8585,
+          "Hot Water CIP [kW]": 0,
+          "Hot Water truck hall [kW]": 0
+        }
+      },
+      "primary": {
+        "threshold": 10,
+        "branch": "combined",
+        "samples": {
+          "both_active": 33681,
+          "source_only": 178597,
+          "draw_only": 116929,
+          "both_low": 187172,
+          "invalid": 9185
+        },
+        "episodes": {
+          "surplus_first": 68,
+          "draw_first": 7,
+          "same_minute": 8,
+          "surplus_only": 1706,
+          "draw_only": 5566,
+          "censored": 2599
+        },
+        "onsets_over_15min_apart": {
+          "surplus_first": 40,
+          "draw_first": 1
+        },
+        "first_overlap": {
+          "t": "2024-01-01T16:51",
+          "source_value": 17.567715352341118,
+          "draw_value": 24.513945899757708
+        },
+        "first_examples_by_outcome": {
+          "censored": {
+            "first": "2024-01-01T00:00",
+            "last": "2024-01-01T17:55",
+            "surplus_on": "2024-01-01T00:00",
+            "draw_on": "2024-01-01T16:51",
+            "draw_minus_surplus_min": null,
+            "outcome": "censored"
+          },
+          "draw_only": {
+            "first": "2024-01-01T18:22",
+            "last": "2024-01-01T18:47",
+            "surplus_on": null,
+            "draw_on": "2024-01-01T18:22",
+            "draw_minus_surplus_min": null,
+            "outcome": "draw_only"
+          },
+          "surplus_only": {
+            "first": "2024-01-02T00:00",
+            "last": "2024-01-02T01:43",
+            "surplus_on": "2024-01-02T00:00",
+            "draw_on": null,
+            "draw_minus_surplus_min": null,
+            "outcome": "surplus_only"
+          },
+          "surplus_first_over_15min": {
+            "first": "2024-01-07T20:35",
+            "last": "2024-01-08T04:01",
+            "surplus_on": "2024-01-07T20:35",
+            "draw_on": "2024-01-07T22:06",
+            "draw_minus_surplus_min": 91,
+            "outcome": "surplus_first"
+          },
+          "same_minute": {
+            "first": "2024-01-08T11:11",
+            "last": "2024-01-08T11:48",
+            "surplus_on": "2024-01-08T11:11",
+            "draw_on": "2024-01-08T11:11",
+            "draw_minus_surplus_min": 0,
+            "outcome": "same_minute"
+          },
+          "draw_first": {
+            "first": "2024-04-01T23:57",
+            "last": "2024-04-03T00:03",
+            "surplus_on": "2024-04-02T00:00",
+            "draw_on": "2024-04-01T23:57",
+            "draw_minus_surplus_min": -3,
+            "outcome": "draw_first"
+          },
+          "surplus_first": {
+            "first": "2024-07-10T23:57",
+            "last": "2024-07-11T00:01",
+            "surplus_on": "2024-07-10T23:57",
+            "draw_on": "2024-07-11T00:00",
+            "draw_minus_surplus_min": 3,
+            "outcome": "surplus_first"
+          },
+          "draw_first_over_15min": {
+            "first": "2024-11-15T03:20",
+            "last": "2024-11-15T03:42",
+            "surplus_on": "2024-11-15T03:37",
+            "draw_on": "2024-11-15T03:20",
+            "draw_minus_surplus_min": -17,
+            "outcome": "draw_first"
+          }
+        }
+      },
+      "sensitivity": [
+        {
+          "threshold": 1,
+          "branch": "combined",
+          "samples": {
+            "both_active": 44677,
+            "source_only": 175834,
+            "draw_only": 128975,
+            "both_low": 166893,
+            "invalid": 9185
+          },
+          "episodes": {
+            "surplus_first": 9,
+            "draw_first": 2,
+            "same_minute": 1,
+            "surplus_only": 45,
+            "draw_only": 6005,
+            "censored": 3116
+          },
+          "onsets_over_15min_apart": {
+            "surplus_first": 2,
+            "draw_first": 1
+          },
+          "first_overlap": {
+            "t": "2024-01-01T01:48",
+            "source_value": 34.25336968283629,
+            "draw_value": 1.5436067882860125
+          },
+          "first_examples_by_outcome": {
+            "censored": {
+              "first": "2024-01-01T00:00",
+              "last": "2024-01-01T17:55",
+              "surplus_on": "2024-01-01T00:00",
+              "draw_on": "2024-01-01T01:48",
+              "draw_minus_surplus_min": null,
+              "outcome": "censored"
+            },
+            "draw_only": {
+              "first": "2024-01-01T18:21",
+              "last": "2024-01-01T18:47",
+              "surplus_on": null,
+              "draw_on": "2024-01-01T18:21",
+              "draw_minus_surplus_min": null,
+              "outcome": "draw_only"
+            },
+            "surplus_first_over_15min": {
+              "first": "2024-01-04T11:58",
+              "last": "2024-01-04T13:56",
+              "surplus_on": "2024-01-04T11:58",
+              "draw_on": "2024-01-04T12:42",
+              "draw_minus_surplus_min": 44,
+              "outcome": "surplus_first"
+            },
+            "surplus_only": {
+              "first": "2024-06-28T06:25",
+              "last": "2024-06-28T06:54",
+              "surplus_on": "2024-06-28T06:25",
+              "draw_on": null,
+              "draw_minus_surplus_min": null,
+              "outcome": "surplus_only"
+            },
+            "surplus_first": {
+              "first": "2024-08-27T09:42",
+              "last": "2024-08-27T10:21",
+              "surplus_on": "2024-08-27T09:42",
+              "draw_on": "2024-08-27T09:51",
+              "draw_minus_surplus_min": 9,
+              "outcome": "surplus_first"
+            },
+            "draw_first": {
+              "first": "2024-11-15T02:43",
+              "last": "2024-11-15T02:51",
+              "surplus_on": "2024-11-15T02:46",
+              "draw_on": "2024-11-15T02:43",
+              "draw_minus_surplus_min": -3,
+              "outcome": "draw_first"
+            },
+            "draw_first_over_15min": {
+              "first": "2024-11-15T03:17",
+              "last": "2024-11-15T03:42",
+              "surplus_on": "2024-11-15T03:34",
+              "draw_on": "2024-11-15T03:17",
+              "draw_minus_surplus_min": -17,
+              "outcome": "draw_first"
+            },
+            "same_minute": {
+              "first": "2024-12-21T21:29",
+              "last": "2024-12-21T21:34",
+              "surplus_on": "2024-12-21T21:29",
+              "draw_on": "2024-12-21T21:29",
+              "draw_minus_surplus_min": 0,
+              "outcome": "same_minute"
+            }
+          }
+        },
+        {
+          "threshold": 5,
+          "branch": "combined",
+          "samples": {
+            "both_active": 39186,
+            "source_only": 178303,
+            "draw_only": 123015,
+            "both_low": 175875,
+            "invalid": 9185
+          },
+          "episodes": {
+            "surplus_first": 63,
+            "draw_first": 4,
+            "same_minute": 3,
+            "surplus_only": 318,
+            "draw_only": 6079,
+            "censored": 2822
+          },
+          "onsets_over_15min_apart": {
+            "surplus_first": 41,
+            "draw_first": 1
+          },
+          "first_overlap": {
+            "t": "2024-01-01T01:51",
+            "source_value": 32.93946628571461,
+            "draw_value": 5.402623759001046
+          },
+          "first_examples_by_outcome": {
+            "censored": {
+              "first": "2024-01-01T00:00",
+              "last": "2024-01-01T17:55",
+              "surplus_on": "2024-01-01T00:00",
+              "draw_on": "2024-01-01T01:51",
+              "draw_minus_surplus_min": null,
+              "outcome": "censored"
+            },
+            "draw_only": {
+              "first": "2024-01-01T18:22",
+              "last": "2024-01-01T18:47",
+              "surplus_on": null,
+              "draw_on": "2024-01-01T18:22",
+              "draw_minus_surplus_min": null,
+              "outcome": "draw_only"
+            },
+            "surplus_only": {
+              "first": "2024-01-02T00:00",
+              "last": "2024-01-02T04:16",
+              "surplus_on": "2024-01-02T00:00",
+              "draw_on": null,
+              "draw_minus_surplus_min": null,
+              "outcome": "surplus_only"
+            },
+            "surplus_first_over_15min": {
+              "first": "2024-01-04T11:58",
+              "last": "2024-01-04T13:56",
+              "surplus_on": "2024-01-04T11:58",
+              "draw_on": "2024-01-04T12:45",
+              "draw_minus_surplus_min": 47,
+              "outcome": "surplus_first"
+            },
+            "surplus_first": {
+              "first": "2024-02-27T09:02",
+              "last": "2024-02-27T09:26",
+              "surplus_on": "2024-02-27T09:02",
+              "draw_on": "2024-02-27T09:09",
+              "draw_minus_surplus_min": 7,
+              "outcome": "surplus_first"
+            },
+            "draw_first": {
+              "first": "2024-04-01T23:57",
+              "last": "2024-04-03T00:03",
+              "surplus_on": "2024-04-01T23:59",
+              "draw_on": "2024-04-01T23:57",
+              "draw_minus_surplus_min": -2,
+              "outcome": "draw_first"
+            },
+            "same_minute": {
+              "first": "2024-08-26T15:06",
+              "last": "2024-08-26T15:19",
+              "surplus_on": "2024-08-26T15:06",
+              "draw_on": "2024-08-26T15:06",
+              "draw_minus_surplus_min": 0,
+              "outcome": "same_minute"
+            },
+            "draw_first_over_15min": {
+              "first": "2024-11-15T03:17",
+              "last": "2024-11-15T03:42",
+              "surplus_on": "2024-11-15T03:34",
+              "draw_on": "2024-11-15T03:17",
+              "draw_minus_surplus_min": -17,
+              "outcome": "draw_first"
+            }
+          }
+        },
+        {
+          "threshold": 25,
+          "branch": "combined",
+          "samples": {
+            "both_active": 9372,
+            "source_only": 149344,
+            "draw_only": 113991,
+            "both_low": 243672,
+            "invalid": 9185
+          },
+          "episodes": {
+            "surplus_first": 136,
+            "draw_first": 22,
+            "same_minute": 5,
+            "surplus_only": 6132,
+            "draw_only": 5526,
+            "censored": 2376
+          },
+          "onsets_over_15min_apart": {
+            "surplus_first": 74,
+            "draw_first": 0
+          },
+          "first_overlap": {
+            "t": "2024-01-01T16:58",
+            "source_value": 38.95769513306808,
+            "draw_value": 70.49137666516322
+          },
+          "first_examples_by_outcome": {
+            "censored": {
+              "first": "2024-01-01T00:00",
+              "last": "2024-01-01T00:25",
+              "surplus_on": "2024-01-01T00:00",
+              "draw_on": null,
+              "draw_minus_surplus_min": null,
+              "outcome": "censored"
+            },
+            "surplus_only": {
+              "first": "2024-01-01T00:27",
+              "last": "2024-01-01T00:27",
+              "surplus_on": "2024-01-01T00:27",
+              "draw_on": null,
+              "draw_minus_surplus_min": null,
+              "outcome": "surplus_only"
+            },
+            "draw_only": {
+              "first": "2024-01-01T18:24",
+              "last": "2024-01-01T18:46",
+              "surplus_on": null,
+              "draw_on": "2024-01-01T18:24",
+              "draw_minus_surplus_min": null,
+              "outcome": "draw_only"
+            },
+            "surplus_first_over_15min": {
+              "first": "2024-01-06T12:42",
+              "last": "2024-01-06T14:41",
+              "surplus_on": "2024-01-06T12:42",
+              "draw_on": "2024-01-06T13:20",
+              "draw_minus_surplus_min": 38,
+              "outcome": "surplus_first"
+            },
+            "surplus_first": {
+              "first": "2024-01-08T11:11",
+              "last": "2024-01-08T11:46",
+              "surplus_on": "2024-01-08T11:11",
+              "draw_on": "2024-01-08T11:13",
+              "draw_minus_surplus_min": 2,
+              "outcome": "surplus_first"
+            },
+            "draw_first": {
+              "first": "2024-01-28T13:08",
+              "last": "2024-01-28T13:20",
+              "surplus_on": "2024-01-28T13:09",
+              "draw_on": "2024-01-28T13:08",
+              "draw_minus_surplus_min": -1,
+              "outcome": "draw_first"
+            },
+            "same_minute": {
+              "first": "2024-02-03T12:48",
+              "last": "2024-02-03T13:52",
+              "surplus_on": "2024-02-03T12:48",
+              "draw_on": "2024-02-03T12:48",
+              "draw_minus_surplus_min": 0,
+              "outcome": "same_minute"
+            }
+          }
+        }
+      ],
+      "branch_comparisons": [
+        {
+          "threshold": 10,
+          "branch": "process_CIP",
+          "samples": {
+            "both_active": 18180,
+            "source_only": 194098,
+            "draw_only": 82335,
+            "both_low": 221766,
+            "invalid": 9185
+          },
+          "episodes": {
+            "surplus_first": 35,
+            "draw_first": 4,
+            "same_minute": 2,
+            "surplus_only": 2169,
+            "draw_only": 4246,
+            "censored": 1689
+          },
+          "onsets_over_15min_apart": {
+            "surplus_first": 16,
+            "draw_first": 1
+          },
+          "first_overlap": {
+            "t": "2024-01-02T05:40",
+            "source_value": 40.90557988974563,
+            "draw_value": 14.811274659032556
+          },
+          "first_examples_by_outcome": {
+            "censored": {
+              "first": "2024-01-01T00:00",
+              "last": "2024-01-01T17:52",
+              "surplus_on": "2024-01-01T00:00",
+              "draw_on": null,
+              "draw_minus_surplus_min": null,
+              "outcome": "censored"
+            },
+            "surplus_only": {
+              "first": "2024-01-01T19:25",
+              "last": "2024-01-01T20:12",
+              "surplus_on": "2024-01-01T19:25",
+              "draw_on": null,
+              "draw_minus_surplus_min": null,
+              "outcome": "surplus_only"
+            },
+            "draw_only": {
+              "first": "2024-01-02T04:33",
+              "last": "2024-01-02T04:49",
+              "surplus_on": null,
+              "draw_on": "2024-01-02T04:33",
+              "draw_minus_surplus_min": null,
+              "outcome": "draw_only"
+            },
+            "same_minute": {
+              "first": "2024-01-08T11:11",
+              "last": "2024-01-08T11:48",
+              "surplus_on": "2024-01-08T11:11",
+              "draw_on": "2024-01-08T11:11",
+              "draw_minus_surplus_min": 0,
+              "outcome": "same_minute"
+            },
+            "surplus_first": {
+              "first": "2024-02-06T10:20",
+              "last": "2024-02-06T10:41",
+              "surplus_on": "2024-02-06T10:20",
+              "draw_on": "2024-02-06T10:21",
+              "draw_minus_surplus_min": 1,
+              "outcome": "surplus_first"
+            },
+            "surplus_first_over_15min": {
+              "first": "2024-03-05T23:26",
+              "last": "2024-03-06T04:04",
+              "surplus_on": "2024-03-05T23:26",
+              "draw_on": "2024-03-06T03:54",
+              "draw_minus_surplus_min": 268,
+              "outcome": "surplus_first"
+            },
+            "draw_first": {
+              "first": "2024-03-21T12:01",
+              "last": "2024-03-21T12:05",
+              "surplus_on": "2024-03-21T12:02",
+              "draw_on": "2024-03-21T12:01",
+              "draw_minus_surplus_min": -1,
+              "outcome": "draw_first"
+            },
+            "draw_first_over_15min": {
+              "first": "2024-11-15T03:20",
+              "last": "2024-11-15T03:39",
+              "surplus_on": "2024-11-15T03:37",
+              "draw_on": "2024-11-15T03:20",
+              "draw_minus_surplus_min": -17,
+              "outcome": "draw_first"
+            }
+          }
+        },
+        {
+          "threshold": 10,
+          "branch": "truck_CIP",
+          "samples": {
+            "both_active": 19126,
+            "source_only": 193152,
+            "draw_only": 47070,
+            "both_low": 257031,
+            "invalid": 9185
+          },
+          "episodes": {
+            "surplus_first": 73,
+            "draw_first": 7,
+            "same_minute": 7,
+            "surplus_only": 2073,
+            "draw_only": 2973,
+            "censored": 1767
+          },
+          "onsets_over_15min_apart": {
+            "surplus_first": 42,
+            "draw_first": 0
+          },
+          "first_overlap": {
+            "t": "2024-01-01T16:51",
+            "source_value": 17.567715352341118,
+            "draw_value": 24.513945899757708
+          },
+          "first_examples_by_outcome": {
+            "censored": {
+              "first": "2024-01-01T00:00",
+              "last": "2024-01-01T17:55",
+              "surplus_on": "2024-01-01T00:00",
+              "draw_on": "2024-01-01T16:51",
+              "draw_minus_surplus_min": null,
+              "outcome": "censored"
+            },
+            "draw_only": {
+              "first": "2024-01-01T18:22",
+              "last": "2024-01-01T18:47",
+              "surplus_on": null,
+              "draw_on": "2024-01-01T18:22",
+              "draw_minus_surplus_min": null,
+              "outcome": "draw_only"
+            },
+            "surplus_only": {
+              "first": "2024-01-02T00:00",
+              "last": "2024-01-02T01:43",
+              "surplus_on": "2024-01-02T00:00",
+              "draw_on": null,
+              "draw_minus_surplus_min": null,
+              "outcome": "surplus_only"
+            },
+            "surplus_first_over_15min": {
+              "first": "2024-01-07T20:35",
+              "last": "2024-01-08T04:01",
+              "surplus_on": "2024-01-07T20:35",
+              "draw_on": "2024-01-07T22:06",
+              "draw_minus_surplus_min": 91,
+              "outcome": "surplus_first"
+            },
+            "surplus_first": {
+              "first": "2024-01-22T13:10",
+              "last": "2024-01-22T13:54",
+              "surplus_on": "2024-01-22T13:10",
+              "draw_on": "2024-01-22T13:13",
+              "draw_minus_surplus_min": 3,
+              "outcome": "surplus_first"
+            },
+            "same_minute": {
+              "first": "2024-06-11T19:36",
+              "last": "2024-06-12T10:27",
+              "surplus_on": "2024-06-11T19:36",
+              "draw_on": "2024-06-11T19:36",
+              "draw_minus_surplus_min": 0,
+              "outcome": "same_minute"
+            },
+            "draw_first": {
+              "first": "2024-07-02T10:34",
+              "last": "2024-07-02T10:50",
+              "surplus_on": "2024-07-02T10:35",
+              "draw_on": "2024-07-02T10:34",
+              "draw_minus_surplus_min": -1,
+              "outcome": "draw_first"
+            }
+          }
+        }
+      ]
+    }
+  }
+}
