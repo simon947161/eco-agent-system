@@ -1,0 +1,116 @@
+{
+  "roros_public_meter_clock": {
+    "march_2023": {
+      "first": "06/03/2023 00:00",
+      "last": "12/03/2023 23:59",
+      "rows": 10080,
+      "positive_flow_power_pairs": 2547,
+      "median_published_kW_per_original_flow_unit": 0.063401
+    },
+    "june_2023": {
+      "first": "19/06/2023 00:00",
+      "last": "25/06/2023 23:59",
+      "rows": 10080,
+      "positive_flow_power_pairs": 6002,
+      "median_published_kW_per_original_flow_unit": 0.028987
+    },
+    "year_2024": {
+      "first": "2024-01-01 00:00:00",
+      "last": "2024-12-31 23:59:00",
+      "rows": 525564,
+      "timestamps_in_fig_6_7_date_window": 0
+    }
+  },
+  "roros_vhile": {
+    "tank_inlet_T2_visible_day_range_C": {
+      "2025-01-19": [
+        26.7,
+        47.7
+      ],
+      "2025-01-21": [
+        22.2,
+        42.2
+      ],
+      "2025-01-25": [
+        21.4,
+        41.7
+      ],
+      "2025-01-29": [
+        21.2,
+        44.2
+      ]
+    },
+    "fig_6_8_days": 15,
+    "readable_pairs": 13,
+    "occluded_days": [
+      "2025-01-23",
+      "2025-01-28"
+    ],
+    "common_days_graph_kWh_measured_T_vs_fixed_T": [
+      2916,
+      2549
+    ],
+    "common_days_change_percent": 14.4
+  },
+  "roros_flood_2026_01_05": {
+    "reported_approx_CIP_and_process_supply_m3": [
+      24,
+      18
+    ],
+    "sum_m3": 42,
+    "inferred_kg_s_if_all_drained_over_hours": {
+      "18": 0.648,
+      "24": 0.486
+    }
+  },
+  "noem_fig9_visible_peak": {
+    "stream_1": {
+      "first_top_pixel": [
+        2707,
+        469
+      ],
+      "approx_peak_C": 53,
+      "approx_plot_day": 26
+    },
+    "stream_2": {
+      "first_top_pixel": [
+        549,
+        705
+      ],
+      "approx_peak_C": 41,
+      "approx_plot_day": 3
+    }
+  },
+  "grade_timing": {
+    "Roros_HW04": {
+      "status": "DATA_NOT_READY",
+      "lag_minutes": null,
+      "windows": {
+        "2023 two weeks / 2024 minutes (#200)": [
+          "source_temperature",
+          "calibrated_source_flow",
+          "phase_delivery_target",
+          "all_required_tags_synchronised"
+        ],
+        "2025-01 to 2025-02, Vhile figs 6.6–6.8": [
+          "calibrated_source_flow",
+          "cleaning_net_draw",
+          "phase_delivery_target",
+          "all_required_tags_synchronised"
+        ]
+      }
+    },
+    "NOEM_Baden": {
+      "status": "DATA_NOT_READY",
+      "lag_minutes": null,
+      "windows": {
+        "Haslinger fig 9, 31 day axis, calendar month unpublished": [
+          "calibrated_source_flow",
+          "cleaning_net_draw",
+          "phase_delivery_target",
+          "all_required_tags_synchronised"
+        ]
+      }
+    }
+  }
+}
