@@ -2,6 +2,12 @@
 
 从[公众流域图志](https://climateos-thermal-atlas.minshu.chatgpt.site/)选择行业、试算用量，或直接使用[免费公开研究手记](https://climateos-thermal-atlas.minshu.chatgpt.site/notebook/)。发起人可用手机或电脑进入[双语研究工作区](https://climateos-watershed-launch.minshu.chatgpt.site/research)。登录拥有此站点的 ChatGPT 账号，保留或改写示例，点 **开始研究**。选“检索公开资料”即可开始，结果和中英文界面在同一网址。每次研究可以导出一篇 Markdown 文章以及可独立检查的 JSON。公众可通过[流域共建倡议](../../docs/research/watershed-commons/JOIN_THE_WATERSHED.md)参与讨论。
 
+## 提交一次后台研究
+
+在[私有后台研究页](https://climateos-watershed-launch.minshu.chatgpt.site/research/agent)输入公开问题和本次美元支出目标，确认本次付费后点“开始研究”。出现云端会话编号后可以关闭页面。在另一台电脑用同一账号打开“我的研究记录”，即可取回来源、算式、报告和用量。在[Agents 日志](https://platform.openai.com/logs?api=agents)选择密钥所属项目，用会话编号核对。
+
+本页通过服务端调用 Agents API。Web Search 打开过的网页和仅列出的引用分别展示。服务器用提交的输入复算算术，原始输入另需对照来源。每次任务使用一个稳定编号，创建结果不明时按该编号查询。经费按美分提交，OpenAI 的会话支出控制可能延迟或超额。站内累计授权从服务端环境读取，每次已接受的任务继续占用其预留经费。已记录用量和最终账单可能不同。
+
 ## 一次研究怎样完成
 
 | 公约的原则 | 程序交付什么 |

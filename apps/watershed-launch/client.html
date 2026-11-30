@@ -115,7 +115,7 @@ if (location.hostname === 'climateos-watershed-launch.minshu.chatgpt.site' && lo
 <a class="skip" href="#main" data-t="skip"></a>
 <header><div class="frame mast"><div class="brand" lang="en"><span class="mark" aria-hidden="true"></span>ClimateOS</div><nav class="nav"><a id="portalBack" href="https://climateos-thermal-atlas.minshu.chatgpt.site/notebook/">流域手记</a><a href="https://github.com/simon947161/eco-agent-system/pull/195" data-t="charter"></a><button class="lang" type="button" id="language"></button></nav></div></header>
 <main class="frame" id="main">
-<section class="intro"><div><h1 data-t="title"></h1><p data-t="subtitle"></p></div><div class="states" aria-live="polite"><span class="status" id="publicState"></span><span class="status" id="modelState"></span></div></section>
+<section class="intro"><div><h1 data-t="title"></h1><p data-t="subtitle"></p><p><a id="agentPage" href="/research/agent" data-t="agentPage">打开后台研究</a></p></div><div class="states" aria-live="polite"><span class="status" id="publicState"></span><span class="status" id="modelState"></span></div></section>
 <div class="workspace"><section class="pane sheet" aria-labelledby="newHead"><div class="sheet-head"><h2 data-t="newHead" id="newHead"></h2></div>
 <form id="intake"><fieldset id="inputs"><div class="fields">
 <div class="field"><label for="site" data-t="site"></label><input id="site" name="site" required maxlength="90" aria-describedby="privacy"><span id="privacy" class="hint" data-t="privacy"></span></div>
@@ -133,6 +133,7 @@ if (location.hostname === 'climateos-watershed-launch.minshu.chatgpt.site' && lo
 const strings={
 zh:{skip:'跳到研究手记',
   charter:'流域公约',
+  agentPage:'打开后台研究',
   title:'流域研究手记',
   subtitle:'记录一个场地的改变，查找公开资料，留下别人可以复核的研究回执。',
   newHead:'发起一次研究',
@@ -220,6 +221,7 @@ zh:{skip:'跳到研究手记',
   busy:'正在运行，请稍候。'},
 en:{skip:'Skip to field notebook',
   charter:'Watershed charter',
+  agentPage:'Open background research',
   title:'Watershed field notebook',
   subtitle:'Record a change at one site, find public evidence and keep a receipt someone else can check.',
   newHead:'Start a study',
@@ -443,7 +445,7 @@ function applyLanguage(){
   const back=by('portalBack');
   back.href=portal+'/notebook/?lang='+lang+(sector?'&sector='+sector:'');
   back.textContent=lang==='en'?'Watershed notebook':'流域手记';
-  document.documentElement.lang=lang==='zh'?'zh-CN':'en';document.title=t('title')+' · ClimateOS';document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));by('language').textContent=lang==='zh'?'English':'中文';by('language').lang=lang==='zh'?'en':'zh';updateControls();renderNote();renderReceipt();renderHistory()}
+  document.documentElement.lang=lang==='zh'?'zh-CN':'en';document.title=t('title')+' · ClimateOS';by('agentPage').href='/research/agent?lang='+lang;document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));by('language').textContent=lang==='zh'?'English':'中文';by('language').lang=lang==='zh'?'en':'zh';updateControls();renderNote();renderReceipt();renderHistory()}
 function renderHistory(){by('historyStatus').textContent=historyState?t(historyState):'';const list=by('historyList');list.replaceChildren();for(const run of recent){if(!run||typeof run.id!=='string'||!uu.test(run.id))continue;const li=elem('li'),button=elem('button',null,'history-item');button.type='button';button.setAttribute('aria-current',String(receipt?.id===run.id));const title=run.question||run.site?.alias||(typeof run.site==='string'?run.site:'')||t('siteFallback');button.append(elem('strong',title),elem('small',[typeof run.site==='string'?run.site:run.site?.alias,statusName(run.status),labelTime(run.created_at)].filter(Boolean).join(' · ')));button.addEventListener('click',()=>selectRun(run.id,true));li.append(button);list.append(li)}}
 function block(parent,title,content,cls){if(!content||(Array.isArray(content)&&!content.length))return;const b=elem('section',null,'receipt-block'+(cls?' '+cls:''));b.append(elem('h3',title));if(Array.isArray(content)){const ul=elem('ul',null,'detail-list');content.forEach(v=>ul.append(elem('li',valueText(v))));b.append(ul)}else b.append(elem('p',valueText(content)));parent.append(b)}
 function renderReceipt(){const box=by('receipt');box.replaceChildren();by('download').hidden=!receipt;by('article').hidden=!receipt;if(receipt){by('article').href='/api/runs/'+encodeURIComponent(receipt.id)+'/article.md';by('article').download='climateos-'+receipt.id+'.md'}if(!receipt){box.append(elem('p',t('emptyReceipt'),'empty'));return}const r=receipt;if(cycle?.first?.id===r.id)block(box,t('cycle'),t(cycle.stop_reason));box.append(elem('p',statusName(r.status)+(r.created_at?' · '+labelTime(r.created_at):''),'meta'),elem('p',t('id')+' · '+r.id,'meta'));block(box,t('profile'),[r.site?.alias||((typeof r.site==='string')?r.site:null),r.site?.service].filter(Boolean));block(box,t('question'),r.proposal?.question||r.question);block(box,t('change'),r.proposal?.change);block(box,t('comparison'),r.proposal?.comparison);if(r.discovery){const d=r.discovery,b=elem('section',null,'receipt-block provenance');b.append(elem('h3',t('candidate')),elem('p',t('sourceNote'),'tiny'));const candidates=Array.isArray(d.candidates)?d.candidates:[];if(candidates.length){const ul=elem('ul',null,'detail-list');for(const c of candidates){const li=elem('li');if(c&&typeof c==='object'){li.append(link(c.title||c.doi||c.url||'—',c.url||''));if(c.year)li.append(document.createTextNode(' ('+c.year+')'))}else li.textContent=valueText(c);ul.append(li)}b.append(ul)}else b.append(elem('p',d.status==='empty'?t('noCandidates'):statusName(d.status),'meta'));if(d.query)b.append(elem('p',t('query')+' · '+d.query,'meta'));if(d.url){const row=elem('p',null,'meta');row.append(link(t('searchResults'),d.url));b.append(row)}box.append(b)}block(box,t('evidence'),r.environment?.conclusion==='DATA_NOT_READY'?t('notReadySite'):r.environment?.conclusion);if(r.contribution?.input_sha256){

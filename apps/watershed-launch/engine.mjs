@@ -97,12 +97,12 @@ const encoder = new TextEncoder();
 const now = () => new Date().toISOString();
 const json = (body, status = 200) => Response.json(body, {status, headers:{"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
 const error = (code, status) => json({error:code}, status);
-function cap(env) {
+export function cap(env) {
   const raw = String(env.CLIMATEOS_BUDGET_MICRO_USD ?? "0");
   const n = Number(raw);
   return /^\d{1,15}$/.test(raw) && Number.isSafeInteger(n) ? n : 0;
 }
-async function limitedJSON(body, maxBytes) {
+export async function limitedJSON(body, maxBytes) {
   if (!body.body || Number(body.headers.get("content-length")) > maxBytes) throw Error("size");
   const reader = body.body.getReader();
   const bytes = [];
@@ -392,7 +392,7 @@ export async function api(request,env,fetcher=fetch) {
     }
     if (path==="/api/runs" && request.method==="POST") return await post(request,env,db,fetcher);
     if (path==="/api/runs" && request.method==="GET") {
-      const {results}=await db.prepare("SELECT payload,created_at,started_at,status,receipt FROM watershed_runs ORDER BY created_at DESC,id DESC LIMIT 50").all();
+      const {results}=await db.prepare("SELECT payload,created_at,started_at,status,receipt FROM watershed_runs WHERE id NOT LIKE '@agent/%' ORDER BY created_at DESC,id DESC LIMIT 50").all();
       return json({runs:results.map(row=>{const {id,site,question,mode}=JSON.parse(row.payload);return {id,site,question,mode,created_at:row.created_at,status:visible(row).status};})});
     }
     if (path.startsWith("/api/runs/") && request.method==="GET") {
