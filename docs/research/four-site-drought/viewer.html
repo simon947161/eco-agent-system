@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ClimateOS 四地 84 天同步回放，比较根区储水、降水、风与水分压力。">
+<title>ClimateOS · 四地水分地图</title>
+<style>
+:root{color-scheme:dark;--base:#10181c;--panel:#172226;--panel-alt:#19272a;--line:#324649;--text:#eef3ec;--muted:#a9bdb8;--mint:#8bd8b6;--amber:#f3b784;--dim:#c4d3ca;--blue:#8fbddc;--serif:Georgia,"Noto Serif CJK SC","Songti SC",serif;--sans:system-ui,"Microsoft YaHei","PingFang SC",sans-serif;--mono:"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--base);color:var(--text);font:16px/1.55 var(--sans)}button,input,select{font:inherit}a{color:var(--mint);text-underline-offset:4px}a:hover{text-decoration-thickness:2px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--mint);outline-offset:3px}button{color:inherit;cursor:pointer}button:disabled{opacity:.42;cursor:default}button,select{border:1px solid var(--line);background:var(--panel);border-radius:6px;color:var(--text)}.shell{max-width:1480px;margin:auto;padding:0 34px}.top{border-bottom:1px solid var(--line)}.mast{height:62px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:10px;font-size:19px;letter-spacing:.04em;font-weight:700}.brand-mark{width:24px;height:24px;border:1px solid var(--mint);border-radius:5px;background:repeating-linear-gradient(145deg,transparent 0 4px,#8bd8b650 4px 5px);position:relative}.brand-mark:after{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint);position:absolute;top:7px;left:7px}.nav{display:flex;gap:24px;font-size:14px}.nav a{color:var(--dim);text-decoration:none}.nav a:hover{color:var(--mint)}.hero{display:grid;grid-template-columns:1fr minmax(330px,.56fr);align-items:center;gap:32px;padding:20px 0 17px}.eyebrow{color:var(--mint);font-size:13px;letter-spacing:.12em;margin:0 0 2px}.hero h1{font:700 clamp(34px,4.1vw,58px)/1.13 var(--serif);margin:2px 0 12px;letter-spacing:-.035em}.hero p:last-child{margin:0;color:var(--muted);max-width:48em}.hero-map{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:7px 11px 6px}.hero-map svg{display:block;width:100%;height:auto;max-height:145px}.hero-map figcaption{font-size:12px;color:var(--muted);margin:-2px 4px 0}.hero-map figure{margin:0}.map-point{cursor:pointer}.map-point:focus-visible{outline:0}.map-point:focus-visible .pin-ring{stroke:#fff;stroke-width:3}.map-label{fill:var(--text);font-family:var(--sans);font-size:14px}.map-sub{fill:var(--muted);font:11px var(--mono)}.pin-ring{fill:var(--panel);stroke:var(--pin);stroke-width:1.2}.pin-core{fill:var(--pin)}.pin.selected .pin-ring{stroke-width:3}.map-neutral{fill:var(--muted)}
+.toolbar{background:var(--panel);border:1px solid var(--line);border-radius:12px;display:grid;gap:12px;padding:10px 15px 11px;grid-template-columns:auto minmax(180px,1fr) auto;align-items:center}.transport{display:flex;gap:6px;align-items:center}.transport button{min-height:38px;min-width:35px;padding:5px 8px}.transport #play{background:var(--mint);border-color:var(--mint);color:#132720;font-weight:750;min-width:94px}.timeline input{display:block;width:100%;margin:3px 0 0;accent-color:var(--mint);min-height:24px}.ticks{display:flex;justify-content:space-between;gap:8px;font:12px var(--mono);color:var(--muted)}.ticks #date{font-size:15px;font-weight:700;color:var(--text)}.speed{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:13px;white-space:nowrap}.speed select{padding:5px}.layer-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:13px 0 8px}.layers{display:flex;gap:6px;flex-wrap:wrap}.layers button{min-height:35px;padding:5px 11px;color:var(--dim);background:transparent;font-size:14px}.layers button[aria-pressed=true]{background:#2a4640;color:#b5f3d6;border-color:#577a70}.shared-scale{font-size:13px;color:var(--muted);margin:0}.overall{font-size:14px;color:var(--dim);margin:4px 0 11px;min-height:22px}.overall strong{color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{--state:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 15px 11px;min-width:0;scroll-margin-top:12px;transition:border-color .16s ease}.card[data-state=wet]{--state:var(--mint)}.card[data-state=dry]{--state:var(--amber)}.card[data-state=stable]{--state:var(--blue)}.card.is-selected{border-color:#779a8e}.card-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.card h2{margin:0;font-size:22px;line-height:1.2;font-weight:680;white-space:nowrap}.setting{color:var(--muted);font-size:13px;margin:4px 0 0}.chip{display:flex;gap:6px;color:var(--state);border:1px solid color-mix(in srgb,var(--state) 40%,var(--line));background:color-mix(in srgb,var(--state) 8%,transparent);border-radius:5px;padding:2px 7px;font-size:13px;white-space:nowrap}.chip span:first-child{font-family:var(--mono)}.plot-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(91px,24%);gap:10px;align-items:end;margin-top:8px}.plot-meta{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:13px}.plot-meta strong{font:700 26px/1 var(--mono);color:var(--text)}.chart{display:block;width:100%;height:99px;touch-action:pan-y}.chart text{font:11px var(--mono);fill:var(--muted)}.terrain{display:block;width:100%;height:auto;max-height:102px;align-self:end;color:var(--state)}.terrain .tone{fill:currentColor;fill-opacity:.19}.terrain .detail{fill:none;stroke:currentColor;opacity:.62}.terrain .veil{fill:currentColor;opacity:.10}.terrain .ink{fill:none;stroke:#6e928a;opacity:.6}.terrain .flag{fill:currentColor}.terrain .scan{fill:none;stroke:currentColor;opacity:.37}.evidence-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;border-top:1px solid var(--line);margin:2px 0 0;padding:7px 0 0}.evidence-row div{min-width:0}.evidence-row dt{color:var(--muted);font-size:11px;line-height:1.35}.evidence-row dd{font:14px/1.4 var(--mono);margin:3px 0 0;white-space:nowrap}.evidence-row dd.delta{color:var(--state)}
+.details-section{margin:24px 0 22px;scroll-margin-top:8px}.details-section h2{font:700 clamp(25px,3vw,34px)/1.25 var(--serif);margin:0 0 10px}.enso{border:1px solid var(--line);background:var(--panel);display:grid;grid-template-columns:.83fr 1.2fr 1.05fr;border-radius:12px;overflow:hidden}.enso article{padding:17px 18px}.enso article+article{border-left:1px solid var(--line)}.enso h3{margin:0 0 5px;font-size:16px}.enso p{margin:6px 0;font-size:14px;color:var(--dim)}.enso-stat{color:var(--amber);font:700 29px var(--mono)}.source-nav{display:flex;flex-wrap:wrap;gap:13px;margin:10px 0;font-size:13px}.source-note{color:var(--muted);font-size:13px;margin:7px 0}.details-section details{border-top:1px solid var(--line);padding:10px 0;color:var(--dim);font-size:14px}.details-section summary{cursor:pointer;font-weight:650}.details-section code{overflow-wrap:anywhere}.footer{border-top:1px solid var(--line);padding:11px 0 20px;font-size:12px;color:var(--muted)}
+@media(min-width:981px) and (max-height:1000px){.mast{height:55px}.hero{padding:12px 0}.hero-map svg{max-height:122px}.card{padding-top:12px}.plot-row{margin-top:6px}}
+@media(max-width:980px){.shell{padding:0 20px}.hero{gap:18px;grid-template-columns:1fr minmax(255px,.65fr)}.card h2{font-size:20px}.setting{font-size:12px}.evidence-row dd{font-size:12px}}@media(max-width:720px){.hero{grid-template-columns:1fr;gap:12px;padding-top:14px}.hero-map svg{max-height:116px}.nav{gap:12px;font-size:12px}.shell{padding:0 13px}.toolbar{grid-template-columns:1fr auto;gap:5px 8px;padding:9px}.transport{grid-column:1;grid-row:1}.speed{grid-column:2;grid-row:1}.timeline{grid-column:1/-1;grid-row:2}.grid{grid-template-columns:1fr}.enso{grid-template-columns:1fr}.enso article+article{border-left:0;border-top:1px solid var(--line)}.plot-row{grid-template-columns:minmax(0,1fr) minmax(75px,23%)}.evidence-row dd{font-size:13px}}@media(max-width:380px){.mast{gap:7px}.nav{gap:8px}.brand{font-size:17px}.shell{padding:0 9px}.card{padding-inline:10px}.plot-row{grid-template-columns:minmax(0,1fr) 66px;gap:3px}.layers button{padding-inline:7px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="shell mast"><div class="brand"><span class="brand-mark" aria-hidden="true"></span>ClimateOS</div><nav class="nav" aria-label="页面导航"><a href="#replay">四地回放</a><a href="#enso">厄尔尼诺</a><a href="#sources">证据</a></nav></div></header>
+<main class="shell">
+<section class="hero" aria-label="四地水分地图概览">
+  <div><p class="eyebrow">澳洲东南部 · 区域水分回放</p><h1>四地水分地图</h1><p id="hero-period">同一天，四个地形。回看土壤如何变干、何时回湿。</p></div>
+  <div class="hero-map"><figure><svg id="map" viewBox="0 0 440 148" role="group" aria-label="四点方位，可点选地区"></svg><figcaption>北向上 · 代表坐标 · 四地空间对照</figcaption></figure></div>
+</section>
+<section id="replay" aria-label="四地区同步回放">
+  <div class="toolbar">
+    <div class="transport"><button type="button" id="play">▶ 播放</button><button type="button" id="prev" aria-label="前一天">‹</button><button type="button" id="next" aria-label="后一天">›</button><button type="button" id="latest">最新</button></div>
+    <div class="timeline"><div class="ticks"><span id="first"></span><output id="date" for="day"></output><span id="last"></span></div><input id="day" type="range" min="0" step="1" aria-label="四地同步日期"></div>
+    <label class="speed">速度 <select id="speed"><option value="750">1×</option><option value="375">2×</option><option value="187">4×</option></select></label>
+  </div>
+  <div class="layer-bar"><div class="layers" id="layers" role="group" aria-label="四图指标"></div><p class="shared-scale" id="scale"></p></div>
+  <p class="overall" id="overall"></p>
+  <div class="grid" id="cards"></div>
+  <p class="source-note">地形线稿为示意。上、下、左、右用于屏幕比较。Tumut River 属 Murrumbidgee 河系，Wagga Wagga 位于该河下游。Dinner Plain 是高山对照点，图中不推断四地之间的输水路径。</p>
+</section>
+<section id="enso" class="details-section">
+  <h2>这段变化与厄尔尼诺有什么关系？</h2>
+  <p id="enso-coverage" class="source-note" hidden>海洋简报为 2026 年 11–12 月的历史证据。后续地面批次须复核同期 BoM 通报。</p>
+  <div class="enso">
+    <article><h3>澳洲气象局海洋背景</h3><div class="enso-stat">+2.67°C</div><p>相对 Niño3.4 指数，周截至 2026-11-22。11 月 24 日通报为强至很强厄尔尼诺，同期有正 IOD。12 月 1 日热带更新仍提到强厄尔尼诺。</p></article>
+    <article><h3>与四地数据怎样对读</h3><p id="enso-local"></p><p>厄尔尼诺可改变澳洲冬春偏干的概率。局地降雨仍会带来短时回湿，四条曲线里可以同时看到两种时间尺度。</p></article>
+    <article><h3>怎样检验它的份量</h3><p>把四地的多年同季按 ENSO 相位分组，再比较降水、蒸散需求和根区储水，同时检查 IOD、SAM 和局地天气。当前一季的 ERA5 快照只支持时间上的并存。</p></article>
+  </div>
+  <div class="source-nav"><a href="https://www.bom.gov.au/climate/enso/wrap-up/archive/20261124.archive.shtml">BoM · 11 月 24 日海洋监测</a><a href="https://www.bom.gov.au/climate/tropical-note/?cid=010tw05">BoM · 12 月 1 日热带更新</a><a href="https://www.bom.gov.au/climate/outlooks/?cid=001tw83">BoM · 澳大利亚季节展望</a></div>
+</section>
+<section id="sources" class="details-section">
+  <h2>证据与计算口径</h2>
+  <p class="source-note">四个代表点均为 Copernicus ERA5 再分析格点估计。日界按 UTC，零降水保留为零，缺测断线。走势用于区域研究筛查，地块用途需现场水分数据。</p>
+  <details><summary>“变干／回湿”的判定</summary><p>比较所选日结束的最近 7 天与之前 7 天的 0–100 cm 模型根区储水均值。减少至少 2 mm 显示变干，增加至少 2 mm 显示回湿，介于之间显示平稳。±2 mm 是本研究的筛查阈值。没有多年同季基准，页面不作旱情等级判断。28天水分压力为参考蒸散 ET₀ 减总降水，既可为正，也可为负。</p></details>
+  <details><summary>地形、时间与数据出处</summary><p>方位图按输入经纬度投影。格子内的地形只用于辨识每个点位。上游支流与平原位置参考 <a href="https://www.water.dcceew.nsw.gov.au/about-us/learn-about-water/basins-and-catchments/catchment-snapshots/murrumbidgee">NSW Murrumbidgee 流域资料</a>。曲线中的未来段仅作定位，光标右侧透明显示。原始快照与分析代码保存在研究仓库。</p><p>诊断快照 SHA-256 <code id="fingerprint"></code></p></details>
+  <div class="source-nav"><a href="https://github.com/simon947161/eco-agent-system/pull/203">ClimateOS Draft PR #203</a><a href="https://github.com/simon947161/eco-agent-system/tree/1c8adb5be8584e34ea5ca123ca873b1fb177203b/docs/research/four-site-drought/runs/2026-12-02">固定输入和运行回执</a><a href="https://github.com/simon947161/eco-agent-system/pull/194">《工厂的一天》参考</a><a href="https://github.com/SandroMaglione/inkline-town">Inkline Town 参考</a></div>
+</section>
+<footer class="footer">Weather data by <a href="https://open-meteo.com/">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Contains modified Copernicus Climate Change Service information (2026). Neither the European Commission nor ECMWF is responsible for any use of the Copernicus information included here.</footer>
+</main>
+<script type="application/json" id="frozen">CLIMATEOS_FROZEN_DATA</script>
+<script>
+'use strict';
+const data = JSON.parse(document.querySelector('#frozen').textContent);
+const layers = {
+  soil: {label:'根区储水', unit:'mm', color:'#8bd8b6', note:'7日均值 · 0–100 cm', step:20},
+  deficit: {label:'水分压力', unit:'mm', color:'#f3b784', note:'28日 ET₀ − 降水', step:20, zero:true},
+  rain: {label:'降水', unit:'mm', color:'#8fbddc', note:'日总降水', step:5, zero:true, bars:true},
+  wind: {label:'平均风', unit:'km/h', color:'#a8ced3', note:'日均 10 m 风速', step:5, zero:true},
+  mslp: {label:'海平面气压', unit:'hPa', color:'#c9b9e9', note:'日均海平面气压', step:5},
+  vpd: {label:'空气干燥度', unit:'kPa', color:'#efbb97', note:'日最大水汽压亏缺', step:1, zero:true},
+};
+const layout = [
+  {name:'Wagga Wagga', setting:'西北 · 下游平原', id:'wagga', relief:10, labelX:-8, labelY:-13, anchor:'middle'},
+  {name:'Tumut', setting:'东北 · 上游支流谷地', id:'tumut', relief:21, labelX:13, labelY:-8, anchor:'start'},
+  {name:'Batlow', setting:'山麓高地 · NSW', id:'batlow', relief:30, labelX:-12, labelY:5, anchor:'end'},
+  {name:'Dinner Plain', setting:'高山对照 · Victoria', id:'dinner-plain', relief:45, labelX:-12, labelY:4, anchor:'end'},
+];
+const $ = select => document.querySelector(select);
+const end = data.dates.length - 1;
+const state = {day:end, layer:'soil', picked:null, timer:null};
+const signs = {wet:['回湿','↑','#8bd8b6'], dry:['变干','↓','#f3b784'], stable:['平稳','–','#8fbddc'], missing:['资料不足','·','#a9bdb8']};
+const fmt = (v, digits=1) => Number.isFinite(v) ? v.toFixed(digits) : '—';
+const signed = v => Number.isFinite(v) ? `${v>0?'+':''}${fmt(v)} mm` : '—';
+const average = list => list.length && list.every(Number.isFinite) ? list.reduce((a,b)=>a+b,0)/list.length : null;
+const compass = v => Number.isFinite(v)? ['北','东北','东','东南','南','西南','西','西北'][Math.floor((v+22.5)/45)%8]:'—';
+
+function status(site,index){
+  const records=[...site.soilPrior,...site.soilDaily];
+  const stop=index+site.soilPrior.length+1;
+  if(stop<14) return {kind:'missing',delta:null};
+  const prior=average(records.slice(stop-14,stop-7));
+  const current=average(records.slice(stop-7,stop));
+  if(prior===null||current===null) return {kind:'missing',delta:null};
+  const delta=current-prior;
+  return {delta,kind:delta>=2?'wet':delta<=-2?'dry':'stable'};
+}
+
+function terrain(relief){
+  const cx=84, ridge=relief;
+  const lines=Array.from({length:6},(_,i)=>{const y=40+i*7, w=27+i*8, h=ridge*(.48-i*.04);return `M${cx-w} ${y+3} Q${cx-w*.52} ${y-h*.22} ${cx-13} ${y-h*.65} L${cx-2} ${y-h} L${cx+13} ${y-h*.54} Q${cx+w*.55} ${y-h*.21} ${cx+w} ${y+6}`;});
+  return `<svg class="terrain" viewBox="0 0 168 106" aria-hidden="true"><path class="veil" d="M10 79 82 54 158 78 84 102Z"/><path class="ink" d="M10 79 82 54 158 78 84 102Z M26 84 95 57 M43 90 113 63 M61 95 132 68 M29 72 100 96 M49 65 119 90 M66 59 139 84"/><path class="tone" d="${lines[0]} L147 81 84 100 20 81Z"/>${lines.map(d=>`<path class="detail" d="${d}"/>`).join('')}<ellipse class="scan" cx="84" cy="77" rx="34" ry="11"/><circle class="flag" cx="82" cy="${40-ridge*.48}" r="3"/></svg>`;
+}
+
+function initCards(){
+  $('#cards').innerHTML=layout.map(p=>`<article class="card" id="${p.id}" data-state="missing"><div class="card-head"><div><h2>${p.name}</h2><p class="setting">${p.setting}</p></div><div class="chip"><span aria-hidden="true"></span><span></span></div></div><div class="plot-row"><div><div class="plot-meta"><strong class="reading"></strong><span class="plot-label"></span></div><svg class="chart" role="img"></svg></div>${terrain(p.relief)}</div><dl class="evidence-row"><div><dt>根区 7日变化</dt><dd class="delta"></dd></div><div><dt>当日降水</dt><dd class="rain"></dd></div><div><dt>来风 · km/h</dt><dd class="wind"></dd></div><div><dt>海平面气压</dt><dd class="pressure"></dd></div></dl></article>`).join('');
+}
+
+function map(){
+  const gridX=[58,139,220,301,382];
+  const gridY=[19,55,91,127];
+  let svg='<title>澳洲东南部四个点位相对方位</title><g stroke="#314748" stroke-dasharray="3 6">';
+  svg+=gridX.map(x=>`<path d="M${x} 11V133"/>`).join('')+gridY.map(y=>`<path d="M44 ${y}H415"/>`).join('');
+  svg+='</g><path d="M25 34V19l-4 5m4-5 4 5" fill="none" stroke="#a9bdb8"/><text x="21" y="13" class="map-sub">N</text><text x="364" y="138" class="map-sub">148.5° E</text><text x="46" y="138" class="map-sub">147.0° E</text>';
+  for(const p of layout){
+    const s=data.sites[p.name];
+    const [lat,lon]=s.coords;
+    const x=46+(lon-146.95)/1.6*364;
+    const y=18+(-lat-34.85)/2.45*112;
+    const colour=signs[status(s,state.day).kind][2];
+    svg+=`<g class="pin map-point${state.picked===p.id?' selected':''}" data-map="${p.id}" style="--pin:${colour}" role="button" tabindex="0" aria-label="查看 ${p.name}"><circle cx="${x}" cy="${y}" r="13" fill="transparent"/><circle class="pin-ring" cx="${x}" cy="${y}" r="7"/><circle class="pin-core" cx="${x}" cy="${y}" r="3.5"/><text class="map-label" x="${x+p.labelX}" y="${y+p.labelY}" text-anchor="${p.anchor}">${p.name}</text></g>`;
+  }
+  return svg;
+}
+
+function domainFor(metric,key){
+  const values=layout.flatMap(p=>data.sites[p.name][key]).filter(Number.isFinite);
+  const low=metric.zero?Math.min(0,...values):Math.min(...values);
+  const high=Math.max(metric.zero?0:-Infinity,...values);
+  const min=Number.isFinite(low)?Math.floor(low/metric.step)*metric.step:0;
+  return [min,Math.max(min+metric.step,Number.isFinite(high)?Math.ceil(high/metric.step)*metric.step:0)];
+}
+
+function plot(svg,site,metric,domain){
+  const w=Math.max(140,svg.clientWidth||340),h=99,left=40,right=w-7,top=8,bottom=77;
+  const values=site[state.layer],x=i=>left+(right-left)*i/end;
+  const y=v=>bottom-(v-domain[0])/(domain[1]-domain[0])*(bottom-top);
+  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  svg.setAttribute('aria-label',`${metric.label}曲线，${data.dates[state.day]} ${fmt(values[state.day])} ${metric.unit}。点击选择日期。`);
+  let html=`<title>${metric.label}｜${metric.unit}</title>`;
+  for(const tick of [domain[0],(domain[0]+domain[1])/2,domain[1]]){
+    html+=`<path d="M${left} ${y(tick)}H${right}" stroke="#365050"/><text x="${left-5}" y="${y(tick)+3}" text-anchor="end">${fmt(tick,Number.isInteger(tick)?0:1)}</text>`;
+  }
+  if(domain[0]<0&&domain[1]>0)html+=`<path d="M${left} ${y(0)}H${right}" stroke="#7d9c95" stroke-dasharray="3 4"/>`;
+  if(metric.bars){
+    const width=Math.max(1,(right-left)/values.length*.78);
+    values.forEach((v,i)=>{if(Number.isFinite(v)&&v>0)html+=`<rect x="${x(i)-width/2}" y="${y(v)}" width="${width}" height="${y(0)-y(v)}" fill="${metric.color}" opacity="${i<=state.day ? .9 : .3}"/>`;});
+  }else{
+    const line=(from,to)=>{let d='',pen=false;for(let i=from;i<=to;i++){if(!Number.isFinite(values[i])){pen=false;continue;}d+=`${pen?'L':'M'}${x(i).toFixed(1)} ${y(values[i]).toFixed(1)} `;pen=true;}return d;};
+    html+=`<path d="${line(state.day,end)}" stroke="${metric.color}" opacity=".28" stroke-width="1.6" fill="none"/><path d="${line(0,state.day)}" stroke="${metric.color}" stroke-width="2.1" fill="none"/>`;
+  }
+  const marker=x(state.day);
+  html+=`<path d="M${marker} ${top}V${bottom}" stroke="#e0eee8" stroke-dasharray="3 3" opacity=".8"/>`;
+  if(Number.isFinite(values[state.day]))html+=`<circle cx="${marker}" cy="${y(values[state.day])}" r="3" fill="${metric.color}" stroke="#10181c"/>`;
+  const ticks=w>340?[0,Math.floor(end/2),end]:[0,end];
+  for(const i of ticks)html+=`<text x="${x(i)}" y="94" text-anchor="${i===0?'start':i===end?'end':'middle'}">${data.dates[i].slice(5)}</text>`;
+  svg.innerHTML=html;
+  svg.onclick=e=>{
+    const rect=svg.getBoundingClientRect();
+    setDay(Math.round(((e.clientX-rect.left)*w/rect.width-left)/(right-left)*end));
+  };
+}
+
+function updateMap(){
+  if(!$('#map').children.length)$('#map').innerHTML=map();
+  for(const p of layout){
+    const node=$(`[data-map="${p.id}"]`);
+    node.style.setProperty('--pin',signs[status(data.sites[p.name],state.day).kind][2]);
+    node.classList.toggle('selected',state.picked===p.id);
+  }
+}
+
+function refresh(){
+  const date=data.dates[state.day],metric=layers[state.layer],domain=domainFor(metric,state.layer);
+  $('#day').value=state.day;$('#day').setAttribute('aria-valuetext',`${date} UTC`);$('#date').textContent=date;
+  $('#prev').disabled=state.day===0;$('#next').disabled=state.day===end;
+  $('#scale').textContent=`${metric.note} · 四图同尺度`;
+  let wet=0,dry=0,stable=0,missing=0;
+  for(const p of layout){
+    const card=$(`#${p.id}`),s=data.sites[p.name],i=state.day,t=status(s,i);
+    if(t.kind==='wet')wet++;else if(t.kind==='dry')dry++;else if(t.kind==='stable')stable++;else missing++;
+    card.dataset.state=t.kind;card.classList.toggle('is-selected',state.picked===p.id);
+    const sign=signs[t.kind];card.querySelector('.chip span').textContent=sign[1];card.querySelector('.chip span:last-child').textContent=sign[0];
+    card.querySelector('.reading').textContent=fmt(s[state.layer][i]);card.querySelector('.plot-label').textContent=`${metric.unit} · ${metric.label}`;
+    card.querySelector('.delta').textContent=signed(t.delta);card.querySelector('.rain').textContent=`${fmt(s.rain[i])} mm`;
+    card.querySelector('.wind').textContent=`${compass(s.direction[i])} · ${fmt(s.wind[i])}`;card.querySelector('.wind').title='主导来风 · 日均 km/h';
+    card.querySelector('.pressure').textContent=`${fmt(s.mslp[i],0)} hPa`;
+    plot(card.querySelector('.chart'),s,metric,domain);
+  }
+  $('#overall').innerHTML=`<strong>${wet} 地回湿 · ${dry} 地变干 · ${stable} 地平稳${missing?` · ${missing} 地资料不足`:''}</strong>　根区储水近 7 天与前 7 天对比`;
+  updateMap();
+}
+
+function stop(){clearInterval(state.timer);state.timer=null;$('#play').textContent='▶ 播放';$('#play').setAttribute('aria-label','播放四地历史');}
+function setDay(index){stop();state.day=Math.max(0,Math.min(end,index));refresh();}
+function start(){
+  if(state.timer){stop();return;}
+  if(state.day===end){state.day=0;refresh();}
+  $('#play').textContent='Ⅱ 暂停';$('#play').setAttribute('aria-label','暂停回放');
+  state.timer=setInterval(()=>{state.day++;refresh();if(state.day===end)stop();},Number($('#speed').value));
+}
+
+function pick(id){
+  stop();state.picked=id;refresh();
+  const target=document.getElementById(id);
+  if(target.getBoundingClientRect().bottom>innerHeight)target.scrollIntoView({block:'nearest'});
+}
+
+initCards();
+$('#hero-period').textContent=`${data.dates[0]} 至 ${data.cutoff} · ${data.dates.length} 天 ERA5 历史。看同一天四地的风、水和土壤变化。`;
+$('#first').textContent=data.dates[0];$('#last').textContent=data.cutoff;$('#day').max=end;
+$('#fingerprint').textContent=data.receiptSha;
+$('#enso-coverage').hidden=data.cutoff>='2026-11-22'&&data.cutoff<='2026-12-01';
+$('#layers').innerHTML=Object.entries(layers).map(([key,layer])=>`<button type="button" data-layer="${key}" aria-pressed="${key===state.layer}">${layer.label}</button>`).join('');
+$('#layers').addEventListener('click',e=>{const key=e.target.closest('[data-layer]')?.dataset.layer;if(!key)return;state.layer=key;for(const b of $('#layers').children)b.setAttribute('aria-pressed',String(b.dataset.layer===key));refresh();});
+$('#play').addEventListener('click',start);$('#prev').addEventListener('click',()=>setDay(state.day-1));$('#next').addEventListener('click',()=>setDay(state.day+1));$('#latest').addEventListener('click',()=>setDay(end));
+$('#day').addEventListener('input',e=>setDay(Number(e.target.value)));$('#speed').addEventListener('change',()=>{if(state.timer){stop();start();}});
+$('#map').addEventListener('click',e=>{const id=e.target.closest('[data-map]')?.dataset.map;if(id)pick(id);});
+$('#map').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const id=e.target.closest('[data-map]')?.dataset.map;if(id){e.preventDefault();pick(id);}}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+const t=data.sites.Tumut,w=data.sites['Wagga Wagga'];
+const tdelta=t.soil[end]-t.soil[0],wdelta=w.soil[end]-w.soil[0];
+$('#enso-local').textContent=`这段回放中，Tumut 根区储水净变化 ${signed(tdelta)}，Wagga Wagga ${signed(wdelta)}。截至 ${data.cutoff.slice(5)}，${layout.filter(p=>status(data.sites[p.name],end).kind==='wet').length} 个点位最近一周回湿。`;
+let frame;
+new ResizeObserver(()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(refresh);}).observe($('#cards'));
+stop();refresh();
+</script>
+</body>
+</html>

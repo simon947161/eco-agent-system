@@ -45,6 +45,14 @@ jobs:
           if [[ -f "$RUNNER_TEMP/drought/REPORT_ZH.md" ]]; then
             sed '/^!\[/d' "$RUNNER_TEMP/drought/REPORT_ZH.md" >> "$GITHUB_STEP_SUMMARY"
           fi
+      - name: Build the standalone four-site map
+        run: |
+          if [[ -f "$RUNNER_TEMP/drought/input.json.gz" ]]; then
+            python3 "$WORKSPACE/build_viewer.py" --run "$RUNNER_TEMP/drought" --output "$RUNNER_TEMP/drought/ClimateOS_Four_Site_Water_Map.html"
+            if [[ "$GITHUB_EVENT_NAME" == 'pull_request' ]]; then
+              cmp "$WORKSPACE/ClimateOS_Four_Site_Water_Map.html" "$RUNNER_TEMP/drought/ClimateOS_Four_Site_Water_Map.html"
+            fi
+          fi
       - name: Store source snapshot, receipt, report and charts in GitHub
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:

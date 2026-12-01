@@ -24,3 +24,14 @@ python3 "$project/diagnose.py" \
 - 开始时长档请求遭遇 HTTP 429，固定回放版使用明确标记的 `recent_only` 口径，不能判断相对于多年正常季节的旱情程度。长档模式可以采用 2016–2025 同季 ±15 天参考，每个百分位至少需要 150 个有效样本。此短基准和重叠历史窗口不用于置信区间、长期旱情等级或预报准确率声明。
 - 气压、风、VPD、温度、日照是可能共同变化的线索，两个收支项仅解释指数的算术构成。要区分驱动，下一轮按事件对齐，并按初始水分、辐射和季节匹配相近控制段，核验高压少雨、静风干化与强风干化是否重现。排除样本不足情况并报告反例；用独立雨量站和地区内土壤实测或可追溯参照验证。格点再分析可支持筛查，自动灌溉、地块施工、干旱预警和永久性旱地形成判定需要额外证据。
 - 背景：Parker et al. (2021), *Flash drought in Australia and its relationship to evaporative demand*, [DOI](https://doi.org/10.1088/1748-9326/abfe2c)。此 P0 指标与该研究或澳洲气象局的正式快旱指标并不等价。
+
+## 四地水分地图
+
+将 `ClimateOS_Four_Site_Water_Map.html` 下载到电脑后双击，可离线播放本批 84 个 UTC 日。网页由 `build_viewer.py` 核验数据哈希后从 `viewer.html` 构建。四格使用统一时间游标和同指标同尺度曲线。方位小图来自四地代表坐标，格内线稿为地形示意。画法和操作参考了 [Inkline Town](https://github.com/SandroMaglione/inkline-town) 和 [ClimateOS《工厂的一天》#194](https://github.com/simon947161/eco-agent-system/pull/194) 的共享时间状态。
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 "$project/build_viewer.py" \
+  --run "$project/runs/2026-12-02" --output "$project/ClimateOS_Four_Site_Water_Map.html"
+```
+
+厄尔尼诺面板保留对应本版的 [BoM 2026-11-24 海洋更新](https://www.bom.gov.au/climate/enso/wrap-up/archive/20261124.archive.shtml) 和 [2026-12-01 热带更新](https://www.bom.gov.au/climate/tropical-note/?cid=010tw05)。公式不会把海洋指数接入土壤状态，也不使用 ENSO 解释单站事件因果；日期更新后须另行核对同期通报。每个成功的 Actions 批次会同时生成可下载、可离线查看的页面。
