@@ -47,3 +47,5 @@ python3 "$project/refresh_daily.py" --previous /path/to/live.json --output /path
 ```
 
 每次写入后回读 GitHub 文件，验证当次 `checkedAt`、`archiveStatus`、`history.cutoff` 和 `weatherStatus`。若当天已发布则跳过重复写入；遇到 SHA 冲突重新读，禁止覆盖更新的批次。研究逻辑、Site 源码和既有工作流都不由定时任务改写。
+
+Site 的后台日程设置受账户任务额度限制。独立 GitHub 工作流 `four-site-water-map-refresh.yml` 提供备用的悉尼时间 08:40 每日更新，仅在进入默认分支后生效，且写入目标固定为数据分支的 `live.json`。在默认分支启用后只保留一种每日写入方式。

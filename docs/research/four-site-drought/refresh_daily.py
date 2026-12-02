@@ -107,11 +107,19 @@ if __name__ == '__main__':
     parser.add_argument('--previous', type=Path)
     parser.add_argument('--seed-run', type=Path)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--skip-if-checked-today', action='store_true')
     args = parser.parse_args()
     if bool(args.previous) == bool(args.seed_run):
         parser.error('provide exactly one of --previous or --seed-run')
     previous = (json.loads(args.previous.read_text(encoding='utf-8')) if args.previous else
                 {'history': frozen_history(args.seed_run)})
-    result = refresh(previous, datetime.now(timezone.utc))
+    now = datetime.now(timezone.utc)
+    sydney = ZoneInfo('Australia/Sydney')
+    if (args.skip_if_checked_today and args.previous and previous.get('checkedAt') and previous.get('history')
+            and datetime.fromisoformat(previous['checkedAt']).astimezone(sydney).date() >= now.astimezone(sydney).date()):
+        args.output.write_bytes(args.previous.read_bytes())
+        print('Sydney calendar day has already been checked')
+        sys.exit(0)
+    result = refresh(previous, now)
     args.output.write_text(json.dumps(result, ensure_ascii=False, allow_nan=False, separators=(',', ':')) + '\n', encoding='utf-8')
     print(f'{result["checkedAt"]} / {result["history"]["cutoff"]} / {result["archiveStatus"]} / {result["weatherStatus"]}')
