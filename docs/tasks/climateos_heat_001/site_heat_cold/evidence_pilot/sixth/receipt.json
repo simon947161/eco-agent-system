@@ -1,0 +1,123 @@
+{
+  "old_caz": {
+    "CEC_PDF_SHA256": "918201e68db99162573c02909544779c25e56839e69071baa76ea05e2b1d9ae8",
+    "DOE_PDF_SHA256": "ad7f65dd0aaf54a19f0891e961387842f98726c33e4ace9252e64e085e07324b",
+    "CEC_embedded_files": [
+      "PIR-19-005 SH 1-2-2025.pdf.accreport.html",
+      "accreport.html"
+    ],
+    "CEC_listed_requestable_reports": [
+      "Measurement and Verification Report",
+      "Installation and Instrumentation Plan",
+      "Site Requirements and Layout Plan",
+      "Diagnostic Software Report"
+    ],
+    "table4_operating_points": 5,
+    "also_in_plot_by_flow_setting_only": 4,
+    "DOE_plot_x_clusters": 5,
+    "approx_plot_reading_tolerance_kW": 0.4,
+    "DOE_durability_regimes": [
+      {
+        "hot_gpm": 5,
+        "cold_gpm": 2,
+        "approx_power_range_kW": [
+          30.9,
+          36.2
+        ]
+      },
+      {
+        "hot_gpm": 2.9,
+        "cold_gpm": 2,
+        "approx_power_range_kW": [
+          24.2,
+          25.4
+        ]
+      },
+      {
+        "hot_gpm": 5,
+        "cold_gpm": 1,
+        "approx_power_range_kW": [
+          18.6,
+          18.7
+        ]
+      },
+      {
+        "hot_gpm": 2.9,
+        "cold_gpm": 1,
+        "approx_power_range_kW": [
+          13.3,
+          13.5
+        ]
+      }
+    ],
+    "missing_for_pairing": [
+      "timestamped PLC export and Table 4 run map",
+      "hot-side meter calibration",
+      "cleaning-end net draw and delivery temperature",
+      "timed stage-specific minimum delivery temperatures"
+    ],
+    "admissible_pairs_in_reviewed_material": 0,
+    "qualified_heat_first": "DATA_NOT_READY",
+    "qualified_heat_overlaps_draw": "DATA_NOT_READY",
+    "cleaning_draw_first": "DATA_NOT_READY",
+    "lead_seconds": null,
+    "overlap_seconds": null
+  },
+  "rinse_over_run": {
+    "process_id": "20001",
+    "object_id": "405",
+    "pipeline": "L4",
+    "phase": "pre_rinse",
+    "article_used_cells_SHA256": "ff5cdbd087dee302ce15174a82c8053b684fd334cebfb9c7b41618672af773c3",
+    "start_as_published": "2018-04-15 04:20:47",
+    "end_as_published": "2018-04-15 04:20:55",
+    "sample_count": 5,
+    "elapsed_s": 8,
+    "sample_steps_s": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "return_temperature_range_C": [
+      18.044704,
+      18.627026
+    ],
+    "recovery_tank_temperature_range_C": [
+      32.385708,
+      32.385708
+    ],
+    "return_minus_recovery_tank_range_K": [
+      -14.341,
+      -13.759
+    ],
+    "return_flow_range_L_h": [
+      6004.051,
+      15776.91
+    ],
+    "exclusive_drain_positive_samples": 5,
+    "exclusive_pre_rinse_and_drain_samples": 5,
+    "exclusive_clean_water_supply_samples": 0,
+    "integrated_intervals": 4,
+    "integrated_duration_s": 8,
+    "interval_return_estimates_L": [
+      8.060659,
+      6.650069,
+      5.196277,
+      3.892184
+    ],
+    "estimated_return_volume_on_drain_route_L": 23.799,
+    "missing_for_pairing": [
+      "calibrated proven available source at a deliverable recovery point",
+      "stage-specific minimum and measured delivery temperature",
+      "metered net draw, routing and storage balance",
+      "bounded event onsets and delivery clock alignment"
+    ],
+    "admissible_pairs_in_reviewed_material": 0,
+    "qualified_heat_first": "DATA_NOT_READY",
+    "qualified_heat_overlaps_draw": "DATA_NOT_READY",
+    "cleaning_draw_first": "DATA_NOT_READY",
+    "lead_seconds": null,
+    "overlap_seconds": null
+  }
+}
