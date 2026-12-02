@@ -1,0 +1,61 @@
+name: ClimateOS Four-Site Drought Diagnostics
+
+on:
+  pull_request:
+    paths:
+      - docs/research/four-site-drought/**
+      - .github/workflows/four-site-drought.yml
+  workflow_dispatch:
+  schedule:
+    - cron: '17 21 * * 0'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: four-site-drought-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      WORKSPACE: docs/research/four-site-drought
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Test the diagnostic logic
+        run: python3 -m unittest discover -s "$WORKSPACE" -p 'test_*.py' -v
+      - name: Replay the approved example inputs from GitHub
+        if: github.event_name == 'pull_request'
+        run: |
+          if [[ -f "$WORKSPACE/runs/2026-12-02/input.json.gz" ]]; then
+            python3 "$WORKSPACE/diagnose.py" --input "$WORKSPACE/runs/2026-12-02/input.json.gz" --output "$RUNNER_TEMP/drought"
+            cmp "$WORKSPACE/runs/2026-12-02/diagnostics.json" "$RUNNER_TEMP/drought/diagnostics.json"
+          fi
+      - name: Refresh approved public model source and diagnose
+        if: github.event_name != 'pull_request'
+        run: |
+          # The pipeline chooses the latest complete, shared UTC day and reports its age.
+          python3 "$WORKSPACE/diagnose.py" --as-of "$(date -u +%F)" --recent --output "$RUNNER_TEMP/drought"
+      - name: Publish report to the run summary
+        run: |
+          if [[ -f "$RUNNER_TEMP/drought/REPORT_ZH.md" ]]; then
+            sed '/^!\[/d' "$RUNNER_TEMP/drought/REPORT_ZH.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Build the standalone four-site map
+        run: |
+          if [[ -f "$RUNNER_TEMP/drought/input.json.gz" ]]; then
+            python3 "$WORKSPACE/build_viewer.py" --run "$RUNNER_TEMP/drought" --output "$RUNNER_TEMP/drought/ClimateOS_Four_Site_Water_Map.html"
+            if [[ "$GITHUB_EVENT_NAME" == 'pull_request' ]]; then
+              cmp "$WORKSPACE/ClimateOS_Four_Site_Water_Map.html" "$RUNNER_TEMP/drought/ClimateOS_Four_Site_Water_Map.html"
+            fi
+          fi
+      - name: Store source snapshot, receipt, report and charts in GitHub
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: climateos-four-site-drought-${{ github.run_id }}
+          path: ${{ runner.temp }}/drought/
+          retention-days: 90
