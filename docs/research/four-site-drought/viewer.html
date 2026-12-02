@@ -12,6 +12,7 @@
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{--state:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 15px 11px;min-width:0;scroll-margin-top:12px;transition:border-color .16s ease}.card[data-state=wet]{--state:var(--mint)}.card[data-state=dry]{--state:var(--amber)}.card[data-state=stable]{--state:var(--blue)}.card.is-selected{border-color:#779a8e}.card-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.card h2{margin:0;font-size:22px;line-height:1.2;font-weight:680;white-space:nowrap}.setting{color:var(--muted);font-size:13px;margin:4px 0 0}.chip{display:flex;gap:6px;color:var(--state);border:1px solid color-mix(in srgb,var(--state) 40%,var(--line));background:color-mix(in srgb,var(--state) 8%,transparent);border-radius:5px;padding:2px 7px;font-size:13px;white-space:nowrap}.chip span:first-child{font-family:var(--mono)}.plot-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(91px,24%);gap:10px;align-items:end;margin-top:8px}.plot-meta{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:13px}.plot-meta strong{font:700 26px/1 var(--mono);color:var(--text)}.chart{display:block;width:100%;height:99px;touch-action:pan-y}.chart text{font:11px var(--mono);fill:var(--muted)}.terrain{display:block;width:100%;height:auto;max-height:102px;align-self:end;color:var(--state)}.terrain .tone{fill:currentColor;fill-opacity:.19}.terrain .detail{fill:none;stroke:currentColor;opacity:.62}.terrain .veil{fill:currentColor;opacity:.10}.terrain .ink{fill:none;stroke:#6e928a;opacity:.6}.terrain .flag{fill:currentColor}.terrain .scan{fill:none;stroke:currentColor;opacity:.37}.evidence-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;border-top:1px solid var(--line);margin:2px 0 0;padding:7px 0 0}.evidence-row div{min-width:0}.evidence-row dt{color:var(--muted);font-size:11px;line-height:1.35}.evidence-row dd{font:14px/1.4 var(--mono);margin:3px 0 0;white-space:nowrap}.evidence-row dd.delta{color:var(--state)}
 .details-section{margin:24px 0 22px;scroll-margin-top:8px}.details-section h2{font:700 clamp(25px,3vw,34px)/1.25 var(--serif);margin:0 0 10px}.enso{border:1px solid var(--line);background:var(--panel);display:grid;grid-template-columns:.83fr 1.2fr 1.05fr;border-radius:12px;overflow:hidden}.enso article{padding:17px 18px}.enso article+article{border-left:1px solid var(--line)}.enso h3{margin:0 0 5px;font-size:16px}.enso p{margin:6px 0;font-size:14px;color:var(--dim)}.enso-stat{color:var(--amber);font:700 29px var(--mono)}.source-nav{display:flex;flex-wrap:wrap;gap:13px;margin:10px 0;font-size:13px}.source-note{color:var(--muted);font-size:13px;margin:7px 0}.details-section details{border-top:1px solid var(--line);padding:10px 0;color:var(--dim);font-size:14px}.details-section summary{cursor:pointer;font-weight:650}.details-section code{overflow-wrap:anywhere}.footer{border-top:1px solid var(--line);padding:11px 0 20px;font-size:12px;color:var(--muted)}
 @media(min-width:981px) and (max-height:1000px){.mast{height:55px}.hero{padding:12px 0}.hero-map svg{max-height:122px}.card{padding-top:12px}.plot-row{margin-top:6px}}
+.freshness{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 0;color:var(--muted);font-size:13px}.freshness button{padding:3px 10px;min-height:31px}.today{margin:14px 0 18px;border:1px solid var(--line);border-radius:8px;padding:10px 13px;background:var(--panel)}.today summary{cursor:pointer;font-weight:650}.today small{color:var(--muted)}.today-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:9px}.today-grid div{border-left:2px solid var(--line);padding:3px 8px}.today-grid b,.today-grid span{display:block}.today-grid span{font:13px var(--mono);color:var(--dim)}@media(max-width:650px){.today-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:980px){.shell{padding:0 20px}.hero{gap:18px;grid-template-columns:1fr minmax(255px,.65fr)}.card h2{font-size:20px}.setting{font-size:12px}.evidence-row dd{font-size:12px}}@media(max-width:720px){.hero{grid-template-columns:1fr;gap:12px;padding-top:14px}.hero-map svg{max-height:116px}.nav{gap:12px;font-size:12px}.shell{padding:0 13px}.toolbar{grid-template-columns:1fr auto;gap:5px 8px;padding:9px}.transport{grid-column:1;grid-row:1}.speed{grid-column:2;grid-row:1}.timeline{grid-column:1/-1;grid-row:2}.grid{grid-template-columns:1fr}.enso{grid-template-columns:1fr}.enso article+article{border-left:0;border-top:1px solid var(--line)}.plot-row{grid-template-columns:minmax(0,1fr) minmax(75px,23%)}.evidence-row dd{font-size:13px}}@media(max-width:380px){.mast{gap:7px}.nav{gap:8px}.brand{font-size:17px}.shell{padding:0 9px}.card{padding-inline:10px}.plot-row{grid-template-columns:minmax(0,1fr) 66px;gap:3px}.layers button{padding-inline:7px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
 </style>
 </head>
@@ -23,6 +24,7 @@
   <div class="hero-map"><figure><svg id="map" viewBox="0 0 440 148" role="group" aria-label="四点方位，可点选地区"></svg><figcaption>北向上 · 代表坐标 · 四地空间对照</figcaption></figure></div>
 </section>
 <section id="replay" aria-label="四地区同步回放">
+  <div class="freshness"><span id="freshness" role="status">正在查看保存在本站的历史快照。</span><button id="check-live" type="button" hidden>检查最新一批</button></div>
   <div class="toolbar">
     <div class="transport"><button type="button" id="play">▶ 播放</button><button type="button" id="prev" aria-label="前一天">‹</button><button type="button" id="next" aria-label="后一天">›</button><button type="button" id="latest">最新</button></div>
     <div class="timeline"><div class="ticks"><span id="first"></span><output id="date" for="day"></output><span id="last"></span></div><input id="day" type="range" min="0" step="1" aria-label="四地同步日期"></div>
@@ -32,6 +34,7 @@
   <p class="overall" id="overall"></p>
   <div class="grid" id="cards"></div>
   <p class="source-note">地形线稿为示意。上、下、左、右用于屏幕比较。Tumut River 属 Murrumbidgee 河系，Wagga Wagga 位于该河下游。Dinner Plain 是高山对照点，图中不推断四地之间的输水路径。</p>
+  <details class="today" id="today" hidden><summary>最近天气 · 独立模型资料 <small id="weather-time"></small></summary><p class="source-note" id="weather-note"></p><div class="today-grid" id="weather-grid"></div></details>
 </section>
 <section id="enso" class="details-section">
   <h2>这段变化与厄尔尼诺有什么关系？</h2>
@@ -48,14 +51,16 @@
   <p class="source-note">四个代表点均为 Copernicus ERA5 再分析格点估计。日界按 UTC，零降水保留为零，缺测断线。走势用于区域研究筛查，地块用途需现场水分数据。</p>
   <details><summary>“变干／回湿”的判定</summary><p>比较所选日结束的最近 7 天与之前 7 天的 0–100 cm 模型根区储水均值。减少至少 2 mm 显示变干，增加至少 2 mm 显示回湿，介于之间显示平稳。±2 mm 是本研究的筛查阈值。没有多年同季基准，页面不作旱情等级判断。28天水分压力为参考蒸散 ET₀ 减总降水，既可为正，也可为负。</p></details>
   <details><summary>地形、时间与数据出处</summary><p>方位图按输入经纬度投影。格子内的地形只用于辨识每个点位。上游支流与平原位置参考 <a href="https://www.water.dcceew.nsw.gov.au/about-us/learn-about-water/basins-and-catchments/catchment-snapshots/murrumbidgee">NSW Murrumbidgee 流域资料</a>。曲线中的未来段仅作定位，光标右侧透明显示。原始快照与分析代码保存在研究仓库。</p><p>诊断快照 SHA-256 <code id="fingerprint"></code></p></details>
-  <div class="source-nav"><a href="https://github.com/simon947161/eco-agent-system/pull/203">ClimateOS Draft PR #203</a><a href="https://github.com/simon947161/eco-agent-system/tree/1c8adb5be8584e34ea5ca123ca873b1fb177203b/docs/research/four-site-drought/runs/2026-12-02">固定输入和运行回执</a><a href="https://github.com/simon947161/eco-agent-system/pull/194">《工厂的一天》参考</a><a href="https://github.com/SandroMaglione/inkline-town">Inkline Town 参考</a></div>
+  <div class="source-nav"><a href="https://github.com/simon947161/eco-agent-system/pull/203">ClimateOS Draft PR #203</a><a id="data-link" href="https://github.com/simon947161/eco-agent-system/tree/1c8adb5be8584e34ea5ca123ca873b1fb177203b/docs/research/four-site-drought/runs/2026-12-02">固定输入和运行回执</a><a href="https://github.com/simon947161/eco-agent-system/pull/194">《工厂的一天》参考</a><a href="https://github.com/SandroMaglione/inkline-town">Inkline Town 参考</a></div>
 </section>
 <footer class="footer">Weather data by <a href="https://open-meteo.com/">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Contains modified Copernicus Climate Change Service information (2026). Neither the European Commission nor ECMWF is responsible for any use of the Copernicus information included here.</footer>
 </main>
 <script type="application/json" id="frozen">CLIMATEOS_FROZEN_DATA</script>
 <script>
 'use strict';
-const data = JSON.parse(document.querySelector('#frozen').textContent);
+let data = JSON.parse(document.querySelector('#frozen').textContent);
+const liveUrl = 'https://raw.githubusercontent.com/simon947161/eco-agent-system/refs/heads/data/climateos-four-site-daily/docs/research/four-site-drought/live.json';
+const liveHistoryUrl = 'https://github.com/simon947161/eco-agent-system/commits/data/climateos-four-site-daily/docs/research/four-site-drought/live.json';
 const layers = {
   soil: {label:'根区储水', unit:'mm', color:'#8bd8b6', note:'7日均值 · 0–100 cm', step:20},
   deficit: {label:'水分压力', unit:'mm', color:'#f3b784', note:'28日 ET₀ − 降水', step:20, zero:true},
@@ -71,7 +76,7 @@ const layout = [
   {name:'Dinner Plain', setting:'高山对照 · Victoria', id:'dinner-plain', relief:45, labelX:-12, labelY:4, anchor:'end'},
 ];
 const $ = select => document.querySelector(select);
-const end = data.dates.length - 1;
+let end = data.dates.length - 1;
 const state = {day:end, layer:'soil', picked:null, timer:null};
 const signs = {wet:['回湿','↑','#8bd8b6'], dry:['变干','↓','#f3b784'], stable:['平稳','–','#8fbddc'], missing:['资料不足','·','#a9bdb8']};
 const fmt = (v, digits=1) => Number.isFinite(v) ? v.toFixed(digits) : '—';
@@ -200,24 +205,79 @@ function pick(id){
   if(target.getBoundingClientRect().bottom>innerHeight)target.scrollIntoView({block:'nearest'});
 }
 
-initCards();
-$('#hero-period').textContent=`${data.dates[0]} 至 ${data.cutoff} · ${data.dates.length} 天 ERA5 历史。看同一天四地的风、水和土壤变化。`;
-$('#first').textContent=data.dates[0];$('#last').textContent=data.cutoff;$('#day').max=end;
-$('#fingerprint').textContent=data.receiptSha;
-$('#enso-coverage').hidden=data.cutoff>='2026-11-22'&&data.cutoff<='2026-12-01';
+function updateDates(){
+  $('#hero-period').textContent=`${data.dates[0]} 至 ${data.cutoff} · ${data.dates.length} 天 ERA5 历史。看同一天四地的风、水和土壤变化。`;
+  $('#first').textContent=data.dates[0];$('#last').textContent=data.cutoff;$('#day').max=end;
+  $('#fingerprint').textContent=data.receiptSha;
+  $('#enso-coverage').hidden=data.cutoff>='2026-11-22'&&data.cutoff<='2026-12-01';
+  const t=data.sites.Tumut,w=data.sites['Wagga Wagga'];
+  const change=s=>Number.isFinite(s.soil[end])&&Number.isFinite(s.soil[0])?s.soil[end]-s.soil[0]:null;
+  $('#enso-local').textContent=`这段回放中，Tumut 根区储水净变化 ${signed(change(t))}，Wagga Wagga ${signed(change(w))}。截至 ${data.cutoff.slice(5)}，${layout.filter(p=>status(data.sites[p.name],end).kind==='wet').length} 个点位最近一周回湿。`;
+}
+
+const sydney = new Intl.DateTimeFormat('zh-CN',{timeZone:'Australia/Sydney',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});
+const stamp = value => sydney.format(new Date(value));
+const datesMatch = (dates,cutoff) => Array.isArray(dates)&&dates.length===84&&dates.at(-1)===cutoff&&dates.every((d,i)=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&(!i||Date.parse(d)-Date.parse(dates[i-1])===86_400_000));
+const anyNumber = value => value===null||Number.isFinite(value);
+let checkedAt=0, checkInFlight=false;
+
+function validHistory(history){
+  return history && datesMatch(history.dates,history.cutoff) && /^[a-f0-9]{64}$/.test(history.receiptSha) && layout.every(({name})=>{
+    const site=history.sites?.[name];
+    return site && site.coords?.length===2 && site.coords.every(Number.isFinite)
+      && [...Object.keys(layers),'soilDaily','direction'].every(field=>site[field]?.length===84&&site[field].every(anyNumber))
+      && site.soilPrior?.length===13&&site.soilPrior.every(anyNumber);
+  });
+}
+
+function showWeather(batch){
+  const recent=batch.weather;
+  const keys=['temperature_2m','relative_humidity_2m','wind_speed_10m','pressure_msl'];
+  if(!recent||!Number.isFinite(Date.parse(recent.validAt))||!layout.every(p=>keys.every(k=>Number.isFinite(recent.sites?.[p.name]?.[k]))))return;
+  $('#today').hidden=false;
+  $('#weather-time').textContent=`${stamp(recent.validAt)} 悉尼时间`;
+  const cached=batch.weatherStatus!=='updated'||Date.now()-Date.parse(recent.validAt)>30*3_600_000;
+  $('#weather-note').textContent=cached?'显示最近一次可用的天气模型值。当前时刻条件可能已经变化。':'这是 Open-Meteo 近时点天气模型估计，按日检查。与上方 ERA5 根区历史分别显示。';
+  $('#weather-grid').innerHTML=layout.map(p=>{const w=recent.sites[p.name];return `<div><b>${p.name}</b><span>${fmt(w.temperature_2m)} °C · RH ${fmt(w.relative_humidity_2m,0)}%</span><span>${fmt(w.wind_speed_10m)} km/h · ${fmt(w.pressure_msl,0)} hPa</span></div>`;}).join('');
+}
+
+async function checkLatest(){
+  if(checkInFlight||location.protocol==='file:')return;
+  const button=$('#check-live');checkInFlight=true;button.disabled=true;
+  try{
+    const response=await fetch(liveUrl,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(9000)});
+    if(!response.ok)throw new Error('daily source unavailable');
+    const batch=await response.json(), checked=Date.parse(batch.checkedAt);
+    if(batch.schema!==1||!Number.isFinite(checked)||checked<checkedAt||!validHistory(batch.history)||batch.history.cutoff<data.cutoff)throw new Error('daily source failed validation');
+    const priorDate=data.dates[state.day],wasLatest=state.day===end;
+    if(batch.history.cutoff!==data.cutoff||batch.history.receiptSha!==data.receiptSha){
+      stop();data=batch.history;end=data.dates.length-1;
+      state.day=wasLatest?end:Math.max(0,data.dates.indexOf(priorDate));updateDates();refresh();
+    }
+    checkedAt=checked;
+    const archiveText={advanced:'四地历史已推进',no_new_day:'资料端尚无新增完整日',unavailable:'历史源暂不可用，沿用有效批次'}[batch.archiveStatus]||'待查资料端状态';
+    const age=Date.now()-checked;
+    $('#freshness').textContent=`检查 ${stamp(checked)} 悉尼时间${age>36*3_600_000?'（已超过 36 小时）':''} · ${archiveText} · ERA5 截至 ${data.cutoff} UTC`;
+    $('#data-link').href=liveHistoryUrl;$('#data-link').textContent='每日 GitHub 快照与版本记录';
+    showWeather(batch);
+  }catch(error){
+    $('#freshness').textContent=`暂时无法读取最新批次 · 仍可回放至 ${data.cutoff} UTC`;
+  }finally{checkInFlight=false;button.disabled=false;}
+}
+
+initCards();updateDates();
 $('#layers').innerHTML=Object.entries(layers).map(([key,layer])=>`<button type="button" data-layer="${key}" aria-pressed="${key===state.layer}">${layer.label}</button>`).join('');
 $('#layers').addEventListener('click',e=>{const key=e.target.closest('[data-layer]')?.dataset.layer;if(!key)return;state.layer=key;for(const b of $('#layers').children)b.setAttribute('aria-pressed',String(b.dataset.layer===key));refresh();});
 $('#play').addEventListener('click',start);$('#prev').addEventListener('click',()=>setDay(state.day-1));$('#next').addEventListener('click',()=>setDay(state.day+1));$('#latest').addEventListener('click',()=>setDay(end));
 $('#day').addEventListener('input',e=>setDay(Number(e.target.value)));$('#speed').addEventListener('change',()=>{if(state.timer){stop();start();}});
 $('#map').addEventListener('click',e=>{const id=e.target.closest('[data-map]')?.dataset.map;if(id)pick(id);});
 $('#map').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const id=e.target.closest('[data-map]')?.dataset.map;if(id){e.preventDefault();pick(id);}}});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
-const t=data.sites.Tumut,w=data.sites['Wagga Wagga'];
-const tdelta=t.soil[end]-t.soil[0],wdelta=w.soil[end]-w.soil[0];
-$('#enso-local').textContent=`这段回放中，Tumut 根区储水净变化 ${signed(tdelta)}，Wagga Wagga ${signed(wdelta)}。截至 ${data.cutoff.slice(5)}，${layout.filter(p=>status(data.sites[p.name],end).kind==='wet').length} 个点位最近一周回湿。`;
+$('#check-live').hidden=location.protocol==='file:';
+$('#check-live').addEventListener('click',checkLatest);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else if(Date.now()-checkedAt>15*60_000)checkLatest();});
 let frame;
 new ResizeObserver(()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(refresh);}).observe($('#cards'));
-stop();refresh();
+stop();refresh();checkLatest();
 </script>
 </body>
 </html>

@@ -35,3 +35,15 @@ PYTHONDONTWRITEBYTECODE=1 python3 "$project/build_viewer.py" \
 ```
 
 厄尔尼诺面板保留对应本版的 [BoM 2026-11-24 海洋更新](https://www.bom.gov.au/climate/enso/wrap-up/archive/20261124.archive.shtml) 和 [2026-12-01 热带更新](https://www.bom.gov.au/climate/tropical-note/?cid=010tw05)。公式不会把海洋指数接入土壤状态，也不使用 ENSO 解释单站事件因果；日期更新后须另行核对同期通报。每个成功的 Actions 批次会同时生成可下载、可离线查看的页面。
+
+### 看板每日更新
+
+Site 读取 GitHub 的 `data/climateos-four-site-daily` 分支中的 `docs/research/four-site-drought/live.json`。历史使用四地共同完整日和近 84 日数据，嵌入可追溯的原始压缩输入与回执。近期天气另取 Open-Meteo Forecast API 当前模型估计，保留对应时刻。ERA5 通常约延迟五天。每天检查不等于每天新增，来源未推进或中断时保留上一次有效批次并显示状态。直接双击下载版仍可离线使用随文件固定的历史窗口。
+
+运行者用本目录的 `refresh_daily.py` 生成更新，先从上述数据分支读取现有 `live.json`，再将其作为 `--previous` 执行。通过 GitHub 已授权的写入工具以读取到的 blob SHA 作版本保护，完整替换同一文件。Git 提交保留每日版本，页面打开或点击「检查最新一批」时读该文件。无需手动改站点，也不需要 Windows 主机在线。
+
+```bash
+python3 "$project/refresh_daily.py" --previous /path/to/live.json --output /path/to/next.json
+```
+
+每次写入后回读 GitHub 文件，验证当次 `checkedAt`、`archiveStatus`、`history.cutoff` 和 `weatherStatus`。若当天已发布则跳过重复写入；遇到 SHA 冲突重新读，禁止覆盖更新的批次。研究逻辑、Site 源码和既有工作流都不由定时任务改写。

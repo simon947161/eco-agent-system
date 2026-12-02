@@ -11,7 +11,7 @@ from diagnose import SITES, parse
 METRICS = ('rain', 'et0', 'wind', 'direction', 'mslp', 'vpd', 'tmax')
 
 
-def build(run, output):
+def payload_for(run):
     receipt = json.loads((run / 'receipt.json').read_text(encoding='utf-8'))
     source_files = {name: (run / name).read_bytes() for name in ('input.json.gz', 'diagnostics.json')}
     for name, data in source_files.items():
@@ -43,6 +43,11 @@ def build(run, output):
             'attribution': {key: diagnosis['sites'][site][key] for key in
                             ('precip_term_mm', 'et0_term_mm', 'deficit_delta_mm', 'low_precip_comparison')},
         }
+    return payload
+
+
+def build(run, output):
+    payload = payload_for(run)
     template = Path(__file__).with_name('viewer.html').read_text(encoding='utf-8')
     if template.count('CLIMATEOS_FROZEN_DATA') != 1:
         raise ValueError('Expected one data placeholder')
