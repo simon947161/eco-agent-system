@@ -49,10 +49,10 @@ def era_input(live):
 
 
 class DailyGrid:
-    def __init__(self, stack, var, year):
+    def __init__(self, stack, var, year, points=None, budget=200_000):
         self.var = var
         url = f"{S3}/{var}/{year}.{var}.nc"
-        self.source = stack.enter_context(RangeFile(url, budget=200_000, request_cap=15))
+        self.source = stack.enter_context(RangeFile(url, budget=budget, request_cap=15))
         file = stack.enter_context(h5py.File(self.source, "r"))
         self.v = v = file[var]
         t = file["time"]
@@ -63,7 +63,7 @@ class DailyGrid:
             raise ValueError(f"{var}: unrecognised grid layout")
         self.indices = {}
         self.centres = {}
-        for name, (y, x) in SITES.items():
+        for name, (y, x) in (SITES if points is None else points).items():
             r, c = int(np.abs(lat-y).argmin()), int(np.abs(lon-x).argmin())
             if max(abs(lat[r]-y), abs(lon[c]-x)) > .02501:
                 raise ValueError(f"{name}: SILO centre mismatch")
@@ -84,7 +84,7 @@ class DailyGrid:
         v = self.v
         chunk = v.id.get_chunk_info_by_coord(((day-self.origin).days, 0, 0))
         if chunk.byte_offset is None or not chunk.size:
-            return {n: None for n in SITES}
+            return {n: None for n in self.indices}
         width = v.dtype.itemsize
         if chunk.size != v.shape[1] * v.shape[2] * width:
             raise ValueError(f"{self.var}: invalid daily layer")
