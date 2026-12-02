@@ -1,0 +1,5 @@
+# Scientific receipts and frozen inputs retain byte-identical line endings.
+sample/* -text
+inputs.sha256.json -text
+results/*.json -text
+results/*.svg -text
