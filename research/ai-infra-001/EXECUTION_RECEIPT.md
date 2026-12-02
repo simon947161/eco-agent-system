@@ -1,0 +1,28 @@
+# Execution receipt · ClimateOS issue 198
+
+**Executed 3 December 2026, Australia/Sydney.** The [issue ACK](https://github.com/simon947161/eco-agent-system/issues/198#issuecomment-7361131043) was posted at 09:45:57 AEDT after reading the existing research and #187/#189–191. Source review and local validation finished by 10:04 AEDT. The first pass stayed within two hours. Branch `codex/ai-infra-001-consent-thermal-198` starts at main `9eb7577e145e76161f9f1cd8509348b19c2904cc`. The Draft PR and issue delivery comment supply the fixed commit containing this receipt; the commit cannot include its own hash.
+
+| First-pass budget | Actual |
+|---|---|
+| Up to 20 primary documents / records | 17 non-paper register entries, counting the public comment separately from its containing page, the two rights notices, institutional list and both discovery-query records. 12 project/decision/submission entries. |
+| Up to 15 papers | 9 distinct scientific works. P09 and P09PDF are metadata and full PDF of one work. Search hits and repository context are discovery material, not additional reviewed papers. |
+| Dependencies, paid APIs, solver runs | 0 installs, 0 paid calls, AUD 0 paid API spend, 0 solver or model runs. Crossref public metadata requests were unauthenticated. |
+| Data and delivery | Public research inputs. Only derived artifacts in the dedicated research directory. No external outreach, private Council information, automatic merge or core changes. |
+
+## Reproduce the review
+
+1. Open J01 and follow the posted recommended conditions, signed consent and reasons. Compare the file dates with the document covers. The [source register](source_register.csv) distinguishes the claim URL from the exact response body hashed. To verify bytes, retrieve each unique `hash_url` with a normal public GET, keep the response body in a private temporary directory under its source ID, and follow the aliases below. Stop on an access denial, including 403/499. Reuse an already matched file for identical URLs. Preserve this register when a live page changes.
+2. PDF pages are one-based from the cover. Compare J02 text against J03 by obligation and subject before transferring clause numbers. Read image-only pages 34–38 of J02 and page 32 of J03 visually. Check the distinction between A2(e) incorporation and A4 precedence. For P09PDF read the column header on PDF 22 and the rows on PDF 24, along with study design pp 4–7. These checks require the underlying documents; the hashes alone verify identity.
+3. Search trail: NSW IPC case/referral/outcome → DPHI assessment Table 9; NSW Major Projects SSD-92743706 → first submissions page, August exhibition and November follow-up. Academic discovery used author and topic variants for data centres/centers, anthropogenic heat, heatwaves, urban microclimate, cumulative effects, downwind measurements and cooling. Crossref author-plus-topic (X01) returned the Pitman DOI. Exact-title-plus-author (X02) and its DOI record found no linked journal successor. UNSWorks repository search encountered robots restrictions and stopped there. UNSW's separate public researcher publication list, Crossref and the freely published Research Square version supplied independent bibliographic routes. Search also covered arXiv and EarthArXiv, university research records and publisher pages. No denial workaround or bulk full-text redistribution.
+4. From this folder run `python verify.py` (standard library). With the original permitted files, run `python verify.py --sources PATH_TO_TEMP_DIRECTORY` in an environment already providing pypdf. Fetch M01S using the M01 body and P09PDF as `P09pdf`. All other IDs are filenames exactly as registered. For the journal works, the registered digest covers DOI metadata bytes where so labelled. A refreshed search index or changed HTML can fail the historical checksum. Report a version difference and review it before replacing any citation.
+
+## Checks actually run
+
+- Python 3.12.14 / pypdf 6.21.4. All **134** final numbered conditions and **131** draft conditions matched extracted PDF identifiers and start pages. Final B26, B48 and B49 have no October numbered counterparts.
+- All **194** unique matrix rows matched the Markdown locators and evidence fields. The source register has **27** entries. SHA-256 readback of all 27 matched the retrieved bytes, including duplicate-body M01/M01S.
+- Independently checked row 59's latent/sensible order, the Julius 170 MW model input, and the 120 MW consent boundary against the documents. The signed instrument and reasons carry 26 November 2026. Visual inspection covered B35–B38 and incorporated Appendix 4.
+- Parsed the follow-up JSON and checked the required human gate, disabled dispatch, zero authorised spend and input file references. Rendered the Chinese brief into one A4 page and inspected the page. The evidence check makes no assertion about operating compliance or scientific model accuracy.
+
+## Outputs and pending evidence
+
+The [CSV](consent_matrix.csv) is the machine input and the [Markdown matrix](consent_matrix.md) is the reading copy. The [scientific review](thermal_review.md), [CRP](CRP.md), [API task](api_task.json), [one-page brief](FOUNDER_BRIEF_ZH.pdf) and [editable brief](FOUNDER_BRIEF_ZH.md) complete the handoff. The project remains at research stage. Procurement evidence, matching intervals, operating meters, heat source and sink measurements, individual submission date and an independently validated Mamre-only temperature response are UNKNOWN. The next founder decision is whether to authorise a zero-spend internal evidence template.
