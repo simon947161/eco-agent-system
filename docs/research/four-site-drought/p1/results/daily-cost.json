@@ -1,0 +1,268 @@
+{
+  "day": "2026-11-30",
+  "wall_seconds": 6.31,
+  "range_requests": 81,
+  "transferred_bytes": 1482850,
+  "records": [
+    {
+      "variable": "daily_rain",
+      "source": {
+        "url": "https://silo-open-data.s3.ap-southeast-2.amazonaws.com/Official/annual/daily_rain/2026.daily_rain.nc",
+        "etag": "\"30868678a8d4047f557b19dbfe3ef8ad-46\"",
+        "last_modified": "Wed, 02 Dec 2026 11:01:56 GMT",
+        "retrieved_utc": "2026-12-02T20:53:02.935907+00:00",
+        "native_bytes": 384924155,
+        "requested_ranges": 8,
+        "transferred_bytes": 148274
+      },
+      "packed": [
+        [
+          -32732,
+          -32760,
+          -32763,
+          -32762
+        ]
+      ],
+      "sites": [
+        "Dinner Plain",
+        "Batlow",
+        "Tumut",
+        "Wagga Wagga"
+      ]
+    },
+    {
+      "variable": "max_temp",
+      "source": {
+        "url": "https://silo-open-data.s3.ap-southeast-2.amazonaws.com/Official/annual/max_temp/2026.max_temp.nc",
+        "etag": "\"2ab4fd00ea4a5cf33ea5d4a7dffbd722-46\"",
+        "last_modified": "Wed, 02 Dec 2026 11:00:45 GMT",
+        "retrieved_utc": "2026-12-02T20:53:02.885268+00:00",
+        "native_bytes": 383778727,
+        "requested_ranges": 8,
+        "transferred_bytes": 148274
+      },
+      "packed": [
+        [
+          132,
+          213,
+          243,
+          243
+        ]
+      ],
+      "sites": [
+        "Dinner Plain",
+        "Batlow",
+        "Tumut",
+        "Wagga Wagga"
+      ]
+    },
+    {
+      "variable": "min_temp",
+      "source": {
+        "url": "https://silo-open-data.s3.ap-southeast-2.amazonaws.com/Official/annual/min_temp/2026.min_temp.nc",
+        "etag": "\"024a7ae35c7db7edb6011e9baee14f5b-46\"",
+        "last_modified": "Wed, 02 Dec 2026 11:00:50 GMT",
+        "retrieved_utc": "2026-12-02T20:53:02.949389+00:00",
+        "native_bytes": 384924169,
+        "requested_ranges": 8,
+        "transferred_bytes": 148274
+      },
+      "packed": [
+        [
+          23,
+          65,
+          96,
+          105
+        ]
+      ],
+      "sites": [
+        "Dinner Plain",
+        "Batlow",
+        "Tumut",
+        "Wagga Wagga"
+      ]
+    },
+    {
+      "variable": "vp",
+      "source": {
+        "url": "https://silo-open-data.s3.ap-southeast-2.amazonaws.com/Official/annual/vp/2026.vp.nc",
+        "etag": "\"af726f60b5c2042a7a7b386c4a8ff419-46\"",
+        "last_modified": "Wed, 02 Dec 2026 11:00:59 GMT",
+        "retrieved_utc": "2026-12-02T20:53:02.914814+00:00",
+        "native_bytes": 384924040,
+        "requested_ranges": 8,
+        "transferred_bytes": 148274
+      },
+      "packed": [
+        [
+          64,
+          122,
+          127,
+          97
+        ]
+      ],
+      "sites": [
+        "Dinner Plain",
+        "Batlow",
+        "Tumut",
+        "Wagga Wagga"
+      ]
+    },
+    {
+      "variable": "vp_deficit",
+      "source": {
+        "url": "https://silo-open-data.s3.ap-southeast-2.amazonaws.com/Official/annual/vp_deficit/2026.vp_deficit.nc",
+        "etag": "\"186f7998ebe6ea25728beb2633afd12f-46\"",
+        "last_modified": "Wed, 02 Dec 2026 11:01:52 GMT",
+        "retrieved_utc": "2026-12-02T20:53:05.311729+00:00",
+        "native_bytes": 383778799,
+        "requested_ranges": 8,
+        "transferred_bytes": 148274
+      },
+      "packed": [
+        [
+          63,
+          79,
+          116,
+          149
+        ]
+      ],
+      "sites": [
+        "Dinner Plain",
+        "Batlow",
+        "Tumut",
+        "Wagga Wagga"
+      ]
+    },
+    {
+      "variable": "rh_tmax",
+      "source": {
+        "url": "https://silo-open-data.s3.ap-southeast-2.amazonaws.com/Official/annual/rh_tmax/2026.rh_tmax.nc",
+        "etag": "\"fd65962db6c1a1014f774935368402a0-46\"",
+        "last_modified": "Wed, 02 Dec 2026 11:01:43 GMT",
+        "retrieved_utc": "2026-12-02T20:53:05.347722+00:00",
+        "native_bytes": 383778684,
+        "requested_ranges": 8,
+        "transferred_bytes": 148274
+      },
+      "packed": [
+        [
+          422,
+          482,
+          418,
+          319
+        ]
+      ],
+      "sites": [
+        "Dinner Plain",
+        "Batlow",
+        "Tumut",
+        "Wagga Wagga"
+      ]
+    },
+    {
+      "variable": "rh_tmin",
+      "source": {
+        "url": "https://silo-open-data.s3.ap-southeast-2.amazonaws.com/Official/annual/rh_tmin/2026.rh_tmin.nc",
+        "etag": "\"a456780b477b0bcdf6475dba9a7a4ad1-46\"",
+        "last_modified": "Wed, 02 Dec 2026 11:01:47 GMT",
+        "retrieved_utc": "2026-12-02T20:53:05.294192+00:00",
+        "native_bytes": 383778684,
+        "requested_ranges": 8,
+        "transferred_bytes": 148274
+      },
+      "packed": [
+        [
+          888,
+          1000,
+          1000,
+          765
+        ]
+      ],
+      "sites": [
+        "Dinner Plain",
+        "Batlow",
+        "Tumut",
+        "Wagga Wagga"
+      ]
+    },
+    {
+      "variable": "radiation",
+      "source": {
+        "url": "https://silo-open-data.s3.ap-southeast-2.amazonaws.com/Official/annual/radiation/2026.radiation.nc",
+        "etag": "\"e4e18c821a3bb40b91e74c0606cd110f-46\"",
+        "last_modified": "Wed, 02 Dec 2026 11:02:24 GMT",
+        "retrieved_utc": "2026-12-02T20:53:05.407735+00:00",
+        "native_bytes": 383778861,
+        "requested_ranges": 9,
+        "transferred_bytes": 148384
+      },
+      "packed": [
+        [
+          298,
+          311,
+          302,
+          308
+        ]
+      ],
+      "sites": [
+        "Dinner Plain",
+        "Batlow",
+        "Tumut",
+        "Wagga Wagga"
+      ]
+    },
+    {
+      "variable": "et_short_crop",
+      "source": {
+        "url": "https://silo-open-data.s3.ap-southeast-2.amazonaws.com/Official/annual/et_short_crop/2026.et_short_crop.nc",
+        "etag": "\"072bf4d2b23f12df6da03d78ea92b87a-46\"",
+        "last_modified": "Wed, 02 Dec 2026 11:01:25 GMT",
+        "retrieved_utc": "2026-12-02T20:53:07.766357+00:00",
+        "native_bytes": 383778789,
+        "requested_ranges": 8,
+        "transferred_bytes": 148274
+      },
+      "packed": [
+        [
+          40,
+          47,
+          53,
+          58
+        ]
+      ],
+      "sites": [
+        "Dinner Plain",
+        "Batlow",
+        "Tumut",
+        "Wagga Wagga"
+      ]
+    },
+    {
+      "variable": "et_morton_actual",
+      "source": {
+        "url": "https://silo-open-data.s3.ap-southeast-2.amazonaws.com/Official/annual/et_morton_actual/2026.et_morton_actual.nc",
+        "etag": "\"cf1d5b55a818a8721bc02e5b761cccf6-46\"",
+        "last_modified": "Wed, 02 Dec 2026 11:01:12 GMT",
+        "retrieved_utc": "2026-12-02T20:53:07.763362+00:00",
+        "native_bytes": 383778789,
+        "requested_ranges": 8,
+        "transferred_bytes": 148274
+      },
+      "packed": [
+        [
+          52,
+          66,
+          59,
+          45
+        ]
+      ],
+      "sites": [
+        "Dinner Plain",
+        "Batlow",
+        "Tumut",
+        "Wagga Wagga"
+      ]
+    }
+  ]
+}

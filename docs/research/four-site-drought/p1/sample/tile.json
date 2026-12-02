@@ -1,0 +1,46 @@
+{
+  "source": {
+    "url": "https://silo-open-data.s3.ap-southeast-2.amazonaws.com/Official/monthly/monthly_rain/2026/202611.monthly_rain.tif",
+    "retrieved_utc": "2026-12-02T20:46:03.767104+00:00",
+    "sha256": "166f8a61d04c5003b82c8f8450356823ca832423774b6f0a9401c562829a57a9",
+    "bytes": 485601
+  },
+  "metadata": {
+    "crs": "EPSG:4326",
+    "resolution": [
+      0.05,
+      0.05
+    ],
+    "nodata": -32767.0,
+    "dtype": "float32",
+    "size": [
+      841,
+      681
+    ],
+    "bounds": [
+      111.975,
+      -44.025000000000006,
+      154.025,
+      -9.975
+    ],
+    "affine": [
+      0.05,
+      0.0,
+      111.975,
+      0.0,
+      -0.05,
+      -9.975
+    ],
+    "scales": [
+      1.0
+    ],
+    "offsets": [
+      0.0
+    ]
+  },
+  "variable": "monthly_rain",
+  "units": "mm",
+  "period": "2026-11",
+  "attribution": "Queensland Government SILO; CC BY 4.0",
+  "licence": "https://creativecommons.org/licenses/by/4.0/"
+}
