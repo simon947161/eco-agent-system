@@ -10,7 +10,7 @@
 | 2. Paride Gullo | 复算热泵供热性能系数（COP）与循环火用损毁。对照源温和效率分步改变的算例，判断两者分别对一次能源差额反号的贡献及可辨识范围。 | [英文原文](https://github.com/simon947161/eco-agent-system/blob/c99f62b3a677c741fcbeeed0e293317ad9e336bc/docs/tasks/climateos_heat_001/p1/P1_INDEPENDENT_SCIENCE_REVIEW_INVITATION_PARIDE_GULLO_EN.md) | 待记录 | 待记录 | 待记录 |
 | 3. Damiana Chinese | 复算错位热网相对独立锅炉的年运行碳排放差和平准供热成本差，分别核查两者反号的条件。另查计入制造排放后的部分寿命碳及其打平条件。 | [英文原文](https://github.com/simon947161/eco-agent-system/blob/2c7383bc312a9fe4733c89eef0eb2d573f29b27e/docs/tasks/climateos_heat_001/p1/P1_INDEPENDENT_SCIENCE_REVIEW_INVITATION_DAMIANA_CHINESE_EN.md) | 待记录 | 待记录 | 待记录 |
 | 4. Elisa Guelpa | 核查管损及循环泵用电。对两种布局分别用同一热干管入口的逐时账，验证储罐从 C 移至 B 后，峰值下降 90 kW 与年入口热量增加约 4 MWh 能否同时复现。 | [英文原文](https://github.com/simon947161/eco-agent-system/blob/4bb3c826817001beb3b1c17fbc3355036b3c1e31/docs/tasks/climateos_heat_001/p1/P1_INDEPENDENT_SCIENCE_REVIEW_INVITATION_ELISA_GUELPA_EN.md) | 待记录 | 待记录 | 待记录 |
-| 5. Kristina Lygnerud | 区分工厂继续排热但网络失去取热权，以及工厂停产两种情形。核查能量边界、备用锅炉容量与运行成本、逐小时缺供判定及已建管网成本。停产情形为待讨论的反事实，P1 仅对失去取热权的情形给出计算结果。 | [英文原文](https://github.com/simon947161/eco-agent-system/blob/49f703b6be90525b29c18def5e4f5f2eadfa0be3/docs/tasks/climateos_heat_001/p1/P1_INDEPENDENT_SCIENCE_REVIEW_INVITATION_KRISTINA_LYGNERUD_EN.md) | 待记录 | 待记录 | 待记录 |
+| 5. Kristina Lygnerud | 区分工厂继续排热但网络失去取热权，以及工厂停产两种情形。核查能量边界、备用锅炉容量与运行成本、逐小时缺供判定及已建管网成本。停产情形为待讨论的反事实，P1 仅对失去取热权的情形给出计算结果。 | [英文原文](https://github.com/simon947161/eco-agent-system/blob/49f703b6be90525b29c18def5e4f5f2eadfa0be3/docs/tasks/climateos_heat_001/p1/P1_INDEPENDENT_SCIENCE_REVIEW_INVITATION_KRISTINA_LYGNERUD_EN.md) | 因时间安排婉拒本次评审，未提交科学意见 | 待记录 | 待记录 |
 
 ## 记录方式
 
