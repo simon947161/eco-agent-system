@@ -1,0 +1,85 @@
+{
+  "event": {
+    "id": "SYNTHETIC-GEGG-001",
+    "evidence_class": "SYNTHETIC",
+    "inputs": {
+      "cooling_kW": 100,
+      "cop": 3,
+      "recovery_fraction_percent": 60,
+      "hours": 1
+    },
+    "result": {
+      "compressor_kWh": "33.333333333",
+      "rejected_kWh": "133.333333333",
+      "recoverable_kWh": "80.000000000",
+      "unrecovered_kWh": "53.333333333"
+    },
+    "assumptions": [
+      "steady-state",
+      "fixed COP",
+      "one hour",
+      "no pump or pipe losses",
+      "no displaced-energy or emissions claim"
+    ],
+    "uncertainty": "NOT_QUANTIFIED; fixed inputs only",
+    "upstream_model": "HEAT-P1/1.0.0",
+    "upstream_computation_performed": false,
+    "signer": "PUBLIC TEST KEY; no professional identity",
+    "review": "PENDING"
+  },
+  "log": [
+    {
+      "payload": {
+        "domain": "climateos.web3-trust.synthetic.v1",
+        "sequence": 1,
+        "previous": "GENESIS",
+        "event": {
+          "id": "SYNTHETIC-GEGG-001",
+          "evidence_class": "SYNTHETIC",
+          "inputs": {
+            "cooling_kW": 100,
+            "cop": 3,
+            "recovery_fraction_percent": 60,
+            "hours": 1
+          },
+          "result": {
+            "compressor_kWh": "33.333333333",
+            "rejected_kWh": "133.333333333",
+            "recoverable_kWh": "80.000000000",
+            "unrecovered_kWh": "53.333333333"
+          },
+          "assumptions": [
+            "steady-state",
+            "fixed COP",
+            "one hour",
+            "no pump or pipe losses",
+            "no displaced-energy or emissions claim"
+          ],
+          "uncertainty": "NOT_QUANTIFIED; fixed inputs only",
+          "upstream_model": "HEAT-P1/1.0.0",
+          "upstream_computation_performed": false,
+          "signer": "PUBLIC TEST KEY; no professional identity",
+          "review": "PENDING"
+        }
+      },
+      "key_id": "public-test-0",
+      "signature": "7be6476108da96b5e92039c320214347d3df3e8d207fb156b9f924c65899eb864ade42d8093eaba9505376dd947b7ad7e326ea9db8fa0bc9ed9f5069387ab900"
+    }
+  ],
+  "anchor": {
+    "payload": {
+      "domain": "climateos.synthetic.checkpoint.v1",
+      "size": 1,
+      "head": "8db0306db8613e53abff082848faedd50e884bf6a49cacddca065ab06bae263d"
+    },
+    "key_id": "public-test-1",
+    "signature": "72e321c448b3ac68c359d80ccbde907c9c93a9715ae3b439cabbc71956644254336842571ad2ef1362dc7d7886417361c09fa1218e1e418226f489de5008a10c"
+  },
+  "verification": {
+    "verified": true,
+    "events": 1,
+    "physical_truth": "NOT_ESTABLISHED"
+  },
+  "serialization": "ASCII/safe-integer subset; decimal results stored as strings; not JCS",
+  "runtime": "v24.18.0"
+}
