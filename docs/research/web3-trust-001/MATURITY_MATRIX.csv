@@ -1,0 +1,28 @@
+id,version,normative_status,maturity_evidence,recommendation,counterevidence
+VC,2.0,Recommendation,Published specification and implementation-report link; production adoption not audited,PILOT,BBS and lifecycle APIs have independent maturity
+VC-WEEK,dynamic activity,Working Draft activity,WG activity only,WATCH,Issue activity does not make extensions Recommendations; dynamic page not frozen normative text
+SCITT,RFC9943,Proposed Standard,Normative architecture; implementation adoption unverified,PILOT,Draft22 is historical; no ClimateOS service or conformance run
+RECEIPTS,RFC9942,Proposed Standard,Specification verified; interoperability not tested,PILOT,Hash-chain checkpoint demo is not a COSE/Merkle receipt
+SDJWT,RFC9901,Proposed Standard,No wallet exchange or conformance run here,PILOT,Not arbitrary ZKP computation or automatic unlinkability; SD-JWT VC profile separate
+BBS,1.0 CRD,Candidate Recommendation Draft,Implementation report linked; no local conformance claim,WATCH,Draft and proof privacy do not remove disclosed-attribute correlation; no BBS run
+CBADES,TS119152-1 V1.1.1,Technical Specification,Published TS verified; no ETSI validation performed,WATCH,Not TS119182-1 (JAdES); not a transparency ledger or automatic legal qualification
+ETSI-WEEK,ESI work programme,Work item status,Schedule only; no release inference,WATCH,Planned2027 approval not current published EN; other2026-12-02 conformance-checker items early draft
+CDOP,2.0,Published industry schema,Supporters count is not independently audited operational adoption,PILOT,Technical support date differs from launch; not law or title
+CDOP-REPO,v2.0.0,Pinned schema tag,Pinned source fields audited locally,ADOPT,VERSION path404 at tag; mutablemain may contain unreleased changes; no full schema conformance tested
+CAD,2.0 launch,Published data model,Operational platform described by publisher; no endpoint exercised,PILOT,Registry migration and publisher adoption statements not independent full production audit
+CAD-DICT,2.0.2,Published workbook,Local read-only field verification; no CAD service integration,ADOPT,Not a registry dataset; title and data rights separate; detailed schema constraints not implemented
+CER,current public guidance,Authoritative regulator guidance,Regulated registry described; no personal account access,ADOPT,Token or facility evidence alone does not establish legal title/issuance/retirement
+UNFCCC,A6.4-PROC-REGS-001 v03.0,Registry procedure,Rule index verified; no registry operations performed,ADOPT,Project/credit authorization and corresponding adjustments cannot be inferred from token ownership
+RATS,RFC9334,Informational RFC,Architecture only in this repo,WATCH,Device posture is not sensor truth or engineering approval
+EAT,RFC9711,Proposed Standard,Specification verified; no TEE or device exercised,WATCH,Trust policy and manufacturer roots still needed; no hardware attestation here
+CORIM,draft-ietf-rats-corim-12,Active Internet-Draft,Draft only; no CoRIM parser tested,WATCH,No RFC number assigned on reviewed tracker; not final standard
+ISOZKP,ISO/IEC27565:2026 ed1,Published International Standard,Publication metadata not production ZKP adoption,WATCH,Public abstract only; paid37-page full text not purchased; no compliance or algorithm validation
+AAUTH,new WG,WG launch,No finalized AAuth adoption verified,WATCH,Announcement predates target week; scheduled meeting is not verified minutes or final protocol
+AAUTH-WEEK,WG agenda,Agenda only,No interoperable implementation tested,WATCH,No confirmed decisions/minutes acquired; do not infer adopted spec
+ETH8037,EIP8037 Last Call,Last Call at retrieval,No chain tested; current status captured as read,WATCH,Expired deadline does not imply Final or mainnet deployment
+ETH8038,EIP8038 Last Call,Last Call at retrieval,No execution-client or mainnet test,WATCH,Not a privacy or carbon evidence standard; no Final/deployment inference
+ETHFORK,EF update inclNov9,Testnet/delay announcement,No official weekly activation proof; leave unknown,WATCH,Older than weeklywindow; no verified later mainnet activation date found in bounded sources
+ETHGOV,Living EIP,Living process,Process documentary evidence only,WATCH,Governance process not equivalent to token vote or automatic implementation
+REKOR,v1.6.0+ documentation,Implementation documentation,"Concrete available tooling, not independent adoption-volume audit",PILOT,Rekor bundle format not identical toSCITT; no binary installed/service call
+ED25519,RFC8032 sec7.1,Informational RFC,One known-answer signature tested locally; not FIPS certification,ADOPT,No hand-written cryptographic primitive; public vectors must never secure production
+NODE,dynamic docs showedv26.14.0,Implementation API docs,Local Node24 Ed25519 tests; Python cryptography unavailable,ADOPT,Local runtimev24.18.0 differs from live docs; executed tests control local claim

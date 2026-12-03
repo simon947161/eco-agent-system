@@ -1,0 +1,47 @@
+[
+  {
+    "name": "registers",
+    "command": [
+      "python",
+      "docs\\research\\web3-trust-001\\build_registers.py"
+    ],
+    "started_utc": "2026-12-03T08:17:45.561913+00:00",
+    "exit_code": 0,
+    "log": "registers.txt"
+  },
+  {
+    "name": "synthetic-demo",
+    "command": [
+      "node",
+      "docs\\research\\web3-trust-001\\demo\\run.mjs"
+    ],
+    "started_utc": "2026-12-03T08:17:45.618794+00:00",
+    "exit_code": 0,
+    "log": "synthetic-demo.txt"
+  },
+  {
+    "name": "node-tests",
+    "command": [
+      "node",
+      "--test",
+      "docs\\research\\web3-trust-001\\demo\\test.mjs"
+    ],
+    "started_utc": "2026-12-03T08:17:45.673129+00:00",
+    "exit_code": 0,
+    "log": "node-tests.txt"
+  },
+  {
+    "name": "existing-boundary-tests",
+    "command": [
+      "python",
+      "-m",
+      "unittest",
+      "tests.test_bondo_passport_ledger",
+      "tests.test_governance_decision_support",
+      "-v"
+    ],
+    "started_utc": "2026-12-03T08:17:45.805047+00:00",
+    "exit_code": 0,
+    "log": "existing-boundary-tests.txt"
+  }
+]
