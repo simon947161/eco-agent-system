@@ -1,0 +1,137 @@
+{
+  "status": "DESIGN_ONLY_NOT_EXECUTABLE_OR_ADMITTED",
+  "schema_version": "desf-p0-proposal-1",
+  "existing_base": "a2863dbf3543f7e74f6b6a6a4725cb99f6fefe30",
+  "reuse": {
+    "Field": "cczps_lite/integration/earth_system_coupling/state.py",
+    "State": "cczps_lite/integration/earth_system_coupling/state.py",
+    "ModelPort": "cczps_lite/integration/earth_system_coupling/ports.py",
+    "graph": "cczps_lite/integration/earth_relations/graph.py"
+  },
+  "required_semantics": [
+    "variable_id",
+    "definition",
+    "value_or_null",
+    "unit",
+    "source_class",
+    "geometry",
+    "crs",
+    "area_or_point_support",
+    "vertical_datum_and_depth",
+    "time_start",
+    "time_end",
+    "calendar",
+    "observing_day",
+    "source_id",
+    "version",
+    "input_sha256",
+    "retrieved_at",
+    "licence",
+    "qc",
+    "missingness_reason",
+    "uncertainty_or_unknown",
+    "lineage",
+    "validation_state"
+  ],
+  "source_classes": [
+    "OBSERVED_STATE",
+    "CONSTRAINED_ESTIMATE",
+    "SIMULATED_STATE",
+    "HYPOTHESIS_SCENARIO"
+  ],
+  "proposed_fields": [
+    {
+      "id": "theta_layer",
+      "unit": "m3 m-3",
+      "role": "state",
+      "depth_required": true,
+      "implemented_in_current_catalog": false
+    },
+    {
+      "id": "water",
+      "unit": "kg m-2",
+      "role": "state",
+      "depth_required": true,
+      "implemented_in_current_catalog": true
+    },
+    {
+      "id": "rain",
+      "unit": "kg m-2 s-1",
+      "role": "flux",
+      "positive": "into control volume",
+      "implemented_in_current_catalog": true
+    },
+    {
+      "id": "evap",
+      "unit": "kg m-2 s-1",
+      "role": "flux",
+      "positive": "out of surface into atmosphere",
+      "implemented_in_current_catalog": true
+    },
+    {
+      "id": "reach_discharge",
+      "unit": "m3 s-1",
+      "role": "flux",
+      "positive": "along verified directed reach",
+      "implemented_in_current_catalog": false
+    },
+    {
+      "id": "ec_extract",
+      "unit": "dS m-1",
+      "role": "diagnostic_measurement",
+      "method_required": "extraction method and reference temperature",
+      "implemented_in_current_catalog": false
+    },
+    {
+      "id": "soc_stock",
+      "unit": "kg C m-2",
+      "role": "state",
+      "depth_required": true,
+      "implemented_in_current_catalog": false
+    },
+    {
+      "id": "stress_probability",
+      "unit": "1",
+      "role": "diagnostic",
+      "reference_required": "endpoint, species, season, calibration and horizon",
+      "implemented_in_current_catalog": false
+    }
+  ],
+  "forecast_required": [
+    "issue_time",
+    "lead_time",
+    "valid_start",
+    "valid_end",
+    "provider_model_version",
+    "available_at"
+  ],
+  "flux_required": [
+    "from_compartment",
+    "to_compartment",
+    "boundary_id",
+    "sign_convention",
+    "transfer_id",
+    "integration_support"
+  ],
+  "contour_required": [
+    "R_definition_version",
+    "field_versions",
+    "threshold_k",
+    "reference_ecosystem",
+    "season",
+    "hysteresis_rule",
+    "geometry_support",
+    "uncertainty_region",
+    "resolution",
+    "split_merge_empty_status"
+  ],
+  "mci": {
+    "edition": "GB/T 20481-2026",
+    "edition_status": "OFFICIAL_VERIFIED",
+    "coefficients": null,
+    "coefficients_status": "PRIMARY_TABLE_UNVERIFIED",
+    "australian_transfer": "NOT_VALIDATED",
+    "computation_authorized": false
+  },
+  "admission": "No implicit promotion from available, technically valid, or numerically verified to scientifically validated"
+}
