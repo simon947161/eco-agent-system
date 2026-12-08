@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "protocol_version": "P2A-proposal-v1",
+  "status": "P2B_HOLD",
+  "scientific_status": "SCIENCE_PENDING",
+  "data_status": "DATA_NOT_READY",
+  "execution_authorized": false,
+  "forecast_claim_authorized": false,
+  "mci_enabled": false,
+  "feedwatch_replication_enabled": false,
+  "primary_endpoint": "D_0_90cm_mm",
+  "depth_weights_mm": [
+    300,
+    300,
+    300
+  ],
+  "issue_time": "09:00 fixed AEST UTC+10",
+  "lead_days": [
+    1,
+    7
+  ],
+  "primary_lead_days": 7,
+  "threshold_training_only": true,
+  "max_feature_lookback_days": 365,
+  "purge_each_side_days": 372,
+  "chronological_year_fractions": [
+    0.6,
+    0.2,
+    0.2
+  ],
+  "min_train_years": 10,
+  "min_validation_years": 3,
+  "min_test_years": 3,
+  "min_test_event_groups": 30,
+  "min_complete_recoveries": 10,
+  "min_spatial_groups": 3,
+  "selected_station_ids": [],
+  "selected_files": [],
+  "exact_input_bytes": null,
+  "exact_calendar_splits": null,
+  "accepted_licences": [],
+  "actual_download_budget_authorized_bytes": 0,
+  "proposed_caps": {
+    "incremental_AUD": 0,
+    "wall_minutes": 120,
+    "cpu_minutes_total": 30,
+    "max_processes": 1,
+    "max_threads": 1,
+    "max_memory_bytes": 2147483648,
+    "max_new_input_bytes": 104857600,
+    "max_output_bytes": 52428800,
+    "max_stations": 4,
+    "max_layers": 3,
+    "max_daily_dates_per_station": 9132,
+    "max_daily_layer_records": 109584,
+    "max_climate_months_per_station": 1980,
+    "max_hyperparameter_configs_per_model": 12
+  },
+  "caps_are_not_exact_dataset_sizes": true,
+  "required_before_founder_release": [
+    "Independent target rights and redistribution/derived-result terms",
+    "Exact immutable files URLs versions hashes bytes and calendar range",
+    "Station support/calibration/maintenance/QC/missingness verified",
+    "Issue-time availability and no leakage demonstrated or separately approve retrospective scope",
+    "Independent labels and topology/space groups verified",
+    "Sample adequacy and uncertainty bounds",
+    "Exact model configuration/dependency versions and causal forcing protocol",
+    "Reviewed acquisition allowlist and shared total resource enforcement",
+    "Separate Founder P2-B RELEASE and executor ACK"
+  ],
+  "stop_rules": [
+    "No suitable independent target: DATA_NOT_READY",
+    "Unknown rights/private/credential/paid access: STOP",
+    "Any cap reached: STOP, do not auto-expand",
+    "Unknown boundary terms or support mismatch: no conservation claim",
+    "Insufficient precision/sample count: report no confirmatory conclusion",
+    "Any leakage or test-informed adjustment: invalidate evaluation and seek separately reviewed protocol revision",
+    "No merge deployment P2-C or other stage implicit authorization"
+  ]
+}
