@@ -1,0 +1,119 @@
+Dataset {
+    Float64 time[time = 8];
+    Grid {
+     ARRAY:
+        Float64 Sws_10cma[time = 8][latitude = 1][longitude = 1];
+     MAPS:
+        Float64 time[time = 8];
+        Float64 latitude[latitude = 1];
+        Float64 longitude[longitude = 1];
+    } Sws_10cma;
+    Grid {
+     ARRAY:
+        Int32 Sws_10cma_QCFlag[time = 8][latitude = 1][longitude = 1];
+     MAPS:
+        Float64 time[time = 8];
+        Float64 latitude[latitude = 1];
+        Float64 longitude[longitude = 1];
+    } Sws_10cma_QCFlag;
+    Grid {
+     ARRAY:
+        Float64 Sws_80cma[time = 8][latitude = 1][longitude = 1];
+     MAPS:
+        Float64 time[time = 8];
+        Float64 latitude[latitude = 1];
+        Float64 longitude[longitude = 1];
+    } Sws_80cma;
+    Grid {
+     ARRAY:
+        Int32 Sws_80cma_QCFlag[time = 8][latitude = 1][longitude = 1];
+     MAPS:
+        Float64 time[time = 8];
+        Float64 latitude[latitude = 1];
+        Float64 longitude[longitude = 1];
+    } Sws_80cma_QCFlag;
+} ecosystem_process/ozflux/Gingin/2025_v2/L3/default/Gingin_L3.nc;
+---------------------------------------------
+time[8]
+79851.58333333333, 79851.60416666667, 79851.625, 79851.64583333333, 79851.66666666667, 79851.6875, 79851.70833333333, 79851.72916666667
+
+Sws_10cma.Sws_10cma[8][1][1]
+[0][0], 0.06569262
+[1][0], 0.06523561
+[2][0], 0.06505299
+[3][0], 0.06477933
+[4][0], 0.0644604
+[5][0], 0.06427833
+[6][0], 0.06400535
+[7][0], 0.06373268
+
+Sws_10cma.time[8]
+79851.58333333333, 79851.60416666667, 79851.625, 79851.64583333333, 79851.66666666667, 79851.6875, 79851.70833333333, 79851.72916666667
+
+Sws_10cma.latitude[1]
+-31.376351
+
+Sws_10cma.longitude[1]
+115.71377
+
+
+Sws_10cma_QCFlag.Sws_10cma_QCFlag[8][1][1]
+[0][0], 0
+[1][0], 0
+[2][0], 0
+[3][0], 0
+[4][0], 0
+[5][0], 0
+[6][0], 0
+[7][0], 0
+
+Sws_10cma_QCFlag.time[8]
+79851.58333333333, 79851.60416666667, 79851.625, 79851.64583333333, 79851.66666666667, 79851.6875, 79851.70833333333, 79851.72916666667
+
+Sws_10cma_QCFlag.latitude[1]
+-31.376351
+
+Sws_10cma_QCFlag.longitude[1]
+115.71377
+
+
+Sws_80cma.Sws_80cma[8][1][1]
+[0][0], 0.04865892
+[1][0], 0.04865892
+[2][0], 0.04861592
+[3][0], 0.04861592
+[4][0], 0.04861592
+[5][0], 0.04870192
+[6][0], 0.04870192
+[7][0], 0.04861592
+
+Sws_80cma.time[8]
+79851.58333333333, 79851.60416666667, 79851.625, 79851.64583333333, 79851.66666666667, 79851.6875, 79851.70833333333, 79851.72916666667
+
+Sws_80cma.latitude[1]
+-31.376351
+
+Sws_80cma.longitude[1]
+115.71377
+
+
+Sws_80cma_QCFlag.Sws_80cma_QCFlag[8][1][1]
+[0][0], 0
+[1][0], 0
+[2][0], 0
+[3][0], 0
+[4][0], 0
+[5][0], 0
+[6][0], 0
+[7][0], 0
+
+Sws_80cma_QCFlag.time[8]
+79851.58333333333, 79851.60416666667, 79851.625, 79851.64583333333, 79851.66666666667, 79851.6875, 79851.70833333333, 79851.72916666667
+
+Sws_80cma_QCFlag.latitude[1]
+-31.376351
+
+Sws_80cma_QCFlag.longitude[1]
+115.71377
+
+
