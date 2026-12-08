@@ -1,0 +1,336 @@
+{
+  "ack": {
+    "id": 7509437779,
+    "url": "https://github.com/simon947161/eco-agent-system/issues/216#issuecomment-7509437779",
+    "body": "## ACK — Codex / CLIMATEOS–RELATIONSHIP–EXPLORER–001（2026-12-08 AEDT）\n\n已读取#216完整Founder RELEASE及当前评论（无补充评论）。执行者：Codex，本会话。此ACK先于资产调查/原型执行。\n\n独立分支已建立：`research/climateos-relationship-explorer-216`；base main `9eb7577e145e76161f9f1cd8509348b19c2904cc`。计时起点07:21:50 UTC（18:21:50 AEDT），4小时硬截止11:21:50 UTC。\n\n范围：统一已有研究/数据索引及固定refs；接续既有四地水地图/Field/State/ModelPort/typed graph/evidence；分开环境关系探索与严格科学验证。保持Dinner Plain/Batlow/Tumut/Wagga Wagga及外部站证据位置区别。仅使用已有、允许重用的固定数据制作可操作离线原型，提供条件匹配、响应变量、分组及0/7/30/90日lag、匹配/未匹配描述结果、样本数/实际重叠/单位/缺失/支持/来源。90日超覆盖显示NOT_IDENTIFIABLE，不制造数据或因果/预测技能。\n\n资源上限：半天≤4小时、增量A$0；无付费API/额外云/GPU/批量下载/外联/开户。不新增外部环境观测，只在必要时只读公开元数据/链接。内部控制为本地小型数据与有限组合，核算实际输入/输出/CPU/时间，超限即停。\n\n当前阻塞/未知：已有数据实际日期、变量/许可/空间深度支持、资产所在固定refs和现有网站状态尚待回读；不预设所有变量可比较或90日lag可辨识。未知许可仅收录公开元数据链接。\n\n交付：统一索引、证据/图层schema、离线原型、可复现交互测试及实际日志、中文简报、CRP、向现有地图渐进接入/更新/回滚提案、独立Draft PR/固定远端HEAD及本issue完成回执。保留#210原DESF P2-B和C1、PR187、P1零等值线增量和所有冻结源文件；不修改生产采集器/工作流、不建第二套平台、不合并、不部署。后续执行或部署需另行Founder批准。"
+  },
+  "base": "9eb7577e145e76161f9f1cd8509348b19c2904cc",
+  "branch": "research/climateos-relationship-explorer-216",
+  "daily": {
+    "ref": "refs/heads/data/climateos-four-site-daily",
+    "node_id": "REF_kwDOSNBxS9oAKXJlZnMvaGVhZHMvZGF0YS9jbGltYXRlb3MtZm91ci1zaXRlLWRhaWx5",
+    "url": "https://api.github.com/repos/simon947161/eco-agent-system/git/refs/heads/data/climateos-four-site-daily",
+    "object": {
+      "sha": "a9cd38c97281825b61ddd0b25a74dc2fbdeab787",
+      "type": "commit",
+      "url": "https://api.github.com/repos/simon947161/eco-agent-system/git/commits/a9cd38c97281825b61ddd0b25a74dc2fbdeab787"
+    }
+  },
+  "prs": [
+    {
+      "number": 155,
+      "title": "工程：Typed Earth Relations Graph、真实水热反馈与120种有界对照",
+      "head": "a2863dbf3543f7e74f6b6a6a4725cb99f6fefe30",
+      "branch": "research/climateos-adaptive-earth-relations-runtime-001",
+      "draft": true,
+      "merged": false,
+      "state": "open"
+    },
+    {
+      "number": 187,
+      "title": "HEAT–001 L2｜Founder A 方向的修订执行合同草案",
+      "head": "10f739581eb03d0cac71b6a1e35c182a8be4e7a1",
+      "branch": "codex/heat-001-l2-execution-contract-20261128",
+      "draft": true,
+      "merged": false,
+      "state": "open"
+    },
+    {
+      "number": 203,
+      "title": "ClimateOS P0: Four-site drought, low-wind and soil-water diagnostics",
+      "head": "86fc57dba0d6da357888932c2f7f2bbaa7ef6bb3",
+      "branch": "research/climateos-four-site-drought-p0",
+      "draft": true,
+      "merged": false,
+      "state": "open"
+    },
+    {
+      "number": 206,
+      "title": "ClimateOS FEEDWATCH-001 P1｜四地 SILO、真实流域及旱涝反例核查",
+      "head": "c710f0ac1fef9d71a9eeb1d8373a1ca313bc41e8",
+      "branch": "research/four-site-drought-p1",
+      "draft": true,
+      "merged": false,
+      "state": "open"
+    },
+    {
+      "number": 211,
+      "title": "CLIMATEOS–DESF–001 P0：动态生态场研究、证据审计与验证设计",
+      "head": "c1e762091e46227af7a1857abaa22239dbde5e7c",
+      "branch": "research/climateos-desf-001-p0-210",
+      "draft": true,
+      "merged": false,
+      "state": "open"
+    },
+    {
+      "number": 212,
+      "title": "CLIMATEOS–DESF–001 P1：36 案例合成场实验、守恒与回滚证据",
+      "head": "10e08fa842e00b73baaeafb5090da5ddae505caf",
+      "branch": "research/climateos-desf-001-p1-210",
+      "draft": true,
+      "merged": false,
+      "state": "open"
+    },
+    {
+      "number": 213,
+      "title": "[Draft][ClimateOS] DESF–001 P2-A 根区水分数据准入与验证设计",
+      "head": "4bccaad29cf1622d6a490de42499a95bd1a72f16",
+      "branch": "research/climateos-desf-001-p2a-210",
+      "draft": true,
+      "merged": false,
+      "state": "open"
+    },
+    {
+      "number": 214,
+      "title": "research: P2-A 数据证据补全与 A/B/C/D 备选路径（#210）",
+      "head": "d790061a2c2530b652be14f40802cfe39b329b7c",
+      "branch": "research/climateos-desf-001-p2a-options-210",
+      "draft": true,
+      "merged": false,
+      "state": "open"
+    },
+    {
+      "number": 215,
+      "title": "research: C1 Gingin 先决条件停止与证据交付（#210）",
+      "head": "e30d6b458d579cb1bb101b2e293a26110957180b",
+      "branch": "research/climateos-desf-001-c1-gingin-210",
+      "draft": true,
+      "merged": false,
+      "state": "open"
+    },
+    {
+      "number": 149,
+      "title": "研究：Wagga真实降雨准入与ENSO历史条件概率（科学PENDING）",
+      "head": "ea6fd79b41138cbcb16f9bd1aadd68f6a4b771df",
+      "branch": "research/climateos-multisource-data-admission-001",
+      "draft": true,
+      "merged": false,
+      "state": "open"
+    }
+  ],
+  "site": {
+    "id": "appgprj_6b0f2711f0dc819193a176b22d0877a4",
+    "title": "ClimateOS｜四地水分地图",
+    "status": "active",
+    "current_live_url": "https://climateos-four-site-water-map.minshu.chatgpt.site",
+    "latest_version_number": 7,
+    "updated_at": "2026-12-02T22:55:50.990813+00:00",
+    "automations": [
+      {
+        "is_enabled": false,
+        "schedule": "BEGIN:VEVENT\nDTSTART:20261203T084000\nRRULE:FREQ=DAILY\nEND:VEVENT",
+        "timezone": "Australia/Sydney",
+        "title": "ClimateOS 四地看板每日更新"
+      }
+    ]
+  },
+  "web_audit": "2026-12-08 read-only web open of Site and GitHub Pages both returned tool Internal Error / not accessible; interactive/live render NOT_VERIFIED. Site control-plane metadata does not prove current browser render.",
+  "main_tree": [
+    {
+      "path": ".github/workflows",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "173a34a8b6ba9bc6d6c24d78ca3e66e6782e7043",
+      "url": "https://api.github.com/repos/simon947161/eco-agent-system/git/trees/173a34a8b6ba9bc6d6c24d78ca3e66e6782e7043"
+    },
+    {
+      "path": ".github/workflows/cczps-lite-tests.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "318e6a2503e9b8c85b6b57028cea3c1abfb5d76d",
+      "size": 2362,
+      "url": "https://api.github.com/repos/simon947161/eco-agent-system/git/blobs/318e6a2503e9b8c85b6b57028cea3c1abfb5d76d"
+    },
+    {
+      "path": ".github/workflows/deploy-dashboard-pages.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef7977ca7a98a4ab6aa1322d8c1b7afca431d16a",
+      "size": 5155,
+      "url": "https://api.github.com/repos/simon947161/eco-agent-system/git/blobs/ef7977ca7a98a4ab6aa1322d8c1b7afca431d16a"
+    },
+    {
+      "path": ".github/workflows/location-meteorology-refresh.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "57acf1dfde6285fe09de55a7a4a0e74e561f32ad",
+      "size": 3973,
+      "url": "https://api.github.com/repos/simon947161/eco-agent-system/git/blobs/57acf1dfde6285fe09de55a7a4a0e74e561f32ad"
+    },
+    {
+      "path": ".github/workflows/manual-meteorology-refresh.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1e76d15165dbaab017224cfcdc67d6e26a9fa70a",
+      "size": 4729,
+      "url": "https://api.github.com/repos/simon947161/eco-agent-system/git/blobs/1e76d15165dbaab017224cfcdc67d6e26a9fa70a"
+    },
+    {
+      "path": "AGENTS.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d6dda207fc329252d46c321be2c81e892b6492cf",
+      "size": 2058,
+      "url": "https://api.github.com/repos/simon947161/eco-agent-system/git/blobs/d6dda207fc329252d46c321be2c81e892b6492cf"
+    }
+  ],
+  "daily_tree": [
+    {
+      "path": ".github/workflows/four-site-drought.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a2ee3145355c901b41e5bfa134ac4881734f56c1",
+      "size": 2530,
+      "url": "https://api.github.com/repos/simon947161/eco-agent-system/git/blobs/a2ee3145355c901b41e5bfa134ac4881734f56c1"
+    },
+    {
+      "path": "docs/research/four-site-drought",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6523bcd0b3360cae2121d8ecd798141259bf87f9",
+      "url": "https://api.github.com/repos/simon947161/eco-agent-system/git/trees/6523bcd0b3360cae2121d8ecd798141259bf87f9"
+    },
+    {
+      "path": "docs/research/four-site-drought/ClimateOS_Four_Site_Water_Map.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60891823804e53c742da83694e89b4b00146f473",
+      "size": 54153,
+      "url": "https://api.github.com/repos/simon947161/eco-agent-system/git/blobs/60891823804e53c742da83694e89b4b00146f473"
+    },
+    {
+      "path": "docs/research/four-site-drought/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b4c880a48dfe30a760d7bc1385b96aaf349e1ee",
+      "size": 5337,
+      "url": "https://api.github.com/repos/simon947161/eco-agent-system/git/blobs/3b4c880a48dfe30a760d7bc1385b96aaf349e1ee"
+    },
+    {
+      "path": "docs/research/four-site-drought/build_viewer.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "39ae3fd98c42b2d594e5ceb62ad122029172804a",
+      "size": 3223,
+      "url": "https://api.github.com/repos/simon947161/eco-agent-system/git/blobs/39ae3fd98c42b2d594e5ceb62ad122029172804a"
+    },
+    {
+      "path": "docs/research/four-site-drought/diagnose.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "193c78e05afd0fb0a7c9ce98ac3a047cff33e142",
+      "size": 22052,
+      "url": "https://api.github.com/repos/simon947161/eco-agent-system/git/blobs/193c78e05afd0fb0a7c9ce98ac3a047cff33e142"
+    },
+    {
+      "path": "docs/research/four-site-drought/live.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "485f1aa81950e8042fb166aeb44c84a053db8f67",
+      "size": 45756,
+      "url": "https://api.github.com/repos/simon947161/eco-agent-system/git/blobs/485f1aa81950e8042fb166aeb44c84a053db8f67"
+    },
+    {
+      "path": "docs/research/four-site-drought/park-observations.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4f5503ed3e3de4ec7e70e0765b73bf68868b4870",
+      "size": 77438,
+      "url": "https://api.github.com/repos/simon947161/eco-agent-system/git/blobs/4f5503ed3e3de4ec7e70e0765b73bf68868b4870"
+    },
+    {
+      "path": "docs/research/four-site-drought/runs",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f5c0b7747a3f62d30f88f7d6634dd9b0427f3b80",
+      "url": "https://api.github.com/repos/simon947161/eco-agent-system/git/trees/f5c0b7747a3f62d30f88f7d6634dd9b0427f3b80"
+    },
+    {
+      "path": "docs/research/four-site-drought/runs/2026-12-02",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e08b23f95dc7ba67e0c58c2da9420567286edb7e",
+      "url": "https://api.github.com/repos/simon947161/eco-agent-system/git/trees/e08b23f95dc7ba67e0c58c2da9420567286edb7e"
+    },
+    {
+      "path": "docs/research/four-site-drought/runs/2026-12-02/REPORT_ZH.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8dbb41d369fd8ca5fa4cf3351e5bb695d118f7a7",
+      "size": 3594,
+      "url": "https://api.github.com/repos/simon947161/eco-agent-system/git/blobs/8dbb41d369fd8ca5fa4cf3351e5bb695d118f7a7"
+    },
+    {
+      "path": "docs/research/four-site-drought/runs/2026-12-02/diagnostics.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "69232697f4f3fe41773916817455d4b9acc68b9d",
+      "size": 68582,
+      "url": "https://api.github.com/repos/simon947161/eco-agent-system/git/blobs/69232697f4f3fe41773916817455d4b9acc68b9d"
+    },
+    {
+      "path": "docs/research/four-site-drought/runs/2026-12-02/input.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dab6b9ce363476e6f4da8fe7b4e0eb8495f88253",
+      "size": 10662,
+      "url": "https://api.github.com/repos/simon947161/eco-agent-system/git/blobs/dab6b9ce363476e6f4da8fe7b4e0eb8495f88253"
+    },
+    {
+      "path": "docs/research/four-site-drought/runs/2026-12-02/receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "db33ea25cc4f5ab58066e1f72980e2c06167527f",
+      "size": 3404,
+      "url": "https://api.github.com/repos/simon947161/eco-agent-system/git/blobs/db33ea25cc4f5ab58066e1f72980e2c06167527f"
+    },
+    {
+      "path": "docs/research/four-site-drought/runs/2026-12-02/soil-water.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "77503d02e2f56fa803a7bcca19572c68dde219d7",
+      "size": 6049,
+      "url": "https://api.github.com/repos/simon947161/eco-agent-system/git/blobs/77503d02e2f56fa803a7bcca19572c68dde219d7"
+    },
+    {
+      "path": "docs/research/four-site-drought/runs/2026-12-02/weather-deficit.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "99af20fd27c39e76d2410385e5e10d2168230048",
+      "size": 6137,
+      "url": "https://api.github.com/repos/simon947161/eco-agent-system/git/blobs/99af20fd27c39e76d2410385e5e10d2168230048"
+    },
+    {
+      "path": "docs/research/four-site-drought/silo-daily.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "01787d546da49051c94cabeaa716874064e4f088",
+      "size": 28975,
+      "url": "https://api.github.com/repos/simon947161/eco-agent-system/git/blobs/01787d546da49051c94cabeaa716874064e4f088"
+    },
+    {
+      "path": "docs/research/four-site-drought/snowy-monaro-daily.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "58460c0b1b3eeed18b654897b5cb94570d506da3",
+      "size": 49148,
+      "url": "https://api.github.com/repos/simon947161/eco-agent-system/git/blobs/58460c0b1b3eeed18b654897b5cb94570d506da3"
+    },
+    {
+      "path": "docs/research/four-site-drought/test_diagnose.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "63e359ce55fd1ccc07dab141b94728bc4fe43337",
+      "size": 1760,
+      "url": "https://api.github.com/repos/simon947161/eco-agent-system/git/blobs/63e359ce55fd1ccc07dab141b94728bc4fe43337"
+    },
+    {
+      "path": "docs/research/four-site-drought/viewer.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "daf8b92b032911d44e9c715d4dabdc41ffe68ef3",
+      "size": 26857,
+      "url": "https://api.github.com/repos/simon947161/eco-agent-system/git/blobs/daf8b92b032911d44e9c715d4dabdc41ffe68ef3"
+    }
+  ]
+}
