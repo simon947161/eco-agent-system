@@ -1,0 +1,537 @@
+{
+  "audit_started_utc": "2026-12-08T19:38:53Z",
+  "observed_utc": "2026-12-08 19:43:06 UTC",
+  "release": {
+    "id": 7510465441,
+    "ack": 7528920068,
+    "ack_readback_exact": true,
+    "base": "9eb7577e145e76161f9f1cd8509348b19c2904cc",
+    "branch": "research/four-site-website-p0-audit-216"
+  },
+  "site": {
+    "project_id": "appgprj_6b0f2711f0dc819193a176b22d0877a4",
+    "status": "active",
+    "latest_version": 7,
+    "updated_at": "2026-12-02T22:55:50.990813+00:00",
+    "url": "https://climateos-four-site-water-map.minshu.chatgpt.site",
+    "access_mode": "custom",
+    "automations": [
+      {
+        "id": "Automation_42e0e089eabc81919b62cfc3f1df7060",
+        "title": "ClimateOS 四地看板每日更新",
+        "schedule": "BEGIN:VEVENT\nDTSTART:20261203T084000\nRRULE:FREQ=DAILY\nEND:VEVENT",
+        "timezone": "Australia/Sydney",
+        "is_enabled": false
+      }
+    ],
+    "versions": [
+      {
+        "id": "appgprj_6b0f2711f0dc819193a176b22d0877a4~appgver_ac173535659c8191ae78437d34ca8b45",
+        "version": 7,
+        "source": {
+          "commit_sha": "723d24bb6cd224c8ca87745d8eac3ccf51bbefab"
+        },
+        "archive": {
+          "content_hash": "sha256:0512a7b7b0641455e37e8d1bdfe16f7f31a3eb39b8fe887e616852ff18b4949a",
+          "file_count": 21,
+          "size_bytes": 634880
+        },
+        "deployment_id": "appgdep_6b10a1bd00848191a4b7b3ba3dcfbb10"
+      },
+      {
+        "id": "appgprj_6b0f2711f0dc819193a176b22d0877a4~appgver_b4ca3fca544c8191b77ef16849890599",
+        "version": 6,
+        "source": {
+          "commit_sha": "926ac1820bf2d0eaa8a3e212f392507900eccaad"
+        },
+        "archive": {
+          "content_hash": "sha256:06ce6a2d851bfefe4b0c925c1558e8d40ba7ec34f9f4f5730c881792797eb33e",
+          "file_count": 16,
+          "size_bytes": 399360
+        },
+        "deployment_id": "appgdep_6b109d1ecbd88191bd48a34d42b69e89"
+      },
+      {
+        "id": "appgprj_6b0f2711f0dc819193a176b22d0877a4~appgver_bb35f7ceff1881918b9497ddd6fe1920",
+        "version": 5,
+        "source": {
+          "commit_sha": "2b26bb656bcc52d061de1f096d8f51bece087a3d"
+        },
+        "archive": {
+          "content_hash": "sha256:0d2f60def84b4819e4b01da79f0ecf734b7f285bbd868a2984e3a2f332a1017d",
+          "file_count": 16,
+          "size_bytes": 399360
+        },
+        "deployment_id": "appgdep_6b109cda95548191b2fecac282d055c9"
+      },
+      {
+        "id": "appgprj_6b0f2711f0dc819193a176b22d0877a4~appgver_5cf699ac60248191acb8570844014fc8",
+        "version": 4,
+        "source": {
+          "commit_sha": "0035009bff7edf56e4aa05724d2c3b7d08da3424"
+        },
+        "archive": {
+          "content_hash": "sha256:9081bbc41c494d0d0dee2d875164de64238a74360fa63cdb89417ee188bc148b",
+          "file_count": 11,
+          "size_bytes": 256000
+        },
+        "deployment_id": "appgdep_6b1098157d7881918d7119fbb3ffb8a9"
+      },
+      {
+        "id": "appgprj_6b0f2711f0dc819193a176b22d0877a4~appgver_34c99bc84d248191b572141868a37389",
+        "version": 3,
+        "source": {
+          "commit_sha": "5280dddc14549b97dad673e27aaa21e215032798"
+        },
+        "archive": {
+          "content_hash": "sha256:9c4ffd11f33796d371cbdf3bbfeae2b92210d015d8d5321e7a65a32d385cec90",
+          "file_count": 8,
+          "size_bytes": 215040
+        },
+        "deployment_id": "appgdep_6b10948d1420819185929fc02dcf3701"
+      },
+      {
+        "id": "appgprj_6b0f2711f0dc819193a176b22d0877a4~appgver_78b042eedea881918151387da4610a59",
+        "version": 2,
+        "source": {
+          "commit_sha": "4647b471b59f93ab253768d6aa29829dc4070c7a"
+        },
+        "archive": {
+          "content_hash": "sha256:32906f8eaaa90afc786a952310a467a44ce6e342a31496dd1ae65704a58121ed",
+          "file_count": 2,
+          "size_bytes": 71680
+        },
+        "deployment_id": "appgdep_6b0f74bc7fc48191a013ec6a0c6ef610"
+      },
+      {
+        "id": "appgprj_6b0f2711f0dc819193a176b22d0877a4~appgver_7ed024f995d88191b30aa0c85d30d7a0",
+        "version": 1,
+        "source": {
+          "commit_sha": "f5d3ef794ca0c1c3abd50a752721afbbbd56d9a2"
+        },
+        "archive": {
+          "content_hash": "sha256:37efed5103e9b441e09d19d1acd9e458603a9a9222fb61f8bf49f9cc8cb3ea31",
+          "file_count": 2,
+          "size_bytes": 61440
+        },
+        "deployment_id": "appgdep_6b0f28d3ba18819195bef4a1dc463b26"
+      }
+    ],
+    "deployment": {
+      "id": "appgdep_6b10a1bd00848191a4b7b3ba3dcfbb10",
+      "status": "succeeded",
+      "type": "publish",
+      "version_id": "appgprj_6b0f2711f0dc819193a176b22d0877a4~appgver_ac173535659c8191ae78437d34ca8b45",
+      "updated_at": "2026-12-02T22:55:06.391857+00:00",
+      "failure_message": null,
+      "env_set_revision": 0
+    }
+  },
+  "browser": {
+    "method": "CUA in-app browser; direct navigation + AX tree + screenshot + console error/warn query",
+    "url": "https://climateos-four-site-water-map.minshu.chatgpt.site",
+    "observed_title": "需要登录",
+    "observed_text": [
+      "登录后即可访问",
+      "使用 ChatGPT 继续"
+    ],
+    "console_errors_warnings": [],
+    "outcome": "AUTHENTICATION_BOUNDARY",
+    "live_map_desktop": "NOT_VERIFIED",
+    "live_map_mobile": "NOT_VERIFIED",
+    "actual_consumed_snapshot": "UNKNOWN",
+    "map_network_requests": "UNKNOWN",
+    "map_stale_indicators": "UNKNOWN",
+    "continuation": "Stopped at login gate without changing access or credentials."
+  },
+  "automations": [
+    {
+      "id": "6abae154fb688191a419caab13024a43",
+      "title": "EcoEngine 半年复查",
+      "is_enabled": true,
+      "schedule_status": "active",
+      "schedule": "BEGIN:VEVENT\nDTSTART:20261203T084000\nRRULE:FREQ=DAILY\nEND:VEVENT",
+      "timezone": "Australia/Sydney",
+      "last_run_time": "2026-12-07T21:51:42.173629+00:00",
+      "run_history": {
+        "runs": [
+          {
+            "id": "125dea40-8a14-8329-bc0c-709abb6db4c4",
+            "recorded_status": "completed",
+            "scheduled_for": "2026-12-07T21:40:00Z",
+            "started_at": "2026-12-07T21:43:45.886814Z",
+            "completed_at": "2026-12-07T21:51:38.049261Z"
+          },
+          {
+            "id": "c2ba289c-91d0-8323-8c81-7654955f272b",
+            "recorded_status": "completed",
+            "scheduled_for": "2026-12-06T21:40:00Z",
+            "started_at": "2026-12-06T21:40:37.501428Z",
+            "completed_at": "2026-12-06T21:47:56.485803Z"
+          },
+          {
+            "id": "5d43f304-74c8-8331-ada2-ab2750cad526",
+            "recorded_status": "completed",
+            "scheduled_for": "2026-12-05T21:40:00Z",
+            "started_at": "2026-12-05T21:38:34.225366Z",
+            "completed_at": "2026-12-05T21:45:33.735135Z"
+          },
+          {
+            "id": "3eb67001-7d88-832b-b265-4a4b50ca7e3e",
+            "recorded_status": "completed",
+            "scheduled_for": "2026-12-04T21:40:00Z",
+            "started_at": "2026-12-04T21:39:53.535738Z",
+            "completed_at": "2026-12-04T21:46:54.133903Z"
+          },
+          {
+            "id": "98f52d6b-0760-8325-a9e8-b5ca6cb7dae2",
+            "recorded_status": "completed",
+            "scheduled_for": "2026-12-03T21:40:00Z",
+            "started_at": "2026-12-03T21:49:05.735403Z",
+            "completed_at": "2026-12-03T21:53:20.098618Z"
+          },
+          {
+            "id": "8cae0ab8-86d4-8333-92ce-7a8314d1a73a",
+            "recorded_status": "completed",
+            "scheduled_for": "2026-12-02T21:40:00Z",
+            "started_at": "2026-12-02T21:41:44.693825Z",
+            "completed_at": "2026-12-02T21:44:09.561369Z"
+          }
+        ],
+        "has_more": false
+      },
+      "last_run": {
+        "id": "125dea40-8a14-8329-bc0c-709abb6db4c4",
+        "recorded_status": "completed",
+        "scheduled_for": "2026-12-07T21:40:00Z",
+        "started_at": "2026-12-07T21:43:45.886814Z",
+        "completed_at": "2026-12-07T21:51:38.049261Z"
+      },
+      "latest_result_summary": {
+        "run_id": "125dea40-8a14-8329-bc0c-709abb6db4c4",
+        "reported_final_commit": "a9cd38c97281825b61ddd0b25a74dc2fbdeab787",
+        "reported_files": 4,
+        "reported_local_audit": false,
+        "independently_verified": "Git commits and actual live.json bytes verified separately; private run prose/chat link not republished."
+      }
+    },
+    {
+      "id": "Automation_42e0e089eabc81919b62cfc3f1df7060",
+      "title": "ClimateOS 四地看板每日更新",
+      "is_enabled": false,
+      "schedule_status": "paused",
+      "schedule": "BEGIN:VEVENT\nDTSTART:20261203T084000\nRRULE:FREQ=DAILY\nEND:VEVENT",
+      "timezone": "Australia/Sydney",
+      "last_run_time": null,
+      "run_history": {
+        "runs": [],
+        "has_more": false
+      },
+      "last_run": null,
+      "latest_result_summary": null
+    }
+  ],
+  "automation_list_coverage": "Found 25 automations. This list is incomplete because it omits older inactive tasks.",
+  "writer_inference": "CORROBORATED cloud automation run/commit/time/receipt chain; executor host and exclusive authorship UNKNOWN; author name alone insufficient.",
+  "data": {
+    "head": "a9cd38c97281825b61ddd0b25a74dc2fbdeab787",
+    "tree": [
+      {
+        "path": "docs/research/four-site-drought/live.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "485f1aa81950e8042fb166aeb44c84a053db8f67",
+        "size": 45756,
+        "url": "https://api.github.com/repos/simon947161/eco-agent-system/git/blobs/485f1aa81950e8042fb166aeb44c84a053db8f67"
+      },
+      {
+        "path": "docs/research/four-site-drought/park-observations.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4f5503ed3e3de4ec7e70e0765b73bf68868b4870",
+        "size": 77438,
+        "url": "https://api.github.com/repos/simon947161/eco-agent-system/git/blobs/4f5503ed3e3de4ec7e70e0765b73bf68868b4870"
+      },
+      {
+        "path": "docs/research/four-site-drought/silo-daily.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "01787d546da49051c94cabeaa716874064e4f088",
+        "size": 28975,
+        "url": "https://api.github.com/repos/simon947161/eco-agent-system/git/blobs/01787d546da49051c94cabeaa716874064e4f088"
+      },
+      {
+        "path": "docs/research/four-site-drought/snowy-monaro-daily.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "58460c0b1b3eeed18b654897b5cb94570d506da3",
+        "size": 49148,
+        "url": "https://api.github.com/repos/simon947161/eco-agent-system/git/blobs/58460c0b1b3eeed18b654897b5cb94570d506da3"
+      }
+    ],
+    "commits": [
+      {
+        "sha": "a9cd38c97281825b61ddd0b25a74dc2fbdeab787",
+        "message": "Publish verified Snowy Monaro and Kosciuszko batch for 2026-12-08 Sydney",
+        "author": "min shu",
+        "authored_at": "2026-12-07T21:51:22Z",
+        "committer": "min shu",
+        "committed_at": "2026-12-07T21:51:22Z"
+      },
+      {
+        "sha": "e741179f3e19c0b0e4ddd72619dbf0b27825fbf0",
+        "message": "Publish verified four-site SILO increment for 2026-12-08 Sydney",
+        "author": "min shu",
+        "authored_at": "2026-12-07T21:48:24Z",
+        "committer": "min shu",
+        "committed_at": "2026-12-07T21:48:24Z"
+      },
+      {
+        "sha": "2f2bc691c69e4be6adea777845f876eeca60e274",
+        "message": "Review measured rain, flow and snow sources for 2026-12-08 Sydney",
+        "author": "min shu",
+        "authored_at": "2026-12-07T21:46:16Z",
+        "committer": "min shu",
+        "committed_at": "2026-12-07T21:46:16Z"
+      },
+      {
+        "sha": "7abb4604016baee612fc99c250a16bcdd3bf1638",
+        "message": "Refresh four-site weather and verify P1 evidence for 2026-12-08 Sydney",
+        "author": "min shu",
+        "authored_at": "2026-12-07T21:45:58Z",
+        "committer": "min shu",
+        "committed_at": "2026-12-07T21:45:58Z"
+      },
+      {
+        "sha": "be9448ab4d05e2a3eed40c0d5667e5b1dfbb7cb6",
+        "message": "Publish verified Snowy Monaro and Kosciuszko batch for 2026-12-07 Sydney",
+        "author": "min shu",
+        "authored_at": "2026-12-06T21:47:40Z",
+        "committer": "min shu",
+        "committed_at": "2026-12-06T21:47:40Z"
+      },
+      {
+        "sha": "f0f622c6d9191781bd5fdfd48a71ebe2946f726e",
+        "message": "Record recovered rain mirror review for 2026-12-07 Sydney",
+        "author": "min shu",
+        "authored_at": "2026-12-06T21:45:15Z",
+        "committer": "min shu",
+        "committed_at": "2026-12-06T21:45:15Z"
+      },
+      {
+        "sha": "378bd76404960cecf22cde4f0548af4d9e995c9c",
+        "message": "Publish verified four-site SILO increment for 2026-12-07 Sydney",
+        "author": "min shu",
+        "authored_at": "2026-12-06T21:44:52Z",
+        "committer": "min shu",
+        "committed_at": "2026-12-06T21:44:52Z"
+      },
+      {
+        "sha": "277d068f34a9bbe08e6808db0681e022f5e4a56a",
+        "message": "Review measured rain, flow and snow sources for 2026-12-07 Sydney",
+        "author": "min shu",
+        "authored_at": "2026-12-06T21:43:20Z",
+        "committer": "min shu",
+        "committed_at": "2026-12-06T21:43:20Z"
+      },
+      {
+        "sha": "49d0b07cb615f5c4c0c78b0b5a70673950b6c90e",
+        "message": "Refresh four-site weather and verify P1 evidence for 2026-12-07 Sydney",
+        "author": "min shu",
+        "authored_at": "2026-12-06T21:42:59Z",
+        "committer": "min shu",
+        "committed_at": "2026-12-06T21:42:59Z"
+      },
+      {
+        "sha": "2f1979025501c92e1abc400cffce0ad0207ed09d",
+        "message": "Publish verified Snowy Monaro and Kosciuszko batch for 2026-12-06 Sydney",
+        "author": "min shu",
+        "authored_at": "2026-12-05T21:45:15Z",
+        "committer": "min shu",
+        "committed_at": "2026-12-05T21:45:15Z"
+      }
+    ],
+    "live_change": {
+      "commit": "7abb4604016baee612fc99c250a16bcdd3bf1638",
+      "path": "docs/research/four-site-drought/live.json",
+      "blob": "485f1aa81950e8042fb166aeb44c84a053db8f67"
+    },
+    "actions_for_live_change": {
+      "total_count": 0,
+      "workflow_runs": []
+    },
+    "actions_for_head": {
+      "total_count": 0,
+      "workflow_runs": []
+    }
+  },
+  "windows": {
+    "task_query": "Get-ScheduledTask -TaskName '*Four*Site*'",
+    "task_query_status": "ACCESS_BOUNDARY",
+    "error": "Access to a CIM resource was not available to the client.",
+    "configured": "UNKNOWN",
+    "enabled": "UNKNOWN",
+    "run_id": "20261207T203002Z",
+    "retrieved_at_utc": "2026-12-07T20:30:02+00:00",
+    "status_file": "complete",
+    "sites_requested": 4,
+    "sites_succeeded": 4,
+    "sites_failed": 0,
+    "log_local_timestamp": "2026-12-08 07:30:01.92 (log text)",
+    "last_finished_marker_in_tail": false,
+    "github_publication": "NOT_ESTABLISHED",
+    "private_paths_and_source_not_republished": true,
+    "artefact_hashes": {
+      "collector_sha256": "743dcb0752fffa628f81a31b36ea1c5c60a88d198a884ae96cd61361b27490a1",
+      "launcher_sha256": "4945c9d9b0b58b450615e01c58763a9c3d30340b67fb85c415cc2c7475bfa145",
+      "log_sha256": "e70528244940384660fa774d5440b3a52f5060ee816931411129f8f793a6b68f",
+      "status_sha256": "f065a4fa734cb379eaf0ffac11df8208f9e8c9c66f3ef8800fdb6fa1b1994fb6"
+    },
+    "csv_summary": {
+      "current_rows": 4,
+      "forecast_rows": 28,
+      "current_sites": 4,
+      "forecast_sites": 4,
+      "forecast_dates": 7,
+      "model_selection": "best_match",
+      "values_republished": false
+    }
+  },
+  "rollback": {
+    "deployment_api_available": "sites_deploy_site_version accepts exact saved version_id; discovered only, not called",
+    "source_archive_retrieval": "No dedicated read-only archive download capability discovered; no write credential requested.",
+    "production_restore_tested": false
+  },
+  "frozen_refs": [
+    {
+      "pr": 187,
+      "head": "10f739581eb03d0cac71b6a1e35c182a8be4e7a1",
+      "base": "9eb7577e145e76161f9f1cd8509348b19c2904cc",
+      "draft": true,
+      "merged": false,
+      "state": "open"
+    },
+    {
+      "pr": 203,
+      "head": "86fc57dba0d6da357888932c2f7f2bbaa7ef6bb3",
+      "base": "9eb7577e145e76161f9f1cd8509348b19c2904cc",
+      "draft": true,
+      "merged": false,
+      "state": "open"
+    },
+    {
+      "pr": 206,
+      "head": "c710f0ac1fef9d71a9eeb1d8373a1ca313bc41e8",
+      "base": "86fc57dba0d6da357888932c2f7f2bbaa7ef6bb3",
+      "draft": true,
+      "merged": false,
+      "state": "open"
+    },
+    {
+      "pr": 211,
+      "head": "c1e762091e46227af7a1857abaa22239dbde5e7c",
+      "base": "9eb7577e145e76161f9f1cd8509348b19c2904cc",
+      "draft": true,
+      "merged": false,
+      "state": "open"
+    },
+    {
+      "pr": 212,
+      "head": "10e08fa842e00b73baaeafb5090da5ddae505caf",
+      "base": "9eb7577e145e76161f9f1cd8509348b19c2904cc",
+      "draft": true,
+      "merged": false,
+      "state": "open"
+    },
+    {
+      "pr": 213,
+      "head": "4bccaad29cf1622d6a490de42499a95bd1a72f16",
+      "base": "9eb7577e145e76161f9f1cd8509348b19c2904cc",
+      "draft": true,
+      "merged": false,
+      "state": "open"
+    },
+    {
+      "pr": 214,
+      "head": "d790061a2c2530b652be14f40802cfe39b329b7c",
+      "base": "9eb7577e145e76161f9f1cd8509348b19c2904cc",
+      "draft": true,
+      "merged": false,
+      "state": "open"
+    },
+    {
+      "pr": 215,
+      "head": "e30d6b458d579cb1bb101b2e293a26110957180b",
+      "base": "9eb7577e145e76161f9f1cd8509348b19c2904cc",
+      "draft": true,
+      "merged": false,
+      "state": "open"
+    },
+    {
+      "pr": 217,
+      "head": "a4c360f9b5a2699f7739b8dacc44983df9e07f5b",
+      "base": "9eb7577e145e76161f9f1cd8509348b19c2904cc",
+      "draft": true,
+      "merged": false,
+      "state": "open"
+    }
+  ],
+  "offline_browser": {
+    "url": "http://127.0.0.1:8768/prototype.html",
+    "requested_viewport": {
+      "width": 1440,
+      "height": 1100
+    },
+    "result": "net::ERR_CONNECTION_TIMED_OUT",
+    "mobile": "NOT_ATTEMPTED_AFTER_ACCESS_BOUNDARY",
+    "temporary_viewport_reset": true,
+    "loopback_server": "stopped after attempt",
+    "note": "No fresh browser-layout pass. PR217 prior responsive evidence remains historical only."
+  },
+  "local_codex_automations": {
+    "configuration_files_scanned": 1,
+    "relevant": 0,
+    "query": "Name/prompt match for four.site, 四地, EcoEngine or climateos-four-site-daily; unrelated contents omitted."
+  },
+  "actions_workflow_list": {
+    "status": "UNAVAILABLE",
+    "error": "HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)"
+  },
+  "workflows": {
+    "main": [
+      {
+        "path": ".github/workflows/cczps-lite-tests.yml",
+        "sha": "318e6a2503e9b8c85b6b57028cea3c1abfb5d76d"
+      },
+      {
+        "path": ".github/workflows/deploy-dashboard-pages.yml",
+        "sha": "ef7977ca7a98a4ab6aa1322d8c1b7afca431d16a"
+      },
+      {
+        "path": ".github/workflows/location-meteorology-refresh.yml",
+        "sha": "57acf1dfde6285fe09de55a7a4a0e74e561f32ad"
+      },
+      {
+        "path": ".github/workflows/manual-meteorology-refresh.yml",
+        "sha": "1e76d15165dbaab017224cfcdc67d6e26a9fa70a"
+      }
+    ],
+    "draft_refresh": {
+      "ref": "86fc57dba0d6da357888932c2f7f2bbaa7ef6bb3",
+      "path": ".github/workflows/four-site-water-map-refresh.yml",
+      "blob": "c1086261151d2c730670b0a1ee886d8fe0942643",
+      "main_present": false,
+      "schedule_literal": "40 8 * * *; timezone Australia/Sydney",
+      "concurrency": "climateos-four-site-daily-writer"
+    },
+    "data_branch_static_viewer": {
+      "blob": "daf8b92b032911d44e9c715d4dabdc41ffe68ef3",
+      "has_daily_checkLatest": false,
+      "site_v7_equivalence": "UNKNOWN"
+    },
+    "reviewed_viewer": {
+      "ref": "c710f0ac1fef9d71a9eeb1d8373a1ca313bc41e8",
+      "blob": "5b81bd94c242667239239b83fd0488682dddde52"
+    }
+  }
+}
