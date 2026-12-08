@@ -1,0 +1,363 @@
+{
+  "retrieved_date_aedt": "2026-12-08",
+  "status": "DATA_NOT_READY",
+  "sources": [
+    {
+      "id": "B_GINGIN",
+      "route": "B",
+      "name": "Gingin 2025_v2 L3 / AU-Gin",
+      "url": "https://portal.tern.org.au/metadata/cf502362-4bed-4f6e-9f0d-ca039ba8c74f",
+      "rights": {
+        "research_use": "CC BY 4.0 explicit release and file",
+        "redistribution": "CC BY 4.0 with attribution; sample attributed"
+      },
+      "support": "Point depths 0.06/0.1/0.2/0.4/0.8/1.6/2/4/6 m, not three 30-cm layer means",
+      "coverage": "File 2011-10-13 14:00 to 2025-06-27 23:30 Australia/Perth, 240308 half-hours; file size 755492606 bytes from catalog; full file not downloaded",
+      "qc_calibration": "10cm/80cm raw channels each metadata coverage 95%; eight sampled QC flags each all0; soil-specific calibration and maintenance/control files unknown",
+      "independence": "Independent probes candidate; L4 soil gap fill uses AWS/ACCESS-G/ERA5; co-located CosmOz not independent site replicate",
+      "blockers": "Root-zone support fails; duration <16 years before purge; calibration and whole-history observed masks not verified",
+      "research_priority_rank": 1,
+      "evidence_ids": [
+        "gingin_release",
+        "gingin_das",
+        "gingin_dds",
+        "gingin_file_services",
+        "gingin_8row_sample"
+      ],
+      "target_admitted": false,
+      "next_execution_authorized": false
+    },
+    {
+      "id": "B_SASMAS",
+      "route": "B",
+      "name": "SASMAS original network",
+      "url": "https://doi.org/10.1002/hyp.14770",
+      "rights": {
+        "research_use": "Full calibrated data on request; current authorization unavailable",
+        "redistribution": "No explicit archive data licence established"
+      },
+      "support": "Vertically installed CS616 0-30/30-60/60-90cm, limited by soil depth; strongest same-endpoint lead",
+      "coverage": "Paper calibrated 2004-2015, 26 stations; old public archive commissioning-end2005; longer graphs are not downloadable observations",
+      "qc_calibration": "20min averages of 1min readings; texture/temperature calibration described in paper; gaps and per-file QC unknown",
+      "independence": "Independent field family from OzNet; stations nested in Goulburn catchment; no automatic three spatial groups; audit AWRA evaluation reuse",
+      "blockers": "On-request route outside scope; 12 calendar years insufficient frozen10/3/3; per-station three layers not verified",
+      "research_priority_rank": 2,
+      "evidence_ids": [
+        "sasmas_archive"
+      ],
+      "target_admitted": false,
+      "next_execution_authorized": false
+    },
+    {
+      "id": "B_TUM",
+      "route": "B",
+      "name": "Tumbarumba legacy portal 2008/2026",
+      "url": "https://data.ozflux.org.au/pub/viewColDetails.jspx?collection.id=1882717&collection.owner.id=2022264&viewType=anonymous",
+      "rights": {
+        "research_use": "2008 TERN BY-SA-NC;2026 header CC BY4 conflicts with actual pre-export TERN BY-SA-NC; unresolved applicability",
+        "redistribution": "No unrestricted licence clearance; do not copy raw files"
+      },
+      "support": "2008 only Sws 0-15cm;2026 points plus explicit height_range0-30cm and110-140cm; no30-60 and60-90 interval means verified",
+      "coverage": "Established2000; sampled annual headers differ; post2019fire gap and tower rebuild; collection span cannot prove depth continuity",
+      "qc_calibration": "2008 PyFluxPro0.1.6 vs2026 3.4.23; calibration/source-series history unknown",
+      "independence": "Independent probe candidate; fire/regrowth shifts must segment; newer Tumbarumba2 release is separate product",
+      "blockers": "Licence conflict, depth/version discontinuity, observed-only QC/calibration unresolved",
+      "research_priority_rank": 3,
+      "evidence_ids": [
+        "tum_collection",
+        "tum2008_metadata",
+        "tum2026_metadata",
+        "tum2026_download_terms"
+      ],
+      "target_admitted": false,
+      "next_execution_authorized": false
+    },
+    {
+      "id": "B_WOM",
+      "route": "B",
+      "name": "Wombat legacy portal 2026",
+      "url": "https://data.ozflux.org.au/pub/viewColDetails.jspx?collection.id=1882713&collection.owner.id=2021351&viewType=anonymous",
+      "rights": {
+        "research_use": "Header CC BY4 vs collection TERN BY-SA-NC unresolved",
+        "redistribution": "Unresolved"
+      },
+      "support": "Historical instrument page0.1/0.2/0.4/0.8/1.5m; actual2026 Sws up to0.6m; signed heights conflict in some channels",
+      "coverage": "2010start; storm2021/restart2024; annual2026header11404records is not long-history proof",
+      "qc_calibration": "CS650 in current header vs historicalCS616;100%metadata coverage is not proof of observed-only; site calibration unverified",
+      "independence": "Forest probes; source merges and disturbance audit required",
+      "blockers": "No three interval means; history gaps; exact licence and signed-height semantics unresolved",
+      "research_priority_rank": 4,
+      "evidence_ids": [
+        "wom_collection",
+        "wom2026_metadata"
+      ],
+      "target_admitted": false,
+      "next_execution_authorized": false
+    },
+    {
+      "id": "A_OZNET",
+      "route": "A",
+      "name": "OzNet A1/A5/K14 and frozen candidates",
+      "url": "https://www.oznet.org.au/mdbdata/mdbdata.html",
+      "rights": {
+        "research_use": "Public citation request is not explicit permission; UNKNOWN",
+        "redistribution": "UNKNOWN"
+      },
+      "support": "Prior PR213 documents proposed0-30/30-60/60-90 at selectedstations; exact files uninspected",
+      "coverage": "A1:42seasons2001-12;A5:36seasons2001-10;K14:50seasons2003-11+2015-20. Labels not actual valid coverage",
+      "qc_calibration": "2008 calibration/QC docs inherited, missing=-99/no moisture infill; no new file-body QC",
+      "independence": "Field family; temperature correction and model reuse remain audit items",
+      "blockers": "Rights not established; A1/A5 short; K14 gaps; no file-level calibration/observed masks",
+      "research_priority_rank": 5,
+      "evidence_ids": [
+        "oznet_data",
+        "oznet_document",
+        "oznet_file_index",
+        "oznet_a1_head",
+        "oznet_a5_head",
+        "oznet_k14_head"
+      ],
+      "target_admitted": false,
+      "next_execution_authorized": false
+    },
+    {
+      "id": "B_ISMN",
+      "route": "B",
+      "name": "ISMN SASMAS mirror",
+      "url": "https://ismn.earth/en/networks/?id=SASMAS",
+      "rights": {
+        "research_use": "Registration mandatory; scientific-only, noncommercial",
+        "redistribution": "Original-data onward distribution prohibited"
+      },
+      "support": "Current ISMN listing only0-5 and0-30cm",
+      "coverage": "14stations2005-12-31 to2007-12-31; not full26station2004-15publicationdataset",
+      "qc_calibration": "Harmonized quality flags do not create deeper observations; current network detail verified; no logged-in file inspected",
+      "independence": "Same SASMAS sensor family, not additional independent validation",
+      "blockers": "Account creation prohibited this release; short shallow subset; cannot redistribute raw to GitHub",
+      "research_priority_rank": 6,
+      "evidence_ids": [
+        "ismn_terms",
+        "ismn_sasmas"
+      ],
+      "target_admitted": false,
+      "next_execution_authorized": false
+    },
+    {
+      "id": "B_AGVIC",
+      "route": "B",
+      "name": "Agriculture Victoria / Bangerang",
+      "url": "https://agriculture.vic.gov.au/crops-and-horticulture/grains-pulses-and-cereals/crop-production/monitoring-soil-moisture-in-dryland-cropping-areas",
+      "rights": {
+        "research_use": "Public display; exact dataset permission UNKNOWN",
+        "redistribution": "UNKNOWN"
+      },
+      "support": "Program description hourly sensors30-100cm in10cm increments; site-specific geometry unknown",
+      "coverage": "Program since2011; Bangerang page inspected, no verified exact series span",
+      "qc_calibration": "Capacitance site calibration and raw observed flags absent in inspected page",
+      "independence": "Farm management/irrigation can confound weather effect; partners overlap Wimmera/SFS/FF",
+      "blockers": "No0-30complete coverage; licence/calibration/raw export unknown",
+      "research_priority_rank": 7,
+      "evidence_ids": [
+        "agvic_bangerang"
+      ],
+      "target_admitted": false,
+      "next_execution_authorized": false
+    },
+    {
+      "id": "B_SFS",
+      "route": "B",
+      "name": "Southern Farming Systems Probe-Trax",
+      "url": "https://www.cerdi.edu.au/SFSSoilProbeNetwork",
+      "rights": {
+        "research_use": "Tiered fee-for-service described; portal login presented; no purchase",
+        "redistribution": "Not established"
+      },
+      "support": "Portal depthselector100..1000mm; not verified interval means",
+      "coverage": "Program says15min; exact station history unknown",
+      "qc_calibration": "No station calibration/QC file obtained",
+      "independence": "Partner-network duplication to audit before pooling",
+      "blockers": "Login/subscription boundary, unknown rights and exact coverage; STOP",
+      "research_priority_rank": 8,
+      "evidence_ids": [
+        "sfs_portal"
+      ],
+      "target_admitted": false,
+      "next_execution_authorized": false
+    },
+    {
+      "id": "B_WIMMERA",
+      "route": "B",
+      "name": "Wimmera CMA probe portal",
+      "url": "https://wcma.vic.gov.au/soil-moisture-portal/",
+      "rights": {
+        "research_use": "Free account required to access data, no account created",
+        "redistribution": "Not established"
+      },
+      "support": "Exact station depth support not verified",
+      "coverage": "72 new stations in2023 described; old partners may differ; no blanket duration assumption",
+      "qc_calibration": "Calibration/QC unknown; charts not labels",
+      "independence": "PPS/AgVic links show network overlap; not independent provider count",
+      "blockers": "Registration outside scope; recent expansion cannot prove16y record",
+      "research_priority_rank": 9,
+      "evidence_ids": [],
+      "target_admitted": false,
+      "next_execution_authorized": false
+    },
+    {
+      "id": "C_COSMOZ",
+      "route": "C",
+      "name": "CosmOz native footprint anomaly",
+      "url": "https://portal.tern.org.au/metadata/TERN/3567cff4-4a73-439e-a1b4-d30caf3c8959",
+      "rights": {
+        "research_use": "CC BY4 collection verified",
+        "redistribution": "CC BY4 attribution; per-file check still needed"
+      },
+      "support": "Neutron-derived effective-depth/footprint moisture; variable depth roughly10-30cm, not0-90cm",
+      "coverage": "Prior PR213 station candidates reused; exact analysis files and dates unselected",
+      "qc_calibration": "L3 corrections/calibration/effective depth; avoid L4seven-hour smoothing unless causal verified",
+      "independence": "Distinct measurement technology but SMIPS uses CosmOz in validation; co-location is not spatial independence",
+      "blockers": "Endpoint revision approval, station-level QC/calibration/coverage still needed",
+      "research_priority_rank": 2,
+      "evidence_ids": [
+        "cosmoz_metadata"
+      ],
+      "target_admitted": false,
+      "next_execution_authorized": false
+    },
+    {
+      "id": "C_FF",
+      "route": "C",
+      "name": "Farming Forecaster measured-depth relative anomaly",
+      "url": "https://farmingforecaster.com.au/FAQs",
+      "rights": {
+        "research_use": "PR213 public display only; not newly cleared",
+        "redistribution": "Unknown"
+      },
+      "support": "Relative local wet/dry probe percentage; not volumetric storage",
+      "coverage": "Frozen12candidate metadata reused; no new full series",
+      "qc_calibration": "Raw calibrated probe separate from GrassGro forecasts; no verified per-site raw export",
+      "independence": "Potential farming management/shared-network dependence",
+      "blockers": "Rights, calibration, history and revised endpoint approval",
+      "research_priority_rank": 4,
+      "evidence_ids": [],
+      "target_admitted": false,
+      "next_execution_authorized": false
+    },
+    {
+      "id": "C_FLOW",
+      "route": "C",
+      "name": "Observed streamflow low-flow recovery / HRS",
+      "url": "https://www.bom.gov.au/water/hrs/copyright.shtml",
+      "rights": {
+        "research_use": "Owner-specific terms, not blanket footer licence; WA explicitly other/unspecified",
+        "redistribution": "Select supplier with verified data licence, attribution and exact station/file"
+      },
+      "support": "Gauged discharge rating-curve product at catchment outlet, not root-zone moisture",
+      "coverage": "Station/year manifests not selected; reuse existing streamflow audit before selection",
+      "qc_calibration": "Observed vs infilled flow flags, rating changes, regulation, abstraction need exclusion/audit",
+      "independence": "Avoid calibration gauges for AWRA comparison; catchment support differs from point probes",
+      "blockers": "Separate hydrological endpoint, supplier licence and station continuity; exact independence unverified",
+      "research_priority_rank": 3,
+      "evidence_ids": [],
+      "target_admitted": false,
+      "next_execution_authorized": false
+    },
+    {
+      "id": "C_VEG",
+      "route": "C",
+      "name": "Observed vegetation response",
+      "url": "https://doi.org/10.1002/hyp.14770",
+      "rights": {
+        "research_use": "No new field-label dataset licence established",
+        "redistribution": "Unknown"
+      },
+      "support": "Field biomass/stress ideal; NDVI/EVI proxy different endpoint",
+      "coverage": "No independent ground-truth sample size verified",
+      "qc_calibration": "Phenology/cloud/fire/management confounding; flux GPP/ER are partitioned products",
+      "independence": "Satellite vegetation shares radiative/land-cover inputs; cannot substitute modelGPP for observed ecological truth",
+      "blockers": "Most distant endpoint and new field-label costs; deprioritize",
+      "research_priority_rank": 5,
+      "evidence_ids": [],
+      "target_admitted": false,
+      "next_execution_authorized": false
+    },
+    {
+      "id": "D_SMIPS",
+      "route": "D",
+      "name": "TERN SMIPS v1.0",
+      "url": "https://portal.tern.org.au/metadata/d1995ee8-53f0-4a7d-91c2-ad5e4a23e5e0",
+      "rights": {
+        "research_use": "CC BY4",
+        "redistribution": "CC BY4 attribution"
+      },
+      "support": "Daily~1km model indices0-1, stores10+80cm; not measuredtheta",
+      "coverage": "Version1.0 DOI10.25901/b020-nm39; no nationalrasters downloaded",
+      "qc_calibration": "Model state adjusted by SMOS; external validation reported not replicated",
+      "independence": "AWRA P/PET, SLGA,SMOS;86validationprobes including10CosmOz; experimentalrainsharesBoMgauges/GPM",
+      "blockers": "Context only; not independent empirical target; no model-agreement claim",
+      "research_priority_rank": 1,
+      "evidence_ids": [
+        "smips_metadata"
+      ],
+      "target_admitted": false,
+      "next_execution_authorized": false
+    },
+    {
+      "id": "D_AWRA",
+      "route": "D",
+      "name": "AWRA-L",
+      "url": "https://awo.bom.gov.au/about",
+      "rights": {
+        "research_use": "Refer fixed PR213 source-specific record",
+        "redistribution": "Version-specific conditions; not newly cleared"
+      },
+      "support": "Model/reanalysis or surface-sensitive retrieval; L4 assimilation is model output",
+      "coverage": "Prior frozen source record; no new arrays downloaded",
+      "qc_calibration": "Do not treat gridded agreement as sensor QC",
+      "independence": "Shared forcing, satellite assimilation, calibration/evaluation sites must be traced",
+      "blockers": "Exploratory covariate/model comparison only",
+      "research_priority_rank": 2,
+      "evidence_ids": [],
+      "target_admitted": false,
+      "next_execution_authorized": false
+    },
+    {
+      "id": "D_ERA5",
+      "route": "D",
+      "name": "ERA5-Land",
+      "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land?tab=overview",
+      "rights": {
+        "research_use": "Refer fixed PR213 source-specific record",
+        "redistribution": "Version-specific conditions; not newly cleared"
+      },
+      "support": "Model/reanalysis or surface-sensitive retrieval; L4 assimilation is model output",
+      "coverage": "Prior frozen source record; no new arrays downloaded",
+      "qc_calibration": "Do not treat gridded agreement as sensor QC",
+      "independence": "Shared forcing, satellite assimilation, calibration/evaluation sites must be traced",
+      "blockers": "Exploratory covariate/model comparison only",
+      "research_priority_rank": 2,
+      "evidence_ids": [],
+      "target_admitted": false,
+      "next_execution_authorized": false
+    },
+    {
+      "id": "D_SAT",
+      "route": "D",
+      "name": "SMAP/SMOS satellite products",
+      "url": "https://nsidc.org/data/spl4smgp/versions/8",
+      "rights": {
+        "research_use": "Refer fixed PR213 source-specific record",
+        "redistribution": "Version-specific conditions; not newly cleared"
+      },
+      "support": "Model/reanalysis or surface-sensitive retrieval; L4 assimilation is model output",
+      "coverage": "Prior frozen source record; no new arrays downloaded",
+      "qc_calibration": "Do not treat gridded agreement as sensor QC",
+      "independence": "Shared forcing, satellite assimilation, calibration/evaluation sites must be traced",
+      "blockers": "Exploratory covariate/model comparison only",
+      "research_priority_rank": 2,
+      "evidence_ids": [],
+      "target_admitted": false,
+      "next_execution_authorized": false
+    }
+  ]
+}

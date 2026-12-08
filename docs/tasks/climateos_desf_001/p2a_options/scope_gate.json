@@ -1,0 +1,32 @@
+{
+  "status": "EVIDENCE_SCREENING_COMPLETE",
+  "data_status": "DATA_NOT_READY",
+  "science_status": "SCIENCE_PENDING",
+  "p2b_status": "HOLD",
+  "execution_authorized": false,
+  "endpoint_revision_approved": false,
+  "admitted_targets": [],
+  "selected_p2b_files": [],
+  "p2b_exact_input_bytes": null,
+  "new_platform": false,
+  "incremental_spend_AUD": 0,
+  "frozen_heads": {
+    "155": "a2863dbf3543f7e74f6b6a6a4725cb99f6fefe30",
+    "187": "10f739581eb03d0cac71b6a1e35c182a8be4e7a1",
+    "203": "86fc57dba0d6da357888932c2f7f2bbaa7ef6bb3",
+    "206": "c710f0ac1fef9d71a9eeb1d8373a1ca313bc41e8",
+    "211": "c1e762091e46227af7a1857abaa22239dbde5e7c",
+    "212": "10e08fa842e00b73baaeafb5090da5ddae505caf",
+    "213": "4bccaad29cf1622d6a490de42499a95bd1a72f16"
+  },
+  "frozen_p2b_gate_sha256": "b42b9ff82ea4c647b1a3188949a6606dcc02e3df9a5c8f41910e3a7d0b56e86b",
+  "frozen_minimums": {
+    "purge_each_side_days": 372,
+    "min_train_years": 10,
+    "min_validation_years": 3,
+    "min_test_years": 3,
+    "min_test_event_groups": 30,
+    "min_complete_recoveries": 10,
+    "min_spatial_groups": 3
+  }
+}

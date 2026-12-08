@@ -1,0 +1,103 @@
+{
+  "selection_rule": "Fixed indices 120000..120007 chosen before reading values; one 8-timestamp inspection, not random or representative",
+  "source_id": "B_GINGIN",
+  "license": "CC BY 4.0",
+  "attribution": "Moore, C., Beringer, J., Zandberg, J. & Wiehl, G. (2025). Gingin Flux Data Release 2025_v2. TERN. DOI 10.25901/bff6-n141.",
+  "source_url": "https://dap.tern.org.au/thredds/dodsC/ecosystem_process/ozflux/Gingin/2025_v2/L3/default/Gingin_L3.nc.ascii?time%5B120000:1:120007%5D,Sws_10cma%5B120000:1:120007%5D%5B0:1:0%5D%5B0:1:0%5D,Sws_10cma_QCFlag%5B120000:1:120007%5D%5B0:1:0%5D%5B0:1:0%5D,Sws_80cma%5B120000:1:120007%5D%5B0:1:0%5D%5B0:1:0%5D,Sws_80cma_QCFlag%5B120000:1:120007%5D%5B0:1:0%5D%5B0:1:0%5D",
+  "response_bytes": 2793,
+  "response_sha256": "57e919c04902a593a08ea86da02228928bba06ea1a1500c85816f0963435ad09",
+  "indices": [
+    120000,
+    120007
+  ],
+  "time_encoding": "days since 1800-01-01 00:00:00.0; file time_zone Australia/Perth; not treated as UTC",
+  "timestamps_file_clock": [
+    "2018-08-17T14:00:00",
+    "2018-08-17T14:30:00",
+    "2018-08-17T15:00:00",
+    "2018-08-17T15:30:00",
+    "2018-08-17T16:00:00",
+    "2018-08-17T16:30:00",
+    "2018-08-17T17:00:00",
+    "2018-08-17T17:30:00"
+  ],
+  "rows": [
+    {
+      "Sws_10cma": 0.06569262,
+      "Sws_10cma_QCFlag": 0.0,
+      "Sws_80cma": 0.04865892,
+      "Sws_80cma_QCFlag": 0.0
+    },
+    {
+      "Sws_10cma": 0.06523561,
+      "Sws_10cma_QCFlag": 0.0,
+      "Sws_80cma": 0.04865892,
+      "Sws_80cma_QCFlag": 0.0
+    },
+    {
+      "Sws_10cma": 0.06505299,
+      "Sws_10cma_QCFlag": 0.0,
+      "Sws_80cma": 0.04861592,
+      "Sws_80cma_QCFlag": 0.0
+    },
+    {
+      "Sws_10cma": 0.06477933,
+      "Sws_10cma_QCFlag": 0.0,
+      "Sws_80cma": 0.04861592,
+      "Sws_80cma_QCFlag": 0.0
+    },
+    {
+      "Sws_10cma": 0.0644604,
+      "Sws_10cma_QCFlag": 0.0,
+      "Sws_80cma": 0.04861592,
+      "Sws_80cma_QCFlag": 0.0
+    },
+    {
+      "Sws_10cma": 0.06427833,
+      "Sws_10cma_QCFlag": 0.0,
+      "Sws_80cma": 0.04870192,
+      "Sws_80cma_QCFlag": 0.0
+    },
+    {
+      "Sws_10cma": 0.06400535,
+      "Sws_10cma_QCFlag": 0.0,
+      "Sws_80cma": 0.04870192,
+      "Sws_80cma_QCFlag": 0.0
+    },
+    {
+      "Sws_10cma": 0.06373268,
+      "Sws_10cma_QCFlag": 0.0,
+      "Sws_80cma": 0.04861592,
+      "Sws_80cma_QCFlag": 0.0
+    }
+  ],
+  "summaries": {
+    "Sws_10cma": {
+      "n": 8,
+      "min": 0.06373268,
+      "max": 0.06569262,
+      "mean": 0.06465466375
+    },
+    "Sws_10cma_QCFlag": {
+      "n": 8,
+      "min": 0.0,
+      "max": 0.0,
+      "mean": 0.0
+    },
+    "Sws_80cma": {
+      "n": 8,
+      "min": 0.04861592,
+      "max": 0.04870192,
+      "mean": 0.048648170000000004
+    },
+    "Sws_80cma_QCFlag": {
+      "n": 8,
+      "min": 0.0,
+      "max": 0.0,
+      "mean": 0.0
+    }
+  },
+  "target_admitted": false,
+  "empirical_skill_calculated": false,
+  "qc_interpretation": "0 is good at PyFluxPro L2; exact L3 correction/control-file provenance still unverified. No whole-file observed-only claim."
+}
