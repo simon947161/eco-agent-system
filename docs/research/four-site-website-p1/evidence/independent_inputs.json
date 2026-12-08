@@ -1,0 +1,91 @@
+{
+  "status": "PASS",
+  "observed_utc": "2026-12-08T20:17:41.535371+00:00",
+  "checks": 15,
+  "records": [
+    {
+      "name": "Upstream unchanged prototype.html",
+      "pass": true
+    },
+    {
+      "name": "Upstream unchanged engine.js",
+      "pass": true
+    },
+    {
+      "name": "Upstream unchanged panel.js",
+      "pass": true
+    },
+    {
+      "name": "Upstream unchanged panel.html",
+      "pass": true
+    },
+    {
+      "name": "Upstream unchanged panel.css",
+      "pass": true
+    },
+    {
+      "name": "Upstream unchanged layer_registry.json",
+      "pass": true
+    },
+    {
+      "name": "Upstream unchanged evidence_catalog.json",
+      "pass": true
+    },
+    {
+      "name": "Pinned independent validator",
+      "pass": true
+    },
+    {
+      "name": "previous Git blob and SHA256",
+      "pass": true
+    },
+    {
+      "name": "previous 32 independent raw array checks",
+      "pass": true
+    },
+    {
+      "name": "current Git blob and SHA256",
+      "pass": true
+    },
+    {
+      "name": "current 32 independent raw array checks",
+      "pass": true
+    },
+    {
+      "name": "Compiled file matches build receipt",
+      "pass": true
+    },
+    {
+      "name": "Nine baseline gaps actually reproduced",
+      "pass": true
+    },
+    {
+      "name": "Three exact-state hash proofs",
+      "pass": true
+    }
+  ],
+  "raw_array_checks": 64,
+  "raw_audits": [
+    {
+      "id": "previous",
+      "array_checks": 32,
+      "coverage": [
+        "2026-09-08",
+        "2026-11-30"
+      ],
+      "input_gzip_sha256": "5bde40da889a0974d06f0aa8fa4ac142cf04a5cae36c590564f234342b5e4702"
+    },
+    {
+      "id": "current",
+      "array_checks": 32,
+      "coverage": [
+        "2026-09-09",
+        "2026-12-01"
+      ],
+      "input_gzip_sha256": "efd582545186d5e894707f01040627f9b346bfbe208a51b62ea72f9584d2e728"
+    }
+  ],
+  "elapsed_seconds": 0.011762000000089756,
+  "CPU_seconds": 0.015625,
+  "scope": "Existing independent raw daily validator, immutable input identity, exact-state hashes. Rolling diagnoses and new science not rerun."
+}

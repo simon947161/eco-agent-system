@@ -1,0 +1,76 @@
+{
+  "status": "PASS",
+  "started_utc": "2026-12-08T20:17:41.302Z",
+  "runtime": "v24.18.0",
+  "checks": 15,
+  "records": [
+    {
+      "name": "Default OFF commits existing map without engine load/query/network",
+      "status": "PASS"
+    },
+    {
+      "name": "OFF derived frame omits panel scripts and form listeners",
+      "status": "PASS"
+    },
+    {
+      "name": "Flag ON lazy-loads engine and binds fixed snapshot",
+      "status": "PASS"
+    },
+    {
+      "name": "Candidate mismatch cannot commit false readiness",
+      "status": "PASS"
+    },
+    {
+      "name": "Actual adapter fetch injection preserves visible slot and state",
+      "status": "PASS"
+    },
+    {
+      "name": "Actual adapter hash injection preserves visible slot and state",
+      "status": "PASS"
+    },
+    {
+      "name": "Actual adapter render injection preserves visible slot and state",
+      "status": "PASS"
+    },
+    {
+      "name": "Actual adapter commit injection preserves visible slot and state",
+      "status": "PASS"
+    },
+    {
+      "name": "Failure notice retains actual committed cutoff",
+      "status": "PASS"
+    },
+    {
+      "name": "Explicit replay clock makes stale refusal reproducible without changing data",
+      "status": "PASS"
+    },
+    {
+      "name": "Checkpoint OFF/ON restore uses exact serialized state",
+      "status": "PASS"
+    },
+    {
+      "name": "Unrelated frame cannot forge ready/navigation messages",
+      "status": "PASS"
+    },
+    {
+      "name": "Host records existing map navigation receipts",
+      "status": "PASS"
+    },
+    {
+      "name": "Rapid prepared candidates settle and keep only one active frame",
+      "status": "PASS"
+    },
+    {
+      "name": "Host never requests network during all adapter cases",
+      "status": "PASS"
+    }
+  ],
+  "stats": {
+    "engineLoads": 1,
+    "queries": 6,
+    "fetches": 0,
+    "frames": 9
+  },
+  "scope": "Actual host adapter with minimal DOM and simulated iframe readiness. No browser engine/layout execution. Desktop/mobile NOT_VERIFIED.",
+  "index_sha256": "caa097df27c6f9c036b1b89bd1df42fc956d3628b1da45f44f17f2b3e20508a4"
+}

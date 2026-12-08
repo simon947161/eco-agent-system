@@ -1,0 +1,88 @@
+{
+  "status": "PASS",
+  "built_utc": "2026-12-08T20:17:40.878435+00:00",
+  "baseline_sha256_before": {
+    "prototype.html": "f64655c20c146600c8c328ce8c7e5ff12f318138223479c1f515f448dcceb7db",
+    "engine.js": "84946d79812dac06a4dd2846cc4d460b4cb51a01ffad3ad09cc836f2da72ec25",
+    "panel.js": "27f8c07b4d208d50b649833f9af9e56281340960c6b22b6b2bc2288584183222",
+    "panel.html": "2b7d9ebc686a9ba92cd6d49d2ac30ecfd82cff4ec803ba456f303a46cf93e300",
+    "panel.css": "3c61f5702fb3bce53de36597d91e682a05ff0889ec992978a18ded7bbc62da03",
+    "layer_registry.json": "d983bb936f9644facd263aa977d2d11e6baaa288163ff6a474310e1b8747c336",
+    "evidence_catalog.json": "c1e91a47586c960408a9435edd00ee7bc11b1cadbabd61fdbc1019cae356e16f"
+  },
+  "baseline_sha256_after": {
+    "prototype.html": "f64655c20c146600c8c328ce8c7e5ff12f318138223479c1f515f448dcceb7db",
+    "engine.js": "84946d79812dac06a4dd2846cc4d460b4cb51a01ffad3ad09cc836f2da72ec25",
+    "panel.js": "27f8c07b4d208d50b649833f9af9e56281340960c6b22b6b2bc2288584183222",
+    "panel.html": "2b7d9ebc686a9ba92cd6d49d2ac30ecfd82cff4ec803ba456f303a46cf93e300",
+    "panel.css": "3c61f5702fb3bce53de36597d91e682a05ff0889ec992978a18ded7bbc62da03",
+    "layer_registry.json": "d983bb936f9644facd263aa977d2d11e6baaa288163ff6a474310e1b8747c336",
+    "evidence_catalog.json": "c1e91a47586c960408a9435edd00ee7bc11b1cadbabd61fdbc1019cae356e16f"
+  },
+  "upstream_unchanged": true,
+  "input_pins": {
+    "pr217": "a4c360f9b5a2699f7739b8dacc44983df9e07f5b",
+    "pr218": "2834efeb532b84b2ac6e957eb46fa0731654d0fb",
+    "files": [
+      {
+        "path": "prototype.html",
+        "blob": "f5f48f95df32ec6141dd8f455b682585a12f0a0c"
+      },
+      {
+        "path": "engine.js",
+        "blob": "224e67909941d411e171f86153dc7220f0723246"
+      },
+      {
+        "path": "panel.js",
+        "blob": "819a94a86e5ac89c1b0badddd2775a01306e1468"
+      },
+      {
+        "path": "panel.html",
+        "blob": "3bedf8759ea7423894c19606a6309fa0ee018e76"
+      },
+      {
+        "path": "panel.css",
+        "blob": "375338090425a76969e9970fa143e069cd1b8f11"
+      },
+      {
+        "path": "layer_registry.json",
+        "blob": "3e260220fd359354d931970611548d09e0afca5d"
+      },
+      {
+        "path": "evidence_catalog.json",
+        "blob": "159f62cafb7e0518d3d42a3e8e6dbd76b14f9070"
+      }
+    ],
+    "snapshots": [
+      {
+        "id": "previous",
+        "commit": "be9448ab4d05e2a3eed40c0d5667e5b1dfbb7cb6",
+        "blob": "ff270e3f768f1c583c4b2f6e04d316f48a623829"
+      },
+      {
+        "id": "current",
+        "commit": "a9cd38c97281825b61ddd0b25a74dc2fbdeab787",
+        "blob": "485f1aa81950e8042fb166aeb44c84a053db8f67"
+      }
+    ]
+  },
+  "snapshot_sha256": [
+    {
+      "id": "previous",
+      "commit": "be9448ab4d05e2a3eed40c0d5667e5b1dfbb7cb6",
+      "blob": "ff270e3f768f1c583c4b2f6e04d316f48a623829",
+      "sha256": "a079f014bb8658716b0bc686e781340e1a60080f4c060628853cb151cba1fc93"
+    },
+    {
+      "id": "current",
+      "commit": "a9cd38c97281825b61ddd0b25a74dc2fbdeab787",
+      "blob": "485f1aa81950e8042fb166aeb44c84a053db8f67",
+      "sha256": "24ec96ad598796c3766a330fdadab2358d3b581362673976856058c59cc1b935"
+    }
+  ],
+  "index_sha256": "caa097df27c6f9c036b1b89bd1df42fc956d3628b1da45f44f17f2b3e20508a4",
+  "index_bytes": 234849,
+  "default_relationshipExplorerEnabled": false,
+  "source_diff": "source.diff",
+  "scope": "Derived offline artifact only; production source and fixed PRs unchanged."
+}
