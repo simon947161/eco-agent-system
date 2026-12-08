@@ -1,0 +1,101 @@
+{
+  "status": "OFFLINE_CORE_REPAIRS_VERIFIED",
+  "staging": "HOLD",
+  "gaps": [
+    {
+      "id": "G1",
+      "baseline_test": "Gap reproduced: old viewer accepts wrong coordinates",
+      "fix_tests": [
+        "G1 wrong coordinates refused"
+      ],
+      "core_status": "VERIFIED_NON_BROWSER",
+      "browser_status": "NOT_VERIFIED",
+      "meaning": "Core implementation regression assertions pass; browser acceptance remains pending."
+    },
+    {
+      "id": "G2",
+      "baseline_test": "Gap reproduced: old viewer accepts extra fifth site",
+      "fix_tests": [
+        "G2 extra site refused"
+      ],
+      "core_status": "VERIFIED_NON_BROWSER",
+      "browser_status": "NOT_VERIFIED",
+      "meaning": "Core implementation regression assertions pass; browser acceptance remains pending."
+    },
+    {
+      "id": "G3",
+      "baseline_test": "Gap reproduced: old viewer accepts absent raw evidence",
+      "fix_tests": [
+        "G3 missing provenance refused"
+      ],
+      "core_status": "VERIFIED_NON_BROWSER",
+      "browser_status": "NOT_VERIFIED",
+      "meaning": "Core implementation regression assertions pass; browser acceptance remains pending."
+    },
+    {
+      "id": "G4",
+      "baseline_test": "Gap reproduced: old viewer accepts changed raw value retaining fingerprint",
+      "fix_tests": [
+        "G4 altered content retaining fingerprint refused",
+        "G4 semantic raw/view parity independently enforced"
+      ],
+      "core_status": "VERIFIED_NON_BROWSER",
+      "browser_status": "NOT_VERIFIED",
+      "meaning": "Core implementation regression assertions pass; browser acceptance remains pending."
+    },
+    {
+      "id": "G5",
+      "baseline_test": "Gap reproduced: old viewer accepts missing temperature condition",
+      "fix_tests": [
+        "G5 missing temperature array refused"
+      ],
+      "core_status": "VERIFIED_NON_BROWSER",
+      "browser_status": "NOT_VERIFIED",
+      "meaning": "Core implementation regression assertions pass; browser acceptance remains pending."
+    },
+    {
+      "id": "G6",
+      "baseline_test": "Gap reproduced: old viewer accepts invented source label",
+      "fix_tests": [
+        "G6 forged source refused"
+      ],
+      "core_status": "VERIFIED_NON_BROWSER",
+      "browser_status": "NOT_VERIFIED",
+      "meaning": "Core implementation regression assertions pass; browser acceptance remains pending."
+    },
+    {
+      "id": "G7",
+      "baseline_test": "Gap reproduced: renderer failure leaves new data assigned",
+      "fix_tests": [
+        "G7 atomic exact-state preservation on prepare failure",
+        "G7 atomic exact-state preservation on commit failure"
+      ],
+      "core_status": "VERIFIED_NON_BROWSER",
+      "browser_status": "NOT_VERIFIED",
+      "meaning": "Core implementation regression assertions pass; browser acceptance remains pending."
+    },
+    {
+      "id": "G8",
+      "baseline_test": "Gap reproduced: failure banner describes mutated cutoff",
+      "fix_tests": [
+        "G8 failure label uses last verified cutoff, never candidate cutoff"
+      ],
+      "core_status": "VERIFIED_NON_BROWSER",
+      "browser_status": "NOT_VERIFIED",
+      "meaning": "Core implementation regression assertions pass; browser acceptance remains pending."
+    },
+    {
+      "id": "G9",
+      "baseline_test": "Gap: panel initialization is unconditional, default-off integration not implemented",
+      "fix_tests": [
+        "G9 absent/false/nonboolean flag does no query: undefined",
+        "G9 absent/false/nonboolean flag does no query: false",
+        "G9 absent/false/nonboolean flag does no query: 0",
+        "G9 absent/false/nonboolean flag does no query: true"
+      ],
+      "core_status": "VERIFIED_NON_BROWSER",
+      "browser_status": "NOT_VERIFIED",
+      "meaning": "Core implementation regression assertions pass; browser acceptance remains pending."
+    }
+  ]
+}

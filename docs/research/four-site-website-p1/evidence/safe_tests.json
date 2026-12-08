@@ -1,0 +1,375 @@
+{
+  "status": "PASS",
+  "started_utc": "2026-12-08T20:17:40.936Z",
+  "runtime": "v24.18.0",
+  "elapsed_ms": 320.3044,
+  "CPU_ms": 374,
+  "rss_bytes": 78110720,
+  "checks": 65,
+  "records": [
+    {
+      "name": "previous immutable packet and 32 raw/view arrays",
+      "category": "provenance",
+      "status": "PASS"
+    },
+    {
+      "name": "current immutable packet and 32 raw/view arrays",
+      "category": "provenance",
+      "status": "PASS"
+    },
+    {
+      "name": "Trusted default query exactly matches fixed engine",
+      "category": "reuse",
+      "status": "PASS"
+    },
+    {
+      "name": "G1 wrong coordinates refused",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "G2 extra site refused",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "G3 missing provenance refused",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "G5 missing temperature array refused",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "G6 forged source refused",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "Missing site refused",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "Partial array refused",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "Null preserved; boolean rejected refused",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "NaN rejected refused",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "Infinity rejected refused",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "Invalid civil date refused",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "Duplicate date refused",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "Missing full batch weather status refused",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "Wrong schema refused",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "Missing antecedent refused",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "Fake receipt fingerprint refused",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "Corrupt gzip fingerprint refused",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "Grid/site substitution refused",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "G4 altered content retaining fingerprint refused",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "G4 semantic raw/view parity independently enforced",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "Newly computed forged blob is not trusted admission",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "Support refusal point 10cm",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "Support refusal wrong units",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "Support refusal local day",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "Support refusal station instead of grid",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "Support refusal unknown licence",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "Support refusal observation label",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "Support refusal validation promotion",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "Raw response unit checked even with recalculated raw/gzip hashes",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "G9 absent/false/nonboolean flag does no query: undefined",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "G9 absent/false/nonboolean flag does no query: false",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "G9 absent/false/nonboolean flag does no query: 0",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "G9 absent/false/nonboolean flag does no query: true",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "Flag-on exploratory result and null handling",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "90-day NOT_IDENTIFIABLE retained",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "Validation track remains blocked",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "G7 atomic exact-state preservation on prepare failure",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "G7 atomic exact-state preservation on commit failure",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "G8 failure label uses last verified cutoff, never candidate cutoff",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "Fetch failure leaves exact state and explicit error",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "Validation failure leaves exact state",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "Valid upgrade atomically commits cursor labels fingerprint result cache",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "Regressing snapshot refused",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "Stale candidate is explicit and never initially shown",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "Same timestamp changed bytes fails immutable fingerprint gate",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "Same verified packet is idempotent",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "Concurrent old response arriving last cannot overwrite current",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "Late failed request cannot overwrite latest success status",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "Exact offline restoration includes query/cache/cursor/flag",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "Prior snapshot export provenance and coverage never borrow newer labels",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "Untrusted checkpoint cannot bypass regression gate",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "Old map navigation updates cursor/layer/site while flag-off makes zero queries",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "Map navigation while ON does not rerun the query",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "Changed unexecuted form query cannot replace saved result",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "Concurrent update invalidated by later user navigation",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "Out-of-order prepared render is discarded before commit",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "Future timestamp refused",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "Same-timestamp different trusted identity guard (synthetic control metadata only)",
+      "category": "control_only_synthetic",
+      "status": "PASS"
+    },
+    {
+      "name": "Stale retry preserves full verified state",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "Partial arrays and provenance rejection do not mutate upstream artifacts",
+      "category": "fix",
+      "status": "PASS"
+    },
+    {
+      "name": "Derived document OFF keeps map and correct panel inclusion",
+      "category": "document_structure",
+      "status": "PASS"
+    },
+    {
+      "name": "Derived document ON keeps map and correct panel inclusion",
+      "category": "document_structure",
+      "status": "PASS"
+    }
+  ],
+  "stateProofs": [
+    {
+      "case": "prepare failure",
+      "state_before_sha256": "7636e54b3cd294553ce552d3f5ff06e5a19246117177d106d1a34d156ffe315c",
+      "state_after_sha256": "7636e54b3cd294553ce552d3f5ff06e5a19246117177d106d1a34d156ffe315c",
+      "render_model_before_sha256": "7636e54b3cd294553ce552d3f5ff06e5a19246117177d106d1a34d156ffe315c",
+      "render_model_after_sha256": "7636e54b3cd294553ce552d3f5ff06e5a19246117177d106d1a34d156ffe315c",
+      "preserved_cutoff": "2026-11-30",
+      "scope": "Mock renderer state, not browser pixels or Site v7"
+    },
+    {
+      "case": "commit failure",
+      "state_before_sha256": "7636e54b3cd294553ce552d3f5ff06e5a19246117177d106d1a34d156ffe315c",
+      "state_after_sha256": "7636e54b3cd294553ce552d3f5ff06e5a19246117177d106d1a34d156ffe315c",
+      "render_model_before_sha256": "7636e54b3cd294553ce552d3f5ff06e5a19246117177d106d1a34d156ffe315c",
+      "render_model_after_sha256": "7636e54b3cd294553ce552d3f5ff06e5a19246117177d106d1a34d156ffe315c",
+      "preserved_cutoff": "2026-11-30",
+      "scope": "Mock renderer state, not browser pixels or Site v7"
+    },
+    {
+      "case": "Explicit offline checkpoint restoration",
+      "state_before_sha256": "63a577441c5106911c4b71afda7913597144ed2c872697c19fe32d8cb89460e8",
+      "state_after_sha256": "63a577441c5106911c4b71afda7913597144ed2c872697c19fe32d8cb89460e8",
+      "identity": {
+        "commit": "be9448ab4d05e2a3eed40c0d5667e5b1dfbb7cb6",
+        "blob": "ff270e3f768f1c583c4b2f6e04d316f48a623829",
+        "sha256": "a079f014bb8658716b0bc686e781340e1a60080f4c060628853cb151cba1fc93"
+      },
+      "cursor": 12,
+      "mapLayer": "rain",
+      "picked": "batlow",
+      "lag": 30,
+      "flag": true,
+      "scope": "Exact serialized data/state/cache/panel result; not browser pixels or Site v7"
+    }
+  ],
+  "browser_render": "NOT_TESTED_BY_THIS_RUNNER",
+  "network_requests": 0,
+  "source_index_sha256": "caa097df27c6f9c036b1b89bd1df42fc956d3628b1da45f44f17f2b3e20508a4"
+}
