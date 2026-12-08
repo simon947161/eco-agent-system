@@ -1,0 +1,113 @@
+{
+  "checked_utc": "2026-12-08T02:16:43.757726+00:00",
+  "scope": "Offline package/design consistency and rejection tests; NOT real-data scientific validation",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "P2B authorization and size gates",
+      "status": "PASS"
+    },
+    {
+      "name": "reject unauthorized execution",
+      "status": "PASS"
+    },
+    {
+      "name": "reject cap masquerading as known exact data size",
+      "status": "PASS"
+    },
+    {
+      "name": "source identifiers unique",
+      "status": "PASS"
+    },
+    {
+      "name": "station identifiers unique and family counts",
+      "status": "PASS"
+    },
+    {
+      "name": "all candidates map to canonical source",
+      "status": "PASS"
+    },
+    {
+      "name": "no candidate silently admitted",
+      "status": "PASS"
+    },
+    {
+      "name": "reject candidate with unknown rights and missing QC",
+      "status": "PASS"
+    },
+    {
+      "name": "selected OzNet nonoverlapping depth supports",
+      "status": "PASS"
+    },
+    {
+      "name": "reject overlapping surface double count",
+      "status": "PASS"
+    },
+    {
+      "name": "reject bottom-layer extrapolation",
+      "status": "PASS"
+    },
+    {
+      "name": "storage dimensional arithmetic",
+      "status": "PASS"
+    },
+    {
+      "name": "FF point percentages are not interval theta",
+      "status": "PASS"
+    },
+    {
+      "name": "same-name Kyeamba not deduplicated",
+      "status": "PASS"
+    },
+    {
+      "name": "Bookham unverified coordinates stay null",
+      "status": "PASS"
+    },
+    {
+      "name": "CosmOz dynamic support cannot become rootzone target",
+      "status": "PASS"
+    },
+    {
+      "name": "Cooma optional only",
+      "status": "PASS"
+    },
+    {
+      "name": "all coordinate distances independently recalculated",
+      "status": "PASS"
+    },
+    {
+      "name": "distance sanity at equator and identical point",
+      "status": "PASS"
+    },
+    {
+      "name": "actual metadata counts and no real execution",
+      "status": "PASS"
+    },
+    {
+      "name": "successful HTTP response digest format and size",
+      "status": "PASS"
+    },
+    {
+      "name": "relative document links resolve",
+      "status": "PASS"
+    },
+    {
+      "name": "fixed upstream references retained",
+      "status": "PASS"
+    },
+    {
+      "name": "static evidence file hashes match manifest",
+      "status": "PASS"
+    }
+  ],
+  "check_count": 24,
+  "scientific_status": "SCIENCE_PENDING",
+  "data_status": "DATA_NOT_READY",
+  "model_runs": 0,
+  "tracked_resource_scope": "this validation process only; traced Python allocation is not whole-process RAM",
+  "wall_seconds": 0.014547099999617785,
+  "cpu_seconds": 0.0,
+  "peak_python_traced_bytes": 356472,
+  "static_file_count": 15,
+  "static_bytes": 139353
+}

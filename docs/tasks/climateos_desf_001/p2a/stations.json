@@ -1,0 +1,1078 @@
+{
+  "canonical_points": [
+    {
+      "name": "Dinner Plain",
+      "latitude": -37.023,
+      "longitude": 147.241,
+      "role": "representative_point_not_sensor"
+    },
+    {
+      "name": "Batlow",
+      "latitude": -35.5199,
+      "longitude": 148.1472,
+      "role": "representative_point_not_sensor"
+    },
+    {
+      "name": "Tumut",
+      "latitude": -35.3002,
+      "longitude": 148.2251,
+      "role": "representative_point_not_sensor"
+    },
+    {
+      "name": "Wagga Wagga",
+      "latitude": -35.1082,
+      "longitude": 147.3598,
+      "role": "representative_point_not_sensor"
+    }
+  ],
+  "distance_method": "Haversine mean-earth-radius6371.0088km; descriptive straight-line distance, not catchment/representativeness evidence",
+  "metadata_only": true,
+  "stations": [
+    {
+      "id": "OZNET:A1",
+      "provider_id": "A1",
+      "source_id": "OZNET",
+      "name": "Keenan",
+      "latitude": -35.497,
+      "longitude": 148.106,
+      "coordinate_crs": "WGS84 per2008table",
+      "elevation_m_AHD": 834,
+      "depth_intervals_cm": [
+        [
+          0,
+          30
+        ],
+        [
+          30,
+          60
+        ],
+        [
+          60,
+          90
+        ]
+      ],
+      "surface_overlap_excluded_cm": [
+        0,
+        8
+      ],
+      "nominal_sampling_minutes": 30,
+      "history": "Old network from late2001 / new late2003-2004; exact per-station files and current end UNKNOWN",
+      "coverage_fraction": null,
+      "qc": "2008 method only; actual flags and missingness not inspected",
+      "calibration": "CS615",
+      "land_context_2008": "Grazing",
+      "management_history": null,
+      "rights_status": "UNKNOWN",
+      "independence_status": "PROVISIONAL_IN_SITU",
+      "admitted": false,
+      "optional_only": false,
+      "status": "CANDIDATE_NOT_ADMITTED",
+      "url": "https://oznet.org.au/documentation/Soil_Moisture_Meteorological_Observation_of_Murrumbidgee_Catchment.pdf",
+      "distance_km_to_representative": {
+        "Dinner Plain": 186.57,
+        "Batlow": 4.52,
+        "Tumut": 24.4,
+        "Wagga Wagga": 80.34
+      }
+    },
+    {
+      "id": "OZNET:A2",
+      "provider_id": "A2",
+      "source_id": "OZNET",
+      "name": "Strathvale",
+      "latitude": -35.428,
+      "longitude": 148.132,
+      "coordinate_crs": "WGS84 per2008table",
+      "elevation_m_AHD": 567,
+      "depth_intervals_cm": [
+        [
+          0,
+          30
+        ],
+        [
+          30,
+          60
+        ],
+        [
+          60,
+          90
+        ]
+      ],
+      "surface_overlap_excluded_cm": [
+        0,
+        8
+      ],
+      "nominal_sampling_minutes": 30,
+      "history": "Old network from late2001 / new late2003-2004; exact per-station files and current end UNKNOWN",
+      "coverage_fraction": null,
+      "qc": "2008 method only; actual flags and missingness not inspected",
+      "calibration": "CS615",
+      "land_context_2008": "Grazing",
+      "management_history": null,
+      "rights_status": "UNKNOWN",
+      "independence_status": "PROVISIONAL_IN_SITU",
+      "admitted": false,
+      "optional_only": false,
+      "status": "CANDIDATE_NOT_ADMITTED",
+      "url": "https://oznet.org.au/documentation/Soil_Moisture_Meteorological_Observation_of_Murrumbidgee_Catchment.pdf",
+      "distance_km_to_representative": {
+        "Dinner Plain": 194.53,
+        "Batlow": 10.31,
+        "Tumut": 16.53,
+        "Wagga Wagga": 78.61
+      }
+    },
+    {
+      "id": "OZNET:A3",
+      "provider_id": "A3",
+      "source_id": "OZNET",
+      "name": "Weeroona",
+      "latitude": -35.4,
+      "longitude": 148.101,
+      "coordinate_crs": "WGS84 per2008table",
+      "elevation_m_AHD": 503,
+      "depth_intervals_cm": [
+        [
+          0,
+          30
+        ],
+        [
+          30,
+          60
+        ],
+        [
+          60,
+          90
+        ]
+      ],
+      "surface_overlap_excluded_cm": [
+        0,
+        8
+      ],
+      "nominal_sampling_minutes": 30,
+      "history": "Old network from late2001 / new late2003-2004; exact per-station files and current end UNKNOWN",
+      "coverage_fraction": null,
+      "qc": "2008 method only; actual flags and missingness not inspected",
+      "calibration": "CS615",
+      "land_context_2008": "Grazing",
+      "management_history": null,
+      "rights_status": "UNKNOWN",
+      "independence_status": "PROVISIONAL_IN_SITU",
+      "admitted": false,
+      "optional_only": false,
+      "status": "CANDIDATE_NOT_ADMITTED",
+      "url": "https://oznet.org.au/documentation/Soil_Moisture_Meteorological_Observation_of_Murrumbidgee_Catchment.pdf",
+      "distance_km_to_representative": {
+        "Dinner Plain": 196.27,
+        "Batlow": 13.97,
+        "Tumut": 15.81,
+        "Wagga Wagga": 74.72
+      }
+    },
+    {
+      "id": "OZNET:A4",
+      "provider_id": "A4",
+      "source_id": "OZNET",
+      "name": "Rochedale",
+      "latitude": -35.373,
+      "longitude": 148.066,
+      "coordinate_crs": "WGS84 per2008table",
+      "elevation_m_AHD": 536,
+      "depth_intervals_cm": [
+        [
+          0,
+          30
+        ],
+        [
+          30,
+          60
+        ],
+        [
+          60,
+          90
+        ]
+      ],
+      "surface_overlap_excluded_cm": [
+        0,
+        8
+      ],
+      "nominal_sampling_minutes": 30,
+      "history": "Old network from late2001 / new late2003-2004; exact per-station files and current end UNKNOWN",
+      "coverage_fraction": null,
+      "qc": "2008 method only; actual flags and missingness not inspected",
+      "calibration": "CS615",
+      "land_context_2008": "Grazing",
+      "management_history": null,
+      "rights_status": "UNKNOWN",
+      "independence_status": "PROVISIONAL_IN_SITU",
+      "admitted": false,
+      "optional_only": false,
+      "status": "CANDIDATE_NOT_ADMITTED",
+      "url": "https://oznet.org.au/documentation/Soil_Moisture_Meteorological_Observation_of_Murrumbidgee_Catchment.pdf",
+      "distance_km_to_representative": {
+        "Dinner Plain": 197.84,
+        "Batlow": 17.91,
+        "Tumut": 16.55,
+        "Wagga Wagga": 70.57
+      }
+    },
+    {
+      "id": "OZNET:A5",
+      "provider_id": "A5",
+      "source_id": "OZNET",
+      "name": "Crawford",
+      "latitude": -35.36,
+      "longitude": 148.085,
+      "coordinate_crs": "WGS84 per2008table",
+      "elevation_m_AHD": 375,
+      "depth_intervals_cm": [
+        [
+          0,
+          30
+        ],
+        [
+          30,
+          60
+        ],
+        [
+          60,
+          90
+        ]
+      ],
+      "surface_overlap_excluded_cm": [
+        0,
+        8
+      ],
+      "nominal_sampling_minutes": 30,
+      "history": "Old network from late2001 / new late2003-2004; exact per-station files and current end UNKNOWN",
+      "coverage_fraction": null,
+      "qc": "2008 method only; actual flags and missingness not inspected",
+      "calibration": "CS615",
+      "land_context_2008": "Grazing",
+      "management_history": null,
+      "rights_status": "UNKNOWN",
+      "independence_status": "PROVISIONAL_IN_SITU",
+      "admitted": false,
+      "optional_only": false,
+      "status": "CANDIDATE_NOT_ADMITTED",
+      "url": "https://oznet.org.au/documentation/Soil_Moisture_Meteorological_Observation_of_Murrumbidgee_Catchment.pdf",
+      "distance_km_to_representative": {
+        "Dinner Plain": 199.82,
+        "Batlow": 18.65,
+        "Tumut": 14.34,
+        "Wagga Wagga": 71.57
+      }
+    },
+    {
+      "id": "OZNET:K8",
+      "provider_id": "K8",
+      "source_id": "OZNET",
+      "name": "Benwerrin",
+      "latitude": -35.31627,
+      "longitude": 147.34387,
+      "coordinate_crs": "WGS84 per2008table",
+      "elevation_m_AHD": 326,
+      "depth_intervals_cm": [
+        [
+          0,
+          30
+        ],
+        [
+          30,
+          60
+        ],
+        [
+          60,
+          90
+        ]
+      ],
+      "surface_overlap_excluded_cm": [
+        0,
+        5
+      ],
+      "nominal_sampling_minutes": 20,
+      "history": "Old network from late2001 / new late2003-2004; exact per-station files and current end UNKNOWN",
+      "coverage_fraction": null,
+      "qc": "2008 method only; actual flags and missingness not inspected",
+      "calibration": "CS616",
+      "land_context_2008": "Grazing",
+      "management_history": null,
+      "rights_status": "UNKNOWN",
+      "independence_status": "PROVISIONAL_IN_SITU",
+      "admitted": false,
+      "optional_only": false,
+      "status": "CANDIDATE_NOT_ADMITTED",
+      "url": "https://oznet.org.au/documentation/Soil_Moisture_Meteorological_Observation_of_Murrumbidgee_Catchment.pdf",
+      "distance_km_to_representative": {
+        "Dinner Plain": 190.0,
+        "Batlow": 76.24,
+        "Tumut": 79.98,
+        "Wagga Wagga": 23.18
+      }
+    },
+    {
+      "id": "OZNET:K11",
+      "provider_id": "K11",
+      "source_id": "OZNET",
+      "name": "Silver Springs",
+      "latitude": -35.27202,
+      "longitude": 147.42902,
+      "coordinate_crs": "WGS84 per2008table",
+      "elevation_m_AHD": 327,
+      "depth_intervals_cm": [
+        [
+          0,
+          30
+        ],
+        [
+          30,
+          60
+        ],
+        [
+          60,
+          90
+        ]
+      ],
+      "surface_overlap_excluded_cm": [
+        0,
+        5
+      ],
+      "nominal_sampling_minutes": 20,
+      "history": "Old network from late2001 / new late2003-2004; exact per-station files and current end UNKNOWN",
+      "coverage_fraction": null,
+      "qc": "2008 method only; actual flags and missingness not inspected",
+      "calibration": "CS616",
+      "land_context_2008": "Grazing",
+      "management_history": null,
+      "rights_status": "UNKNOWN",
+      "independence_status": "PROVISIONAL_IN_SITU",
+      "admitted": false,
+      "optional_only": false,
+      "status": "CANDIDATE_NOT_ADMITTED",
+      "url": "https://oznet.org.au/documentation/Soil_Moisture_Meteorological_Observation_of_Murrumbidgee_Catchment.pdf",
+      "distance_km_to_representative": {
+        "Dinner Plain": 195.43,
+        "Batlow": 70.69,
+        "Tumut": 72.32,
+        "Wagga Wagga": 19.27
+      }
+    },
+    {
+      "id": "OZNET:K12",
+      "provider_id": "K12",
+      "source_id": "OZNET",
+      "name": "Samarra",
+      "latitude": -35.2275,
+      "longitude": 147.485,
+      "coordinate_crs": "WGS84 per2008table",
+      "elevation_m_AHD": 220,
+      "depth_intervals_cm": [
+        [
+          0,
+          30
+        ],
+        [
+          30,
+          60
+        ],
+        [
+          60,
+          90
+        ]
+      ],
+      "surface_overlap_excluded_cm": [
+        0,
+        5
+      ],
+      "nominal_sampling_minutes": 20,
+      "history": "Old network from late2001 / new late2003-2004; exact per-station files and current end UNKNOWN",
+      "coverage_fraction": null,
+      "qc": "2008 method only; actual flags and missingness not inspected",
+      "calibration": "CS616",
+      "land_context_2008": "Crop/grazing",
+      "management_history": null,
+      "rights_status": "UNKNOWN",
+      "independence_status": "PROVISIONAL_IN_SITU",
+      "admitted": false,
+      "optional_only": false,
+      "status": "CANDIDATE_NOT_ADMITTED",
+      "url": "https://oznet.org.au/documentation/Soil_Moisture_Meteorological_Observation_of_Murrumbidgee_Catchment.pdf",
+      "distance_km_to_representative": {
+        "Dinner Plain": 200.85,
+        "Batlow": 68.28,
+        "Tumut": 67.68,
+        "Wagga Wagga": 17.48
+      }
+    },
+    {
+      "id": "OZNET:K14",
+      "provider_id": "K14",
+      "source_id": "OZNET",
+      "name": "Kyeamba Mouth",
+      "latitude": -35.12493,
+      "longitude": 147.4974,
+      "coordinate_crs": "WGS84 per2008table",
+      "elevation_m_AHD": 184,
+      "depth_intervals_cm": [
+        [
+          0,
+          30
+        ],
+        [
+          30,
+          60
+        ],
+        [
+          60,
+          90
+        ]
+      ],
+      "surface_overlap_excluded_cm": [
+        0,
+        5
+      ],
+      "nominal_sampling_minutes": 20,
+      "history": "Old network from late2001 / new late2003-2004; exact per-station files and current end UNKNOWN",
+      "coverage_fraction": null,
+      "qc": "2008 method only; actual flags and missingness not inspected",
+      "calibration": "CS616",
+      "land_context_2008": "Grazing",
+      "management_history": null,
+      "rights_status": "UNKNOWN",
+      "independence_status": "PROVISIONAL_IN_SITU",
+      "admitted": false,
+      "optional_only": false,
+      "status": "CANDIDATE_NOT_ADMITTED",
+      "url": "https://oznet.org.au/documentation/Soil_Moisture_Meteorological_Observation_of_Murrumbidgee_Catchment.pdf",
+      "distance_km_to_representative": {
+        "Dinner Plain": 212.31,
+        "Batlow": 73.51,
+        "Tumut": 68.92,
+        "Wagga Wagga": 12.65
+      }
+    },
+    {
+      "id": "OZNET:M1",
+      "provider_id": "M1",
+      "source_id": "OZNET",
+      "name": "Cooma Airfield",
+      "latitude": -36.293,
+      "longitude": 148.971,
+      "coordinate_crs": "WGS84 per2008table",
+      "elevation_m_AHD": 937,
+      "depth_intervals_cm": [
+        [
+          0,
+          30
+        ],
+        [
+          30,
+          60
+        ],
+        [
+          60,
+          90
+        ]
+      ],
+      "surface_overlap_excluded_cm": [
+        0,
+        8
+      ],
+      "nominal_sampling_minutes": 30,
+      "history": "Old network from late2001 / new late2003-2004; exact per-station files and current end UNKNOWN",
+      "coverage_fraction": null,
+      "qc": "2008 method only; actual flags and missingness not inspected",
+      "calibration": "CS615",
+      "land_context_2008": "Grassland",
+      "management_history": null,
+      "rights_status": "UNKNOWN",
+      "independence_status": "PROVISIONAL_IN_SITU",
+      "admitted": false,
+      "optional_only": true,
+      "status": "CANDIDATE_NOT_ADMITTED",
+      "url": "https://oznet.org.au/documentation/Soil_Moisture_Meteorological_Observation_of_Murrumbidgee_Catchment.pdf",
+      "distance_km_to_representative": {
+        "Dinner Plain": 174.36,
+        "Batlow": 113.55,
+        "Tumut": 129.28,
+        "Wagga Wagga": 196.27
+      }
+    },
+    {
+      "id": "FF:adelong",
+      "provider_id": "adelong",
+      "source_id": "FF",
+      "name": "Adelong",
+      "region": "riverina",
+      "latitude": -35.467559,
+      "longitude": 147.928,
+      "coordinate_crs": "geographic lat/lon as displayed; exact datum not documented",
+      "display_depths_cm": [
+        20,
+        30,
+        40,
+        50,
+        60
+      ],
+      "depth_intervals_cm": null,
+      "nominal_sampling_minutes": null,
+      "history": "Current display snapshot only; exact historic coverage UNKNOWN",
+      "last_probe_utc": "2026-12-08T01:00:00",
+      "coverage_fraction": null,
+      "qc": "No station-specific historical QC/calibration record inspected",
+      "calibration": "Relative wet/dry display per FAQ; raw volumetric coefficients UNKNOWN",
+      "land_context": "Regional agricultural network; exact paddock and management UNKNOWN",
+      "management_history": null,
+      "rights_status": "UNKNOWN",
+      "independence_status": "UNVERIFIED_TRANSFORMATION",
+      "admitted": false,
+      "status": "DEPTH_AND_UNITS_NOT_READY",
+      "url": "https://farmingforecaster.com.au/ProbeNetwork",
+      "evidence_sha256": "45305fb8b05b9d97816377dcb523ebb2ebab6dfdcd1d1d7315a0e7d9f98fc92a",
+      "distance_km_to_representative": {
+        "Dinner Plain": 183.6,
+        "Batlow": 20.68,
+        "Tumut": 32.74,
+        "Wagga Wagga": 65.24
+      }
+    },
+    {
+      "id": "FF:nthwagga",
+      "provider_id": "nthwagga",
+      "source_id": "FF",
+      "name": "Harefield",
+      "region": "riverina",
+      "latitude": -35.02403,
+      "longitude": 147.613,
+      "coordinate_crs": "geographic lat/lon as displayed; exact datum not documented",
+      "display_depths_cm": [
+        20,
+        30,
+        40,
+        50,
+        60
+      ],
+      "depth_intervals_cm": null,
+      "nominal_sampling_minutes": null,
+      "history": "Current display snapshot only; exact historic coverage UNKNOWN",
+      "last_probe_utc": "2026-12-07T23:00:00",
+      "coverage_fraction": null,
+      "qc": "No station-specific historical QC/calibration record inspected",
+      "calibration": "Relative wet/dry display per FAQ; raw volumetric coefficients UNKNOWN",
+      "land_context": "Regional agricultural network; exact paddock and management UNKNOWN",
+      "management_history": null,
+      "rights_status": "UNKNOWN",
+      "independence_status": "UNVERIFIED_TRANSFORMATION",
+      "admitted": false,
+      "status": "DEPTH_AND_UNITS_NOT_READY",
+      "url": "https://farmingforecaster.com.au/ProbeNetwork",
+      "evidence_sha256": "45305fb8b05b9d97816377dcb523ebb2ebab6dfdcd1d1d7315a0e7d9f98fc92a",
+      "distance_km_to_representative": {
+        "Dinner Plain": 224.78,
+        "Batlow": 73.43,
+        "Tumut": 63.55,
+        "Wagga Wagga": 24.87
+      }
+    },
+    {
+      "id": "FF:kyeamba",
+      "provider_id": "kyeamba",
+      "source_id": "FF",
+      "name": "Kyeamba",
+      "region": "riverina",
+      "latitude": -35.469027,
+      "longitude": 147.689,
+      "coordinate_crs": "geographic lat/lon as displayed; exact datum not documented",
+      "display_depths_cm": [
+        20,
+        30,
+        40,
+        50,
+        60
+      ],
+      "depth_intervals_cm": null,
+      "nominal_sampling_minutes": null,
+      "history": "Current display snapshot only; exact historic coverage UNKNOWN",
+      "last_probe_utc": "2026-12-08T01:00:00",
+      "coverage_fraction": null,
+      "qc": "No station-specific historical QC/calibration record inspected",
+      "calibration": "Relative wet/dry display per FAQ; raw volumetric coefficients UNKNOWN",
+      "land_context": "Regional agricultural network; exact paddock and management UNKNOWN",
+      "management_history": null,
+      "rights_status": "UNKNOWN",
+      "independence_status": "UNVERIFIED_TRANSFORMATION",
+      "admitted": false,
+      "status": "DEPTH_AND_UNITS_NOT_READY",
+      "url": "https://farmingforecaster.com.au/ProbeNetwork",
+      "evidence_sha256": "45305fb8b05b9d97816377dcb523ebb2ebab6dfdcd1d1d7315a0e7d9f98fc92a",
+      "distance_km_to_representative": {
+        "Dinner Plain": 177.4,
+        "Batlow": 41.87,
+        "Tumut": 52.1,
+        "Wagga Wagga": 50.03
+      }
+    },
+    {
+      "id": "FF:tumblong",
+      "provider_id": "tumblong",
+      "source_id": "FF",
+      "name": "Mundarlo",
+      "region": "riverina",
+      "latitude": -35.190194,
+      "longitude": 147.808,
+      "coordinate_crs": "geographic lat/lon as displayed; exact datum not documented",
+      "display_depths_cm": [
+        20,
+        30,
+        40,
+        50,
+        60
+      ],
+      "depth_intervals_cm": null,
+      "nominal_sampling_minutes": null,
+      "history": "Current display snapshot only; exact historic coverage UNKNOWN",
+      "last_probe_utc": "2026-12-08T01:00:00",
+      "coverage_fraction": null,
+      "qc": "No station-specific historical QC/calibration record inspected",
+      "calibration": "Relative wet/dry display per FAQ; raw volumetric coefficients UNKNOWN",
+      "land_context": "Regional agricultural network; exact paddock and management UNKNOWN",
+      "management_history": null,
+      "rights_status": "UNKNOWN",
+      "independence_status": "UNVERIFIED_TRANSFORMATION",
+      "admitted": false,
+      "status": "DEPTH_AND_UNITS_NOT_READY",
+      "url": "https://farmingforecaster.com.au/ProbeNetwork",
+      "evidence_sha256": "45305fb8b05b9d97816377dcb523ebb2ebab6dfdcd1d1d7315a0e7d9f98fc92a",
+      "distance_km_to_representative": {
+        "Dinner Plain": 210.07,
+        "Batlow": 47.86,
+        "Tumut": 39.8,
+        "Wagga Wagga": 41.76
+      }
+    },
+    {
+      "id": "FF:riverina-tarcutta",
+      "provider_id": "riverina-tarcutta",
+      "source_id": "FF",
+      "name": "Tarcutta",
+      "region": "riverina",
+      "latitude": -35.335,
+      "longitude": 147.618,
+      "coordinate_crs": "geographic lat/lon as displayed; exact datum not documented",
+      "display_depths_cm": [
+        20,
+        30,
+        40,
+        50,
+        60
+      ],
+      "depth_intervals_cm": null,
+      "nominal_sampling_minutes": null,
+      "history": "Current display snapshot only; exact historic coverage UNKNOWN",
+      "last_probe_utc": "2026-12-08T01:00:00",
+      "coverage_fraction": null,
+      "qc": "No station-specific historical QC/calibration record inspected",
+      "calibration": "Relative wet/dry display per FAQ; raw volumetric coefficients UNKNOWN",
+      "land_context": "Regional agricultural network; exact paddock and management UNKNOWN",
+      "management_history": null,
+      "rights_status": "UNKNOWN",
+      "independence_status": "UNVERIFIED_TRANSFORMATION",
+      "admitted": false,
+      "status": "DEPTH_AND_UNITS_NOT_READY",
+      "url": "https://farmingforecaster.com.au/ProbeNetwork",
+      "evidence_sha256": "45305fb8b05b9d97816377dcb523ebb2ebab6dfdcd1d1d7315a0e7d9f98fc92a",
+      "distance_km_to_representative": {
+        "Dinner Plain": 190.72,
+        "Batlow": 52.17,
+        "Tumut": 55.22,
+        "Wagga Wagga": 34.44
+      }
+    },
+    {
+      "id": "FF:murray-culcairn",
+      "provider_id": "murray-culcairn",
+      "source_id": "FF",
+      "name": "Culcairn",
+      "region": "murray",
+      "latitude": -35.70193,
+      "longitude": 147.027041,
+      "coordinate_crs": "geographic lat/lon as displayed; exact datum not documented",
+      "display_depths_cm": [
+        15,
+        25,
+        35,
+        45,
+        55,
+        65
+      ],
+      "depth_intervals_cm": null,
+      "nominal_sampling_minutes": null,
+      "history": "Current display snapshot only; exact historic coverage UNKNOWN",
+      "last_probe_utc": "2026-12-07T23:00:00",
+      "coverage_fraction": null,
+      "qc": "No station-specific historical QC/calibration record inspected",
+      "calibration": "Relative wet/dry display per FAQ; raw volumetric coefficients UNKNOWN",
+      "land_context": "Regional agricultural network; exact paddock and management UNKNOWN",
+      "management_history": null,
+      "rights_status": "UNKNOWN",
+      "independence_status": "UNVERIFIED_TRANSFORMATION",
+      "admitted": false,
+      "status": "DEPTH_AND_UNITS_NOT_READY",
+      "url": "https://farmingforecaster.com.au/ProbeNetwork",
+      "evidence_sha256": "edc43f80ae39affd732e8b1be363664e8865a90c75b2106041ef74411dd30ed1",
+      "distance_km_to_representative": {
+        "Dinner Plain": 148.14,
+        "Batlow": 103.27,
+        "Tumut": 117.29,
+        "Wagga Wagga": 72.58
+      }
+    },
+    {
+      "id": "FF:murray-glenroy",
+      "provider_id": "murray-glenroy",
+      "source_id": "FF",
+      "name": "Glenroy",
+      "region": "murray",
+      "latitude": -35.722182,
+      "longitude": 147.891946,
+      "coordinate_crs": "geographic lat/lon as displayed; exact datum not documented",
+      "display_depths_cm": [
+        15,
+        25,
+        35,
+        45,
+        55,
+        65
+      ],
+      "depth_intervals_cm": null,
+      "nominal_sampling_minutes": null,
+      "history": "Current display snapshot only; exact historic coverage UNKNOWN",
+      "last_probe_utc": "2026-12-05T23:00:00",
+      "coverage_fraction": null,
+      "qc": "No station-specific historical QC/calibration record inspected",
+      "calibration": "Relative wet/dry display per FAQ; raw volumetric coefficients UNKNOWN",
+      "land_context": "Regional agricultural network; exact paddock and management UNKNOWN",
+      "management_history": null,
+      "rights_status": "UNKNOWN",
+      "independence_status": "UNVERIFIED_TRANSFORMATION",
+      "admitted": false,
+      "status": "DEPTH_AND_UNITS_NOT_READY",
+      "url": "https://farmingforecaster.com.au/ProbeNetwork",
+      "evidence_sha256": "edc43f80ae39affd732e8b1be363664e8865a90c75b2106041ef74411dd30ed1",
+      "distance_km_to_representative": {
+        "Dinner Plain": 155.94,
+        "Batlow": 32.22,
+        "Tumut": 55.78,
+        "Wagga Wagga": 83.59
+      }
+    },
+    {
+      "id": "FF:murray-kyeamba",
+      "provider_id": "murray-kyeamba",
+      "source_id": "FF",
+      "name": "Kyeamba",
+      "region": "murray",
+      "latitude": -35.40611,
+      "longitude": 147.58373,
+      "coordinate_crs": "geographic lat/lon as displayed; exact datum not documented",
+      "display_depths_cm": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60
+      ],
+      "depth_intervals_cm": null,
+      "nominal_sampling_minutes": null,
+      "history": "Current display snapshot only; exact historic coverage UNKNOWN",
+      "last_probe_utc": "2026-12-07T23:45:00",
+      "coverage_fraction": null,
+      "qc": "No station-specific historical QC/calibration record inspected",
+      "calibration": "Relative wet/dry display per FAQ; raw volumetric coefficients UNKNOWN",
+      "land_context": "Regional agricultural network; exact paddock and management UNKNOWN",
+      "management_history": null,
+      "rights_status": "UNKNOWN",
+      "independence_status": "UNVERIFIED_TRANSFORMATION",
+      "admitted": false,
+      "status": "DEPTH_AND_UNITS_NOT_READY",
+      "url": "https://farmingforecaster.com.au/ProbeNetwork",
+      "evidence_sha256": "edc43f80ae39affd732e8b1be363664e8865a90c75b2106041ef74411dd30ed1",
+      "distance_km_to_representative": {
+        "Dinner Plain": 182.4,
+        "Batlow": 52.58,
+        "Tumut": 59.35,
+        "Wagga Wagga": 38.87
+      }
+    },
+    {
+      "id": "FF:littleBillabong",
+      "provider_id": "littleBillabong",
+      "source_id": "FF",
+      "name": "Little Billabong",
+      "region": "murray",
+      "latitude": -35.679142,
+      "longitude": 147.565163,
+      "coordinate_crs": "geographic lat/lon as displayed; exact datum not documented",
+      "display_depths_cm": [
+        30,
+        50,
+        70
+      ],
+      "depth_intervals_cm": null,
+      "nominal_sampling_minutes": null,
+      "history": "Current display snapshot only; exact historic coverage UNKNOWN",
+      "last_probe_utc": "2026-12-07T03:00:00",
+      "coverage_fraction": null,
+      "qc": "No station-specific historical QC/calibration record inspected",
+      "calibration": "Relative wet/dry display per FAQ; raw volumetric coefficients UNKNOWN",
+      "land_context": "Regional agricultural network; exact paddock and management UNKNOWN",
+      "management_history": null,
+      "rights_status": "UNKNOWN",
+      "independence_status": "UNVERIFIED_TRANSFORMATION",
+      "admitted": false,
+      "status": "DEPTH_AND_UNITS_NOT_READY",
+      "url": "https://farmingforecaster.com.au/ProbeNetwork",
+      "evidence_sha256": "edc43f80ae39affd732e8b1be363664e8865a90c75b2106041ef74411dd30ed1",
+      "distance_km_to_representative": {
+        "Dinner Plain": 152.22,
+        "Batlow": 55.52,
+        "Tumut": 73.11,
+        "Wagga Wagga": 66.16
+      }
+    },
+    {
+      "id": "FF:mountaincrrd",
+      "provider_id": "mountaincrrd",
+      "source_id": "FF",
+      "name": "Mountain Creek",
+      "region": "murray",
+      "latitude": -35.769539,
+      "longitude": 147.174503,
+      "coordinate_crs": "geographic lat/lon as displayed; exact datum not documented",
+      "display_depths_cm": [
+        30,
+        50,
+        70
+      ],
+      "depth_intervals_cm": null,
+      "nominal_sampling_minutes": null,
+      "history": "Current display snapshot only; exact historic coverage UNKNOWN",
+      "last_probe_utc": "2026-12-07T06:00:00",
+      "coverage_fraction": null,
+      "qc": "No station-specific historical QC/calibration record inspected",
+      "calibration": "Relative wet/dry display per FAQ; raw volumetric coefficients UNKNOWN",
+      "land_context": "Regional agricultural network; exact paddock and management UNKNOWN",
+      "management_history": null,
+      "rights_status": "UNKNOWN",
+      "independence_status": "UNVERIFIED_TRANSFORMATION",
+      "admitted": false,
+      "status": "DEPTH_AND_UNITS_NOT_READY",
+      "url": "https://farmingforecaster.com.au/ProbeNetwork",
+      "evidence_sha256": "edc43f80ae39affd732e8b1be363664e8865a90c75b2106041ef74411dd30ed1",
+      "distance_km_to_representative": {
+        "Dinner Plain": 139.51,
+        "Batlow": 92.17,
+        "Tumut": 108.45,
+        "Wagga Wagga": 75.43
+      }
+    },
+    {
+      "id": "FF:murray-munderoo",
+      "provider_id": "murray-munderoo",
+      "source_id": "FF",
+      "name": "Munderoo",
+      "region": "murray",
+      "latitude": -35.86,
+      "longitude": 147.81,
+      "coordinate_crs": "geographic lat/lon as displayed; exact datum not documented",
+      "display_depths_cm": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60
+      ],
+      "depth_intervals_cm": null,
+      "nominal_sampling_minutes": null,
+      "history": "Current display snapshot only; exact historic coverage UNKNOWN",
+      "last_probe_utc": "2026-12-08T01:15:00",
+      "coverage_fraction": null,
+      "qc": "No station-specific historical QC/calibration record inspected",
+      "calibration": "Relative wet/dry display per FAQ; raw volumetric coefficients UNKNOWN",
+      "land_context": "Regional agricultural network; exact paddock and management UNKNOWN",
+      "management_history": null,
+      "rights_status": "UNKNOWN",
+      "independence_status": "UNVERIFIED_TRANSFORMATION",
+      "admitted": false,
+      "status": "DEPTH_AND_UNITS_NOT_READY",
+      "url": "https://farmingforecaster.com.au/ProbeNetwork",
+      "evidence_sha256": "edc43f80ae39affd732e8b1be363664e8865a90c75b2106041ef74411dd30ed1",
+      "distance_km_to_representative": {
+        "Dinner Plain": 138.97,
+        "Batlow": 48.55,
+        "Tumut": 72.69,
+        "Wagga Wagga": 93.0
+      }
+    },
+    {
+      "id": "FF:bookham",
+      "provider_id": "bookham",
+      "source_id": "FF",
+      "name": "Bookham",
+      "region": "southeast",
+      "latitude": null,
+      "longitude": null,
+      "coordinate_crs": null,
+      "display_depths_cm": [
+        10,
+        20,
+        40,
+        60
+      ],
+      "depth_intervals_cm": null,
+      "nominal_sampling_minutes": null,
+      "history": "Current display only; southeast map timed out",
+      "coverage_fraction": null,
+      "qc": "UNKNOWN",
+      "calibration": "Relative wet/dry range; coefficients UNKNOWN",
+      "land_context": "Regional pasture network; station context not independently verified",
+      "management_history": null,
+      "rights_status": "UNKNOWN",
+      "independence_status": "UNVERIFIED_TRANSFORMATION",
+      "admitted": false,
+      "status": "DEPTH_AND_UNITS_NOT_READY",
+      "url": "https://farmingforecaster.com.au/Dashboard?handler=SoilMoisture&&id=bookham",
+      "distance_km_to_representative": null
+    },
+    {
+      "id": "COSMOZ:7",
+      "provider_id": 7,
+      "source_id": "COSMOZ",
+      "name": "Temora",
+      "latitude": -34.4046,
+      "longitude": 147.5325,
+      "coordinate_crs": "API geographic coordinates; exact datum requires confirmation",
+      "depth_intervals_cm": null,
+      "depth_note": "Dynamic effective depth typically10-30cm; not fixed90cm",
+      "nominal_sampling_minutes": 60,
+      "history": "Installation/decommission metadata are not valid-data coverage",
+      "installation_date": "2013-05-13T00:00:00",
+      "decommission_date": null,
+      "provider_status": "active",
+      "coverage_fraction": null,
+      "qc": "Collection methods known; station series not sampled",
+      "calibration": "Metadata calibration constants exist; calibration history/uncertainty not audited",
+      "land_context": "This is an agricultural site with changing crops (currently wheat). The soil is a red chromosol. Other sensors on site include neutron moisture access tubes, a scintillometer, shuttle collectors for N gas, flux tower, and TDR probes.",
+      "management_history": null,
+      "rights_status": "CC_BY_4_0",
+      "independence_status": "INDEPENDENT_INSTRUMENT_SUPPORT_MISMATCH",
+      "admitted": false,
+      "status": "ROOTZONE_SUPPORT_MISMATCH",
+      "url": "https://landscapes-cosmoz-api.tern.org.au/rest/stations?count=100&offset=0",
+      "distance_km_to_representative": {
+        "Dinner Plain": 292.34,
+        "Batlow": 136.08,
+        "Tumut": 117.95,
+        "Wagga Wagga": 79.81
+      }
+    },
+    {
+      "id": "COSMOZ:9",
+      "provider_id": 9,
+      "source_id": "COSMOZ",
+      "name": "Tumbarumba",
+      "latitude": -35.6564,
+      "longitude": 148.152,
+      "coordinate_crs": "API geographic coordinates; exact datum requires confirmation",
+      "depth_intervals_cm": null,
+      "depth_note": "Dynamic effective depth typically10-30cm; not fixed90cm",
+      "nominal_sampling_minutes": 60,
+      "history": "Installation/decommission metadata are not valid-data coverage",
+      "installation_date": "2011-04-03T00:00:00",
+      "decommission_date": "2019-12-30T00:00:00",
+      "provider_status": "decommissioned",
+      "coverage_fraction": null,
+      "qc": "Collection methods known; station series not sampled",
+      "calibration": "Metadata calibration constants exist; calibration history/uncertainty not audited",
+      "land_context": "This site is located at the Tumbarumba SuperSite (TERN) in a wet sclerophyll eucalyptus forest in the Bago State Forest. Other sensors at the site include a flux tower, soil temperature, and TDR sensors.",
+      "management_history": null,
+      "rights_status": "CC_BY_4_0",
+      "independence_status": "INDEPENDENT_INSTRUMENT_SUPPORT_MISMATCH",
+      "admitted": false,
+      "status": "ROOTZONE_SUPPORT_MISMATCH",
+      "url": "https://landscapes-cosmoz-api.tern.org.au/rest/stations?count=100&offset=0",
+      "distance_km_to_representative": {
+        "Dinner Plain": 172.48,
+        "Batlow": 15.18,
+        "Tumut": 40.16,
+        "Wagga Wagga": 94.2
+      }
+    },
+    {
+      "id": "COSMOZ:11",
+      "provider_id": 11,
+      "source_id": "COSMOZ",
+      "name": "Yanco",
+      "latitude": -35.005,
+      "longitude": 146.2992,
+      "coordinate_crs": "API geographic coordinates; exact datum requires confirmation",
+      "depth_intervals_cm": null,
+      "depth_note": "Dynamic effective depth typically10-30cm; not fixed90cm",
+      "nominal_sampling_minutes": 60,
+      "history": "Installation/decommission metadata are not valid-data coverage",
+      "installation_date": "2011-04-01T00:00:00",
+      "decommission_date": "2024-07-25T00:00:00",
+      "provider_status": "decommissioned",
+      "coverage_fraction": null,
+      "qc": "Collection methods known; station series not sampled",
+      "calibration": "Metadata calibration constants exist; calibration history/uncertainty not audited",
+      "land_context": "This site is located on gently sloping grazing land. Other sensors on site include a weather station, soil temperature, TDR sensors and a flux tower.",
+      "management_history": null,
+      "rights_status": "CC_BY_4_0",
+      "independence_status": "INDEPENDENT_INSTRUMENT_SUPPORT_MISMATCH",
+      "admitted": false,
+      "status": "ROOTZONE_SUPPORT_MISMATCH",
+      "url": "https://landscapes-cosmoz-api.tern.org.au/rest/stations?count=100&offset=0",
+      "distance_km_to_representative": {
+        "Dinner Plain": 239.84,
+        "Batlow": 177.28,
+        "Tumut": 178.14,
+        "Wagga Wagga": 97.22
+      }
+    },
+    {
+      "id": "COSMOZ:12",
+      "provider_id": 12,
+      "source_id": "COSMOZ",
+      "name": "NamadgiPark",
+      "latitude": -35.5985,
+      "longitude": 148.8177,
+      "coordinate_crs": "API geographic coordinates; exact datum requires confirmation",
+      "depth_intervals_cm": null,
+      "depth_note": "Dynamic effective depth typically10-30cm; not fixed90cm",
+      "nominal_sampling_minutes": 60,
+      "history": "Installation/decommission metadata are not valid-data coverage",
+      "installation_date": "2014-08-22T00:00:00",
+      "decommission_date": "2020-01-31T00:00:00",
+      "provider_status": "decommissioned",
+      "coverage_fraction": null,
+      "qc": "Collection methods known; station series not sampled",
+      "calibration": "Metadata calibration constants exist; calibration history/uncertainty not audited",
+      "land_context": "The site is located on the east side of the Cotter River in native forest. Other sensors in the area include stream gauging equipment.",
+      "management_history": null,
+      "rights_status": "CC_BY_4_0",
+      "independence_status": "INDEPENDENT_INSTRUMENT_SUPPORT_MISMATCH",
+      "admitted": false,
+      "status": "ROOTZONE_SUPPORT_MISMATCH",
+      "url": "https://landscapes-cosmoz-api.tern.org.au/rest/stations?count=100&offset=0",
+      "distance_km_to_representative": {
+        "Dinner Plain": 212.24,
+        "Batlow": 61.28,
+        "Tumut": 63.1,
+        "Wagga Wagga": 143.02
+      }
+    }
+  ]
+}

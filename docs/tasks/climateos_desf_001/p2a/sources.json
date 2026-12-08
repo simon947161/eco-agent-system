@@ -1,0 +1,224 @@
+{
+  "status": "DATA_NOT_READY",
+  "retrieved_date_aedt": "2026-12-08",
+  "sources": [
+    {
+      "id": "OZNET",
+      "kind": "in_situ_calibrated_dielectric_profile",
+      "version": "network documentation 2008-05-13; live archive map inspected 2026-12-08",
+      "url": "https://www.oznet.org.au/mdbdata/mdbdata.html",
+      "additional_urls": [
+        "https://oznet.org.au/documentation/Soil_Moisture_Meteorological_Observation_of_Murrumbidgee_Catchment.pdf",
+        "https://www.oznet.org.au/mdbdata/jsonMap.json",
+        "https://www.oznet.org.au/mdbdata/document.html"
+      ],
+      "rights": "Citation requested; explicit reuse/redistribution licence NOT_ESTABLISHED",
+      "proposed_role": "primary_target_candidate",
+      "support": "Selected stations 0-30/30-60/60-90 cm; point-scale profile; old 30min instantaneous, new 20min average; AEST UTC+10",
+      "quality": "2008: visual inspection, bad/missing=-99, no moisture gap filling; temperature correction may use neighbouring stations; actual candidate missingness/calibration maintenance UNKNOWN",
+      "independence": "Independent field instrument candidate, but correction lineage and any assimilation/training reuse not audited",
+      "blockers": "Rights, exact files/years/bytes, per-layer coverage and flags, calibration provenance, land management, issue-time availability",
+      "target_admitted": false
+    },
+    {
+      "id": "FF",
+      "kind": "in_situ_probe_relative_display_and_model_outputs",
+      "version": "unversioned live HTML 2026-12-08",
+      "url": "https://farmingforecaster.com.au/RegionSelector",
+      "additional_urls": [
+        "https://farmingforecaster.com.au/FAQs",
+        "https://farmingforecaster.com.au/ProbeNetwork",
+        "https://farmingforecaster.com.au/Dashboard",
+        "https://holbrooklandcare.org.au/projects/soil-moisture-probes/"
+      ],
+      "rights": "Public display; explicit export/reuse licence NOT_ESTABLISHED",
+      "proposed_role": "regional_candidate; not primary endpoint",
+      "support": "Site-specific depth points; percentage relative to local wet/dry calibration, not theta; displayed depths only",
+      "quality": "FAQ describes calibration; per-site coefficients, sampling cadence, historical missingness, QC and maintenance not verified",
+      "independence": "Raw probe candidate must be separated from GrassGro forecasts/relative transformations; label lineage not established",
+      "blockers": "Rights; raw volumetric calibration; 0-90cm support absent in inspected displays; history/QC and management",
+      "target_admitted": false
+    },
+    {
+      "id": "COSMOZ",
+      "kind": "in_situ_cosmic_ray_neutron_derived_moisture",
+      "version": "TERN collection 1.0 DOI 10.25901/5e7ab81af0394; station API snapshot 2026-12-08",
+      "url": "https://portal.tern.org.au/metadata/TERN/3567cff4-4a73-439e-a1b4-d30caf3c8959",
+      "additional_urls": [
+        "https://landscapes-cosmoz-api.tern.org.au/rest/stations?count=100&offset=0"
+      ],
+      "rights": "CC BY 4.0, collection record verified",
+      "proposed_role": "independent support sensitivity only",
+      "support": "Hourly; footprint about30ha; effective depth typically10-30cm and dynamic, not fixed0-90cm",
+      "quality": "L1 flags, L2 environmental corrections, L3 moisture/effective depth, L4 seven-hour smoothing; causal window not verified; station-level actual missingness UNKNOWN",
+      "independence": "Instrument family independent of weather-model estimate; calibration/support and use in model validation still need audit",
+      "blockers": "Fixed-depth mismatch; sample QC/history uninspected; L4 temporal availability; land-cover changes",
+      "target_admitted": false
+    },
+    {
+      "id": "SILO",
+      "kind": "station_based_interpolated_climate",
+      "version": "live documentation; reuse PR206 c710f0ac",
+      "url": "https://www.longpaddock.qld.gov.au/silo/about/",
+      "additional_urls": [
+        "https://www.longpaddock.qld.gov.au/silo/about/climate-variables/"
+      ],
+      "rights": "CC BY 4.0 verified",
+      "proposed_role": "common meteorological forcing candidate",
+      "support": "Daily climate 1889-present, 0.05deg grid; no soil moisture; variable-specific observing days",
+      "quality": "Infilling/source codes and revisions matter; prior four-point96day sample not proof of long-period quality",
+      "independence": "Shares BoM observations with other climate products; not independent soil target",
+      "blockers": "Exact frozen subset and bytes, issue-time archive, source codes and daily alignment",
+      "target_admitted": false
+    },
+    {
+      "id": "BOM_AWRA",
+      "kind": "modelled_land_water_balance",
+      "version": "AWRA-L v7 documentation linked by official Australian Water Outlook; no executable version acquired",
+      "url": "https://awo.bom.gov.au/about",
+      "additional_urls": [
+        "https://www.bom.gov.au/climate/drought/",
+        "https://awo.bom.gov.au/assets/notes/publications/AWRA-Lv7_Model_Description_Report.pdf"
+      ],
+      "rights": "Exact selected product terms NOT_ESTABLISHED; do not infer data rights from model-code licence",
+      "proposed_role": "secondary model comparator only",
+      "support": "Root-zone modelled0-1m percentage of capacity, not a measured90cm profile",
+      "quality": "Official landscape page inaccessible in web tool; AWO JavaScript shell; QC/version-specific inputs not inspected",
+      "independence": "Weather/soil calibration and possible satellite assimilation share upstream evidence; cannot be validation truth",
+      "blockers": "Product file/version/licence/assimilation audit and depth mismatch",
+      "target_admitted": false
+    },
+    {
+      "id": "SMAP_L3",
+      "kind": "satellite_surface_retrieval",
+      "version": "SPL3SMP v9; DOI10.5067/4XXOGX0OOW1S",
+      "url": "https://nsidc.org/data/spl3smp/versions/9",
+      "additional_urls": [],
+      "rights": "NASA citation requirement; free Earthdata login needed for listed data access; no login used",
+      "proposed_role": "surface context only",
+      "support": "Daily36km, surface moisture; not root-zone profile; since2015-03-31",
+      "quality": "Retrieval-quality/freeze/vegetation/terrain flags mandatory; no data acquired",
+      "independence": "Remote retrieval; footprint mismatch and calibration-validation station reuse need audit",
+      "blockers": "Credential boundary; footprint/depth mismatch; actual flags/missingness uninspected",
+      "target_admitted": false
+    },
+    {
+      "id": "SMAP_L4",
+      "kind": "satellite_assimilating_land_model",
+      "version": "SPL4SMGP v8; DOI10.5067/T5RUATAQREF8; PSD1.7 2025-06-23",
+      "url": "https://nsidc.org/data/spl4smgp/versions/8",
+      "additional_urls": [
+        "https://nsidc.org/sites/default/files/documents/technical-reference/smap_l4_sm_psd_v17_for_l4sm_version_8.pdf"
+      ],
+      "rights": "NASA citation required; access route not used",
+      "proposed_role": "secondary model comparator only",
+      "support": "3hourly9km; surface0-5cm and rootzone0-100cm",
+      "quality": "Ensemble uncertainty is model uncertainty, not independent sensor truth; exact granule minor revision and QA not frozen",
+      "independence": "Catchment model assimilates brightness temperature and meteorological forcing; version-specific station validation reuse unknown",
+      "blockers": "Depth/area mismatch; exact version/files/rights-access and lineage",
+      "target_admitted": false
+    },
+    {
+      "id": "ERA5_LAND",
+      "kind": "reanalysis_land_model",
+      "version": "CDS reanalysis-era5-land DOI10.24381/cds.e2161bac",
+      "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land?tab=overview",
+      "additional_urls": [
+        "https://confluence.ecmwf.int/pages/viewpage.action?pageId=239346570"
+      ],
+      "rights": "Catalogue CC-BY licence verified; no credentials used",
+      "proposed_role": "secondary model/context; not target",
+      "support": "Hourly0.1deg; layers0-7,7-28,28-100,100-289cm;1950-present",
+      "quality": "Forcing, retrieval/revision and model assumptions; no new data acquired",
+      "independence": "ERA5 land replay; common meteorological information, not independent observation",
+      "blockers": "Exact retrieval vintage, temporal availability and depth adaptation",
+      "target_admitted": false
+    },
+    {
+      "id": "FOUR_SITE_ERA5",
+      "kind": "existing_model_estimate",
+      "version": "PR20386fc57d; PR206c710f0a; P0 auditc1e7620",
+      "url": "https://github.com/simon947161/eco-agent-system/blob/c1e762091e46227af7a1857abaa22239dbde5e7c/docs/tasks/climateos_desf_001/DATA_READINESS.md",
+      "additional_urls": [],
+      "rights": "Reuse original source register and fixed public artifacts; no republishing raw data",
+      "proposed_role": "architecture/context reference",
+      "support": "Four representative points;0-100cm ERA5 stock;84displayed UTC days, not farms or sensors",
+      "quality": "P0 missingness audit already exists; no rerun",
+      "independence": "Same model lineage; cannot validate future root-zone model against itself",
+      "blockers": "No independent target; UTC versus09:00 support mismatch",
+      "target_admitted": false
+    },
+    {
+      "id": "DEA_FC",
+      "kind": "satellite_derived_cover",
+      "version": "ga_ls_fc_3; Landsat5/7 v2.5.0;8/9 v2.5.1; dataset145498",
+      "url": "https://knowledge.dea.ga.gov.au/data/product/dea-fractional-cover-landsat/",
+      "additional_urls": [],
+      "rights": "CC BY4.0 verified",
+      "proposed_role": "land-cover/change covariate only",
+      "support": "30m green/non-green/bare fractions;1986-present",
+      "quality": "Cloud/shadow/observation flags and scene dates required; no new raster acquired",
+      "independence": "Optical cover is not soil water, stress or pasture biomass ground truth",
+      "blockers": "Pixel/site representativeness and QA; optional P2-B exclusion by default",
+      "target_admitted": false
+    },
+    {
+      "id": "SOILGRIDS",
+      "kind": "static_predicted_soil",
+      "version": "SoilGrids250m2.0; exact layer asset not selected",
+      "url": "https://isric.org/explore/soilgrids",
+      "additional_urls": [
+        "https://docs.isric.org/globaldata/soilgrids/SoilGrids_faqs_01.html"
+      ],
+      "rights": "CC BY4.0 verified for current maps",
+      "proposed_role": "static soil priors only",
+      "support": "250m;0-5,5-15,15-30,30-60,60-100,100-200cm",
+      "quality": "Quantile uncertainty and unit scale factors required; no new grid acquired",
+      "independence": "Modelled soil attributes, not independent FC/WP or time series",
+      "blockers": "Exact version/layer/quantiles; point support and local hydraulic calibration",
+      "target_admitted": false
+    },
+    {
+      "id": "SLGA",
+      "kind": "static_predicted_soil",
+      "version": "Product-specific CSIRO DAP version not fixed",
+      "url": "https://esoil.io/TERNLandscapes/Public/Pages/SLGA/ProductDetails.html",
+      "additional_urls": [],
+      "rights": "Product page CC BY; exact asset licence/version still required",
+      "proposed_role": "static soil priors only",
+      "support": "Soil properties incl DUL/LL/AWC, layer-specific support",
+      "quality": "Prior PR206 asset401 remains a historical result; no bypass/retry with credentials",
+      "independence": "Prediction/transfer functions are not local measured FC/WP",
+      "blockers": "Asset/version/rights/uncertainty and access; no soil raster acquired",
+      "target_admitted": false
+    },
+    {
+      "id": "GEOFABRIC",
+      "kind": "static_directed_hydrology",
+      "version": "Reuse PR206v3.3; current download page confirms3x services, not exact latest minor version",
+      "url": "https://www.bom.gov.au/water/geofabric/download.shtml",
+      "additional_urls": [],
+      "rights": "CC BY4.0 verified",
+      "proposed_role": "topology candidate only",
+      "support": "Directed river network, node/reach identifiers; not hillslope flux",
+      "quality": "No new topology traversal; exact nodes and management edges unverified",
+      "independence": "Independent static topology check needed; proximity is not connectivity",
+      "blockers": "Site snapping IDs, independent terrain check, direction and management",
+      "target_admitted": false
+    },
+    {
+      "id": "COP_DEM",
+      "kind": "digital_surface_model",
+      "version": "Reuse prior GLO30; exact tile edition not selected for P2-B",
+      "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+      "additional_urls": [],
+      "rights": "GLO30 public licence with attribution; exact selected tile/notice required",
+      "proposed_role": "topographic context",
+      "support": "30m DSM includes vegetation/buildings; not surveyed bare-earth slope",
+      "quality": "Vertical datum, artefacts and resolution need verification",
+      "independence": "Terrain geometry alone cannot establish active flux",
+      "blockers": "Exact tile/version/datum and independent flow-direction validation",
+      "target_admitted": false
+    }
+  ]
+}
