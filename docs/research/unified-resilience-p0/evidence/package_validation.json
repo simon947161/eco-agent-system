@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "verified_utc": "2026-12-08T20:43:25.821727+00:00",
+  "scope": "package and evidence consistency only",
+  "records": [
+    {
+      "check": "Only research artifact extensions",
+      "status": "PASS"
+    },
+    {
+      "check": "No transient databases or caches",
+      "status": "PASS"
+    },
+    {
+      "check": "Python AST and JSON parse",
+      "status": "PASS"
+    },
+    {
+      "check": "Local document links resolve inside package",
+      "status": "PASS"
+    },
+    {
+      "check": "Wrong host refused without hardware query",
+      "status": "PASS"
+    },
+    {
+      "check": "New model receipt all PASS and actual hash equality",
+      "status": "PASS"
+    },
+    {
+      "check": "Old suite and hardware counts remain zero",
+      "status": "PASS"
+    },
+    {
+      "check": "13 fixed refs and 29 PR220 artifact hashes preserved",
+      "status": "PASS"
+    },
+    {
+      "check": "Cost output reproducible from declared assumptions",
+      "status": "PASS"
+    },
+    {
+      "check": "Brief preserves material blockers",
+      "status": "PASS"
+    },
+    {
+      "check": "No obvious credential patterns",
+      "status": "PASS"
+    }
+  ],
+  "local_links_checked": 28,
+  "files_hashed": 20,
+  "bytes_hashed": 106993,
+  "manifest_sha256": "9a4e1b579eb0e0021dab24ebe24c8426dfddf8345e21757eaa4657a63fd24a73"
+}

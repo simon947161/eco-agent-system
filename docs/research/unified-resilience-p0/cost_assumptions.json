@@ -1,0 +1,26 @@
+{
+  "schema": "climateos.resilience.cost_scenarios.v1",
+  "as_of_aedt": "2026-12-09",
+  "classification": "PLANNING_ESTIMATES_NOT_MEASUREMENTS_OR_PURCHASE_APPROVAL",
+  "hours_per_year": 8760,
+  "tariff_aud_per_kwh": 0.35,
+  "tariff_sensitivity": [0.25, 0.35, 0.45],
+  "network_wall_w": 20,
+  "network_wall_range_w": [10, 35],
+  "ups_efficiency": 0.90,
+  "ups_efficiency_range": [0.85, 0.95],
+  "ups_standby_w": 3,
+  "ups_standby_range_w": [2, 5],
+  "common_capex_aud": {"network_ups_quote": 119, "cabling_allowance": 30, "independent_backup_media_allowance": 120},
+  "battery_service_allowance_aud": 80,
+  "battery_replacement_years": [3],
+  "nodes": [
+    {"id": "reuse", "node_capex_aud": 0, "wall_w": 20, "wall_range_w": [10, 35], "price_basis": "Existing eligible owned spare assumed; inventory unverified"},
+    {"id": "refurb_m720q", "node_capex_aud": 279, "wall_w": 12, "wall_range_w": [6, 25], "price_basis": "MaxDirect 16GB/256GB listing; sold out"},
+    {"id": "fanless_dl30n", "node_capex_aud": 689, "wall_w": 10, "wall_range_w": [5, 20], "price_basis": "Barebone 559 quoted + RAM 60 and SSD 70 allowances"},
+    {"id": "pi5_ssd", "node_capex_aud": 488, "wall_w": 7, "wall_range_w": [4, 15], "price_basis": "Starter kit 284 + SSD/HAT 169 quoted + compatible case allowance 35; SSD out of stock"}
+  ],
+  "optional_cellular": {"router_quote_aud": 275, "accessories_allowance_aud": 30, "monthly_iot_plan_aud": 14.47, "assumed_router_wall_w": 4, "plan_source": "https://connectsims.com.au/plans", "eligibility": "Business ABN, coverage, APN, contract and data cap not admitted; conditional quote only"},
+  "optional_gpu_ups": {"quote_aud": 459, "battery_allowance_aud": 180, "assumed_no_load_w": 8, "scope": "UPS only overhead estimate; GPU energy and load dependent conversion losses excluded"},
+  "excluded": ["existing fixed broadband fee", "labour", "delivery", "tax deductions", "inflation", "financing", "failure downtime value", "unplanned device replacement", "cellular excess charges", "new environmental data or paid APIs"]
+}
