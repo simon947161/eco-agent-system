@@ -1,0 +1,149 @@
+{
+  "runtime": "v24.18.0",
+  "started_utc": "2026-12-08T07:35:30.291Z",
+  "elapsed_ms": 20.941000000000003,
+  "CPU_ms": 31,
+  "rss_bytes_at_end": 56836096,
+  "compiled_sha256": "f64655c20c146600c8c328ce8c7e5ff12f318138223479c1f515f448dcceb7db",
+  "status": "PASS",
+  "tests": 34,
+  "failures": 0,
+  "checks": [
+    {
+      "name": "Calendar lag uses exact date, not next row: 7d response20",
+      "status": "PASS"
+    },
+    {
+      "name": "30-day calendar lag across gap: response30",
+      "status": "PASS"
+    },
+    {
+      "name": "Response at t+lag, never reversed",
+      "status": "PASS"
+    },
+    {
+      "name": "Missing condition not converted to zero",
+      "status": "PASS"
+    },
+    {
+      "name": "Missing response not zero-filled",
+      "status": "PASS"
+    },
+    {
+      "name": "Zero rainfall response preserved",
+      "status": "PASS"
+    },
+    {
+      "name": "Missing elevation excluded and counted",
+      "status": "PASS"
+    },
+    {
+      "name": "Incompatible response units rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "10cm point is not 0–100cm layer",
+      "status": "PASS"
+    },
+    {
+      "name": "Temperature K cannot silently serve degC matching",
+      "status": "PASS"
+    },
+    {
+      "name": "Instantaneous temperature cannot serve daily max",
+      "status": "PASS"
+    },
+    {
+      "name": "Local observation day cannot silently join UTC",
+      "status": "PASS"
+    },
+    {
+      "name": "External station support cannot replace model grid",
+      "status": "PASS"
+    },
+    {
+      "name": "Metadata only source rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Unknown rights rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Source type explicitly retained, never promoted",
+      "status": "PASS"
+    },
+    {
+      "name": "Unknown source type rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Validation remains blocked",
+      "status": "PASS"
+    },
+    {
+      "name": "Duplicate date rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Invalid date not normalized by Date parser",
+      "status": "PASS"
+    },
+    {
+      "name": "External fifth site rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Wrong array shape rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Unsupported lag rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "NaN or reversed range rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Inclusive temperature tolerance and rainfall bounds",
+      "status": "PASS"
+    },
+    {
+      "name": "Empty match explicit; means null, not zero",
+      "status": "PASS"
+    },
+    {
+      "name": "Complement + matched = eligible; baseline includes both",
+      "status": "PASS"
+    },
+    {
+      "name": "Input immutability",
+      "status": "PASS"
+    },
+    {
+      "name": "Actual84 day90 lag NOT_IDENTIFIABLE",
+      "status": "PASS"
+    },
+    {
+      "name": "Surveyed-site/native-grid elevation unknown, not substituted",
+      "status": "PASS"
+    },
+    {
+      "name": "Actual December1 missing tmax excludes four contemporaneous rows",
+      "status": "PASS"
+    },
+    {
+      "name": "Actual canonical source label remains reanalysis",
+      "status": "PASS"
+    },
+    {
+      "name": "Actual overlap dates satisfy lag and source presence",
+      "status": "PASS"
+    },
+    {
+      "name": "Layer catalogue covers all six source labels",
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "canonical_sites": [
+    {
+      "id": "Dinner Plain",
+      "representative_coordinates": [
+        -37.023,
+        147.241
+      ],
+      "returned_coordinates": [
+        -37.0,
+        147.25
+      ],
+      "api_returned_elevation_m": 1588.0,
+      "measured_site_elevation_m": null,
+      "native_grid_orography_m": null,
+      "elevation_caveat": "Response field, unverified terrain definition. Do not call it measured site altitude or native grid orography."
+    },
+    {
+      "id": "Batlow",
+      "representative_coordinates": [
+        -35.5199,
+        148.1472
+      ],
+      "returned_coordinates": [
+        -35.5,
+        148.25
+      ],
+      "api_returned_elevation_m": 775.0,
+      "measured_site_elevation_m": null,
+      "native_grid_orography_m": null,
+      "elevation_caveat": "Response field, unverified terrain definition. Do not call it measured site altitude or native grid orography."
+    },
+    {
+      "id": "Tumut",
+      "representative_coordinates": [
+        -35.3002,
+        148.2251
+      ],
+      "returned_coordinates": [
+        -35.25,
+        148.25
+      ],
+      "api_returned_elevation_m": 277.0,
+      "measured_site_elevation_m": null,
+      "native_grid_orography_m": null,
+      "elevation_caveat": "Response field, unverified terrain definition. Do not call it measured site altitude or native grid orography."
+    },
+    {
+      "id": "Wagga Wagga",
+      "representative_coordinates": [
+        -35.1082,
+        147.3598
+      ],
+      "returned_coordinates": [
+        -35.0,
+        147.25
+      ],
+      "api_returned_elevation_m": 183.0,
+      "measured_site_elevation_m": null,
+      "native_grid_orography_m": null,
+      "elevation_caveat": "Response field, unverified terrain definition. Do not call it measured site altitude or native grid orography."
+    }
+  ],
+  "layers": [
+    {
+      "id": "era5-four-site",
+      "title": "四地 ERA5 固定 84 日窗",
+      "themes": [
+        "climate",
+        "soil",
+        "water"
+      ],
+      "source_type": "reanalysis",
+      "availability": "available_bytes",
+      "canonical_ref": "a9cd38c97281825b61ddd0b25a74dc2fbdeab787",
+      "canonical_path": "docs/research/four-site-drought/live.json",
+      "url": "https://github.com/simon947161/eco-agent-system/blob/a9cd38c97281825b61ddd0b25a74dc2fbdeab787/docs/research/four-site-drought/live.json",
+      "provenance": {
+        "repository": "https://github.com/simon947161/eco-agent-system",
+        "ref": "a9cd38c97281825b61ddd0b25a74dc2fbdeab787",
+        "path": "docs/research/four-site-drought/live.json"
+      },
+      "licence": {
+        "status": "permitted",
+        "basis": "https://github.com/simon947161/eco-agent-system/blob/86fc57dba0d6da357888932c2f7f2bbaa7ef6bb3/docs/research/four-site-drought/README.md",
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "Weather data by Open-Meteo; contains modified Copernicus Climate Change Service information (2026). Neither the European Commission nor ECMWF is responsible for use."
+      },
+      "units": {
+        "soilDaily": "mm",
+        "rain": "mm",
+        "et0": "mm",
+        "vpd": "kPa",
+        "tmax": "degC",
+        "wind": "km/h",
+        "mslp": "hPa"
+      },
+      "depth_support": "ERA5 selected grid cells; soil model 0–100 cm; representative locations are not sensors",
+      "valid_time": {
+        "start": "2026-09-09",
+        "end": "2026-12-01",
+        "calendar_days": 84
+      },
+      "available_time": "2026-12-07T21:45:15.212744+00:00",
+      "freshness": "FROZEN_SNAPSHOT_NOT_LIVE",
+      "qc": "Source raw hashes and displayed array parity checked in input_audit.json; no station QC codes",
+      "uncertainty": "Not quantified here; unknown is not zero",
+      "lineage": [
+        "https://github.com/simon947161/eco-agent-system/blob/86fc57dba0d6da357888932c2f7f2bbaa7ef6bb3/docs/research/four-site-drought/build_viewer.py",
+        "https://github.com/simon947161/eco-agent-system/blob/c1e762091e46227af7a1857abaa22239dbde5e7c/docs/tasks/climateos_desf_001/audit_live.py"
+      ],
+      "exploration_eligible": true,
+      "validation_eligible": false,
+      "admission": "EXPLORATORY_ONLY",
+      "local_payload_copied": "compiled view only in prototype.html; canonical store unchanged",
+      "evidence_level": "HASH_VERIFIED_EXISTING_BYTES",
+      "limitations": [
+        "Four tmax values missing on 2026-12-01",
+        "No independent colocated truth",
+        "Raw archive has longer coverage; this prototype deliberately uses displayed 84 days only",
+        "API returned elevation has unverified terrain semantics; not surveyed site or native ERA5 orography"
+      ],
+      "variables": {
+        "soilDaily": {
+          "unit": "mm",
+          "depth": "0-100cm",
+          "temporal": "daily_mean",
+          "derivation": "soil_moisture_0_to_100cm_mean * 1000 mm; model layer, not point probe"
+        },
+        "rain": {
+          "unit": "mm",
+          "depth": null,
+          "temporal": "daily_sum"
+        },
+        "et0": {
+          "unit": "mm",
+          "depth": null,
+          "temporal": "daily_sum"
+        },
+        "vpd": {
+          "unit": "kPa",
+          "depth": null,
+          "temporal": "daily_maximum"
+        },
+        "tmax": {
+          "unit": "degC",
+          "depth": "2m above surface",
+          "temporal": "daily_maximum"
+        },
+        "wind": {
+          "unit": "km/h",
+          "depth": "10m above surface",
+          "temporal": "daily_mean"
+        },
+        "mslp": {
+          "unit": "hPa",
+          "depth": "mean sea level reduction",
+          "temporal": "daily_mean"
+        }
+      },
+      "time_support": "UTC_daily",
+      "spatial_support": "ERA5_selected_grid_cells"
+    }
+  ],
+  "catalogue_links": [
+    "four-site-map",
+    "issue122",
+    "model-current",
+    "forecast-archive",
+    "silo-p1",
+    "silo-daily",
+    "snowy-monaro",
+    "ndvi",
+    "land-history",
+    "soilgrids",
+    "slga",
+    "terrain",
+    "snow-model",
+    "gauges-p1",
+    "external-stations",
+    "snow-observed-links",
+    "shared-substrate",
+    "typed-graph",
+    "climate-drivers",
+    "hydrology",
+    "whh",
+    "heat",
+    "heat-frozen",
+    "heat-industrial",
+    "carbonos",
+    "expedition",
+    "trust",
+    "desf-p0",
+    "desf-p1",
+    "desf-p2a",
+    "desf-options",
+    "desf-c1",
+    "tteg",
+    "oznet",
+    "ismn",
+    "feedwatch"
+  ],
+  "source_types": [
+    "observation",
+    "model",
+    "reanalysis",
+    "forecast",
+    "synthetic",
+    "metadata-only"
+  ],
+  "validation_gate": {
+    "status": "BLOCKED",
+    "missing": [
+      "independent colocated soil truth",
+      "measurement calibration and epochs",
+      "same-support timing and QC",
+      "preregistered events and held-out evaluation",
+      "independent scientific review"
+    ]
+  },
+  "frozen": {
+    "DESF_P2_B": true,
+    "C1": true,
+    "PR187": true,
+    "P1_contour_increment": "ZERO_IN_TESTED_CASE"
+  }
+}

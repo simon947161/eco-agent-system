@@ -1,0 +1,153 @@
+{
+  "status": "PASS",
+  "source_type": "reanalysis",
+  "coverage": [
+    "2026-09-09",
+    "2026-12-01"
+  ],
+  "display_days": 84,
+  "retrieved_at": "2026-12-07T21:45:15.212744+00:00",
+  "checked_at": "2026-12-07T21:44:51.377206+00:00",
+  "input_gzip_sha256": "efd582545186d5e894707f01040627f9b346bfbe208a51b62ea72f9584d2e728",
+  "diagnostic_rolling_fields": "Not recomputed; inherited map view. Analysis uses raw-parity daily arrays only.",
+  "historical_enso_panel": "Collapsed to a fixed historical-source link; no current ENSO claim",
+  "sites": {
+    "Dinner Plain": {
+      "raw_sha256": "bbcb8d3a81e70d410b4f2b9c446d25698e97d540275e2ee0c2e4d043fc5c5425",
+      "source_request": "https://archive-api.open-meteo.com/v1/archive?latitude=-37.023&longitude=147.241&models=era5&start_date=2026-08-04&end_date=2026-12-07&timezone=GMT&daily=precipitation_sum%2Cet0_fao_evapotranspiration%2Csoil_moisture_0_to_100cm_mean%2Cpressure_msl_mean%2Cwind_speed_10m_mean%2Cwind_direction_10m_dominant%2Cdew_point_2m_mean%2Cvapour_pressure_deficit_max%2Cshortwave_radiation_sum%2Ctemperature_2m_max",
+      "source_calendar": [
+        "2026-08-04",
+        "2026-12-07"
+      ],
+      "source_rows": 126,
+      "missing_display": {
+        "rain": [],
+        "et0": [],
+        "soilDaily": [],
+        "tmax": [
+          "2026-12-01"
+        ],
+        "vpd": [],
+        "wind": [],
+        "mslp": [],
+        "direction": []
+      },
+      "requested_coordinates": [
+        -37.023,
+        147.241
+      ],
+      "returned_grid": {
+        "latitude": -37.0,
+        "longitude": 147.25,
+        "elevation": 1588.0
+      }
+    },
+    "Batlow": {
+      "raw_sha256": "c9763e68cf273a4909c7a31c5f80da3cbd2f1828d39d22e3e1fd4dca8ec9c624",
+      "source_request": "https://archive-api.open-meteo.com/v1/archive?latitude=-35.5199&longitude=148.1472&models=era5&start_date=2026-08-04&end_date=2026-12-07&timezone=GMT&daily=precipitation_sum%2Cet0_fao_evapotranspiration%2Csoil_moisture_0_to_100cm_mean%2Cpressure_msl_mean%2Cwind_speed_10m_mean%2Cwind_direction_10m_dominant%2Cdew_point_2m_mean%2Cvapour_pressure_deficit_max%2Cshortwave_radiation_sum%2Ctemperature_2m_max",
+      "source_calendar": [
+        "2026-08-04",
+        "2026-12-07"
+      ],
+      "source_rows": 126,
+      "missing_display": {
+        "rain": [],
+        "et0": [],
+        "soilDaily": [],
+        "tmax": [
+          "2026-12-01"
+        ],
+        "vpd": [],
+        "wind": [],
+        "mslp": [],
+        "direction": []
+      },
+      "requested_coordinates": [
+        -35.5199,
+        148.1472
+      ],
+      "returned_grid": {
+        "latitude": -35.5,
+        "longitude": 148.25,
+        "elevation": 775.0
+      }
+    },
+    "Tumut": {
+      "raw_sha256": "7fa897118eb70fb443c462c4bffb7e8d436aa55806ea25bdc5836fd4fbab8dc2",
+      "source_request": "https://archive-api.open-meteo.com/v1/archive?latitude=-35.3002&longitude=148.2251&models=era5&start_date=2026-08-04&end_date=2026-12-07&timezone=GMT&daily=precipitation_sum%2Cet0_fao_evapotranspiration%2Csoil_moisture_0_to_100cm_mean%2Cpressure_msl_mean%2Cwind_speed_10m_mean%2Cwind_direction_10m_dominant%2Cdew_point_2m_mean%2Cvapour_pressure_deficit_max%2Cshortwave_radiation_sum%2Ctemperature_2m_max",
+      "source_calendar": [
+        "2026-08-04",
+        "2026-12-07"
+      ],
+      "source_rows": 126,
+      "missing_display": {
+        "rain": [],
+        "et0": [],
+        "soilDaily": [],
+        "tmax": [
+          "2026-12-01"
+        ],
+        "vpd": [],
+        "wind": [],
+        "mslp": [],
+        "direction": []
+      },
+      "requested_coordinates": [
+        -35.3002,
+        148.2251
+      ],
+      "returned_grid": {
+        "latitude": -35.25,
+        "longitude": 148.25,
+        "elevation": 277.0
+      }
+    },
+    "Wagga Wagga": {
+      "raw_sha256": "bbf6988068dd559b069a0ac686decddafa4df85615a7f30de7b08e35f24b9341",
+      "source_request": "https://archive-api.open-meteo.com/v1/archive?latitude=-35.1082&longitude=147.3598&models=era5&start_date=2026-08-04&end_date=2026-12-07&timezone=GMT&daily=precipitation_sum%2Cet0_fao_evapotranspiration%2Csoil_moisture_0_to_100cm_mean%2Cpressure_msl_mean%2Cwind_speed_10m_mean%2Cwind_direction_10m_dominant%2Cdew_point_2m_mean%2Cvapour_pressure_deficit_max%2Cshortwave_radiation_sum%2Ctemperature_2m_max",
+      "source_calendar": [
+        "2026-08-04",
+        "2026-12-07"
+      ],
+      "source_rows": 126,
+      "missing_display": {
+        "rain": [],
+        "et0": [],
+        "soilDaily": [],
+        "tmax": [
+          "2026-12-01"
+        ],
+        "vpd": [],
+        "wind": [],
+        "mslp": [],
+        "direction": []
+      },
+      "requested_coordinates": [
+        -35.1082,
+        147.3598
+      ],
+      "returned_grid": {
+        "latitude": -35.0,
+        "longitude": 147.25,
+        "elevation": 183.0
+      }
+    }
+  },
+  "array_checks": 32,
+  "map_input": {
+    "path": "docs/research/four-site-drought/ClimateOS_Four_Site_Water_Map.html",
+    "ref": "c710f0ac1fef9d71a9eeb1d8373a1ca313bc41e8",
+    "git_blob": "56839d6b0ae484d36deacfc219ddfb2f58a716ea",
+    "bytes": 59613,
+    "sha256": "3dc99027ba23b32a6203282b2208b62c6628c254a40c5c4c081dc10343c96b39"
+  },
+  "daily_input": {
+    "path": "live.json",
+    "ref": "a9cd38c97281825b61ddd0b25a74dc2fbdeab787",
+    "git_blob": "485f1aa81950e8042fb166aeb44c84a053db8f67",
+    "bytes": 45756,
+    "sha256": "24ec96ad598796c3766a330fdadab2358d3b581362673976856058c59cc1b935"
+  },
+  "compiled_sha256": "f64655c20c146600c8c328ce8c7e5ff12f318138223479c1f515f448dcceb7db",
+  "source_files_unchanged": true
+}

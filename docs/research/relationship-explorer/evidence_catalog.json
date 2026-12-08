@@ -1,0 +1,1549 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-08",
+  "scope": "Bounded consolidation of inspected research; not every private archive",
+  "assets": [
+    {
+      "id": "era5-four-site",
+      "title": "四地 ERA5 固定 84 日窗",
+      "themes": [
+        "climate",
+        "soil",
+        "water"
+      ],
+      "source_type": "reanalysis",
+      "availability": "available_bytes",
+      "canonical_ref": "a9cd38c97281825b61ddd0b25a74dc2fbdeab787",
+      "canonical_path": "docs/research/four-site-drought/live.json",
+      "url": "https://github.com/simon947161/eco-agent-system/blob/a9cd38c97281825b61ddd0b25a74dc2fbdeab787/docs/research/four-site-drought/live.json",
+      "provenance": {
+        "repository": "https://github.com/simon947161/eco-agent-system",
+        "ref": "a9cd38c97281825b61ddd0b25a74dc2fbdeab787",
+        "path": "docs/research/four-site-drought/live.json"
+      },
+      "licence": {
+        "status": "permitted",
+        "basis": "https://github.com/simon947161/eco-agent-system/blob/86fc57dba0d6da357888932c2f7f2bbaa7ef6bb3/docs/research/four-site-drought/README.md",
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "Weather data by Open-Meteo; contains modified Copernicus Climate Change Service information (2026). Neither the European Commission nor ECMWF is responsible for use."
+      },
+      "units": {
+        "soilDaily": "mm",
+        "rain": "mm",
+        "et0": "mm",
+        "vpd": "kPa",
+        "tmax": "degC",
+        "wind": "km/h",
+        "mslp": "hPa"
+      },
+      "depth_support": "ERA5 selected grid cells; soil model 0–100 cm; representative locations are not sensors",
+      "valid_time": {
+        "start": "2026-09-09",
+        "end": "2026-12-01",
+        "calendar_days": 84
+      },
+      "available_time": "2026-12-07T21:45:15.212744+00:00",
+      "freshness": "FROZEN_SNAPSHOT_NOT_LIVE",
+      "qc": "Source raw hashes and displayed array parity checked in input_audit.json; no station QC codes",
+      "uncertainty": "Not quantified here; unknown is not zero",
+      "lineage": [
+        "https://github.com/simon947161/eco-agent-system/blob/86fc57dba0d6da357888932c2f7f2bbaa7ef6bb3/docs/research/four-site-drought/build_viewer.py",
+        "https://github.com/simon947161/eco-agent-system/blob/c1e762091e46227af7a1857abaa22239dbde5e7c/docs/tasks/climateos_desf_001/audit_live.py"
+      ],
+      "exploration_eligible": true,
+      "validation_eligible": false,
+      "admission": "EXPLORATORY_ONLY",
+      "local_payload_copied": "compiled view only in prototype.html; canonical store unchanged",
+      "evidence_level": "HASH_VERIFIED_EXISTING_BYTES",
+      "limitations": [
+        "Four tmax values missing on 2026-12-01",
+        "No independent colocated truth",
+        "Raw archive has longer coverage; this prototype deliberately uses displayed 84 days only",
+        "API returned elevation has unverified terrain semantics; not surveyed site or native ERA5 orography"
+      ],
+      "variables": {
+        "soilDaily": {
+          "unit": "mm",
+          "depth": "0-100cm",
+          "temporal": "daily_mean",
+          "derivation": "soil_moisture_0_to_100cm_mean * 1000 mm; model layer, not point probe"
+        },
+        "rain": {
+          "unit": "mm",
+          "depth": null,
+          "temporal": "daily_sum"
+        },
+        "et0": {
+          "unit": "mm",
+          "depth": null,
+          "temporal": "daily_sum"
+        },
+        "vpd": {
+          "unit": "kPa",
+          "depth": null,
+          "temporal": "daily_maximum"
+        },
+        "tmax": {
+          "unit": "degC",
+          "depth": "2m above surface",
+          "temporal": "daily_maximum"
+        },
+        "wind": {
+          "unit": "km/h",
+          "depth": "10m above surface",
+          "temporal": "daily_mean"
+        },
+        "mslp": {
+          "unit": "hPa",
+          "depth": "mean sea level reduction",
+          "temporal": "daily_mean"
+        }
+      },
+      "time_support": "UTC_daily",
+      "spatial_support": "ERA5_selected_grid_cells"
+    },
+    {
+      "id": "four-site-map",
+      "title": "原四地地图与 viewer",
+      "themes": [
+        "architecture",
+        "viewer"
+      ],
+      "source_type": "metadata-only",
+      "availability": "available_bytes",
+      "canonical_ref": "86fc57dba0d6da357888932c2f7f2bbaa7ef6bb3",
+      "canonical_path": "docs/research/four-site-drought/ClimateOS_Four_Site_Water_Map.html",
+      "url": "https://github.com/simon947161/eco-agent-system/blob/86fc57dba0d6da357888932c2f7f2bbaa7ef6bb3/docs/research/four-site-drought/ClimateOS_Four_Site_Water_Map.html",
+      "provenance": {
+        "repository": "https://github.com/simon947161/eco-agent-system",
+        "ref": "86fc57dba0d6da357888932c2f7f2bbaa7ef6bb3",
+        "path": "docs/research/four-site-drought/ClimateOS_Four_Site_Water_Map.html"
+      },
+      "licence": {
+        "status": "unknown",
+        "basis": "Existing project artifact; retained source attribution"
+      },
+      "units": null,
+      "depth_support": "Four representative coordinates; diagrammatic terrain",
+      "valid_time": null,
+      "available_time": null,
+      "freshness": "FROZEN_SNAPSHOT_NOT_LIVE",
+      "qc": "See canonical source; not newly admitted",
+      "uncertainty": "Not quantified here; unknown is not zero",
+      "lineage": [],
+      "exploration_eligible": false,
+      "validation_eligible": false,
+      "admission": "SCIENCE_PENDING",
+      "local_payload_copied": false,
+      "evidence_level": "HASH_VERIFIED_EXISTING_BYTES",
+      "limitations": [
+        "Reused as the prototype shell; no source edit"
+      ]
+    },
+    {
+      "id": "issue122",
+      "title": "四地采集与历史看板任务",
+      "themes": [
+        "climate",
+        "operations"
+      ],
+      "source_type": "metadata-only",
+      "availability": "metadata-only",
+      "canonical_ref": "9eb7577e145e76161f9f1cd8509348b19c2904cc",
+      "canonical_path": null,
+      "url": "https://github.com/simon947161/eco-agent-system/issues/122",
+      "provenance": {
+        "repository": "https://github.com/simon947161/eco-agent-system",
+        "ref": "9eb7577e145e76161f9f1cd8509348b19c2904cc",
+        "path": "README.md"
+      },
+      "licence": {
+        "status": "unknown",
+        "basis": "Task metadata only"
+      },
+      "units": null,
+      "depth_support": "Windows collector and model current/forecast",
+      "valid_time": null,
+      "available_time": null,
+      "freshness": "FROZEN_SNAPSHOT_NOT_LIVE",
+      "qc": "See canonical source; not newly admitted",
+      "uncertainty": "Not quantified here; unknown is not zero",
+      "lineage": [],
+      "exploration_eligible": false,
+      "validation_eligible": false,
+      "admission": "SCIENCE_PENDING",
+      "local_payload_copied": false,
+      "evidence_level": "FIXED_REFERENCE_READ",
+      "limitations": [
+        "No local collector or scheduler inspected in #216; task authorization is not an execution receipt"
+      ]
+    },
+    {
+      "id": "model-current",
+      "title": "近时点模型天气",
+      "themes": [
+        "climate"
+      ],
+      "source_type": "model",
+      "availability": "available_bytes",
+      "canonical_ref": "a9cd38c97281825b61ddd0b25a74dc2fbdeab787",
+      "canonical_path": "docs/research/four-site-drought/live.json",
+      "url": "https://github.com/simon947161/eco-agent-system/blob/a9cd38c97281825b61ddd0b25a74dc2fbdeab787/docs/research/four-site-drought/live.json",
+      "provenance": {
+        "repository": "https://github.com/simon947161/eco-agent-system",
+        "ref": "a9cd38c97281825b61ddd0b25a74dc2fbdeab787",
+        "path": "docs/research/four-site-drought/live.json"
+      },
+      "licence": {
+        "status": "permitted",
+        "basis": "https://github.com/simon947161/eco-agent-system/blob/86fc57dba0d6da357888932c2f7f2bbaa7ef6bb3/docs/research/four-site-drought/README.md",
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "Weather data by Open-Meteo; contains modified Copernicus Climate Change Service information (2026). Neither the European Commission nor ECMWF is responsible for use."
+      },
+      "units": {
+        "temperature": "degC",
+        "RH": "%",
+        "pressure": "hPa",
+        "wind": "km/h"
+      },
+      "depth_support": "Open-Meteo model current estimate at representative points",
+      "valid_time": "2026-12-07T21:45:00+00:00",
+      "available_time": "2026-12-07T21:44:51.377206+00:00",
+      "freshness": "FROZEN_SNAPSHOT_NOT_LIVE",
+      "qc": "See canonical source; not newly admitted",
+      "uncertainty": "Not quantified here; unknown is not zero",
+      "lineage": [],
+      "exploration_eligible": false,
+      "validation_eligible": false,
+      "admission": "SCIENCE_PENDING",
+      "local_payload_copied": false,
+      "evidence_level": "FIXED_REFERENCE_READ",
+      "limitations": [
+        "Not station observations; not analyzed or treated as verification"
+      ]
+    },
+    {
+      "id": "forecast-archive",
+      "title": "已签发预报与验证配对",
+      "themes": [
+        "forecast"
+      ],
+      "source_type": "forecast",
+      "availability": "missing",
+      "canonical_ref": "9eb7577e145e76161f9f1cd8509348b19c2904cc",
+      "canonical_path": null,
+      "url": "https://github.com/simon947161/eco-agent-system/issues/122",
+      "provenance": {
+        "repository": "https://github.com/simon947161/eco-agent-system",
+        "ref": "9eb7577e145e76161f9f1cd8509348b19c2904cc",
+        "path": "README.md"
+      },
+      "licence": {
+        "status": "unknown",
+        "basis": "No public payload admitted"
+      },
+      "units": null,
+      "depth_support": "Issue122 local private forecast history not inspected",
+      "valid_time": null,
+      "available_time": null,
+      "freshness": "FROZEN_SNAPSHOT_NOT_LIVE",
+      "qc": "See canonical source; not newly admitted",
+      "uncertainty": "Not quantified here; unknown is not zero",
+      "lineage": [],
+      "exploration_eligible": false,
+      "validation_eligible": false,
+      "admission": "SCIENCE_PENDING",
+      "local_payload_copied": false,
+      "evidence_level": "FIXED_REFERENCE_READ",
+      "limitations": [
+        "No immutable public issue/lead/verification pairs located in this bounded audit; no forecast skill"
+      ]
+    },
+    {
+      "id": "silo-p1",
+      "title": "SILO 十变量与同季历史",
+      "themes": [
+        "climate",
+        "water"
+      ],
+      "source_type": "model",
+      "availability": "available_bytes",
+      "canonical_ref": "c710f0ac1fef9d71a9eeb1d8373a1ca313bc41e8",
+      "canonical_path": "docs/research/four-site-drought/p1/sample/silo.json.gz",
+      "url": "https://github.com/simon947161/eco-agent-system/blob/c710f0ac1fef9d71a9eeb1d8373a1ca313bc41e8/docs/research/four-site-drought/p1/sample/silo.json.gz",
+      "provenance": {
+        "repository": "https://github.com/simon947161/eco-agent-system",
+        "ref": "c710f0ac1fef9d71a9eeb1d8373a1ca313bc41e8",
+        "path": "docs/research/four-site-drought/p1/sample/silo.json.gz"
+      },
+      "licence": {
+        "status": "permitted",
+        "name": "CC BY 4.0",
+        "basis": "https://github.com/simon947161/eco-agent-system/blob/c710f0ac1fef9d71a9eeb1d8373a1ca313bc41e8/docs/research/four-site-drought/p1/SOURCES_ZH.md"
+      },
+      "units": {
+        "rain": "mm",
+        "temperature": "degC",
+        "vp": "hPa",
+        "radiation": "MJ/m2",
+        "ET": "mm"
+      },
+      "depth_support": "0.05 degree station-interpolated grid; variable-specific local 09:00 conventions",
+      "valid_time": {
+        "start": "2026-08-27",
+        "end": "2026-11-30",
+        "days": 96
+      },
+      "available_time": null,
+      "freshness": "FROZEN_SNAPSHOT_NOT_LIVE",
+      "qc": "See canonical source; not newly admitted",
+      "uncertainty": "Not quantified here; unknown is not zero",
+      "lineage": [],
+      "exploration_eligible": false,
+      "validation_eligible": false,
+      "admission": "SCIENCE_PENDING",
+      "local_payload_copied": false,
+      "evidence_level": "HASH_VERIFIED_EXISTING_BYTES",
+      "limitations": [
+        "Not independent truth; native cell QC absent; do not join UTC days directly; 1889–2026 monthly and 2016–25 seasonal subsets linked in index"
+      ]
+    },
+    {
+      "id": "silo-daily",
+      "title": "现有 SILO 每日归档",
+      "themes": [
+        "climate",
+        "water"
+      ],
+      "source_type": "model",
+      "availability": "available_bytes",
+      "canonical_ref": "a9cd38c97281825b61ddd0b25a74dc2fbdeab787",
+      "canonical_path": "docs/research/four-site-drought/silo-daily.json",
+      "url": "https://github.com/simon947161/eco-agent-system/blob/a9cd38c97281825b61ddd0b25a74dc2fbdeab787/docs/research/four-site-drought/silo-daily.json",
+      "provenance": {
+        "repository": "https://github.com/simon947161/eco-agent-system",
+        "ref": "a9cd38c97281825b61ddd0b25a74dc2fbdeab787",
+        "path": "docs/research/four-site-drought/silo-daily.json"
+      },
+      "licence": {
+        "status": "unknown",
+        "basis": "SILO CC BY 4.0 and ERA5 attribution retained in canonical file"
+      },
+      "units": {
+        "daily_rain": "mm",
+        "max_temp": "Celsius",
+        "min_temp": "Celsius",
+        "vp": "hPa",
+        "vp_deficit": "hPa",
+        "rh_tmax": "%",
+        "rh_tmin": "%",
+        "radiation": "MJ/m2",
+        "et_short_crop": "mm",
+        "et_morton_actual": "mm"
+      },
+      "depth_support": "Source-specific grids and daily labels; separate regional support",
+      "valid_time": {
+        "latest": "2026-12-06",
+        "common": "2026-12-01"
+      },
+      "available_time": "2026-12-07T21:46:00.624062+00:00",
+      "freshness": "FROZEN_SNAPSHOT_NOT_LIVE",
+      "qc": "See canonical source; not newly admitted",
+      "uncertainty": "Not quantified here; unknown is not zero",
+      "lineage": [],
+      "exploration_eligible": false,
+      "validation_eligible": false,
+      "admission": "SCIENCE_PENDING",
+      "local_payload_copied": false,
+      "evidence_level": "HASH_VERIFIED_EXISTING_BYTES",
+      "limitations": [
+        "Not joined in this prototype; observed-looking interpolation is still model-derived; raw grain differs"
+      ]
+    },
+    {
+      "id": "snowy-monaro",
+      "title": "Snowy Monaro 既有格点归档",
+      "themes": [
+        "climate",
+        "water"
+      ],
+      "source_type": "model",
+      "availability": "available_bytes",
+      "canonical_ref": "a9cd38c97281825b61ddd0b25a74dc2fbdeab787",
+      "canonical_path": "docs/research/four-site-drought/snowy-monaro-daily.json",
+      "url": "https://github.com/simon947161/eco-agent-system/blob/a9cd38c97281825b61ddd0b25a74dc2fbdeab787/docs/research/four-site-drought/snowy-monaro-daily.json",
+      "provenance": {
+        "repository": "https://github.com/simon947161/eco-agent-system",
+        "ref": "a9cd38c97281825b61ddd0b25a74dc2fbdeab787",
+        "path": "docs/research/four-site-drought/snowy-monaro-daily.json"
+      },
+      "licence": {
+        "status": "unknown",
+        "basis": "SILO CC BY 4.0 and ERA5 attribution retained in canonical file"
+      },
+      "units": {
+        "daily_rain": "mm",
+        "max_temp": "Celsius",
+        "min_temp": "Celsius",
+        "vp": "hPa",
+        "vp_deficit": "hPa",
+        "rh_tmax": "%",
+        "rh_tmin": "%",
+        "radiation": "MJ/m2",
+        "et_short_crop": "mm",
+        "et_morton_actual": "mm",
+        "soil": "m³/m³",
+        "snow": "cm"
+      },
+      "depth_support": "Source-specific grids and daily labels; separate regional support",
+      "valid_time": {
+        "latest": "2026-12-06",
+        "common": "2026-12-01"
+      },
+      "available_time": "2026-12-07T21:48:26.879917+00:00",
+      "freshness": "FROZEN_SNAPSHOT_NOT_LIVE",
+      "qc": "See canonical source; not newly admitted",
+      "uncertainty": "Not quantified here; unknown is not zero",
+      "lineage": [],
+      "exploration_eligible": false,
+      "validation_eligible": false,
+      "admission": "SCIENCE_PENDING",
+      "local_payload_copied": false,
+      "evidence_level": "HASH_VERIFIED_EXISTING_BYTES",
+      "limitations": [
+        "Not joined in this prototype; observed-looking interpolation is still model-derived; raw grain differs"
+      ]
+    },
+    {
+      "id": "ndvi",
+      "title": "NOAA VIIRS NDVI / QA",
+      "themes": [
+        "vegetation"
+      ],
+      "source_type": "observation",
+      "availability": "available_bytes",
+      "canonical_ref": "c710f0ac1fef9d71a9eeb1d8373a1ca313bc41e8",
+      "canonical_path": "docs/research/four-site-drought/p1/sample/viirs.json.gz",
+      "url": "https://github.com/simon947161/eco-agent-system/blob/c710f0ac1fef9d71a9eeb1d8373a1ca313bc41e8/docs/research/four-site-drought/p1/sample/viirs.json.gz",
+      "provenance": {
+        "repository": "https://github.com/simon947161/eco-agent-system",
+        "ref": "c710f0ac1fef9d71a9eeb1d8373a1ca313bc41e8",
+        "path": "docs/research/four-site-drought/p1/sample/viirs.json.gz"
+      },
+      "licence": {
+        "status": "unknown",
+        "basis": "https://github.com/simon947161/eco-agent-system/blob/c710f0ac1fef9d71a9eeb1d8373a1ca313bc41e8/docs/research/four-site-drought/p1/SOURCES_ZH.md"
+      },
+      "units": {
+        "NDVI": "1"
+      },
+      "depth_support": "Satellite-derived 0.05 degree pixels; weekly MVC requires >=3 QA-passing days",
+      "valid_time": {
+        "start": "2026-11-09",
+        "end": "2026-11-22"
+      },
+      "available_time": null,
+      "freshness": "FROZEN_SNAPSHOT_NOT_LIVE",
+      "qc": "See canonical source; not newly admitted",
+      "uncertainty": "Not quantified here; unknown is not zero",
+      "lineage": [],
+      "exploration_eligible": false,
+      "validation_eligible": false,
+      "admission": "SCIENCE_PENDING",
+      "local_payload_copied": false,
+      "evidence_level": "HASH_VERIFIED_EXISTING_BYTES",
+      "limitations": [
+        "13 available daily granules in prior subset; only 3/8 site-weeks pass prior QA; not vegetation causality or carrying capacity",
+        "Product rights not freshly verified; linked only, no NDVI values copied"
+      ]
+    },
+    {
+      "id": "land-history",
+      "title": "GA 历史火场：正确东南澳图层",
+      "themes": [
+        "land-history"
+      ],
+      "source_type": "observation",
+      "availability": "available_bytes",
+      "canonical_ref": "c710f0ac1fef9d71a9eeb1d8373a1ca313bc41e8",
+      "canonical_path": "docs/research/four-site-drought/p1/sample/land-history-se-aus.json.gz",
+      "url": "https://github.com/simon947161/eco-agent-system/blob/c710f0ac1fef9d71a9eeb1d8373a1ca313bc41e8/docs/research/four-site-drought/p1/sample/land-history-se-aus.json.gz",
+      "provenance": {
+        "repository": "https://github.com/simon947161/eco-agent-system",
+        "ref": "c710f0ac1fef9d71a9eeb1d8373a1ca313bc41e8",
+        "path": "docs/research/four-site-drought/p1/sample/land-history-se-aus.json.gz"
+      },
+      "licence": {
+        "status": "permitted",
+        "name": "CC BY 4.0 (GA product)",
+        "basis": "https://github.com/simon947161/eco-agent-system/blob/c710f0ac1fef9d71a9eeb1d8373a1ca313bc41e8/docs/research/four-site-drought/p1/SOURCES_ZH.md"
+      },
+      "units": {
+        "fire_extent": "polygon/category"
+      },
+      "depth_support": "Point/polygon intersection; 2020–2025 product coverage",
+      "valid_time": {
+        "start": "2020",
+        "end": "2025"
+      },
+      "available_time": null,
+      "freshness": "FROZEN_SNAPSHOT_NOT_LIVE",
+      "qc": "See canonical source; not newly admitted",
+      "uncertainty": "Not quantified here; unknown is not zero",
+      "lineage": [],
+      "exploration_eligible": false,
+      "validation_eligible": false,
+      "admission": "SCIENCE_PENDING",
+      "local_payload_copied": false,
+      "evidence_level": "REMOTE_TREE_EXISTS_PRIOR_REPORT_READ",
+      "limitations": [
+        "Earlier land-history.json.gz fire query used Northern Territory layer: preserve as rejected coverage counterexample; no-fire intersection is not lifetime no fire",
+        "ABARES 2016–21 all four points NoData"
+      ]
+    },
+    {
+      "id": "soilgrids",
+      "title": "SoilGrids 表土黏粒",
+      "themes": [
+        "soil"
+      ],
+      "source_type": "model",
+      "availability": "available_bytes",
+      "canonical_ref": "c710f0ac1fef9d71a9eeb1d8373a1ca313bc41e8",
+      "canonical_path": "docs/research/four-site-drought/p1/sample/land-history.json.gz",
+      "url": "https://github.com/simon947161/eco-agent-system/blob/c710f0ac1fef9d71a9eeb1d8373a1ca313bc41e8/docs/research/four-site-drought/p1/sample/land-history.json.gz",
+      "provenance": {
+        "repository": "https://github.com/simon947161/eco-agent-system",
+        "ref": "c710f0ac1fef9d71a9eeb1d8373a1ca313bc41e8",
+        "path": "docs/research/four-site-drought/p1/sample/land-history.json.gz"
+      },
+      "licence": {
+        "status": "unknown",
+        "basis": "ISRIC product rights require product-level confirmation for added reuse"
+      },
+      "units": {
+        "clay": "g/kg; divide 10 for mass %"
+      },
+      "depth_support": "0–5 cm modeled soil composition, not moisture or 0–100 cm layer",
+      "valid_time": null,
+      "available_time": null,
+      "freshness": "FROZEN_SNAPSHOT_NOT_LIVE",
+      "qc": "See canonical source; not newly admitted",
+      "uncertainty": "Not quantified here; unknown is not zero",
+      "lineage": [],
+      "exploration_eligible": false,
+      "validation_eligible": false,
+      "admission": "SCIENCE_PENDING",
+      "local_payload_copied": false,
+      "evidence_level": "HASH_VERIFIED_EXISTING_BYTES",
+      "limitations": [
+        "Batlow missing; retain 5/95 percentiles; not a root-zone observation; no numerical values copied"
+      ]
+    },
+    {
+      "id": "slga",
+      "title": "SLGA 土壤候选",
+      "themes": [
+        "soil"
+      ],
+      "source_type": "metadata-only",
+      "availability": "restricted",
+      "canonical_ref": "c710f0ac1fef9d71a9eeb1d8373a1ca313bc41e8",
+      "canonical_path": "docs/research/four-site-drought/p1/sample/static.json.gz",
+      "url": "https://esoil.io/TERNLandscapes/Public/Pages/SLGA/GetData-COGSDataStore_SLGA.html",
+      "provenance": {
+        "repository": "https://github.com/simon947161/eco-agent-system",
+        "ref": "c710f0ac1fef9d71a9eeb1d8373a1ca313bc41e8",
+        "path": "docs/research/four-site-drought/p1/sample/static.json.gz"
+      },
+      "licence": {
+        "status": "unknown",
+        "basis": "Unresolved product access"
+      },
+      "units": null,
+      "depth_support": "Requested clay 0–5 cm",
+      "valid_time": null,
+      "available_time": null,
+      "freshness": "FROZEN_SNAPSHOT_NOT_LIVE",
+      "qc": "See canonical source; not newly admitted",
+      "uncertainty": "Not quantified here; unknown is not zero",
+      "lineage": [],
+      "exploration_eligible": false,
+      "validation_eligible": false,
+      "admission": "SCIENCE_PENDING",
+      "local_payload_copied": false,
+      "evidence_level": "FIXED_REFERENCE_READ",
+      "limitations": [
+        "Previous HTTP401; no soil values admitted; do not retry or infer license from accessibility"
+      ]
+    },
+    {
+      "id": "terrain",
+      "title": "Copernicus DSM / WorldCover",
+      "themes": [
+        "terrain",
+        "land-history"
+      ],
+      "source_type": "model",
+      "availability": "available_bytes",
+      "canonical_ref": "c710f0ac1fef9d71a9eeb1d8373a1ca313bc41e8",
+      "canonical_path": "docs/research/four-site-drought/p1/sample/static.json.gz",
+      "url": "https://github.com/simon947161/eco-agent-system/blob/c710f0ac1fef9d71a9eeb1d8373a1ca313bc41e8/docs/research/four-site-drought/p1/sample/static.json.gz",
+      "provenance": {
+        "repository": "https://github.com/simon947161/eco-agent-system",
+        "ref": "c710f0ac1fef9d71a9eeb1d8373a1ca313bc41e8",
+        "path": "docs/research/four-site-drought/p1/sample/static.json.gz"
+      },
+      "licence": {
+        "status": "unknown",
+        "basis": "https://github.com/simon947161/eco-agent-system/blob/c710f0ac1fef9d71a9eeb1d8373a1ca313bc41e8/docs/research/four-site-drought/p1/SOURCES_ZH.md"
+      },
+      "units": {
+        "DSM": "m",
+        "slope": "degrees",
+        "landcover": "class"
+      },
+      "depth_support": "GLO30 surface elevation 3x3 neighborhood / 10m 2021 landcover; not surveyed site altitude",
+      "valid_time": {
+        "landcover": "2021 v200",
+        "DSM": "source acquisition epoch not encoded per point"
+      },
+      "available_time": null,
+      "freshness": "FROZEN_SNAPSHOT_NOT_LIVE",
+      "qc": "See canonical source; not newly admitted",
+      "uncertainty": "Not quantified here; unknown is not zero",
+      "lineage": [],
+      "exploration_eligible": false,
+      "validation_eligible": false,
+      "admission": "SCIENCE_PENDING",
+      "local_payload_copied": false,
+      "evidence_level": "HASH_VERIFIED_EXISTING_BYTES",
+      "limitations": [
+        "DSM vs terrain vs surveyed-site vs ERA5 orography are distinct; values not copied into this prototype"
+      ]
+    },
+    {
+      "id": "snow-model",
+      "title": "ERA5-Land 雪深冻结样本",
+      "themes": [
+        "snow"
+      ],
+      "source_type": "reanalysis",
+      "availability": "available_bytes",
+      "canonical_ref": "c710f0ac1fef9d71a9eeb1d8373a1ca313bc41e8",
+      "canonical_path": "docs/research/four-site-drought/p1/sample/snow.json.gz",
+      "url": "https://github.com/simon947161/eco-agent-system/blob/c710f0ac1fef9d71a9eeb1d8373a1ca313bc41e8/docs/research/four-site-drought/p1/sample/snow.json.gz",
+      "provenance": {
+        "repository": "https://github.com/simon947161/eco-agent-system",
+        "ref": "c710f0ac1fef9d71a9eeb1d8373a1ca313bc41e8",
+        "path": "docs/research/four-site-drought/p1/sample/snow.json.gz"
+      },
+      "licence": {
+        "status": "permitted",
+        "basis": "https://github.com/simon947161/eco-agent-system/blob/86fc57dba0d6da357888932c2f7f2bbaa7ef6bb3/docs/research/four-site-drought/README.md",
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "Weather data by Open-Meteo; contains modified Copernicus Climate Change Service information (2026). Neither the European Commission nor ECMWF is responsible for use."
+      },
+      "units": {
+        "snow_depth": "m"
+      },
+      "depth_support": "ERA5-Land hourly at returned grid; UTC",
+      "valid_time": {
+        "start": "2026-08-26",
+        "end": "2026-11-30"
+      },
+      "available_time": null,
+      "freshness": "FROZEN_SNAPSHOT_NOT_LIVE",
+      "qc": "See canonical source; not newly admitted",
+      "uncertainty": "Not quantified here; unknown is not zero",
+      "lineage": [],
+      "exploration_eligible": false,
+      "validation_eligible": false,
+      "admission": "SCIENCE_PENDING",
+      "local_payload_copied": false,
+      "evidence_level": "HASH_VERIFIED_EXISTING_BYTES",
+      "limitations": [
+        "Prior report: 2232 valid timestamps/site, all zero; original ERA5 snow was entirely missing",
+        "Zero modeled snow does not verify no snow on mountains"
+      ]
+    },
+    {
+      "id": "gauges-p1",
+      "title": "六个独立位置的 WDO 水文序列",
+      "themes": [
+        "hydrology"
+      ],
+      "source_type": "observation",
+      "availability": "available_bytes",
+      "canonical_ref": "c710f0ac1fef9d71a9eeb1d8373a1ca313bc41e8",
+      "canonical_path": "docs/research/four-site-drought/p1/sample/water-sources.json",
+      "url": "https://github.com/simon947161/eco-agent-system/blob/c710f0ac1fef9d71a9eeb1d8373a1ca313bc41e8/docs/research/four-site-drought/p1/sample/water-sources.json",
+      "provenance": {
+        "repository": "https://github.com/simon947161/eco-agent-system",
+        "ref": "c710f0ac1fef9d71a9eeb1d8373a1ca313bc41e8",
+        "path": "docs/research/four-site-drought/p1/sample/water-sources.json"
+      },
+      "licence": {
+        "status": "unknown",
+        "basis": "https://github.com/simon947161/eco-agent-system/blob/c710f0ac1fef9d71a9eeb1d8373a1ca313bc41e8/docs/research/four-site-drought/p1/SOURCES_ZH.md"
+      },
+      "units": {
+        "flow": "m3/s"
+      },
+      "depth_support": "Gauge-specific catchment and rating; +10 interval labels, not four-site measurements",
+      "valid_time": {
+        "start": "2026-08-26",
+        "end": "2026-12-01"
+      },
+      "available_time": null,
+      "freshness": "FROZEN_SNAPSHOT_NOT_LIVE",
+      "qc": "See canonical source; not newly admitted",
+      "uncertainty": "Not quantified here; unknown is not zero",
+      "lineage": [],
+      "exploration_eligible": false,
+      "validation_eligible": false,
+      "admission": "SCIENCE_PENDING",
+      "local_payload_copied": false,
+      "evidence_level": "REMOTE_TREE_EXISTS_PRIOR_REPORT_READ",
+      "limitations": [
+        "35 prior station events and 9 matched pairs are inherited results, not this run",
+        "Tumut two pairs reverse sign at alternative gauge; preserve this counterexample",
+        "Codes10/140 and reservoir operations matter"
+      ]
+    },
+    {
+      "id": "external-stations",
+      "title": "Snowy 区域站点证据位置",
+      "themes": [
+        "hydrology",
+        "climate"
+      ],
+      "source_type": "observation",
+      "availability": "available_bytes",
+      "canonical_ref": "a9cd38c97281825b61ddd0b25a74dc2fbdeab787",
+      "canonical_path": "docs/research/four-site-drought/park-observations.json",
+      "url": "https://github.com/simon947161/eco-agent-system/blob/a9cd38c97281825b61ddd0b25a74dc2fbdeab787/docs/research/four-site-drought/park-observations.json",
+      "provenance": {
+        "repository": "https://github.com/simon947161/eco-agent-system",
+        "ref": "a9cd38c97281825b61ddd0b25a74dc2fbdeab787",
+        "path": "docs/research/four-site-drought/park-observations.json"
+      },
+      "licence": {
+        "status": "unknown",
+        "basis": "Mixed source-specific provider rights in canonical file; no blanket license"
+      },
+      "units": {
+        "rain": "mm",
+        "flow": "m3/s; retain per-series native units"
+      },
+      "depth_support": "15 external station locations / 19 series; never substitute for canonical four points",
+      "valid_time": {
+        "rain": "2026-11-28/2026-12-07",
+        "hydro_request": "2026-11-28/2026-12-08"
+      },
+      "available_time": "2026-12-07T21:44:51.371481+00:00",
+      "freshness": "FROZEN_SNAPSHOT_NOT_LIVE",
+      "qc": "See canonical source; not newly admitted",
+      "uncertainty": "Not quantified here; unknown is not zero",
+      "lineage": [],
+      "exploration_eligible": false,
+      "validation_eligible": false,
+      "admission": "SCIENCE_PENDING",
+      "local_payload_copied": false,
+      "evidence_level": "HASH_VERIFIED_EXISTING_BYTES",
+      "limitations": [
+        "Prior generated counts101 rain/55 flow, not recomputed QA admission here",
+        "Rain source code0 can share source with SILO; station rating/QC and observation-day alignment unresolved for joins"
+      ]
+    },
+    {
+      "id": "snow-observed-links",
+      "title": "Snowy Hydro / AMRF 雪站候选",
+      "themes": [
+        "snow"
+      ],
+      "source_type": "metadata-only",
+      "availability": "metadata-only",
+      "canonical_ref": "a9cd38c97281825b61ddd0b25a74dc2fbdeab787",
+      "canonical_path": "docs/research/four-site-drought/park-observations.json",
+      "url": "https://www.snowyhydro.com.au/generation/live-data/snow-depths/",
+      "provenance": {
+        "repository": "https://github.com/simon947161/eco-agent-system",
+        "ref": "a9cd38c97281825b61ddd0b25a74dc2fbdeab787",
+        "path": "docs/research/four-site-drought/park-observations.json"
+      },
+      "licence": {
+        "status": "unknown",
+        "basis": "Redistribution unknown; public metadata links only"
+      },
+      "units": {
+        "snow_depth": "unknown until source admitted"
+      },
+      "depth_support": "External snow courses/sensors; exact support varies",
+      "valid_time": null,
+      "available_time": null,
+      "freshness": "FROZEN_SNAPSHOT_NOT_LIVE",
+      "qc": "See canonical source; not newly admitted",
+      "uncertainty": "Not quantified here; unknown is not zero",
+      "lineage": [],
+      "exploration_eligible": false,
+      "validation_eligible": false,
+      "admission": "SCIENCE_PENDING",
+      "local_payload_copied": false,
+      "evidence_level": "FIXED_REFERENCE_READ",
+      "limitations": [
+        "No snow measurements copied; raw source availability does not grant rights"
+      ]
+    },
+    {
+      "id": "shared-substrate",
+      "title": "Field / State / ModelPort",
+      "themes": [
+        "architecture"
+      ],
+      "source_type": "synthetic",
+      "availability": "available_bytes",
+      "canonical_ref": "cf91e4a061341bc33d16400bcf4c6a2c2817aa65",
+      "canonical_path": "docs/tasks/climateos_earth_system_coupling_lab_001/README.md",
+      "url": "https://github.com/simon947161/eco-agent-system/blob/cf91e4a061341bc33d16400bcf4c6a2c2817aa65/docs/tasks/climateos_earth_system_coupling_lab_001/README.md",
+      "provenance": {
+        "repository": "https://github.com/simon947161/eco-agent-system",
+        "ref": "cf91e4a061341bc33d16400bcf4c6a2c2817aa65",
+        "path": "docs/tasks/climateos_earth_system_coupling_lab_001/README.md"
+      },
+      "licence": {
+        "status": "unknown",
+        "basis": "Project artifact; underlying data rights separate"
+      },
+      "units": null,
+      "depth_support": "Research artifacts; variable support in linked contract",
+      "valid_time": null,
+      "available_time": null,
+      "freshness": "FROZEN_SNAPSHOT_NOT_LIVE",
+      "qc": "See canonical source; not newly admitted",
+      "uncertainty": "Not quantified here; unknown is not zero",
+      "lineage": [],
+      "exploration_eligible": false,
+      "validation_eligible": false,
+      "admission": "SCIENCE_PENDING",
+      "local_payload_copied": false,
+      "evidence_level": "FIXED_REF_INHERITED_FROM_PR211",
+      "limitations": [
+        "Numerical synthetic sandbox; no geospatial daily adapter assumed"
+      ]
+    },
+    {
+      "id": "typed-graph",
+      "title": "类型化地球关系图",
+      "themes": [
+        "architecture"
+      ],
+      "source_type": "synthetic",
+      "availability": "available_bytes",
+      "canonical_ref": "a2863dbf3543f7e74f6b6a6a4725cb99f6fefe30",
+      "canonical_path": "docs/tasks/climateos_adaptive_earth_relations_runtime_001/GRAPH_SCHEMA.md",
+      "url": "https://github.com/simon947161/eco-agent-system/blob/a2863dbf3543f7e74f6b6a6a4725cb99f6fefe30/docs/tasks/climateos_adaptive_earth_relations_runtime_001/GRAPH_SCHEMA.md",
+      "provenance": {
+        "repository": "https://github.com/simon947161/eco-agent-system",
+        "ref": "a2863dbf3543f7e74f6b6a6a4725cb99f6fefe30",
+        "path": "docs/tasks/climateos_adaptive_earth_relations_runtime_001/GRAPH_SCHEMA.md"
+      },
+      "licence": {
+        "status": "unknown",
+        "basis": "Project artifact; underlying data rights separate"
+      },
+      "units": null,
+      "depth_support": "Research artifacts; variable support in linked contract",
+      "valid_time": null,
+      "available_time": null,
+      "freshness": "FROZEN_SNAPSHOT_NOT_LIVE",
+      "qc": "See canonical source; not newly admitted",
+      "uncertainty": "Not quantified here; unknown is not zero",
+      "lineage": [],
+      "exploration_eligible": false,
+      "validation_eligible": false,
+      "admission": "SCIENCE_PENDING",
+      "local_payload_copied": false,
+      "evidence_level": "CURRENT_HEAD_READ",
+      "limitations": [
+        "Identity conversions only; association/context cannot force models; no arbitrary observation plug-in"
+      ]
+    },
+    {
+      "id": "climate-drivers",
+      "title": "ENSO/RONI 与 Wagga 历史降雨",
+      "themes": [
+        "climate-drivers"
+      ],
+      "source_type": "observation",
+      "availability": "available_bytes",
+      "canonical_ref": "ea6fd79b41138cbcb16f9bd1aadd68f6a4b771df",
+      "canonical_path": "docs/tasks/climateos_multisource_data_admission_001/README.md",
+      "url": "https://github.com/simon947161/eco-agent-system/blob/ea6fd79b41138cbcb16f9bd1aadd68f6a4b771df/docs/tasks/climateos_multisource_data_admission_001/README.md",
+      "provenance": {
+        "repository": "https://github.com/simon947161/eco-agent-system",
+        "ref": "ea6fd79b41138cbcb16f9bd1aadd68f6a4b771df",
+        "path": "docs/tasks/climateos_multisource_data_admission_001/README.md"
+      },
+      "licence": {
+        "status": "unknown",
+        "basis": "Project artifact; underlying data rights separate"
+      },
+      "units": null,
+      "depth_support": "Research artifacts; variable support in linked contract",
+      "valid_time": null,
+      "available_time": null,
+      "freshness": "FROZEN_SNAPSHOT_NOT_LIVE",
+      "qc": "See canonical source; not newly admitted",
+      "uncertainty": "Not quantified here; unknown is not zero",
+      "lineage": [],
+      "exploration_eligible": false,
+      "validation_eligible": false,
+      "admission": "SCIENCE_PENDING",
+      "local_payload_copied": false,
+      "evidence_level": "CURRENT_HEAD_READ",
+      "limitations": [
+        "Prior 46 qualifying SON years; JJA blocked; IOD/SAM confounding; no new probabilities"
+      ]
+    },
+    {
+      "id": "hydrology",
+      "title": "Hydrology / CRS / topology",
+      "themes": [
+        "hydrology"
+      ],
+      "source_type": "metadata-only",
+      "availability": "available_bytes",
+      "canonical_ref": "987cc1dc7170204e5eab3d1750590ba463ea9d08",
+      "canonical_path": "cczps_lite/qgis_local_spatial_foundation/hydrology_contract.py",
+      "url": "https://github.com/simon947161/eco-agent-system/blob/987cc1dc7170204e5eab3d1750590ba463ea9d08/cczps_lite/qgis_local_spatial_foundation/hydrology_contract.py",
+      "provenance": {
+        "repository": "https://github.com/simon947161/eco-agent-system",
+        "ref": "987cc1dc7170204e5eab3d1750590ba463ea9d08",
+        "path": "cczps_lite/qgis_local_spatial_foundation/hydrology_contract.py"
+      },
+      "licence": {
+        "status": "unknown",
+        "basis": "Project artifact; underlying data rights separate"
+      },
+      "units": null,
+      "depth_support": "Research artifacts; variable support in linked contract",
+      "valid_time": null,
+      "available_time": null,
+      "freshness": "FROZEN_SNAPSHOT_NOT_LIVE",
+      "qc": "See canonical source; not newly admitted",
+      "uncertainty": "Not quantified here; unknown is not zero",
+      "lineage": [],
+      "exploration_eligible": false,
+      "validation_eligible": false,
+      "admission": "SCIENCE_PENDING",
+      "local_payload_copied": false,
+      "evidence_level": "FIXED_REF_INHERITED_FROM_PR211",
+      "limitations": [
+        "HRS410033 historical data distinct; authenticated near-current and numerical joins not admitted"
+      ]
+    },
+    {
+      "id": "whh",
+      "title": "WHH 水热水文证据",
+      "themes": [
+        "hydrology",
+        "heat"
+      ],
+      "source_type": "metadata-only",
+      "availability": "available_bytes",
+      "canonical_ref": "b143485ed0db7af48ecd19aa7b93c5f234cede46",
+      "canonical_path": "docs/tasks/climateos_science_handoff_20261124_001",
+      "url": "https://github.com/simon947161/eco-agent-system/tree/b143485ed0db7af48ecd19aa7b93c5f234cede46/docs/tasks/climateos_science_handoff_20261124_001",
+      "provenance": {
+        "repository": "https://github.com/simon947161/eco-agent-system",
+        "ref": "b143485ed0db7af48ecd19aa7b93c5f234cede46",
+        "path": "docs/tasks/climateos_science_handoff_20261124_001"
+      },
+      "licence": {
+        "status": "unknown",
+        "basis": "Project artifact; underlying data rights separate"
+      },
+      "units": null,
+      "depth_support": "Research artifacts; variable support in linked contract",
+      "valid_time": null,
+      "available_time": null,
+      "freshness": "FROZEN_SNAPSHOT_NOT_LIVE",
+      "qc": "See canonical source; not newly admitted",
+      "uncertainty": "Not quantified here; unknown is not zero",
+      "lineage": [],
+      "exploration_eligible": false,
+      "validation_eligible": false,
+      "admission": "SCIENCE_PENDING",
+      "local_payload_copied": false,
+      "evidence_level": "FIXED_REF_INHERITED_FROM_PR211",
+      "limitations": [
+        "COO300/outfall direction conflict and topology unverified; DATA_NOT_READY"
+      ]
+    },
+    {
+      "id": "heat",
+      "title": "HEAT 量纲和来源审计",
+      "themes": [
+        "heat"
+      ],
+      "source_type": "metadata-only",
+      "availability": "available_bytes",
+      "canonical_ref": "de0b951e5644696e956c20cc03ab848e5742be70",
+      "canonical_path": "docs/tasks/climateos_heat_001",
+      "url": "https://github.com/simon947161/eco-agent-system/tree/de0b951e5644696e956c20cc03ab848e5742be70/docs/tasks/climateos_heat_001",
+      "provenance": {
+        "repository": "https://github.com/simon947161/eco-agent-system",
+        "ref": "de0b951e5644696e956c20cc03ab848e5742be70",
+        "path": "docs/tasks/climateos_heat_001"
+      },
+      "licence": {
+        "status": "unknown",
+        "basis": "Project artifact; underlying data rights separate"
+      },
+      "units": null,
+      "depth_support": "Research artifacts; variable support in linked contract",
+      "valid_time": null,
+      "available_time": null,
+      "freshness": "FROZEN_SNAPSHOT_NOT_LIVE",
+      "qc": "See canonical source; not newly admitted",
+      "uncertainty": "Not quantified here; unknown is not zero",
+      "lineage": [],
+      "exploration_eligible": false,
+      "validation_eligible": false,
+      "admission": "SCIENCE_PENDING",
+      "local_payload_copied": false,
+      "evidence_level": "FIXED_REF_INHERITED_FROM_PR211",
+      "limitations": [
+        "Boundary and double counting context, not four-site heat measurements"
+      ]
+    },
+    {
+      "id": "heat-frozen",
+      "title": "HEAT PR187 冻结门",
+      "themes": [
+        "heat"
+      ],
+      "source_type": "synthetic",
+      "availability": "available_bytes",
+      "canonical_ref": "10f739581eb03d0cac71b6a1e35c182a8be4e7a1",
+      "canonical_path": "docs/tasks/climateos_heat_001/l2_repair_p0/L2_REVISED_EXECUTION_CONTRACT_DRAFT.md",
+      "url": "https://github.com/simon947161/eco-agent-system/blob/10f739581eb03d0cac71b6a1e35c182a8be4e7a1/docs/tasks/climateos_heat_001/l2_repair_p0/L2_REVISED_EXECUTION_CONTRACT_DRAFT.md",
+      "provenance": {
+        "repository": "https://github.com/simon947161/eco-agent-system",
+        "ref": "10f739581eb03d0cac71b6a1e35c182a8be4e7a1",
+        "path": "docs/tasks/climateos_heat_001/l2_repair_p0/L2_REVISED_EXECUTION_CONTRACT_DRAFT.md"
+      },
+      "licence": {
+        "status": "unknown",
+        "basis": "Project artifact; underlying data rights separate"
+      },
+      "units": null,
+      "depth_support": "Research artifacts; variable support in linked contract",
+      "valid_time": null,
+      "available_time": null,
+      "freshness": "FROZEN_SNAPSHOT_NOT_LIVE",
+      "qc": "See canonical source; not newly admitted",
+      "uncertainty": "Not quantified here; unknown is not zero",
+      "lineage": [],
+      "exploration_eligible": false,
+      "validation_eligible": false,
+      "admission": "SCIENCE_PENDING",
+      "local_payload_copied": false,
+      "evidence_level": "CURRENT_HEAD_READ",
+      "limitations": [
+        "FROZEN; no computation or annual matrix execution"
+      ]
+    },
+    {
+      "id": "heat-industrial",
+      "title": "HEAT 工业现场证据",
+      "themes": [
+        "heat"
+      ],
+      "source_type": "metadata-only",
+      "availability": "available_bytes",
+      "canonical_ref": "afe571677626bc5c45c6621198b01d0261532d40",
+      "canonical_path": "docs/tasks/climateos_heat_001/site_heat_cold/evidence_pilot/sixth",
+      "url": "https://github.com/simon947161/eco-agent-system/tree/afe571677626bc5c45c6621198b01d0261532d40/docs/tasks/climateos_heat_001/site_heat_cold/evidence_pilot/sixth",
+      "provenance": {
+        "repository": "https://github.com/simon947161/eco-agent-system",
+        "ref": "afe571677626bc5c45c6621198b01d0261532d40",
+        "path": "docs/tasks/climateos_heat_001/site_heat_cold/evidence_pilot/sixth"
+      },
+      "licence": {
+        "status": "unknown",
+        "basis": "Project artifact; underlying data rights separate"
+      },
+      "units": null,
+      "depth_support": "Research artifacts; variable support in linked contract",
+      "valid_time": null,
+      "available_time": null,
+      "freshness": "FROZEN_SNAPSHOT_NOT_LIVE",
+      "qc": "See canonical source; not newly admitted",
+      "uncertainty": "Not quantified here; unknown is not zero",
+      "lineage": [],
+      "exploration_eligible": false,
+      "validation_eligible": false,
+      "admission": "SCIENCE_PENDING",
+      "local_payload_copied": false,
+      "evidence_level": "FIXED_REF_INHERITED_FROM_PR211",
+      "limitations": [
+        "Documented industrial observations separate from ecological causal attribution"
+      ]
+    },
+    {
+      "id": "carbonos",
+      "title": "CarbonOS 证据准入",
+      "themes": [
+        "governance"
+      ],
+      "source_type": "metadata-only",
+      "availability": "available_bytes",
+      "canonical_ref": "2ec66ae41ae2e1d4a0f1aaa92aa98c9f0ff4c5b0",
+      "canonical_path": "docs/research/carbonos",
+      "url": "https://github.com/simon947161/eco-agent-system/tree/2ec66ae41ae2e1d4a0f1aaa92aa98c9f0ff4c5b0/docs/research/carbonos",
+      "provenance": {
+        "repository": "https://github.com/simon947161/eco-agent-system",
+        "ref": "2ec66ae41ae2e1d4a0f1aaa92aa98c9f0ff4c5b0",
+        "path": "docs/research/carbonos"
+      },
+      "licence": {
+        "status": "unknown",
+        "basis": "Project artifact; underlying data rights separate"
+      },
+      "units": null,
+      "depth_support": "Research artifacts; variable support in linked contract",
+      "valid_time": null,
+      "available_time": null,
+      "freshness": "FROZEN_SNAPSHOT_NOT_LIVE",
+      "qc": "See canonical source; not newly admitted",
+      "uncertainty": "Not quantified here; unknown is not zero",
+      "lineage": [],
+      "exploration_eligible": false,
+      "validation_eligible": false,
+      "admission": "SCIENCE_PENDING",
+      "local_payload_copied": false,
+      "evidence_level": "FIXED_REF_INHERITED_FROM_PR211",
+      "limitations": [
+        "D3 no admitted raw observations; no credit or emissions inference"
+      ]
+    },
+    {
+      "id": "expedition",
+      "title": "地球科学 Expedition / BMI lessons",
+      "themes": [
+        "architecture"
+      ],
+      "source_type": "metadata-only",
+      "availability": "available_bytes",
+      "canonical_ref": "48babfb8c9b1fb51539ec5bcc173ae037b1e69d6",
+      "canonical_path": "docs/research/world-science-expedition",
+      "url": "https://github.com/simon947161/eco-agent-system/tree/48babfb8c9b1fb51539ec5bcc173ae037b1e69d6/docs/research/world-science-expedition",
+      "provenance": {
+        "repository": "https://github.com/simon947161/eco-agent-system",
+        "ref": "48babfb8c9b1fb51539ec5bcc173ae037b1e69d6",
+        "path": "docs/research/world-science-expedition"
+      },
+      "licence": {
+        "status": "unknown",
+        "basis": "Project artifact; underlying data rights separate"
+      },
+      "units": null,
+      "depth_support": "Research artifacts; variable support in linked contract",
+      "valid_time": null,
+      "available_time": null,
+      "freshness": "FROZEN_SNAPSHOT_NOT_LIVE",
+      "qc": "See canonical source; not newly admitted",
+      "uncertainty": "Not quantified here; unknown is not zero",
+      "lineage": [],
+      "exploration_eligible": false,
+      "validation_eligible": false,
+      "admission": "SCIENCE_PENDING",
+      "local_payload_copied": false,
+      "evidence_level": "FIXED_REF_INHERITED_FROM_PR211",
+      "limitations": [
+        "Reuse interfaces and limitations, no new application"
+      ]
+    },
+    {
+      "id": "trust",
+      "title": "EcoChain / provenance trust",
+      "themes": [
+        "governance"
+      ],
+      "source_type": "metadata-only",
+      "availability": "available_bytes",
+      "canonical_ref": "76d87f8c4a89881e3d3bf7101ff0f1d2d7f0c4e9",
+      "canonical_path": "docs/research/web3-trust-001",
+      "url": "https://github.com/simon947161/eco-agent-system/tree/76d87f8c4a89881e3d3bf7101ff0f1d2d7f0c4e9/docs/research/web3-trust-001",
+      "provenance": {
+        "repository": "https://github.com/simon947161/eco-agent-system",
+        "ref": "76d87f8c4a89881e3d3bf7101ff0f1d2d7f0c4e9",
+        "path": "docs/research/web3-trust-001"
+      },
+      "licence": {
+        "status": "unknown",
+        "basis": "Project artifact; underlying data rights separate"
+      },
+      "units": null,
+      "depth_support": "Research artifacts; variable support in linked contract",
+      "valid_time": null,
+      "available_time": null,
+      "freshness": "FROZEN_SNAPSHOT_NOT_LIVE",
+      "qc": "See canonical source; not newly admitted",
+      "uncertainty": "Not quantified here; unknown is not zero",
+      "lineage": [],
+      "exploration_eligible": false,
+      "validation_eligible": false,
+      "admission": "SCIENCE_PENDING",
+      "local_payload_copied": false,
+      "evidence_level": "FIXED_REF_INHERITED_FROM_PR211",
+      "limitations": [
+        "Hashes prove byte lineage, not scientific truth"
+      ]
+    },
+    {
+      "id": "desf-p0",
+      "title": "DESF P0 研究索引",
+      "themes": [
+        "soil",
+        "architecture"
+      ],
+      "source_type": "metadata-only",
+      "availability": "available_bytes",
+      "canonical_ref": "c1e762091e46227af7a1857abaa22239dbde5e7c",
+      "canonical_path": "docs/tasks/climateos_desf_001/DEPENDENCY_INDEX.md",
+      "url": "https://github.com/simon947161/eco-agent-system/blob/c1e762091e46227af7a1857abaa22239dbde5e7c/docs/tasks/climateos_desf_001/DEPENDENCY_INDEX.md",
+      "provenance": {
+        "repository": "https://github.com/simon947161/eco-agent-system",
+        "ref": "c1e762091e46227af7a1857abaa22239dbde5e7c",
+        "path": "docs/tasks/climateos_desf_001/DEPENDENCY_INDEX.md"
+      },
+      "licence": {
+        "status": "unknown",
+        "basis": "Project artifact; underlying data rights separate"
+      },
+      "units": null,
+      "depth_support": "Research artifacts; variable support in linked contract",
+      "valid_time": null,
+      "available_time": null,
+      "freshness": "FROZEN_SNAPSHOT_NOT_LIVE",
+      "qc": "See canonical source; not newly admitted",
+      "uncertainty": "Not quantified here; unknown is not zero",
+      "lineage": [],
+      "exploration_eligible": false,
+      "validation_eligible": false,
+      "admission": "SCIENCE_PENDING",
+      "local_payload_copied": false,
+      "evidence_level": "CURRENT_HEAD_READ",
+      "limitations": [
+        "Reuse canonical index and evidence gaps; science pending"
+      ]
+    },
+    {
+      "id": "desf-p1",
+      "title": "DESF P1 合成实验",
+      "themes": [
+        "soil",
+        "architecture"
+      ],
+      "source_type": "synthetic",
+      "availability": "available_bytes",
+      "canonical_ref": "10e08fa842e00b73baaeafb5090da5ddae505caf",
+      "canonical_path": "docs/tasks/climateos_desf_001/p1/RESULTS.md",
+      "url": "https://github.com/simon947161/eco-agent-system/blob/10e08fa842e00b73baaeafb5090da5ddae505caf/docs/tasks/climateos_desf_001/p1/RESULTS.md",
+      "provenance": {
+        "repository": "https://github.com/simon947161/eco-agent-system",
+        "ref": "10e08fa842e00b73baaeafb5090da5ddae505caf",
+        "path": "docs/tasks/climateos_desf_001/p1/RESULTS.md"
+      },
+      "licence": {
+        "status": "unknown",
+        "basis": "Project artifact; underlying data rights separate"
+      },
+      "units": null,
+      "depth_support": "Research artifacts; variable support in linked contract",
+      "valid_time": null,
+      "available_time": null,
+      "freshness": "FROZEN_SNAPSHOT_NOT_LIVE",
+      "qc": "See canonical source; not newly admitted",
+      "uncertainty": "Not quantified here; unknown is not zero",
+      "lineage": [],
+      "exploration_eligible": false,
+      "validation_eligible": false,
+      "admission": "SCIENCE_PENDING",
+      "local_payload_copied": false,
+      "evidence_level": "CURRENT_HEAD_READ",
+      "limitations": [
+        "36 numerical cases; contour increment ZERO over exact point balance; not environmental validation"
+      ]
+    },
+    {
+      "id": "desf-p2a",
+      "title": "DESF P2-A 根区准入",
+      "themes": [
+        "soil"
+      ],
+      "source_type": "metadata-only",
+      "availability": "available_bytes",
+      "canonical_ref": "4bccaad29cf1622d6a490de42499a95bd1a72f16",
+      "canonical_path": "docs/tasks/climateos_desf_001/p2a/README.md",
+      "url": "https://github.com/simon947161/eco-agent-system/blob/4bccaad29cf1622d6a490de42499a95bd1a72f16/docs/tasks/climateos_desf_001/p2a/README.md",
+      "provenance": {
+        "repository": "https://github.com/simon947161/eco-agent-system",
+        "ref": "4bccaad29cf1622d6a490de42499a95bd1a72f16",
+        "path": "docs/tasks/climateos_desf_001/p2a/README.md"
+      },
+      "licence": {
+        "status": "unknown",
+        "basis": "Project artifact; underlying data rights separate"
+      },
+      "units": null,
+      "depth_support": "Research artifacts; variable support in linked contract",
+      "valid_time": null,
+      "available_time": null,
+      "freshness": "FROZEN_SNAPSHOT_NOT_LIVE",
+      "qc": "See canonical source; not newly admitted",
+      "uncertainty": "Not quantified here; unknown is not zero",
+      "lineage": [],
+      "exploration_eligible": false,
+      "validation_eligible": false,
+      "admission": "SCIENCE_PENDING",
+      "local_payload_copied": false,
+      "evidence_level": "CURRENT_HEAD_READ",
+      "limitations": [
+        "No admitted original root-zone truth; P2-B FROZEN"
+      ]
+    },
+    {
+      "id": "desf-options",
+      "title": "OzFlux / A–D 备选路径",
+      "themes": [
+        "soil"
+      ],
+      "source_type": "metadata-only",
+      "availability": "available_bytes",
+      "canonical_ref": "d790061a2c2530b652be14f40802cfe39b329b7c",
+      "canonical_path": "docs/tasks/climateos_desf_001/p2a_options/DECISION_MATRIX.md",
+      "url": "https://github.com/simon947161/eco-agent-system/blob/d790061a2c2530b652be14f40802cfe39b329b7c/docs/tasks/climateos_desf_001/p2a_options/DECISION_MATRIX.md",
+      "provenance": {
+        "repository": "https://github.com/simon947161/eco-agent-system",
+        "ref": "d790061a2c2530b652be14f40802cfe39b329b7c",
+        "path": "docs/tasks/climateos_desf_001/p2a_options/DECISION_MATRIX.md"
+      },
+      "licence": {
+        "status": "unknown",
+        "basis": "Project artifact; underlying data rights separate"
+      },
+      "units": null,
+      "depth_support": "Research artifacts; variable support in linked contract",
+      "valid_time": null,
+      "available_time": null,
+      "freshness": "FROZEN_SNAPSHOT_NOT_LIVE",
+      "qc": "See canonical source; not newly admitted",
+      "uncertainty": "Not quantified here; unknown is not zero",
+      "lineage": [],
+      "exploration_eligible": false,
+      "validation_eligible": false,
+      "admission": "SCIENCE_PENDING",
+      "local_payload_copied": false,
+      "evidence_level": "CURRENT_HEAD_READ",
+      "limitations": [
+        "Gingin 10cm point != depth interval; rights and support not transferable; no execution"
+      ]
+    },
+    {
+      "id": "desf-c1",
+      "title": "C1 停止回执",
+      "themes": [
+        "soil"
+      ],
+      "source_type": "metadata-only",
+      "availability": "available_bytes",
+      "canonical_ref": "e30d6b458d579cb1bb101b2e293a26110957180b",
+      "canonical_path": "docs/tasks/climateos_desf_001/c1_gingin/README.md",
+      "url": "https://github.com/simon947161/eco-agent-system/blob/e30d6b458d579cb1bb101b2e293a26110957180b/docs/tasks/climateos_desf_001/c1_gingin/README.md",
+      "provenance": {
+        "repository": "https://github.com/simon947161/eco-agent-system",
+        "ref": "e30d6b458d579cb1bb101b2e293a26110957180b",
+        "path": "docs/tasks/climateos_desf_001/c1_gingin/README.md"
+      },
+      "licence": {
+        "status": "unknown",
+        "basis": "Project artifact; underlying data rights separate"
+      },
+      "units": null,
+      "depth_support": "Research artifacts; variable support in linked contract",
+      "valid_time": null,
+      "available_time": null,
+      "freshness": "FROZEN_SNAPSHOT_NOT_LIVE",
+      "qc": "See canonical source; not newly admitted",
+      "uncertainty": "Not quantified here; unknown is not zero",
+      "lineage": [],
+      "exploration_eligible": false,
+      "validation_eligible": false,
+      "admission": "SCIENCE_PENDING",
+      "local_payload_copied": false,
+      "evidence_level": "CURRENT_HEAD_READ",
+      "limitations": [
+        "C1 FROZEN; zero new observation acquisition; unavailable empirical metrics are null, not zero"
+      ]
+    },
+    {
+      "id": "tteg",
+      "title": "TTEG：雪、水、植被与延迟效应",
+      "themes": [
+        "climate-drivers",
+        "land-history"
+      ],
+      "source_type": "metadata-only",
+      "availability": "available_bytes",
+      "canonical_ref": "9eb7577e145e76161f9f1cd8509348b19c2904cc",
+      "canonical_path": "docs/02_GOVERNANCE_LAYER/TTEG_METHOD.md",
+      "url": "https://github.com/simon947161/eco-agent-system/blob/9eb7577e145e76161f9f1cd8509348b19c2904cc/docs/02_GOVERNANCE_LAYER/TTEG_METHOD.md",
+      "provenance": {
+        "repository": "https://github.com/simon947161/eco-agent-system",
+        "ref": "9eb7577e145e76161f9f1cd8509348b19c2904cc",
+        "path": "docs/02_GOVERNANCE_LAYER/TTEG_METHOD.md"
+      },
+      "licence": {
+        "status": "unknown",
+        "basis": "Project concept document"
+      },
+      "units": null,
+      "depth_support": "Conceptual temporal relationships",
+      "valid_time": null,
+      "available_time": null,
+      "freshness": "FROZEN_SNAPSHOT_NOT_LIVE",
+      "qc": "See canonical source; not newly admitted",
+      "uncertainty": "Not quantified here; unknown is not zero",
+      "lineage": [],
+      "exploration_eligible": false,
+      "validation_eligible": false,
+      "admission": "SCIENCE_PENDING",
+      "local_payload_copied": false,
+      "evidence_level": "FIXED_REFERENCE_READ",
+      "limitations": [
+        "Concepts are not validated process equations; no causal edge activation"
+      ]
+    },
+    {
+      "id": "oznet",
+      "title": "OzNet 土壤监测",
+      "themes": [
+        "soil",
+        "vegetation"
+      ],
+      "source_type": "metadata-only",
+      "availability": "metadata-only",
+      "canonical_ref": "d790061a2c2530b652be14f40802cfe39b329b7c",
+      "canonical_path": "docs/tasks/climateos_desf_001/p2a_options/DECISION_MATRIX.md",
+      "url": "https://www.oznet.org.au/",
+      "provenance": {
+        "repository": "https://github.com/simon947161/eco-agent-system",
+        "ref": "d790061a2c2530b652be14f40802cfe39b329b7c",
+        "path": "docs/tasks/climateos_desf_001/p2a_options/DECISION_MATRIX.md"
+      },
+      "licence": {
+        "status": "unknown",
+        "basis": "Unknown redistribution for selected files; candidate metadata only"
+      },
+      "units": null,
+      "depth_support": "External provider candidate",
+      "valid_time": null,
+      "available_time": null,
+      "freshness": "FROZEN_SNAPSHOT_NOT_LIVE",
+      "qc": "See canonical source; not newly admitted",
+      "uncertainty": "Not quantified here; unknown is not zero",
+      "lineage": [],
+      "exploration_eligible": false,
+      "validation_eligible": false,
+      "admission": "SCIENCE_PENDING",
+      "local_payload_copied": false,
+      "evidence_level": "FIXED_REFERENCE_READ",
+      "limitations": [
+        "Unknown redistribution for selected files; candidate metadata only"
+      ]
+    },
+    {
+      "id": "ismn",
+      "title": "ISMN 土壤网络",
+      "themes": [
+        "soil",
+        "vegetation"
+      ],
+      "source_type": "metadata-only",
+      "availability": "restricted",
+      "canonical_ref": "d790061a2c2530b652be14f40802cfe39b329b7c",
+      "canonical_path": "docs/tasks/climateos_desf_001/p2a_options/DECISION_MATRIX.md",
+      "url": "https://ismn.earth/en/",
+      "provenance": {
+        "repository": "https://github.com/simon947161/eco-agent-system",
+        "ref": "d790061a2c2530b652be14f40802cfe39b329b7c",
+        "path": "docs/tasks/climateos_desf_001/p2a_options/DECISION_MATRIX.md"
+      },
+      "licence": {
+        "status": "unknown",
+        "basis": "Registered scientific-use access; do not redistribute raw files under blanket permission"
+      },
+      "units": null,
+      "depth_support": "External provider candidate",
+      "valid_time": null,
+      "available_time": null,
+      "freshness": "FROZEN_SNAPSHOT_NOT_LIVE",
+      "qc": "See canonical source; not newly admitted",
+      "uncertainty": "Not quantified here; unknown is not zero",
+      "lineage": [],
+      "exploration_eligible": false,
+      "validation_eligible": false,
+      "admission": "SCIENCE_PENDING",
+      "local_payload_copied": false,
+      "evidence_level": "FIXED_REFERENCE_READ",
+      "limitations": [
+        "Registered scientific-use access; do not redistribute raw files under blanket permission"
+      ]
+    },
+    {
+      "id": "feedwatch",
+      "title": "FeedWatch 产品方法",
+      "themes": [
+        "soil",
+        "vegetation"
+      ],
+      "source_type": "metadata-only",
+      "availability": "metadata-only",
+      "canonical_ref": "d790061a2c2530b652be14f40802cfe39b329b7c",
+      "canonical_path": "docs/tasks/climateos_desf_001/p2a_options/DECISION_MATRIX.md",
+      "url": "https://feedwatch.com.au/about",
+      "provenance": {
+        "repository": "https://github.com/simon947161/eco-agent-system",
+        "ref": "d790061a2c2530b652be14f40802cfe39b329b7c",
+        "path": "docs/tasks/climateos_desf_001/p2a_options/DECISION_MATRIX.md"
+      },
+      "licence": {
+        "status": "unknown",
+        "basis": "Subscription/export rights not established; no copied product data"
+      },
+      "units": null,
+      "depth_support": "External provider candidate",
+      "valid_time": null,
+      "available_time": null,
+      "freshness": "FROZEN_SNAPSHOT_NOT_LIVE",
+      "qc": "See canonical source; not newly admitted",
+      "uncertainty": "Not quantified here; unknown is not zero",
+      "lineage": [],
+      "exploration_eligible": false,
+      "validation_eligible": false,
+      "admission": "SCIENCE_PENDING",
+      "local_payload_copied": false,
+      "evidence_level": "FIXED_REFERENCE_READ",
+      "limitations": [
+        "Subscription/export rights not established; no copied product data"
+      ]
+    }
+  ]
+}
