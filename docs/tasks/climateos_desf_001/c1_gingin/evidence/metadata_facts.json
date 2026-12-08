@@ -1,0 +1,60 @@
+{
+  "time": {
+    "calendar": "gregorian",
+    "long_name": "time",
+    "standard_name": "time",
+    "units": "days since 1800-01-01 00:00:00.0"
+  },
+  "Sws_10cma": {
+    "coverage_L3": "95%",
+    "height": "-0.10m",
+    "instrument": "Campbell Scientific CS616",
+    "long_name": "Soil water content",
+    "standard_name": "volume_fraction_of_condensed_water_in_soil",
+    "statistic_type": "average",
+    "units": "m^3/m^3",
+    "valid_range": "0.0, 0.25"
+  },
+  "Sws_10cma_QCFlag": {
+    "units": "1",
+    "long_name": "Sws_10cmaQC flag"
+  },
+  "Sws_10cmb": {
+    "coverage_L3": "94%",
+    "height": "-0.10m",
+    "instrument": "Campbell Scientific CS616",
+    "long_name": "Soil water content",
+    "standard_name": "volume_fraction_of_condensed_water_in_soil",
+    "statistic_type": "average",
+    "units": "m^3/m^3",
+    "valid_range": "0.0, 0.25"
+  },
+  "Sws_10cmb_QCFlag": {
+    "long_name": "Sws_10cmbQC flag",
+    "units": "1"
+  },
+  "NC_GLOBAL": {
+    "Conventions": "CF-1.8",
+    "date_created": "2025-09-18 12:03:57",
+    "history": "June 2021 processing",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "license_name": "CC BY 4.0",
+    "nc_nrecs": "240308",
+    "pyfluxpro_version": "PyFluxPro V3.4.21",
+    "site_name": "Gingin",
+    "time_coverage_end": "2025-06-27 23:30:00",
+    "time_coverage_start": "2011-10-13 14:00:00",
+    "time_step": "30",
+    "time_zone": "Australia/Perth",
+    "instrumentation_notes_present": true
+  },
+  "audit": {
+    "source_url": "https://dap.tern.org.au/thredds/dodsC/ecosystem_process/ozflux/Gingin/2025_v2/L3/default/Gingin_L3.nc.das",
+    "source_sha256": "dcf1cc224bb7a60f5b18cfe8737da626ad9e0dc52c4c2ae64686eaa5fc51dfad",
+    "source_bytes": 118000,
+    "source_retrieved_utc": "2026-12-08T07:03:29.273132+00:00",
+    "prior_PR214_DAS_sha256": "dcf1cc224bb7a60f5b18cfe8737da626ad9e0dc52c4c2ae64686eaa5fc51dfad",
+    "same_bytes_as_prior_hash": true,
+    "notes_interpretation": "Notes describe EC, air temperature/humidity, soil temperature, radiation, rain gauge, wind and water table changes. No verified 10cm soil-water serial/calibration/epoch ledger was established; not proof that calibration was never performed."
+  }
+}
