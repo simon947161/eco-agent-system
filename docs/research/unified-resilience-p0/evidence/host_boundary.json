@@ -1,0 +1,23 @@
+{
+  "status": "HOST_ACCESS_BLOCKED",
+  "target": "GPU01 Tumut",
+  "executor": "Codex",
+  "observed_executor_host": "DELL-DORA",
+  "identity_observation": "Environment.MachineName, prior to ACK; not a hardware health query",
+  "guard_executed_utc": "2026-12-08T20:42:11.3593681+00:00",
+  "guard_result": {
+    "status": "HOST_ACCESS_BLOCKED",
+    "target": "GPU01",
+    "actual_host_matches": false,
+    "observed_utc": "2026-12-08T20:42:11.3593681+00:00",
+    "hardware_queries_executed": 0
+  },
+  "authorized_GPU01_connection": "NOT_AVAILABLE_IN_THIS_EXECUTION",
+  "GPU01_events_boot_storage_PSU_temperatures_recovery_settings": "NOT_OBSERVED",
+  "DORA_or_Council_substitution": false,
+  "new_remote_connection_or_escalation_attempted": false,
+  "diagnostic_cause": "UNDETERMINED",
+  "private_logs_collected_or_published": false,
+  "guard_process_exit_code": 3,
+  "powershell_syntax_errors": 0
+}
