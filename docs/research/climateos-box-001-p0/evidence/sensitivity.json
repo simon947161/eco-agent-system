@@ -1,0 +1,600 @@
+{
+  "status": "ASSUMPTION_SENSITIVITY_NOT_FORECAST",
+  "economics": [
+    {
+      "scenario": "base_unquoted_volume_targets",
+      "results": [
+        {
+          "quantity": 1000,
+          "retail_usd": 399,
+          "channel": "direct",
+          "bom_usd": 137.3,
+          "factory_after_yield_usd": 141.54639175257734,
+          "duty_usd": 7.0773195876288675,
+          "landed_usd": 155.6237113402062,
+          "import_gst_cash_usd": 15.562371134020621,
+          "landed_aud": 236.04385157015957,
+          "landed_cny": 1038.7345732196443,
+          "variable_usd": 189.4048969072165,
+          "manufacturer_net_usd": 351.8454545454545,
+          "nre_per_unit_usd": 50.0,
+          "contribution_before_nre_usd": 162.440557638238,
+          "contribution_after_nre_usd": 112.440557638238,
+          "after_nre_margin": 0.31957371108715554,
+          "break_even_units_at_this_cost_tier": 308,
+          "retail_break_even_usd": 271.4900892762249,
+          "bom_ceiling_for_30pct_after_nre_usd": 143.35924139352704
+        },
+        {
+          "quantity": 1000,
+          "retail_usd": 399,
+          "channel": "dealer",
+          "bom_usd": 137.3,
+          "factory_after_yield_usd": 141.54639175257734,
+          "duty_usd": 7.0773195876288675,
+          "landed_usd": 155.6237113402062,
+          "import_gst_cash_usd": 15.562371134020621,
+          "landed_aud": 236.04385157015957,
+          "landed_cny": 1038.7345732196443,
+          "variable_usd": 189.4048969072165,
+          "manufacturer_net_usd": 253.90909090909088,
+          "nre_per_unit_usd": 50.0,
+          "contribution_before_nre_usd": 64.50419400187437,
+          "contribution_after_nre_usd": 14.504194001874367,
+          "after_nre_margin": 0.057123571077915526,
+          "break_even_units_at_this_cost_tier": 776,
+          "retail_break_even_usd": 376.20769513991166,
+          "bom_ceiling_for_30pct_after_nre_usd": 83.04287775716342
+        }
+      ]
+    },
+    {
+      "scenario": "probes_at_observed_10plus_price",
+      "results": [
+        {
+          "quantity": 1000,
+          "retail_usd": 399,
+          "channel": "direct",
+          "bom_usd": 203.3,
+          "factory_after_yield_usd": 209.5876288659794,
+          "duty_usd": 10.479381443298971,
+          "landed_usd": 227.06701030927837,
+          "import_gst_cash_usd": 22.70670103092784,
+          "landed_aud": 344.40620401832,
+          "landed_cny": 1515.593941403019,
+          "variable_usd": 264.42036082474226,
+          "manufacturer_net_usd": 351.8454545454545,
+          "nre_per_unit_usd": 50.0,
+          "contribution_before_nre_usd": 87.42509372071225,
+          "contribution_after_nre_usd": 37.425093720712255,
+          "after_nre_margin": 0.10636798980126472,
+          "break_even_units_at_this_cost_tier": 572,
+          "retail_break_even_usd": 356.5591720692954,
+          "bom_ceiling_for_30pct_after_nre_usd": 143.35924139352704
+        },
+        {
+          "quantity": 1000,
+          "retail_usd": 399,
+          "channel": "dealer",
+          "bom_usd": 203.3,
+          "factory_after_yield_usd": 209.5876288659794,
+          "duty_usd": 10.479381443298971,
+          "landed_usd": 227.06701030927837,
+          "import_gst_cash_usd": 22.70670103092784,
+          "landed_aud": 344.40620401832,
+          "landed_cny": 1515.593941403019,
+          "variable_usd": 264.42036082474226,
+          "manufacturer_net_usd": 253.90909090909088,
+          "nre_per_unit_usd": 50.0,
+          "contribution_before_nre_usd": -10.511269915651383,
+          "contribution_after_nre_usd": -60.51126991565138,
+          "after_nre_margin": -0.2383186427039618,
+          "break_even_units_at_this_cost_tier": null,
+          "retail_break_even_usd": 494.08913843888075,
+          "bom_ceiling_for_30pct_after_nre_usd": 83.04287775716342
+        }
+      ]
+    },
+    {
+      "scenario": "all_bom_plus30pct",
+      "results": [
+        {
+          "quantity": 1000,
+          "retail_usd": 399,
+          "channel": "direct",
+          "bom_usd": 178.49,
+          "factory_after_yield_usd": 184.01030927835052,
+          "duty_usd": 9.200515463917526,
+          "landed_usd": 200.21082474226804,
+          "import_gst_cash_usd": 20.021082474226805,
+          "landed_aud": 303.6718106207615,
+          "landed_cny": 1336.338169817723,
+          "variable_usd": 236.22136597938146,
+          "manufacturer_net_usd": 351.8454545454545,
+          "nre_per_unit_usd": 50.0,
+          "contribution_before_nre_usd": 115.62408856607306,
+          "contribution_after_nre_usd": 65.62408856607306,
+          "after_nre_margin": 0.18651395866646092,
+          "break_even_units_at_this_cost_tier": 433,
+          "retail_break_even_usd": 324.5809304920821,
+          "bom_ceiling_for_30pct_after_nre_usd": 143.35924139352704
+        },
+        {
+          "quantity": 1000,
+          "retail_usd": 399,
+          "channel": "dealer",
+          "bom_usd": 178.49,
+          "factory_after_yield_usd": 184.01030927835052,
+          "duty_usd": 9.200515463917526,
+          "landed_usd": 200.21082474226804,
+          "import_gst_cash_usd": 20.021082474226805,
+          "landed_aud": 303.6718106207615,
+          "landed_cny": 1336.338169817723,
+          "variable_usd": 236.22136597938146,
+          "manufacturer_net_usd": 253.90909090909088,
+          "nre_per_unit_usd": 50.0,
+          "contribution_before_nre_usd": 17.687724929709418,
+          "contribution_after_nre_usd": -32.31227507029058,
+          "after_nre_margin": -0.12725922870504705,
+          "break_even_units_at_this_cost_tier": 2827,
+          "retail_break_even_usd": 449.77643225331377,
+          "bom_ceiling_for_30pct_after_nre_usd": 83.04287775716342
+        }
+      ]
+    },
+    {
+      "scenario": "yield_85pct",
+      "results": [
+        {
+          "quantity": 1000,
+          "retail_usd": 399,
+          "channel": "direct",
+          "bom_usd": 137.3,
+          "factory_after_yield_usd": 161.5294117647059,
+          "duty_usd": 8.076470588235296,
+          "landed_usd": 176.6058823529412,
+          "import_gst_cash_usd": 17.66058823529412,
+          "landed_aud": 267.8687734763252,
+          "landed_cny": 1178.7833245599165,
+          "variable_usd": 211.43617647058826,
+          "manufacturer_net_usd": 351.8454545454545,
+          "nre_per_unit_usd": 50.0,
+          "contribution_before_nre_usd": 140.40927807486625,
+          "contribution_after_nre_usd": 90.40927807486625,
+          "after_nre_margin": 0.25695735700682865,
+          "break_even_units_at_this_cost_tier": 357,
+          "retail_break_even_usd": 296.4740145542754,
+          "bom_ceiling_for_30pct_after_nre_usd": 125.62407750979175
+        },
+        {
+          "quantity": 1000,
+          "retail_usd": 399,
+          "channel": "dealer",
+          "bom_usd": 137.3,
+          "factory_after_yield_usd": 161.5294117647059,
+          "duty_usd": 8.076470588235296,
+          "landed_usd": 176.6058823529412,
+          "import_gst_cash_usd": 17.66058823529412,
+          "landed_aud": 267.8687734763252,
+          "landed_cny": 1178.7833245599165,
+          "variable_usd": 211.43617647058826,
+          "manufacturer_net_usd": 253.90909090909088,
+          "nre_per_unit_usd": 50.0,
+          "contribution_before_nre_usd": 42.47291443850261,
+          "contribution_after_nre_usd": -7.527085561497387,
+          "after_nre_margin": -0.02964480529053751,
+          "break_even_units_at_this_cost_tier": 1178,
+          "retail_break_even_usd": 410.82827731092453,
+          "bom_ceiling_for_30pct_after_nre_usd": 72.7695320552463
+        }
+      ]
+    },
+    {
+      "scenario": "nre_100k",
+      "results": [
+        {
+          "quantity": 1000,
+          "retail_usd": 399,
+          "channel": "direct",
+          "bom_usd": 137.3,
+          "factory_after_yield_usd": 141.54639175257734,
+          "duty_usd": 7.0773195876288675,
+          "landed_usd": 155.6237113402062,
+          "import_gst_cash_usd": 15.562371134020621,
+          "landed_aud": 236.04385157015957,
+          "landed_cny": 1038.7345732196443,
+          "variable_usd": 189.4048969072165,
+          "manufacturer_net_usd": 351.8454545454545,
+          "nre_per_unit_usd": 100.0,
+          "contribution_before_nre_usd": 162.440557638238,
+          "contribution_after_nre_usd": 62.440557638238005,
+          "after_nre_margin": 0.17746586415022558,
+          "break_even_units_at_this_cost_tier": 616,
+          "retail_break_even_usd": 328.19112020406004,
+          "bom_ceiling_for_30pct_after_nre_usd": 99.36831168831165
+        },
+        {
+          "quantity": 1000,
+          "retail_usd": 399,
+          "channel": "dealer",
+          "bom_usd": 137.3,
+          "factory_after_yield_usd": 141.54639175257734,
+          "duty_usd": 7.0773195876288675,
+          "landed_usd": 155.6237113402062,
+          "import_gst_cash_usd": 15.562371134020621,
+          "landed_aud": 236.04385157015957,
+          "landed_cny": 1038.7345732196443,
+          "variable_usd": 189.4048969072165,
+          "manufacturer_net_usd": 253.90909090909088,
+          "nre_per_unit_usd": 100.0,
+          "contribution_before_nre_usd": 64.50419400187437,
+          "contribution_after_nre_usd": -35.49580599812563,
+          "after_nre_margin": -0.13979730253468745,
+          "break_even_units_at_this_cost_tier": 1551,
+          "retail_break_even_usd": 454.77912371134033,
+          "bom_ceiling_for_30pct_after_nre_usd": 39.05194805194801
+        }
+      ]
+    },
+    {
+      "scenario": "zero_duty_sensitivity_not_classification",
+      "results": [
+        {
+          "quantity": 1000,
+          "retail_usd": 399,
+          "channel": "direct",
+          "bom_usd": 137.3,
+          "factory_after_yield_usd": 141.54639175257734,
+          "duty_usd": 0.0,
+          "landed_usd": 148.54639175257734,
+          "import_gst_cash_usd": 14.854639175257734,
+          "landed_aud": 225.30925489546084,
+          "landed_cny": 991.4959070929649,
+          "variable_usd": 181.9737113402062,
+          "manufacturer_net_usd": 351.8454545454545,
+          "nre_per_unit_usd": 50.0,
+          "contribution_before_nre_usd": 169.87174320524832,
+          "contribution_after_nre_usd": 119.87174320524832,
+          "after_nre_margin": 0.3406943067094881,
+          "break_even_units_at_this_cost_tier": 295,
+          "retail_break_even_usd": 263.0629716229143,
+          "bom_ceiling_for_30pct_after_nre_usd": 150.5272034632034
+        },
+        {
+          "quantity": 1000,
+          "retail_usd": 399,
+          "channel": "dealer",
+          "bom_usd": 137.3,
+          "factory_after_yield_usd": 141.54639175257734,
+          "duty_usd": 0.0,
+          "landed_usd": 148.54639175257734,
+          "import_gst_cash_usd": 14.854639175257734,
+          "landed_aud": 225.30925489546084,
+          "landed_cny": 991.4959070929649,
+          "variable_usd": 181.9737113402062,
+          "manufacturer_net_usd": 253.90909090909088,
+          "nre_per_unit_usd": 50.0,
+          "contribution_before_nre_usd": 71.93537956888468,
+          "contribution_after_nre_usd": 21.935379568884684,
+          "after_nre_margin": 0.08639068215457628,
+          "break_even_units_at_this_cost_tier": 696,
+          "retail_break_even_usd": 364.53011782032405,
+          "bom_ceiling_for_30pct_after_nre_usd": 87.1950216450216
+        }
+      ]
+    },
+    {
+      "scenario": "warranty_returns_15pct",
+      "results": [
+        {
+          "quantity": 1000,
+          "retail_usd": 399,
+          "channel": "direct",
+          "bom_usd": 137.3,
+          "factory_after_yield_usd": 141.54639175257734,
+          "duty_usd": 7.0773195876288675,
+          "landed_usd": 155.6237113402062,
+          "import_gst_cash_usd": 15.562371134020621,
+          "landed_aud": 236.04385157015957,
+          "landed_cny": 1038.7345732196443,
+          "variable_usd": 204.96726804123713,
+          "manufacturer_net_usd": 351.8454545454545,
+          "nre_per_unit_usd": 50.0,
+          "contribution_before_nre_usd": 146.87818650421738,
+          "contribution_after_nre_usd": 96.87818650421738,
+          "after_nre_margin": 0.2753430099853736,
+          "break_even_units_at_this_cost_tier": 341,
+          "retail_break_even_usd": 289.1381390158359,
+          "bom_ceiling_for_30pct_after_nre_usd": 130.33090156220587
+        },
+        {
+          "quantity": 1000,
+          "retail_usd": 399,
+          "channel": "dealer",
+          "bom_usd": 137.3,
+          "factory_after_yield_usd": 141.54639175257734,
+          "duty_usd": 7.0773195876288675,
+          "landed_usd": 155.6237113402062,
+          "import_gst_cash_usd": 15.562371134020621,
+          "landed_aud": 236.04385157015957,
+          "landed_cny": 1038.7345732196443,
+          "variable_usd": 204.96726804123713,
+          "manufacturer_net_usd": 253.90909090909088,
+          "nre_per_unit_usd": 50.0,
+          "contribution_before_nre_usd": 48.941822867853745,
+          "contribution_after_nre_usd": -1.0581771321462554,
+          "after_nre_margin": -0.004167543305982389,
+          "break_even_units_at_this_cost_tier": 1022,
+          "retail_break_even_usd": 400.66284977908697,
+          "bom_ceiling_for_30pct_after_nre_usd": 75.25943911161298
+        }
+      ]
+    },
+    {
+      "scenario": "support_50usd",
+      "results": [
+        {
+          "quantity": 1000,
+          "retail_usd": 399,
+          "channel": "direct",
+          "bom_usd": 137.3,
+          "factory_after_yield_usd": 141.54639175257734,
+          "duty_usd": 7.0773195876288675,
+          "landed_usd": 155.6237113402062,
+          "import_gst_cash_usd": 15.562371134020621,
+          "landed_aud": 236.04385157015957,
+          "landed_cny": 1038.7345732196443,
+          "variable_usd": 221.4048969072165,
+          "manufacturer_net_usd": 351.8454545454545,
+          "nre_per_unit_usd": 50.0,
+          "contribution_before_nre_usd": 130.440557638238,
+          "contribution_after_nre_usd": 80.440557638238,
+          "after_nre_margin": 0.22862468904752037,
+          "break_even_units_at_this_cost_tier": 384,
+          "retail_break_even_usd": 307.7787490700394,
+          "bom_ceiling_for_30pct_after_nre_usd": 115.20504638218921
+        },
+        {
+          "quantity": 1000,
+          "retail_usd": 399,
+          "channel": "dealer",
+          "bom_usd": 137.3,
+          "factory_after_yield_usd": 141.54639175257734,
+          "duty_usd": 7.0773195876288675,
+          "landed_usd": 155.6237113402062,
+          "import_gst_cash_usd": 15.562371134020621,
+          "landed_aud": 236.04385157015957,
+          "landed_cny": 1038.7345732196443,
+          "variable_usd": 221.4048969072165,
+          "manufacturer_net_usd": 253.90909090909088,
+          "nre_per_unit_usd": 50.0,
+          "contribution_before_nre_usd": 32.50419400187437,
+          "contribution_after_nre_usd": -17.495805998125633,
+          "after_nre_margin": -0.06890578803415037,
+          "break_even_units_at_this_cost_tier": 1539,
+          "retail_break_even_usd": 426.49340942562606,
+          "bom_ceiling_for_30pct_after_nre_usd": 54.88868274582557
+        }
+      ]
+    }
+  ],
+  "energy": [
+    {
+      "warmup_s": 10,
+      "retries": 2,
+      "result": {
+        "probe_load_wh": 0.26666666666666666,
+        "radio_load_wh": 0.009239999999999998,
+        "daily_wh": 0.4895323333333334,
+        "usable_battery_wh": 13.056000000000003,
+        "no_sun_days": 26.670352724402953,
+        "stuck_probe_daily_wh": 39.015444,
+        "harvest": [
+          {
+            "sun_hours": 0,
+            "wh": 0.0,
+            "surplus_wh": -0.4895323333333334
+          },
+          {
+            "sun_hours": 0.2,
+            "wh": 0.44000000000000006,
+            "surplus_wh": -0.049532333333333345
+          },
+          {
+            "sun_hours": 1.5,
+            "wh": 3.3000000000000003,
+            "surplus_wh": 2.810467666666667
+          },
+          {
+            "sun_hours": 4.0,
+            "wh": 8.8,
+            "surplus_wh": 8.310467666666668
+          }
+        ],
+        "required_sun_hours": 0.22251469696969697
+      }
+    },
+    {
+      "warmup_s": 10,
+      "retries": 10,
+      "result": {
+        "probe_load_wh": 0.26666666666666666,
+        "radio_load_wh": 0.0462,
+        "daily_wh": 0.5495923333333335,
+        "usable_battery_wh": 13.056000000000003,
+        "no_sun_days": 23.755789897602888,
+        "stuck_probe_daily_wh": 39.015444,
+        "harvest": [
+          {
+            "sun_hours": 0,
+            "wh": 0.0,
+            "surplus_wh": -0.5495923333333335
+          },
+          {
+            "sun_hours": 0.2,
+            "wh": 0.44000000000000006,
+            "surplus_wh": -0.1095923333333334
+          },
+          {
+            "sun_hours": 1.5,
+            "wh": 3.3000000000000003,
+            "surplus_wh": 2.750407666666667
+          },
+          {
+            "sun_hours": 4.0,
+            "wh": 8.8,
+            "surplus_wh": 8.250407666666668
+          }
+        ],
+        "required_sun_hours": 0.24981469696969702
+      }
+    },
+    {
+      "warmup_s": 30,
+      "retries": 2,
+      "result": {
+        "probe_load_wh": 0.8,
+        "radio_load_wh": 0.009239999999999998,
+        "daily_wh": 1.356199,
+        "usable_battery_wh": 13.056000000000003,
+        "no_sun_days": 9.626905785950294,
+        "stuck_probe_daily_wh": 39.015444,
+        "harvest": [
+          {
+            "sun_hours": 0,
+            "wh": 0.0,
+            "surplus_wh": -1.356199
+          },
+          {
+            "sun_hours": 0.2,
+            "wh": 0.44000000000000006,
+            "surplus_wh": -0.9161989999999999
+          },
+          {
+            "sun_hours": 1.5,
+            "wh": 3.3000000000000003,
+            "surplus_wh": 1.9438010000000003
+          },
+          {
+            "sun_hours": 4.0,
+            "wh": 8.8,
+            "surplus_wh": 7.443801000000001
+          }
+        ],
+        "required_sun_hours": 0.6164540909090909
+      }
+    },
+    {
+      "warmup_s": 30,
+      "retries": 10,
+      "result": {
+        "probe_load_wh": 0.8,
+        "radio_load_wh": 0.0462,
+        "daily_wh": 1.416259,
+        "usable_battery_wh": 13.056000000000003,
+        "no_sun_days": 9.218652802912464,
+        "stuck_probe_daily_wh": 39.015444,
+        "harvest": [
+          {
+            "sun_hours": 0,
+            "wh": 0.0,
+            "surplus_wh": -1.416259
+          },
+          {
+            "sun_hours": 0.2,
+            "wh": 0.44000000000000006,
+            "surplus_wh": -0.9762589999999999
+          },
+          {
+            "sun_hours": 1.5,
+            "wh": 3.3000000000000003,
+            "surplus_wh": 1.8837410000000003
+          },
+          {
+            "sun_hours": 4.0,
+            "wh": 8.8,
+            "surplus_wh": 7.3837410000000006
+          }
+        ],
+        "required_sun_hours": 0.6437540909090909
+      }
+    },
+    {
+      "warmup_s": 60,
+      "retries": 2,
+      "result": {
+        "probe_load_wh": 1.6,
+        "radio_load_wh": 0.009239999999999998,
+        "daily_wh": 2.656199,
+        "usable_battery_wh": 13.056000000000003,
+        "no_sun_days": 4.915294373651975,
+        "stuck_probe_daily_wh": 39.015444,
+        "harvest": [
+          {
+            "sun_hours": 0,
+            "wh": 0.0,
+            "surplus_wh": -2.656199
+          },
+          {
+            "sun_hours": 0.2,
+            "wh": 0.44000000000000006,
+            "surplus_wh": -2.216199
+          },
+          {
+            "sun_hours": 1.5,
+            "wh": 3.3000000000000003,
+            "surplus_wh": 0.6438010000000003
+          },
+          {
+            "sun_hours": 4.0,
+            "wh": 8.8,
+            "surplus_wh": 6.143801000000001
+          }
+        ],
+        "required_sun_hours": 1.2073631818181818
+      }
+    },
+    {
+      "warmup_s": 60,
+      "retries": 10,
+      "result": {
+        "probe_load_wh": 1.6,
+        "radio_load_wh": 0.0462,
+        "daily_wh": 2.7162590000000004,
+        "usable_battery_wh": 13.056000000000003,
+        "no_sun_days": 4.8066108570648085,
+        "stuck_probe_daily_wh": 39.015444,
+        "harvest": [
+          {
+            "sun_hours": 0,
+            "wh": 0.0,
+            "surplus_wh": -2.7162590000000004
+          },
+          {
+            "sun_hours": 0.2,
+            "wh": 0.44000000000000006,
+            "surplus_wh": -2.2762590000000005
+          },
+          {
+            "sun_hours": 1.5,
+            "wh": 3.3000000000000003,
+            "surplus_wh": 0.5837409999999998
+          },
+          {
+            "sun_hours": 4.0,
+            "wh": 8.8,
+            "surplus_wh": 6.083741
+          }
+        ],
+        "required_sun_hours": 1.234663181818182
+      }
+    }
+  ],
+  "gateway_allocations_usd": {
+    "1": 150.0,
+    "5": 30.0,
+    "20": 7.5
+  },
+  "fx_usd_to_aud": 1.5167602002123464,
+  "fx_usd_to_cny": 6.674654937054451
+}
