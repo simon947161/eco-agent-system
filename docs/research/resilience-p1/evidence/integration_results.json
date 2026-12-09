@@ -1,0 +1,880 @@
+{
+  "status": "PASS",
+  "started_utc": "2026-12-09T01:32:46.330621+00:00",
+  "finished_utc": "2026-12-09T01:33:17.711782+00:00",
+  "elapsed_seconds": 31.38115950000065,
+  "checks": 40,
+  "records": [
+    {
+      "name": "Actual PR220 admission and default OFF avoids exploration engine",
+      "status": "PASS",
+      "scope": "new integration"
+    },
+    {
+      "name": "Enabled query uses original PR220 controller and embedded exploration engine",
+      "status": "PASS",
+      "scope": "new integration"
+    },
+    {
+      "name": "Fresh Python and Node processes restore exact OFF producer bytes",
+      "status": "PASS",
+      "scope": "new integration"
+    },
+    {
+      "name": "ON query cursor labels provenance cache and result survive process restart",
+      "status": "PASS",
+      "scope": "new integration"
+    },
+    {
+      "name": "Repeated request identity has no queue or marker growth",
+      "status": "PASS",
+      "scope": "new integration"
+    },
+    {
+      "name": "Same request ID with different valid view is refused",
+      "status": "PASS",
+      "scope": "new integration"
+    },
+    {
+      "name": "Actual exit before COMMIT restores previous state and retains pending queue atomically",
+      "status": "PASS",
+      "scope": "new integration"
+    },
+    {
+      "name": "Actual exit after COMMIT before ACK preserves new state and drains queue",
+      "status": "PASS",
+      "scope": "new integration"
+    },
+    {
+      "name": "Lost ACK retry produces no duplicate effect",
+      "status": "PASS",
+      "scope": "new integration"
+    },
+    {
+      "name": "Disk-full exception preserves complete prior transaction",
+      "status": "PASS",
+      "scope": "exception injection, no real disk exhaustion"
+    },
+    {
+      "name": "Retry after storage exception commits once",
+      "status": "PASS",
+      "scope": "new integration"
+    },
+    {
+      "name": "PR220 prepare failure cannot reach durable commit",
+      "status": "PASS",
+      "scope": "original controller with non-browser memory renderer"
+    },
+    {
+      "name": "PR220 switch failure cannot reach durable commit",
+      "status": "PASS",
+      "scope": "original controller with non-browser memory renderer"
+    },
+    {
+      "name": "Rehashed forged derived state rejected by reconstruction",
+      "status": "PASS",
+      "scope": "new integration"
+    },
+    {
+      "name": "Admission refuses incompatible schema",
+      "status": "PASS",
+      "scope": "new integration"
+    },
+    {
+      "name": "Admission refuses incompatible dependencies",
+      "status": "PASS",
+      "scope": "new integration"
+    },
+    {
+      "name": "Admission refuses incompatible provenance",
+      "status": "PASS",
+      "scope": "new integration"
+    },
+    {
+      "name": "Four-request bound applies persistent backpressure",
+      "status": "PASS",
+      "scope": "new integration"
+    },
+    {
+      "name": "Duplicate enqueue at capacity remains idempotent",
+      "status": "PASS",
+      "scope": "new integration"
+    },
+    {
+      "name": "Oversized envelope refused before storage",
+      "status": "PASS",
+      "scope": "new integration"
+    },
+    {
+      "name": "Byte-bound backpressure with reduced synthetic test budget",
+      "status": "PASS",
+      "scope": "test-only reduced byte limit, production constant unchanged"
+    },
+    {
+      "name": "Two real concurrent consumers commit one request once",
+      "status": "PASS",
+      "scope": "new integration"
+    },
+    {
+      "name": "Newer accepted intent supersedes earlier request before any commit",
+      "status": "PASS",
+      "scope": "new integration"
+    },
+    {
+      "name": "Late older queued request cannot replace newer committed state",
+      "status": "PASS",
+      "scope": "new integration"
+    },
+    {
+      "name": "Higher sequence cannot promote a regressing source snapshot",
+      "status": "PASS",
+      "scope": "new integration"
+    },
+    {
+      "name": "Concurrent distinct valid views settle on latest accepted sequence",
+      "status": "PASS",
+      "scope": "new integration"
+    },
+    {
+      "name": "Recovery clock yields RESTORED_STALE without rewriting data",
+      "status": "PASS",
+      "scope": "new integration"
+    },
+    {
+      "name": "Recovery clock yields CLOCK_UNCERTAIN_STALE without rewriting data",
+      "status": "PASS",
+      "scope": "new integration"
+    },
+    {
+      "name": "Corrupt checkpoint fails closed on direct restore",
+      "status": "PASS",
+      "scope": "new integration"
+    },
+    {
+      "name": "Validated same-disk backup restores exact bytes with explicit stale label",
+      "status": "PASS",
+      "scope": "same physical disk, no independent media claim"
+    },
+    {
+      "name": "Two invalid copies return no state",
+      "status": "PASS",
+      "scope": "new integration"
+    },
+    {
+      "name": "Restore rejects incompatible checkpoint even with recomputed storage hash",
+      "status": "PASS",
+      "scope": "new integration"
+    },
+    {
+      "name": "Partial applied ledger corruption cannot claim durable state",
+      "status": "PASS",
+      "scope": "new integration"
+    },
+    {
+      "name": "Corrupt queue blocks replay and preserves committed state",
+      "status": "PASS",
+      "scope": "new integration"
+    },
+    {
+      "name": "Empty stores are not verified recovery",
+      "status": "PASS",
+      "scope": "new integration"
+    },
+    {
+      "name": "Unsupported storage version refused without migration",
+      "status": "PASS",
+      "scope": "new integration"
+    },
+    {
+      "name": "Finite request ledger refuses overflow instead of dropping idempotence history",
+      "status": "PASS",
+      "scope": "synthetic terminal ledger capacity fixture"
+    },
+    {
+      "name": "Storage outside marked disposable child directory refused",
+      "status": "PASS",
+      "scope": "new integration"
+    },
+    {
+      "name": "All disposable storage cleaned up",
+      "status": "PASS",
+      "scope": "resource boundary"
+    },
+    {
+      "name": "All 51 fixed PR220/221 files remain unchanged",
+      "status": "PASS",
+      "scope": "baseline identity only; prior suites not rerun"
+    }
+  ],
+  "state_hash_proofs": [
+    {
+      "case": "ON restart",
+      "expected": "7a3e6eee35393dda005e486392dd2a55f6b1545de3a1ab7c4d4bafd52b7b6f45",
+      "restored": "7a3e6eee35393dda005e486392dd2a55f6b1545de3a1ab7c4d4bafd52b7b6f45",
+      "exact_state_json_equal": true
+    },
+    {
+      "case": "before commit exit71",
+      "before": "7a3e6eee35393dda005e486392dd2a55f6b1545de3a1ab7c4d4bafd52b7b6f45",
+      "after": "7a3e6eee35393dda005e486392dd2a55f6b1545de3a1ab7c4d4bafd52b7b6f45",
+      "queue": 1,
+      "applied": 2
+    },
+    {
+      "case": "after commit exit72 and lost ACK retry",
+      "expected": "00934f78d0fd61541e5c7538faa04b3e66ba6bde137f2bc16c36776997124581",
+      "restored": "00934f78d0fd61541e5c7538faa04b3e66ba6bde137f2bc16c36776997124581",
+      "applied": 3
+    },
+    {
+      "case": "backup fallback",
+      "expected": "7a3e6eee35393dda005e486392dd2a55f6b1545de3a1ab7c4d4bafd52b7b6f45",
+      "restored": "7a3e6eee35393dda005e486392dd2a55f6b1545de3a1ab7c4d4bafd52b7b6f45",
+      "same_disk": true,
+      "primary_not_overwritten": true
+    }
+  ],
+  "actual_process_commands": [
+    {
+      "db": "consumer.db",
+      "operation": "capture",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "consumer.db",
+      "operation": "capture",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "consumer.db",
+      "operation": "capture",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "consumer.db",
+      "operation": "init",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "consumer.db",
+      "operation": "enqueue",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "consumer.db",
+      "operation": "replay",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "consumer.db",
+      "operation": "read",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "consumer.db",
+      "operation": "enqueue",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "consumer.db",
+      "operation": "replay",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "consumer.db",
+      "operation": "read",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "consumer.db",
+      "operation": "enqueue",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "consumer.db",
+      "operation": "enqueue",
+      "fault": "none",
+      "exit_code": 2
+    },
+    {
+      "db": "consumer.db",
+      "operation": "read",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "consumer.db",
+      "operation": "enqueue",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "consumer.db",
+      "operation": "read",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "consumer.db",
+      "operation": "replay",
+      "fault": "exit_before_commit",
+      "exit_code": 71
+    },
+    {
+      "db": "consumer.db",
+      "operation": "read",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "consumer.db",
+      "operation": "replay",
+      "fault": "exit_after_commit",
+      "exit_code": 72
+    },
+    {
+      "db": "consumer.db",
+      "operation": "read",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "consumer.db",
+      "operation": "replay",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "consumer.db",
+      "operation": "enqueue",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "consumer.db",
+      "operation": "read",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "consumer.db",
+      "operation": "replay",
+      "fault": "disk_full_exception",
+      "exit_code": 2
+    },
+    {
+      "db": "consumer.db",
+      "operation": "read",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "consumer.db",
+      "operation": "replay",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "consumer.db",
+      "operation": "read",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "consumer.db",
+      "operation": "capture",
+      "fault": "prepare",
+      "exit_code": 2
+    },
+    {
+      "db": "consumer.db",
+      "operation": "capture",
+      "fault": "switch",
+      "exit_code": 2
+    },
+    {
+      "db": "consumer.db",
+      "operation": "enqueue",
+      "fault": "none",
+      "exit_code": 2
+    },
+    {
+      "db": "consumer.db",
+      "operation": "enqueue",
+      "fault": "none",
+      "exit_code": 2
+    },
+    {
+      "db": "consumer.db",
+      "operation": "enqueue",
+      "fault": "none",
+      "exit_code": 2
+    },
+    {
+      "db": "consumer.db",
+      "operation": "enqueue",
+      "fault": "none",
+      "exit_code": 2
+    },
+    {
+      "db": "bounded.db",
+      "operation": "init",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "bounded.db",
+      "operation": "enqueue",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "bounded.db",
+      "operation": "enqueue",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "bounded.db",
+      "operation": "enqueue",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "bounded.db",
+      "operation": "enqueue",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "bounded.db",
+      "operation": "enqueue",
+      "fault": "none",
+      "exit_code": 2
+    },
+    {
+      "db": "bounded.db",
+      "operation": "enqueue",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "bounded.db",
+      "operation": "enqueue",
+      "fault": "none",
+      "exit_code": 2
+    },
+    {
+      "db": "byte-limit.db",
+      "operation": "init",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "concurrent.db",
+      "operation": "init",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "concurrent.db",
+      "operation": "enqueue",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "concurrent.db",
+      "operation": "two concurrent replay processes",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "statuses": [
+        "COMMITTED",
+        "DUPLICATE_NO_EFFECT"
+      ]
+    },
+    {
+      "db": "pending-order.db",
+      "operation": "init",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "pending-order.db",
+      "operation": "enqueue",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "pending-order.db",
+      "operation": "enqueue",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "pending-order.db",
+      "operation": "replay",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "pending-order.db",
+      "operation": "read",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "pending-order.db",
+      "operation": "replay",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "order.db",
+      "operation": "init",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "order.db",
+      "operation": "enqueue",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "order.db",
+      "operation": "enqueue",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "order.db",
+      "operation": "replay",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "order.db",
+      "operation": "replay",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "order.db",
+      "operation": "read",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "order.db",
+      "operation": "enqueue",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "order.db",
+      "operation": "replay",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "order.db",
+      "operation": "read",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "two-views.db",
+      "operation": "init",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "two-views.db",
+      "operation": "enqueue",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "two-views.db",
+      "operation": "enqueue",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "two-views.db",
+      "operation": "two concurrent replay processes",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "statuses": [
+        "SUPERSEDED",
+        "COMMITTED"
+      ]
+    },
+    {
+      "db": "two-views.db",
+      "operation": "read",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "consumer.db",
+      "operation": "read",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "consumer.db",
+      "operation": "read",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "consumer.db",
+      "operation": "backup",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "backup.db",
+      "operation": "read",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "consumer.db",
+      "operation": "read",
+      "fault": "none",
+      "exit_code": 2
+    },
+    {
+      "db": "consumer.db",
+      "operation": "recover",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "consumer.db",
+      "operation": "recover",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "incompatible.db",
+      "operation": "init",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "incompatible.db",
+      "operation": "enqueue",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "incompatible.db",
+      "operation": "replay",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "incompatible.db",
+      "operation": "read",
+      "fault": "none",
+      "exit_code": 2
+    },
+    {
+      "db": "ledger.db",
+      "operation": "init",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "ledger.db",
+      "operation": "enqueue",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "ledger.db",
+      "operation": "replay",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "ledger.db",
+      "operation": "read",
+      "fault": "none",
+      "exit_code": 2
+    },
+    {
+      "db": "queue-corrupt.db",
+      "operation": "init",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "queue-corrupt.db",
+      "operation": "enqueue",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "queue-corrupt.db",
+      "operation": "replay",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "queue-corrupt.db",
+      "operation": "enqueue",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "queue-corrupt.db",
+      "operation": "replay",
+      "fault": "none",
+      "exit_code": 2
+    },
+    {
+      "db": "queue-corrupt.db",
+      "operation": "read",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "empty.db",
+      "operation": "init",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "empty-backup.db",
+      "operation": "init",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "empty.db",
+      "operation": "recover",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "version.db",
+      "operation": "init",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "version.db",
+      "operation": "read",
+      "fault": "none",
+      "exit_code": 2
+    },
+    {
+      "db": "ledger-full.db",
+      "operation": "init",
+      "fault": "none",
+      "exit_code": 0
+    },
+    {
+      "db": "ledger-full.db",
+      "operation": "enqueue",
+      "fault": "none",
+      "exit_code": 2
+    }
+  ],
+  "temporary_bytes_at_final_sampling": 1810476,
+  "baseline_artifact_count": 51,
+  "baseline_git_blobs": {
+    "220/ARCHITECTURE.md": "f032a2f3317fdd8c6322e84f5d1a3af57552c6e7",
+    "220/CONVERSATION_RADAR.md": "703921ceebc9da4464ef4b5114c5129e87e1930b",
+    "220/EXECUTION_RECEIPT.md": "f586a30cac31438216f468524edc0d955c41a77f",
+    "220/FOUNDER_BRIEF_ZH.md": "0391bf6e6700f70730967a1f48c4fed1057da021",
+    "220/GAP_CLOSURE.md": "b4b367256a65c6bacf042055726a04badf3b1148",
+    "220/PREVIEW_AND_TESTS.md": "50925d47ee2833f5b99f507eaa8f1bd4b986192b",
+    "220/README.md": "3745daff94480ccbe49ea4de1ca395141e412a04",
+    "220/adapter.js": "6eea3e93f5af4a4fe175297c87655b19aa4273ab",
+    "220/build.py": "fbae85b20a849edb3234a1d60ca85216d366d9b4",
+    "220/contract.js": "f4df0b886cdb626ebd92a4da9e7832b9bd2603be",
+    "220/controller.js": "f9de949d3f7c9f4745c54facfec336d8b4e2ee59",
+    "220/evidence/adapter_tests.json": "d03c7f160160c0bb559798535899d317aa0fa882",
+    "220/evidence/baseline_reproduction.json": "74dbaa99fbf6642a651857b6b01d5423e250190e",
+    "220/evidence/browser_boundary.json": "880991e655f112033e1f4726ac558e78e35cd83d",
+    "220/evidence/build.json": "6390ca2f6b83454a3a35da46732a43803de53dc8",
+    "220/evidence/gap_closure.json": "49c8d72d427a60cc10c738db8fa3c2d40f334ca7",
+    "220/evidence/independent_inputs.json": "23355c93e12b219221e6ab6a7ac1853f98626496",
+    "220/evidence/manifest.json": "85da71b060d490c000513f9b0d221e2db7372609",
+    "220/evidence/package_checks.json": "8ee60396226c50db501dec158cf635731ef3ec73",
+    "220/evidence/resources.json": "879f289841afeedbfd646371a508626c08741581",
+    "220/evidence/safe_tests.json": "9d049858d0d8055289b47517b12d94d03e18de35",
+    "220/evidence/source.diff": "69c003139f17c43ab5458e6f8706ce40b5c5ad89",
+    "220/host.html": "98854a9bee8dd185d587462db1d1ce1b6187da78",
+    "220/index.html": "08b3f8efc9c439ff9734cb83f573285612e9b63e",
+    "220/input_pins.json": "7887fddd57ed75fdd84707f5cb9305ea1ba4a276",
+    "220/test_adapter.cjs": "efe7fac7d5a832d4769ebd1ab092cedc95a31c78",
+    "220/test_safe.cjs": "b54ef46f74a5c62fe00f3b87eefe9dcd7821e7f1",
+    "220/verify_inputs.py": "d8034dd508313331ea5d21a19e1ff935f49286fb",
+    "220/verify_package.py": "791a1c0eccd3d328aa3c6bd8dcfd518cd41ef122",
+    "221/ACCEPTANCE_AND_ROADMAP.md": "c65c9d4b4d86797ec1494a48c778cf58bdb2eccc",
+    "221/CONVERSATION_RADAR.md": "b784868785166146777fd13a31e7122667cfb0a4",
+    "221/DIAGNOSIS.md": "5f928869457b1fcf72d6c3afe72dcb707dfc833b",
+    "221/EXECUTION_RECEIPT.md": "73ed739aa36eda1faa8eb30469371a9e263bc64c",
+    "221/FOUNDER_BRIEF_ZH.md": "cc6ae9b340f0fb72ffa255fa6b7157ac9f22d9b2",
+    "221/HARDWARE_OPTIONS.md": "9a7cb0a8f132ef3700681a02e2066b8f9c646dac",
+    "221/README.md": "4af0b39b71d088309eac02bb5bc981de9b689f88",
+    "221/RECOVERY_ARCHITECTURE.md": "73a484a1e867704e214e1c1a54ed46495290dede",
+    "221/SOURCES.md": "c182f645a17d710f1c670e13300df30ee4327baf",
+    "221/compute_costs.py": "250437ac233917cd8f87936f47df4d065a49a79c",
+    "221/cost_assumptions.json": "05ce3834ebd3cbf78de2a166d89e73cf073cc11a",
+    "221/durable_model.py": "f4e2c999bac1c2220b71b8b67543a505f79567ac",
+    "221/evidence/baseline_integrity.json": "675c73731848b79cff76c44b5f4179b88fc69f9e",
+    "221/evidence/cost_results.csv": "2688cfc1f47e8a57fbe57a3d8d9848bb4d834043",
+    "221/evidence/cost_results.json": "51e28170ba18cca82ee3f8e63e03131b5a504288",
+    "221/evidence/host_boundary.json": "27599fd59a75d0c723c9f18d8807d42f04c74571",
+    "221/evidence/package_manifest.json": "45beb5f46cd2951321eed87cf4e712f3bc9ed4f0",
+    "221/evidence/package_validation.json": "063b9a68ca53d244a05dbbdb91061c75344a9013",
+    "221/evidence/recovery_simulation.json": "92a394f535efb193db0bc916aa02e7746ca9a43b",
+    "221/gpu01_readonly.ps1": "a6fd1ad14d130136e768ac876da81939d60f6f63",
+    "221/simulate_recovery.py": "d1cb8aeca8501dca647dca3fb1740c9c6a752ea8",
+    "221/verify_package.py": "df0d1c64950a41bf28e331ae527e83b06c4abf65"
+  },
+  "tested_source_sha256": {
+    "contract_bridge.cjs": "f16e8e6f38a5da2c1eab303f88095305e4f465a1a21f4d6167615ce7c212f260",
+    "durable_adapter.py": "6cb021002537036f4284a1bd48ae553967000a4110b1d585187039ab43c83826",
+    "test_integration.py": "e549d67cfb11783606d08942388372b1df6b9df3909d39a19192d61409740615",
+    "runtime_pins.json": "d81831868eb1c70460493ab6a15559459382b625e7f112f6dfae15da7ecc4a41",
+    "baseline_pins.json": "312d40b209715d608012690f05426d8ab9cbe89c60cfcd7ec05a2353f5cbae73"
+  },
+  "existing_suites_rerun": 0,
+  "network_requests": 0,
+  "gpu_calls": 0,
+  "hardware_queries": 0,
+  "browser_engine_runs": 0,
+  "runtime": {
+    "python": "3.14.6",
+    "node": "v24.18.0"
+  },
+  "limits": [
+    "Actual process termination, not electrical outage",
+    "Disk-full exception only",
+    "Same-disk backup",
+    "Original PR220 contract/controller and non-browser renderer; no production adapter or browser installation"
+  ]
+}

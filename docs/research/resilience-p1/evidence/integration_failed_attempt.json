@@ -1,0 +1,53 @@
+{
+  "status": "FAIL",
+  "started_utc": "2026-12-09T01:30:48.373710+00:00",
+  "finished_utc": "2026-12-09T01:30:48.558219+00:00",
+  "elapsed_seconds": 0.18450569999913569,
+  "checks": 3,
+  "records": [
+    {
+      "name": "runner completion",
+      "status": "FAIL",
+      "detail": {
+        "type": "AssertionError",
+        "message": "('capture', 2, '{\"status\": \"REFUSED\", \"reason\": \"UnicodeEncodeError\"}\\n', '')"
+      }
+    },
+    {
+      "name": "All disposable storage cleaned up",
+      "status": "PASS",
+      "scope": "resource boundary"
+    },
+    {
+      "name": "All 51 fixed PR220/221 files remain unchanged",
+      "status": "PASS",
+      "scope": "baseline identity only; prior suites not rerun"
+    }
+  ],
+  "state_hash_proofs": [],
+  "actual_process_commands": [
+    {
+      "db": "consumer.db",
+      "operation": "capture",
+      "fault": "none",
+      "exit_code": 2
+    }
+  ],
+  "temporary_bytes_at_final_sampling": 0,
+  "baseline_artifact_count": 51,
+  "existing_suites_rerun": 0,
+  "network_requests": 0,
+  "gpu_calls": 0,
+  "hardware_queries": 0,
+  "browser_engine_runs": 0,
+  "runtime": {
+    "python": "3.14.6",
+    "node": "v24.18.0"
+  },
+  "limits": [
+    "Actual process termination, not electrical outage",
+    "Disk-full exception only",
+    "Same-disk backup",
+    "Original PR220 contract/controller and non-browser renderer; no production adapter or browser installation"
+  ]
+}
