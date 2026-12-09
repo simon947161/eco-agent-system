@@ -1,0 +1,31 @@
+test_calibration_support_consent_and_privacy_refused (test_research.AdapterTests.test_calibration_support_consent_and_privacy_refused) ... ok
+test_custom_same_supported_physical_variables (test_research.AdapterTests.test_custom_same_supported_physical_variables) ... ok
+test_ecowitt_remains_relative (test_research.AdapterTests.test_ecowitt_remains_relative) ... ok
+test_input_unchanged_and_hash_stable (test_research.AdapterTests.test_input_unchanged_and_hash_stable) ... ok
+test_live_schema_unknown_family_refused (test_research.AdapterTests.test_live_schema_unknown_family_refused) ... ok
+test_malformed_inputs_fail_closed (test_research.AdapterTests.test_malformed_inputs_fail_closed) ... ok
+test_missing_metadata_and_measurement_refused (test_research.AdapterTests.test_missing_metadata_and_measurement_refused) ... ok
+test_nan_boolean_bad_units_and_qc_refused (test_research.AdapterTests.test_nan_boolean_bad_units_and_qc_refused) ... ok
+test_null_not_zero (test_research.AdapterTests.test_null_not_zero) ... ok
+test_replay_is_idempotent_without_retimestamping (test_research.AdapterTests.test_replay_is_idempotent_without_retimestamping) ... ok
+test_stale_future_and_naive_timestamps_refused (test_research.AdapterTests.test_stale_future_and_naive_timestamps_refused) ... ok
+test_units_and_default_off (test_research.AdapterTests.test_units_and_default_off) ... ok
+test_bad_reference_rejected (test_research.CalibrationTests.test_bad_reference_rejected) ... ok
+test_gravimetric_identity (test_research.CalibrationTests.test_gravimetric_identity) ... ok
+test_no_pseudoreplicated_count (test_research.CalibrationTests.test_no_pseudoreplicated_count) ... ok
+test_trend_small_sample_cannot_pass_optimistically (test_research.CalibrationTests.test_trend_small_sample_cannot_pass_optimistically) ... ok
+test_crossover_both_sides (test_research.CostTests.test_crossover_both_sides) ... ok
+test_high_replacement_and_low_yield_worsen_cost (test_research.CostTests.test_high_replacement_and_low_yield_worsen_cost) ... ok
+test_manual_custom_yield (test_research.CostTests.test_manual_custom_yield) ... ok
+test_manual_landed_purchase (test_research.CostTests.test_manual_landed_purchase) ... ok
+test_no_crossover_when_variable_not_cheaper (test_research.CostTests.test_no_crossover_when_variable_not_cheaper) ... ok
+test_no_false_ecowitt_equivalence (test_research.CostTests.test_no_false_ecowitt_equivalence) ... ok
+test_nre_amortization (test_research.CostTests.test_nre_amortization) ... ok
+test_reject_invalid_numeric_inputs (test_research.CostTests.test_reject_invalid_numeric_inputs) ... ok
+test_retail_fee_and_gst_not_double_counted (test_research.CostTests.test_retail_fee_and_gst_not_double_counted) ... ok
+test_shared_gateway_does_not_reduce_zone_installation (test_research.CostTests.test_shared_gateway_does_not_reduce_zone_installation) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.001s
+
+OK
