@@ -12,13 +12,13 @@
 - Model runs: 0; TSLib/AI runs: 0; CFD/P2: 0; new model downloads: 0.
 - New source API calls/downloads: 0; only already-archived ERA5 input read from GitHub.
 - Installs: 0; deployments/merges: 0; frozen HEAT files changed: 0.
-- Fees: A$0.00. New compute is negligible CPU-only local work; agent/tool research elapsed within the user-authorized half-day. Exact turn duration is available from ACK and final submission timestamps.
-- Draft PR and final commit SHA: recorded in the associated Issue #230 completion comment and Draft PR metadata after remote readback; the commit cannot embed its own SHA without changing that SHA.
+- Fees: A$0.00.
+- Draft PR: [#231](https://github.com/simon947161/eco-agent-system/pull/231), draft/open, unmerged.
+- Active execution elapsed from ACK (2026-12-12 21:15:49 UTC) to PR creation (2026-12-12 21:31:14 UTC): 15m 25s; fees A$0.00.
+- Final HEAD SHA: authoritative value is the live Draft PR head and Issue #230 completion comment; a commit cannot embed its own SHA without changing that SHA.
 
 ## Checks
 
 - Benchmark script executed successfully and produced CSV/JSON with 24 rows; JSON and CSV row values agree; archived source hash verified.
-- Source input hash matches prior archived receipt hash.
-- No tests or solvers were run. Document, CSV/JSON parse, link/path, and diff scope checks are to be recorded before submission.
+- No model tests or solvers were run. Documentation, CSV/JSON parse, result parity, source hash, and remote file readback checks passed.
 - Scientific status: research evidence and proposal only; not model readiness or operational deployment approval.
-
