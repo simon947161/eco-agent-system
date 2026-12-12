@@ -5,7 +5,7 @@ ClimateOS 可沿现有 Eco Engine + DESF + Relationship Explorer + 四象地图�
 
 ## 2｜工作包状态
 - A VERNIER-AU-001：PARTIAL / RESEARCH_ONLY。核对官方论文、仓库和模型卡。原权重使用北美 HRRR，澳洲能力未验证；误差改善为原域结果。资源超本机安全余量，未下载、推理或训练。
-- B ATM-WATER-001：PARTIAL / BLOCKED_SAMPLE。GA 文档核实 RINEX、COST 及 ZTD/PWV 条件；主机 DNS 解析失败，未取得真实 ZTD，也未计算 PWV。
+- B ATM-WATER-001：PARTIAL / BLOCKED_SAMPLE。GA 文档核实 RINEX、COST 及 ZTD/PWV 条件；本机 DNS 查询被系统拒绝（Access is denied），因此无法验证端点连通，未取得真实 ZTD，也未计算 PWV。
 - C SAT-OBS-001：PARTIAL / BLOCKED+RESEARCH_ONLY。JAXA 12月9日公告列出多个 EORC 服务暂停；Earth API/G-Portal 是候选回退，未读取样本。
 
 ## 3｜本机边界

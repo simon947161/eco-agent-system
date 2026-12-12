@@ -4,7 +4,7 @@ Question: Can Vernier, GA GNSS meteorology and existing environmental interfaces
 
 Findings:
 - Vernier is an HRRR-domain near-surface temperature/dewpoint/wind pipeline with physics and learned residual components. Australian skill is unverified; weights were not run.
-- GA publishes RINEX/COST documentation and Ginan software. This host could not resolve the data endpoint; no ZTD was acquired, PWV computed, or rain lead-skill experiment run.
+- GA publishes RINEX/COST documentation and Ginan software. Current direct DNS checks were denied by host policy (“Access is denied”); an earlier preflight reported name-resolution failure. Therefore endpoint reachability remains unverified, no ZTD was acquired, no PWV computed, and no rain lead-skill experiment run.
 - JAXA status reports EORC suspensions; Earth API/G-Portal are alternatives but no product sample was read.
 - Existing ClimateOS records support typed evidence, model ports and read-only map relationships. The new stdlib admission gate runs with synthetic fixtures.
 
