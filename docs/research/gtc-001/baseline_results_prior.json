@@ -1,0 +1,477 @@
+{
+  "status": "COMPLETED_BASELINES_ONLY",
+  "source_sha256": "dff62ac6fa7e088e5d5ea970479cf7a3aba92d696c29ba6c237f9c13c5cb8e62",
+  "source_as_of": "2026-12-02",
+  "source_retrieved_utc": "2026-12-01T19:51:38.474900+00:00",
+  "source_first_date": "2026-07-29",
+  "source_last_date": "2026-12-01",
+  "source_days_per_site": {
+    "Batlow": 126,
+    "Dinner Plain": 126,
+    "Tumut": 126,
+    "Wagga Wagga": 126
+  },
+  "source": "Open-Meteo Historical Weather API / Copernicus ERA5 reanalysis",
+  "source_is_observation": false,
+  "model_comparison": "TSLib/DLinear/AI not executed",
+  "results": [
+    {
+      "variable": "temperature_2m_max",
+      "unit": "°C",
+      "horizon_days": 1,
+      "baseline": "persistence",
+      "n_sites": 4,
+      "n_samples": 48,
+      "mae": 3.320833,
+      "rmse": 3.858108,
+      "bias_pred_minus_truth": 0.516667,
+      "train_p90_threshold": 23.1,
+      "extreme_n": 26,
+      "extreme_mae": 3.523077,
+      "archive_days_per_site": [
+        126
+      ],
+      "split": "first 70% train / next 15% validation / final 15% test; rolling-origin test",
+      "target_source": "Copernicus ERA5 reanalysis via archived Open-Meteo API payload"
+    },
+    {
+      "variable": "temperature_2m_max",
+      "unit": "°C",
+      "horizon_days": 1,
+      "baseline": "trailing_7d_mean",
+      "n_sites": 4,
+      "n_samples": 48,
+      "mae": 2.722619,
+      "rmse": 3.248646,
+      "bias_pred_minus_truth": -0.41369,
+      "train_p90_threshold": 23.1,
+      "extreme_n": 26,
+      "extreme_mae": 2.832967,
+      "archive_days_per_site": [
+        126
+      ],
+      "split": "first 70% train / next 15% validation / final 15% test; rolling-origin test",
+      "target_source": "Copernicus ERA5 reanalysis via archived Open-Meteo API payload"
+    },
+    {
+      "variable": "temperature_2m_max",
+      "unit": "°C",
+      "horizon_days": 3,
+      "baseline": "persistence",
+      "n_sites": 4,
+      "n_samples": 40,
+      "mae": 4.2125,
+      "rmse": 5.151238,
+      "bias_pred_minus_truth": -0.2575,
+      "train_p90_threshold": 23.1,
+      "extreme_n": 22,
+      "extreme_mae": 4.077273,
+      "archive_days_per_site": [
+        126
+      ],
+      "split": "first 70% train / next 15% validation / final 15% test; rolling-origin test",
+      "target_source": "Copernicus ERA5 reanalysis via archived Open-Meteo API payload"
+    },
+    {
+      "variable": "temperature_2m_max",
+      "unit": "°C",
+      "horizon_days": 3,
+      "baseline": "trailing_7d_mean",
+      "n_sites": 4,
+      "n_samples": 40,
+      "mae": 2.772857,
+      "rmse": 3.135491,
+      "bias_pred_minus_truth": -0.982857,
+      "train_p90_threshold": 23.1,
+      "extreme_n": 22,
+      "extreme_mae": 3.007143,
+      "archive_days_per_site": [
+        126
+      ],
+      "split": "first 70% train / next 15% validation / final 15% test; rolling-origin test",
+      "target_source": "Copernicus ERA5 reanalysis via archived Open-Meteo API payload"
+    },
+    {
+      "variable": "temperature_2m_max",
+      "unit": "°C",
+      "horizon_days": 7,
+      "baseline": "persistence",
+      "n_sites": 4,
+      "n_samples": 24,
+      "mae": 4.0125,
+      "rmse": 5.026969,
+      "bias_pred_minus_truth": -2.404167,
+      "train_p90_threshold": 23.1,
+      "extreme_n": 15,
+      "extreme_mae": 4.1,
+      "archive_days_per_site": [
+        126
+      ],
+      "split": "first 70% train / next 15% validation / final 15% test; rolling-origin test",
+      "target_source": "Copernicus ERA5 reanalysis via archived Open-Meteo API payload"
+    },
+    {
+      "variable": "temperature_2m_max",
+      "unit": "°C",
+      "horizon_days": 7,
+      "baseline": "trailing_7d_mean",
+      "n_sites": 4,
+      "n_samples": 24,
+      "mae": 3.11369,
+      "rmse": 3.687286,
+      "bias_pred_minus_truth": -2.23631,
+      "train_p90_threshold": 23.1,
+      "extreme_n": 15,
+      "extreme_mae": 3.473333,
+      "archive_days_per_site": [
+        126
+      ],
+      "split": "first 70% train / next 15% validation / final 15% test; rolling-origin test",
+      "target_source": "Copernicus ERA5 reanalysis via archived Open-Meteo API payload"
+    },
+    {
+      "variable": "precipitation_sum",
+      "unit": "mm/day",
+      "horizon_days": 1,
+      "baseline": "persistence",
+      "n_sites": 4,
+      "n_samples": 52,
+      "mae": 6.459615,
+      "rmse": 9.908184,
+      "bias_pred_minus_truth": -0.001923,
+      "train_p90_threshold": 5.8,
+      "extreme_n": 13,
+      "extreme_mae": 11.584615,
+      "archive_days_per_site": [
+        126
+      ],
+      "split": "first 70% train / next 15% validation / final 15% test; rolling-origin test",
+      "target_source": "Copernicus ERA5 reanalysis via archived Open-Meteo API payload"
+    },
+    {
+      "variable": "precipitation_sum",
+      "unit": "mm/day",
+      "horizon_days": 1,
+      "baseline": "trailing_7d_mean",
+      "n_sites": 4,
+      "n_samples": 52,
+      "mae": 5.351374,
+      "rmse": 7.511936,
+      "bias_pred_minus_truth": -1.271703,
+      "train_p90_threshold": 5.8,
+      "extreme_n": 13,
+      "extreme_mae": 12.320879,
+      "archive_days_per_site": [
+        126
+      ],
+      "split": "first 70% train / next 15% validation / final 15% test; rolling-origin test",
+      "target_source": "Copernicus ERA5 reanalysis via archived Open-Meteo API payload"
+    },
+    {
+      "variable": "precipitation_sum",
+      "unit": "mm/day",
+      "horizon_days": 3,
+      "baseline": "persistence",
+      "n_sites": 4,
+      "n_samples": 44,
+      "mae": 7.727273,
+      "rmse": 11.030413,
+      "bias_pred_minus_truth": 0.677273,
+      "train_p90_threshold": 5.8,
+      "extreme_n": 11,
+      "extreme_mae": 12.981818,
+      "archive_days_per_site": [
+        126
+      ],
+      "split": "first 70% train / next 15% validation / final 15% test; rolling-origin test",
+      "target_source": "Copernicus ERA5 reanalysis via archived Open-Meteo API payload"
+    },
+    {
+      "variable": "precipitation_sum",
+      "unit": "mm/day",
+      "horizon_days": 3,
+      "baseline": "trailing_7d_mean",
+      "n_sites": 4,
+      "n_samples": 44,
+      "mae": 5.103247,
+      "rmse": 7.672831,
+      "bias_pred_minus_truth": -1.818831,
+      "train_p90_threshold": 5.8,
+      "extreme_n": 11,
+      "extreme_mae": 13.111688,
+      "archive_days_per_site": [
+        126
+      ],
+      "split": "first 70% train / next 15% validation / final 15% test; rolling-origin test",
+      "target_source": "Copernicus ERA5 reanalysis via archived Open-Meteo API payload"
+    },
+    {
+      "variable": "precipitation_sum",
+      "unit": "mm/day",
+      "horizon_days": 7,
+      "baseline": "persistence",
+      "n_sites": 4,
+      "n_samples": 28,
+      "mae": 6.342857,
+      "rmse": 9.707876,
+      "bias_pred_minus_truth": -4.564286,
+      "train_p90_threshold": 5.8,
+      "extreme_n": 10,
+      "extreme_mae": 13.77,
+      "archive_days_per_site": [
+        126
+      ],
+      "split": "first 70% train / next 15% validation / final 15% test; rolling-origin test",
+      "target_source": "Copernicus ERA5 reanalysis via archived Open-Meteo API payload"
+    },
+    {
+      "variable": "precipitation_sum",
+      "unit": "mm/day",
+      "horizon_days": 7,
+      "baseline": "trailing_7d_mean",
+      "n_sites": 4,
+      "n_samples": 28,
+      "mae": 6.445918,
+      "rmse": 9.563727,
+      "bias_pred_minus_truth": -4.912245,
+      "train_p90_threshold": 5.8,
+      "extreme_n": 10,
+      "extreme_mae": 14.561429,
+      "archive_days_per_site": [
+        126
+      ],
+      "split": "first 70% train / next 15% validation / final 15% test; rolling-origin test",
+      "target_source": "Copernicus ERA5 reanalysis via archived Open-Meteo API payload"
+    },
+    {
+      "variable": "et0_fao_evapotranspiration",
+      "unit": "mm/day",
+      "horizon_days": 1,
+      "baseline": "persistence",
+      "n_sites": 4,
+      "n_samples": 52,
+      "mae": 1.326346,
+      "rmse": 1.638322,
+      "bias_pred_minus_truth": 0.072885,
+      "train_p90_threshold": 4.31,
+      "extreme_n": 28,
+      "extreme_mae": 1.174286,
+      "archive_days_per_site": [
+        126
+      ],
+      "split": "first 70% train / next 15% validation / final 15% test; rolling-origin test",
+      "target_source": "Copernicus ERA5 reanalysis via archived Open-Meteo API payload"
+    },
+    {
+      "variable": "et0_fao_evapotranspiration",
+      "unit": "mm/day",
+      "horizon_days": 1,
+      "baseline": "trailing_7d_mean",
+      "n_sites": 4,
+      "n_samples": 52,
+      "mae": 0.969011,
+      "rmse": 1.231236,
+      "bias_pred_minus_truth": 0.168242,
+      "train_p90_threshold": 4.31,
+      "extreme_n": 28,
+      "extreme_mae": 0.765255,
+      "archive_days_per_site": [
+        126
+      ],
+      "split": "first 70% train / next 15% validation / final 15% test; rolling-origin test",
+      "target_source": "Copernicus ERA5 reanalysis via archived Open-Meteo API payload"
+    },
+    {
+      "variable": "et0_fao_evapotranspiration",
+      "unit": "mm/day",
+      "horizon_days": 3,
+      "baseline": "persistence",
+      "n_sites": 4,
+      "n_samples": 44,
+      "mae": 1.487273,
+      "rmse": 1.748536,
+      "bias_pred_minus_truth": -0.305,
+      "train_p90_threshold": 4.31,
+      "extreme_n": 27,
+      "extreme_mae": 1.516667,
+      "archive_days_per_site": [
+        126
+      ],
+      "split": "first 70% train / next 15% validation / final 15% test; rolling-origin test",
+      "target_source": "Copernicus ERA5 reanalysis via archived Open-Meteo API payload"
+    },
+    {
+      "variable": "et0_fao_evapotranspiration",
+      "unit": "mm/day",
+      "horizon_days": 3,
+      "baseline": "trailing_7d_mean",
+      "n_sites": 4,
+      "n_samples": 44,
+      "mae": 0.914383,
+      "rmse": 1.148339,
+      "bias_pred_minus_truth": -0.060097,
+      "train_p90_threshold": 4.31,
+      "extreme_n": 27,
+      "extreme_mae": 0.830847,
+      "archive_days_per_site": [
+        126
+      ],
+      "split": "first 70% train / next 15% validation / final 15% test; rolling-origin test",
+      "target_source": "Copernicus ERA5 reanalysis via archived Open-Meteo API payload"
+    },
+    {
+      "variable": "et0_fao_evapotranspiration",
+      "unit": "mm/day",
+      "horizon_days": 7,
+      "baseline": "persistence",
+      "n_sites": 4,
+      "n_samples": 28,
+      "mae": 0.950357,
+      "rmse": 1.136261,
+      "bias_pred_minus_truth": 0.025357,
+      "train_p90_threshold": 4.31,
+      "extreme_n": 16,
+      "extreme_mae": 1.050625,
+      "archive_days_per_site": [
+        126
+      ],
+      "split": "first 70% train / next 15% validation / final 15% test; rolling-origin test",
+      "target_source": "Copernicus ERA5 reanalysis via archived Open-Meteo API payload"
+    },
+    {
+      "variable": "et0_fao_evapotranspiration",
+      "unit": "mm/day",
+      "horizon_days": 7,
+      "baseline": "trailing_7d_mean",
+      "n_sites": 4,
+      "n_samples": 28,
+      "mae": 0.966122,
+      "rmse": 1.235268,
+      "bias_pred_minus_truth": 0.204898,
+      "train_p90_threshold": 4.31,
+      "extreme_n": 16,
+      "extreme_mae": 0.814107,
+      "archive_days_per_site": [
+        126
+      ],
+      "split": "first 70% train / next 15% validation / final 15% test; rolling-origin test",
+      "target_source": "Copernicus ERA5 reanalysis via archived Open-Meteo API payload"
+    },
+    {
+      "variable": "soil_moisture_0_to_100cm_mean",
+      "unit": "m³/m³",
+      "horizon_days": 1,
+      "baseline": "persistence",
+      "n_sites": 4,
+      "n_samples": 52,
+      "mae": 0.004288,
+      "rmse": 0.005479,
+      "bias_pred_minus_truth": -0.000904,
+      "train_p90_threshold": 0.401,
+      "extreme_n": 0,
+      "extreme_mae": null,
+      "archive_days_per_site": [
+        126
+      ],
+      "split": "first 70% train / next 15% validation / final 15% test; rolling-origin test",
+      "target_source": "Copernicus ERA5 reanalysis via archived Open-Meteo API payload"
+    },
+    {
+      "variable": "soil_moisture_0_to_100cm_mean",
+      "unit": "m³/m³",
+      "horizon_days": 1,
+      "baseline": "trailing_7d_mean",
+      "n_sites": 4,
+      "n_samples": 52,
+      "mae": 0.007591,
+      "rmse": 0.00935,
+      "bias_pred_minus_truth": -0.001909,
+      "train_p90_threshold": 0.401,
+      "extreme_n": 0,
+      "extreme_mae": null,
+      "archive_days_per_site": [
+        126
+      ],
+      "split": "first 70% train / next 15% validation / final 15% test; rolling-origin test",
+      "target_source": "Copernicus ERA5 reanalysis via archived Open-Meteo API payload"
+    },
+    {
+      "variable": "soil_moisture_0_to_100cm_mean",
+      "unit": "m³/m³",
+      "horizon_days": 3,
+      "baseline": "persistence",
+      "n_sites": 4,
+      "n_samples": 44,
+      "mae": 0.009409,
+      "rmse": 0.011097,
+      "bias_pred_minus_truth": -0.003727,
+      "train_p90_threshold": 0.401,
+      "extreme_n": 0,
+      "extreme_mae": null,
+      "archive_days_per_site": [
+        126
+      ],
+      "split": "first 70% train / next 15% validation / final 15% test; rolling-origin test",
+      "target_source": "Copernicus ERA5 reanalysis via archived Open-Meteo API payload"
+    },
+    {
+      "variable": "soil_moisture_0_to_100cm_mean",
+      "unit": "m³/m³",
+      "horizon_days": 3,
+      "baseline": "trailing_7d_mean",
+      "n_sites": 4,
+      "n_samples": 44,
+      "mae": 0.009984,
+      "rmse": 0.011963,
+      "bias_pred_minus_truth": -0.003088,
+      "train_p90_threshold": 0.401,
+      "extreme_n": 0,
+      "extreme_mae": null,
+      "archive_days_per_site": [
+        126
+      ],
+      "split": "first 70% train / next 15% validation / final 15% test; rolling-origin test",
+      "target_source": "Copernicus ERA5 reanalysis via archived Open-Meteo API payload"
+    },
+    {
+      "variable": "soil_moisture_0_to_100cm_mean",
+      "unit": "m³/m³",
+      "horizon_days": 7,
+      "baseline": "persistence",
+      "n_sites": 4,
+      "n_samples": 28,
+      "mae": 0.011393,
+      "rmse": 0.013925,
+      "bias_pred_minus_truth": -0.010179,
+      "train_p90_threshold": 0.401,
+      "extreme_n": 0,
+      "extreme_mae": null,
+      "archive_days_per_site": [
+        126
+      ],
+      "split": "first 70% train / next 15% validation / final 15% test; rolling-origin test",
+      "target_source": "Copernicus ERA5 reanalysis via archived Open-Meteo API payload"
+    },
+    {
+      "variable": "soil_moisture_0_to_100cm_mean",
+      "unit": "m³/m³",
+      "horizon_days": 7,
+      "baseline": "trailing_7d_mean",
+      "n_sites": 4,
+      "n_samples": 28,
+      "mae": 0.01099,
+      "rmse": 0.013269,
+      "bias_pred_minus_truth": -0.005969,
+      "train_p90_threshold": 0.401,
+      "extreme_n": 0,
+      "extreme_mae": null,
+      "archive_days_per_site": [
+        126
+      ],
+      "split": "first 70% train / next 15% validation / final 15% test; rolling-origin test",
+      "target_source": "Copernicus ERA5 reanalysis via archived Open-Meteo API payload"
+    }
+  ],
+  "runtime_seconds_wall": 0.010209,
+  "runtime_seconds_cpu": 0.015625
+}

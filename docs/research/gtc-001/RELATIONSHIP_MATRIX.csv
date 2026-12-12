@@ -1,0 +1,11 @@
+from,to,interface,status,limits
+GTC-001,HEAT-001,Tair humidity wind radiation precipitation soil moisture as future boundary inputs,CONCEPTUAL,HEAT frozen model unchanged
+GTC-001,HEAT-002,canonical task unknown,NOT_VERIFIED,Founder anchor needed
+GTC-001,WaterOS,P SM ET0 provenance and uncertainty,CONCEPTUAL,not a calibrated basin balance
+GTC-001,WHH,P ET0 SM,CONCEPTUAL,ET0 is reference ET
+GTC-001,EB-001,canonical expansion unknown,NOT_VERIFIED,do not equate identifier with energy balance
+GTC-001,DESF,typed fields units time source hash uncertainty,REUSE,follow existing contracts
+GTC-001,Eco Engine,versioned climate-context variables,CONCEPTUAL,not replacement engine
+GTC-001,ClimateOS Box,evidence-backed scenario context,CONCEPTUAL,human decision only
+GTC-001,Relationship Explorer,regional lag similarity NOT_IDENTIFIABLE gate,VERIFIED_REPO_LINK,reuse existing capability
+GTC-001,Four-site map,versioned time series and freshness,STATIC_DIAGNOSIS,publication chain disconnected; no deployment

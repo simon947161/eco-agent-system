@@ -1,0 +1,55 @@
+{
+  "as_of": "2026-12-02",
+  "cutoff_utc": "2026-11-25",
+  "source": "Open-Meteo Historical Weather API / Copernicus ERA5 reanalysis",
+  "model": "era5",
+  "baseline": null,
+  "calendar": "UTC",
+  "retrieved_utc": "2026-12-01T19:51:38.474900+00:00",
+  "sites": {
+    "Batlow": {
+      "request": "https://archive-api.open-meteo.com/v1/archive?latitude=-35.5199&longitude=148.1472&models=era5&start_date=2026-07-29&end_date=2026-12-01&timezone=GMT&daily=precipitation_sum%2Cet0_fao_evapotranspiration%2Csoil_moisture_0_to_100cm_mean%2Cpressure_msl_mean%2Cwind_speed_10m_mean%2Cwind_direction_10m_dominant%2Cdew_point_2m_mean%2Cvapour_pressure_deficit_max%2Cshortwave_radiation_sum%2Ctemperature_2m_max",
+      "raw_sha256": "ee09ddcc3d7638d8b7cd1d19e124fe464e92e70b27f3019838f16c886e56fb82",
+      "grid": {
+        "latitude": -35.5,
+        "longitude": 148.25,
+        "elevation": 775.0
+      }
+    },
+    "Dinner Plain": {
+      "request": "https://archive-api.open-meteo.com/v1/archive?latitude=-37.023&longitude=147.241&models=era5&start_date=2026-07-29&end_date=2026-12-01&timezone=GMT&daily=precipitation_sum%2Cet0_fao_evapotranspiration%2Csoil_moisture_0_to_100cm_mean%2Cpressure_msl_mean%2Cwind_speed_10m_mean%2Cwind_direction_10m_dominant%2Cdew_point_2m_mean%2Cvapour_pressure_deficit_max%2Cshortwave_radiation_sum%2Ctemperature_2m_max",
+      "raw_sha256": "db612e5920ee0577f487dcf8d7ee48551ccd4666be1d03dee41ac88e5adf6772",
+      "grid": {
+        "latitude": -37.0,
+        "longitude": 147.25,
+        "elevation": 1588.0
+      }
+    },
+    "Tumut": {
+      "request": "https://archive-api.open-meteo.com/v1/archive?latitude=-35.3002&longitude=148.2251&models=era5&start_date=2026-07-29&end_date=2026-12-01&timezone=GMT&daily=precipitation_sum%2Cet0_fao_evapotranspiration%2Csoil_moisture_0_to_100cm_mean%2Cpressure_msl_mean%2Cwind_speed_10m_mean%2Cwind_direction_10m_dominant%2Cdew_point_2m_mean%2Cvapour_pressure_deficit_max%2Cshortwave_radiation_sum%2Ctemperature_2m_max",
+      "raw_sha256": "34581e37df06998dddf0ea251ceabbee31cfbd147f954c39b881b1efc40c55a4",
+      "grid": {
+        "latitude": -35.25,
+        "longitude": 148.25,
+        "elevation": 277.0
+      }
+    },
+    "Wagga Wagga": {
+      "request": "https://archive-api.open-meteo.com/v1/archive?latitude=-35.1082&longitude=147.3598&models=era5&start_date=2026-07-29&end_date=2026-12-01&timezone=GMT&daily=precipitation_sum%2Cet0_fao_evapotranspiration%2Csoil_moisture_0_to_100cm_mean%2Cpressure_msl_mean%2Cwind_speed_10m_mean%2Cwind_direction_10m_dominant%2Cdew_point_2m_mean%2Cvapour_pressure_deficit_max%2Cshortwave_radiation_sum%2Ctemperature_2m_max",
+      "raw_sha256": "3a53e857b97b0744668c28cce0f84e2649f60e34aa0e568e7f5ce14e2adf1168",
+      "grid": {
+        "latitude": -35.0,
+        "longitude": 147.25,
+        "elevation": 183.0
+      }
+    }
+  },
+  "runner_sha256": "4eb3474bf479f7ff0e717cd0f8ae1d50276e9d899a2a12e26b7630d63a28523f",
+  "files": {
+    "input.json.gz": "dff62ac6fa7e088e5d5ea970479cf7a3aba92d696c29ba6c237f9c13c5cb8e62",
+    "diagnostics.json": "0370c62feb0a8bdae50ac31d8d5825105d1edcab32873ac364a6d46f50012f4a",
+    "REPORT_ZH.md": "219f55a321b8b42ff195a91a9006ffc77a5b80105a18c428a30048206ee3671f",
+    "soil-water.svg": "1e0b918cf16d6db448d85ab9675d08c502f53a90b100b2407cde9692d1cdcb84",
+    "weather-deficit.svg": "e87c6a42cddc5d1132eea4423c13b0f6b402743e7b98ca0106a2d6521164bd7f"
+  }
+}
