@@ -1,0 +1,9 @@
+source,product,coverage,cadence,representation,access_status,license_or_terms,decision,reference
+Copernicus,ERA5,Global,Hourly underlying / daily archive here,Reanalysis,Existing archived four-site payload only,CC BY 4.0 with attribution,Limited baseline use,https://cds.climate.copernicus.eu/
+Copernicus,ERA5-Land,Global land,Hourly,Reanalysis,Not downloaded,CDS terms verify on access,Candidate,https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land
+NASA,GMAO MERRA-2,Global,1/3-hourly and monthly products,Reanalysis,Not downloaded,Earthdata authentication/terms,Comparison candidate,https://disc.gsfc.nasa.gov/datasets/M2IMNPASM_5.12.4/summary
+JMA,JRA-3Q,Global,6-hourly standard plus selected other cadence,Reanalysis,Not downloaded,Verify product-specific terms,Comparison candidate,https://www.data.jma.go.jp/jra/html/JRA-3Q/index_en.html
+CMA,CMA-RA V1.5,Metadata extent says China,Hourly,Reanalysis,No Australia sample,Access/licence not verified,Hold,https://k.data.cma.cn/mekb/?dataCode=F.0049.0008.R001&r=data/detail
+Queensland SILO,Daily gridded climate surfaces,Australia,Daily product with in-fill/interpolation,Interpolated gridded estimate,Two dates in inspected snapshot,CC BY 4.0,Context only; not station truth,https://longpaddock.qld.gov.au/silo/about/access-data/
+JAXA,P-Tree/GSMaP/JASMES/AMSR/EarthCARE,Product-specific,Product-specific,Satellite retrieval/model,No new access,Product-specific terms/service status verify,Refer to #229,https://data.earth.jaxa.jp/en/
+Geoscience Australia,Ginan GNSS processing,Network dependent,High-rate GNSS,Derived ZTD/PWV,No files processed,Project/source terms verify,Refer to #228,https://github.com/GeoscienceAustralia/ginan
