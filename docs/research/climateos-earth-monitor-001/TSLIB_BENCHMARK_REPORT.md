@@ -2,7 +2,7 @@
 
 ## Reproducible baseline actually computed
 
-Input: existing four-site archived Open-Meteo/Copernicus ERA5 daily payload, SHA-256 `dff62ac6fa7e088e5d5ea970479cf7a3aba92d696c29ba6c237f9c13c5cb8e62`, 126 days/site, 2026-07-29 to 2026-12-02. No new source data downloaded. Script `benchmark_era5_baselines.py` uses Python standard library. It computes persistence and trailing 7-day-mean rolling-origin forecasts at 1/3/7-day leads for daily maximum 2m temperature, precipitation, ET0 and 0–100 cm soil moisture (24 rows). Split is first 70% training, next 15% validation, final 15% test; p90 thresholds are derived from training values.
+Input: existing four-site archived Open-Meteo/Copernicus ERA5 daily payload, SHA-256 `dff62ac6fa7e088e5d5ea970479cf7a3aba92d696c29ba6c237f9c13c5cb8e62`, 126 days/site, actual daily samples 2026-07-29 to 2026-12-01 (archive metadata `as_of=2026-12-02`). No new source data downloaded. Script `benchmark_era5_baselines.py` uses Python standard library. It computes persistence and trailing 7-day-mean rolling-origin forecasts at 1/3/7-day leads for daily maximum 2m temperature, precipitation, ET0 and 0–100 cm soil moisture (24 rows). Split is first 70% training, next 15% validation, final 15% test; p90 thresholds are derived from training values.
 
 ## Results (MAE; pooled four sites)
 
@@ -21,7 +21,7 @@ Input: existing four-site archived Open-Meteo/Copernicus ERA5 daily payload, SHA
 | Soil moisture m³/m³ | 3d | 0.00941 | 0.00998 | Persistence slightly lower |
 | Soil moisture m³/m³ | 7d | 0.01139 | 0.01099 | Mean baseline slightly lower |
 
-Exact MAE/RMSE/bias/tail counts are in `baseline_results.csv` and `.json`. Final rerun measured 0.050043 s wall and 0.015625 s process CPU on this host. No GPU used. These timings describe only the small Python baseline.
+Exact MAE/RMSE/bias/tail counts are in `baseline_results.csv` and `.json`. Final corrected rerun measured 0.010209 s wall and 0.015625 s process CPU on this host. No GPU used. These timings describe only the small Python baseline.
 
 ## TSLib not run
 

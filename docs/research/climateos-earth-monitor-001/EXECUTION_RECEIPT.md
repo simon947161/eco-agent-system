@@ -8,7 +8,7 @@
 - Repository base reviewed: main `9eb7577e145e76161f9f1cd8509348b19c2904cc`.
 - Isolated branch: `research/climateos-earth-monitor-001-20261213`.
 - Existing workspace was not a repository; older research folders were preserved. New files are isolated under `work/climateos-earth-monitor-001` in the local research workspace and committed to the new GitHub branch.
-- One lightweight calculation performed and rerun for final verification: standard-library rolling-origin baselines over existing archived ERA5 payload (SHA-256 `dff62ac6fa7e088e5d5ea970479cf7a3aba92d696c29ba6c237f9c13c5cb8e62`), 126 daily rows per site × four sites, 24 metric rows. Final measured wall time 0.050043 s, process CPU 0.015625 s. No GPU.
+- One lightweight calculation performed and rerun for final verification: standard-library rolling-origin baselines over existing archived ERA5 payload (SHA-256 `dff62ac6fa7e088e5d5ea970479cf7a3aba92d696c29ba6c237f9c13c5cb8e62`), 126 daily rows per site × four sites, actual daily sample ends 2026-12-01 while archive metadata `as_of` is 2026-12-02, 24 metric rows. Final corrected run measured 0.010209 s wall, process CPU 0.015625 s. No GPU.
 - Model runs: 0; TSLib/AI runs: 0; CFD/P2: 0; new model downloads: 0.
 - New source API calls/downloads: 0; only already-archived ERA5 input read from GitHub.
 - Installs: 0; deployments/merges: 0; frozen HEAT files changed: 0.

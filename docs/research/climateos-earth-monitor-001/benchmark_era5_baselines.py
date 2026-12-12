@@ -41,6 +41,7 @@ def main():
     source = args.input
     data = json.loads(gzip.open(source, "rt", encoding="utf-8").read())
     sites = data["sites"]
+    sample_last_date = None
     output = []
     for variable, unit in VARIABLES.items():
         for horizon in HORIZONS:
@@ -52,6 +53,7 @@ def main():
                 payload = json.loads(record["payload"])
                 daily = payload["daily"]
                 dates = daily["time"]
+                sample_last_date = sample_last_date or dates[-1]
                 values = daily[variable]
                 n = len(dates)
                 train_end = int(n * 0.70)
@@ -96,6 +98,7 @@ def main():
         "source_as_of": data["as_of"],
         "source_retrieved_utc": data["retrieved_utc"],
         "source_first_date": data["first_date"],
+        "source_last_date": sample_last_date,
         "source_days_per_site": {s: len(json.loads(r["payload"])["daily"]["time"]) for s, r in sites.items()},
         "source": data["source"],
         "source_is_observation": False,
@@ -114,7 +117,7 @@ def main():
     print(json.dumps({
         "status": result["status"],
         "source_sha256": result["source_sha256"],
-        "date_range": [result["source_first_date"], data["as_of"]],
+        "date_range": [result["source_first_date"], sample_last_date],
         "days_per_site": result["source_days_per_site"],
         "rows": len(output),
         "runtime_seconds_wall": result["runtime_seconds_wall"],
