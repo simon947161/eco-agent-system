@@ -8,3 +8,11 @@
 - Map not modified, workflow not triggered, no map PR/deployment. Formal target URL, publication permissions, terms and rollback SHA remain unverified.
 - Local paths and SHA/byte sizes are in `STORAGE_MANIFEST.md`. No install, procurement, real-site/Council ingestion, frozen model modification, merge or production operation.
 - Baseline docs are packaged as a separate Draft PR. Its authoritative full HEAD will be in the PR body and Issue/PR comment after creation; the file does not self-embed its own SHA.
+
+## Founder actions requiring Simon
+1. **CMA SPA product id=21:** identify the exact product and provide/confirm acceptable account, licensing, API and Australia-coverage terms before any access or ingestion.
+2. **Four-square map release gate (only if a future deployment is authorized):** name the formal publication URL/target; provide proof of data/publication permission and scoped write access; identify the rollback anchor. No deployment is authorized by this baseline.
+3. **Research acceptance:** independently review fixed PR #233 HEAD and this baseline Draft PR #234; decide acceptance/merge only after review/check requirements are satisfied. No auto-merge requested.
+4. **Next science:** decide whether to authorize a separately preregistered GTC follow-up (common-driver controls, negative controls and out-of-sample validation). No such computation is authorized in this close-out.
+5. **Article publication:** after ChatGPT drafts from accepted evidence, Simon decides whether to publish. No public article is approved here.
+
