@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED_EXPLORATORY_SHARED_REANALYSIS_ASSOCIATION_ONLY",
+  "period": [
+    "1981-01",
+    "2025-12"
+  ],
+  "n_months": 540,
+  "n_grid_cells": {
+    "loess_plateau_box": 169,
+    "southern_mdb_box": 169
+  },
+  "missing_months": {
+    "loess_plateau_box": 0,
+    "southern_mdb_box": 0
+  },
+  "dry_lag0": {
+    "n_month_pairs": 540,
+    "n_source_events": 104,
+    "n_target_events": 107,
+    "n_joint": 20,
+    "p_target_baseline": 0.19814814814814816,
+    "p_target_given_source": 0.19230769230769232,
+    "risk_ratio": 0.9705248023005032,
+    "risk_difference": -0.005840455840455838,
+    "rr_ci95_block_bootstrap": [
+      0.607582,
+      1.363636
+    ],
+    "risk_difference_ci95_block_bootstrap": [
+      -0.077115,
+      0.07324
+    ],
+    "lag_months_b_after_a": 0
+  },
+  "wet_lag0": {
+    "n_month_pairs": 540,
+    "n_source_events": 144,
+    "n_target_events": 133,
+    "n_joint": 36,
+    "p_target_baseline": 0.2462962962962963,
+    "p_target_given_source": 0.25,
+    "risk_ratio": 1.0150375939849625,
+    "risk_difference": 0.003703703703703709
+  },
+  "familywise_p": 0.35555555555555557,
+  "runtime_wall_s": 1.884
+}

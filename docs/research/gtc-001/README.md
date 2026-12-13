@@ -1,13 +1,15 @@
-# GTC-001 全球至地方环境科学接续研究
+# GTC-001 research package — corrected statistical release
 
-Issue #232。Research Draft only; map publication HOLD. 不合并、不部署、不改HEAT冻结模型；A$0。
+Index for Issue #232 and PR #233. The prior family-wise p=.0667 is withdrawn; corrected code pairs every permutation statistic at its target lag.
 
-索引：`BRIEF_ZH.md`（中文Slides报告）、`EXECUTION_RECEIPT.md`（运行回执）、`P0_A_RECALC_REVIEW.md`（固定归档复算）、`GTC_TELECONNECTION_REPORT.md`（真实中澳计算）、`MAP_UPDATE_HOLD.md`（地图诊断）、`DATA_ADMISSION_REPORT.md`（数据准入）、`GLOBAL_TO_LOCAL_MODEL.md`（L0-L6科学接口）、`RELATIONSHIP_MATRIX.csv`、`EVIDENCE_MATRIX.csv`、`SOURCE_REGISTER.csv`、`FOUNDER_ACTIONS_ZH.md`、`HANDOFF_TO_CHATGPT.md`、`NEXT_SESSION.md`。
+- `BRIEF_ZH.md`: Chinese summary
+- `INDEPENDENT_RECALC_EVIDENCE.md`: fresh remote retrieval and offline P0-A/P2 run evidence
+- `GTC_TELECONNECTION_REPORT.md`: NASA POWER/MERRA2 corrected results
+- `GPCP_REPLICATION.md`: NOAA PSL GPCP V2.3 cross-product replay
+- `CROSS_PRODUCT_SENSITIVITY.md`: weighting/trend sensitivity
+- `MAP_UPDATE_HOLD.md`: read-only map state and deployment gate
+- `DATA_ADMISSION_REPORT.md`, `SOURCE_REGISTER.csv`, `EVIDENCE_MATRIX.csv`
+- `RELATIONSHIP_MATRIX.csv`, `GLOBAL_TO_LOCAL_MODEL.md`, `LITERATURE_AND_REUSE.md`
+- scripts: `gtc_teleconnection.py`, `gpcp_subset_reproduction.py`, `cross_product_sensitivity.py`
 
-标准库复现：
-```powershell
-python benchmark_era5_baselines.py --input input.json.gz
-python gtc_validation.py
-python gtc_teleconnection.py --offline
-```
-POWER原始压缩响应在同目录，`--offline`不发网络请求。归档SHA和来源见SOURCE_REGISTER。结果不是观测预测技巧/因果推断。
+Replay only from this folder with standard library: `python gtc_teleconnection.py --offline`, `python gpcp_subset_reproduction.py --offline`, `python cross_product_sensitivity.py`. NASA POWER and GPCP point-grid responses are retained.

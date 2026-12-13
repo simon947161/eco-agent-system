@@ -1,6 +1,6 @@
 {
   "status": "COMPLETED_EXPLORATORY_SHARED_REANALYSIS_ASSOCIATION_ONLY",
-  "generated_utc": "2026-12-12T22:24:10.810116+00:00",
+  "generated_utc": "2026-12-13T01:15:48.180453+00:00",
   "dataset": "NASA POWER Monthly Regional API, meteorological PRECTOTCORR from MERRA-2",
   "parameter_definition": "Corrected precipitation monthly average daily rate (mm/day), multiplied by actual calendar days to get mm/month; cos(latitude)-weighted mean across API grid points in each fixed bbox.",
   "analysis_period": [
@@ -25,7 +25,7 @@
   "null_test": {
     "method": "all non-zero circular shifts of destination event series by whole-year blocks; max absolute log risk ratio across 13 lags",
     "n_shifts": 44,
-    "familywise_p": 0.06666666666666667,
+    "familywise_p": 0.35555555555555557,
     "caveat": "Only 44 distinct shifts; no ENSO/IOD/SAM covariate conditioning, no causal interpretation."
   },
   "dry_lag_results": [
@@ -471,7 +471,7 @@
       ]
     }
   },
-  "runtime_seconds_wall": 1.97,
+  "runtime_seconds_wall": 1.884,
   "limitations": [
     "Reanalysis-derived model precipitation, not station observations or disaster losses.",
     "Bounding-box proxies are not authoritative Loess Plateau or Murray-Darling Basin polygons.",

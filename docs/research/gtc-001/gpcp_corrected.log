@@ -1,0 +1,49 @@
+{
+  "period": [
+    "1981-01",
+    "2024-03"
+  ],
+  "n_months": 519,
+  "lag0": {
+    "n": 519,
+    "n_source_events": 100,
+    "n_target_events": 96,
+    "n_joint": 21,
+    "p_target_baseline": 0.18497109826589594,
+    "p_target_given_source": 0.21,
+    "rr": 1.1353125,
+    "risk_difference": 0.025028901734104048,
+    "lag_months_b_after_a": 0,
+    "rr_ci95_year_block_bootstrap_unadjusted": [
+      0.763235,
+      1.501536
+    ],
+    "rd_ci95_year_block_bootstrap_unadjusted": [
+      -0.041378,
+      0.09375
+    ]
+  },
+  "lag2": {
+    "n": 517,
+    "n_source_events": 100,
+    "n_target_events": 96,
+    "n_joint": 25,
+    "p_target_baseline": 0.18568665377176016,
+    "p_target_given_source": 0.25,
+    "rr": 1.3463541666666665,
+    "risk_difference": 0.06431334622823984,
+    "lag_months_b_after_a": 2,
+    "rr_ci95_year_block_bootstrap_unadjusted": [
+      1.017014,
+      1.636905
+    ],
+    "rd_ci95_year_block_bootstrap_unadjusted": [
+      0.002912,
+      0.124563
+    ]
+  },
+  "p_fwer": 0.8604651162790697,
+  "n_shifts": 42,
+  "runtime_s": 0.256,
+  "files": 12
+}

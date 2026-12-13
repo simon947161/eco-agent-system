@@ -207,7 +207,8 @@ def main():
         observed["lag_months_b_after_a"] = lag
         lag_results.append(observed)
 
-    # Family-wise circular year-shift maximum-|log(RR)| null; preserves each region's monthly sequence/seasonality.
+    # Family-wise circular year-shift maximum-|log(RR)| null. For each lag,
+    # use the same source/target alignment as the observed statistic.
     observed_max = max(abs(math.log(r["risk_ratio"])) for r in lag_results if r["risk_ratio"] and r["risk_ratio"] > 0)
     null_max = []
     for shift_years in range(1, END - START + 1):
@@ -215,8 +216,14 @@ def main():
         shifted_b = b_dry[-shift:] + b_dry[:-shift]
         stats = []
         for lag in LAGS:
-            idx = [i for i in range(n_total) if 0 <= i + lag < n_total and a_dry[i] is not None and shifted_b[i + lag] is not None]
-            stat = rr_stat(a_dry, shifted_b, idx)
+            target_at_lag = [None] * n_total
+            valid = []
+            for i in range(n_total):
+                j = i + lag
+                if 0 <= j < n_total and a_dry[i] is not None and shifted_b[j] is not None:
+                    target_at_lag[i] = shifted_b[j]
+                    valid.append(i)
+            stat = rr_stat(a_dry, target_at_lag, valid)
             if stat["risk_ratio"] and stat["risk_ratio"] > 0:
                 stats.append(abs(math.log(stat["risk_ratio"])))
         if stats:

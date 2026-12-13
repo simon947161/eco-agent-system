@@ -1,0 +1,336 @@
+{
+  "dataset": "NOAA PSL GPCP V2.3 monthly satellite-gauge precipitation",
+  "period": [
+    "1981-01",
+    "2024-03"
+  ],
+  "n_months": 519,
+  "reference": [
+    "1991-01",
+    "2020-12"
+  ],
+  "region_cell_count": {
+    "loess_plateau_box": 6,
+    "southern_mdb_box": 6
+  },
+  "source_units": "mm/day; converted each monthly mean rate to calendar-month accumulation mm",
+  "regional_weights": "cos(latitude) point-cell area approximation; six 2.5-degree cells per box",
+  "dry_event": "local calendar-month 1991-2020 p20 threshold",
+  "lag_months": [
+    -6,
+    6
+  ],
+  "year_shift_null": {
+    "shifts": 42,
+    "familywise_p": 0.8604651162790697
+  },
+  "lag_results": [
+    {
+      "n": 513,
+      "n_source_events": 98,
+      "n_target_events": 96,
+      "n_joint": 22,
+      "p_target_baseline": 0.1871345029239766,
+      "p_target_given_source": 0.22448979591836735,
+      "rr": 1.1996173469387756,
+      "risk_difference": 0.03735529299439075,
+      "lag_months_b_after_a": -6
+    },
+    {
+      "n": 514,
+      "n_source_events": 98,
+      "n_target_events": 96,
+      "n_joint": 21,
+      "p_target_baseline": 0.1867704280155642,
+      "p_target_given_source": 0.21428571428571427,
+      "rr": 1.1473214285714284,
+      "risk_difference": 0.02751528627015007,
+      "lag_months_b_after_a": -5
+    },
+    {
+      "n": 515,
+      "n_source_events": 99,
+      "n_target_events": 96,
+      "n_joint": 22,
+      "p_target_baseline": 0.18640776699029127,
+      "p_target_given_source": 0.2222222222222222,
+      "rr": 1.1921296296296295,
+      "risk_difference": 0.03581445523193094,
+      "lag_months_b_after_a": -4
+    },
+    {
+      "n": 516,
+      "n_source_events": 99,
+      "n_target_events": 96,
+      "n_joint": 21,
+      "p_target_baseline": 0.18604651162790697,
+      "p_target_given_source": 0.21212121212121213,
+      "rr": 1.1401515151515151,
+      "risk_difference": 0.026074700493305153,
+      "lag_months_b_after_a": -3
+    },
+    {
+      "n": 517,
+      "n_source_events": 99,
+      "n_target_events": 96,
+      "n_joint": 22,
+      "p_target_baseline": 0.18568665377176016,
+      "p_target_given_source": 0.2222222222222222,
+      "rr": 1.196759259259259,
+      "risk_difference": 0.03653556845046205,
+      "lag_months_b_after_a": -2
+    },
+    {
+      "n": 518,
+      "n_source_events": 100,
+      "n_target_events": 96,
+      "n_joint": 19,
+      "p_target_baseline": 0.18532818532818532,
+      "p_target_given_source": 0.19,
+      "rr": 1.0252083333333335,
+      "risk_difference": 0.004671814671814684,
+      "lag_months_b_after_a": -1
+    },
+    {
+      "n": 519,
+      "n_source_events": 100,
+      "n_target_events": 96,
+      "n_joint": 21,
+      "p_target_baseline": 0.18497109826589594,
+      "p_target_given_source": 0.21,
+      "rr": 1.1353125,
+      "risk_difference": 0.025028901734104048,
+      "lag_months_b_after_a": 0,
+      "rr_ci95_year_block_bootstrap_unadjusted": [
+        0.763235,
+        1.501536
+      ],
+      "rd_ci95_year_block_bootstrap_unadjusted": [
+        -0.041378,
+        0.09375
+      ]
+    },
+    {
+      "n": 518,
+      "n_source_events": 100,
+      "n_target_events": 96,
+      "n_joint": 14,
+      "p_target_baseline": 0.18532818532818532,
+      "p_target_given_source": 0.14,
+      "rr": 0.7554166666666667,
+      "risk_difference": -0.045328185328185305,
+      "lag_months_b_after_a": 1
+    },
+    {
+      "n": 517,
+      "n_source_events": 100,
+      "n_target_events": 96,
+      "n_joint": 25,
+      "p_target_baseline": 0.18568665377176016,
+      "p_target_given_source": 0.25,
+      "rr": 1.3463541666666665,
+      "risk_difference": 0.06431334622823984,
+      "lag_months_b_after_a": 2,
+      "rr_ci95_year_block_bootstrap_unadjusted": [
+        1.017014,
+        1.636905
+      ],
+      "rd_ci95_year_block_bootstrap_unadjusted": [
+        0.002912,
+        0.124563
+      ]
+    },
+    {
+      "n": 516,
+      "n_source_events": 100,
+      "n_target_events": 96,
+      "n_joint": 16,
+      "p_target_baseline": 0.18604651162790697,
+      "p_target_given_source": 0.16,
+      "rr": 0.86,
+      "risk_difference": -0.02604651162790697,
+      "lag_months_b_after_a": 3
+    },
+    {
+      "n": 515,
+      "n_source_events": 100,
+      "n_target_events": 95,
+      "n_joint": 16,
+      "p_target_baseline": 0.18446601941747573,
+      "p_target_given_source": 0.16,
+      "rr": 0.8673684210526316,
+      "risk_difference": -0.024466019417475726,
+      "lag_months_b_after_a": 4
+    },
+    {
+      "n": 514,
+      "n_source_events": 100,
+      "n_target_events": 95,
+      "n_joint": 20,
+      "p_target_baseline": 0.18482490272373542,
+      "p_target_given_source": 0.2,
+      "rr": 1.0821052631578947,
+      "risk_difference": 0.015175097276264593,
+      "lag_months_b_after_a": 5
+    },
+    {
+      "n": 513,
+      "n_source_events": 100,
+      "n_target_events": 95,
+      "n_joint": 17,
+      "p_target_baseline": 0.18518518518518517,
+      "p_target_given_source": 0.17,
+      "rr": 0.9180000000000001,
+      "risk_difference": -0.015185185185185163,
+      "lag_months_b_after_a": 6
+    }
+  ],
+  "thresholds_mm_month": {
+    "A": {
+      "1": 1.3762375823979944,
+      "2": 4.076416525240811,
+      "3": 4.740687823892295,
+      "4": 9.32605821760392,
+      "5": 18.411933885531077,
+      "6": 33.451924001766635,
+      "7": 66.26530431687179,
+      "8": 61.54098208081605,
+      "9": 39.66191470861057,
+      "10": 16.792251777902123,
+      "11": 1.6614548854817912,
+      "12": 1.065513948581593
+    },
+    "B": {
+      "1": 10.401558000077225,
+      "2": 11.0236342702388,
+      "3": 7.48923875878919,
+      "4": 9.794206561765849,
+      "5": 15.078874813433394,
+      "6": 28.626371090471626,
+      "7": 26.74997921947388,
+      "8": 18.36422210760737,
+      "9": 18.97561517072839,
+      "10": 13.728081007919162,
+      "11": 19.20090316152331,
+      "12": 11.023274379156442
+    }
+  },
+  "response_manifest": [
+    {
+      "file": "gpcp_raw/gpcp_loess_plateau_box_p36.25_106.25.csv",
+      "lat": 36.25,
+      "lon": 106.25,
+      "bytes": 44406,
+      "sha256": "4a8e242257ed6d385b6a5ae7644159e325d6f4c1e0b23fcc79d6da9b2e71262b",
+      "url": null,
+      "http_status": "RETAINED_OFFLINE"
+    },
+    {
+      "file": "gpcp_raw/gpcp_loess_plateau_box_p36.25_108.75.csv",
+      "lat": 36.25,
+      "lon": 108.75,
+      "bytes": 44337,
+      "sha256": "24356815d7a76902923288e72a3a819b3d77d098513829794d8a9491cac1df68",
+      "url": null,
+      "http_status": "RETAINED_OFFLINE"
+    },
+    {
+      "file": "gpcp_raw/gpcp_loess_plateau_box_p36.25_111.25.csv",
+      "lat": 36.25,
+      "lon": 111.25,
+      "bytes": 44332,
+      "sha256": "af1e72238b40a1bd41e0812de39e1db351c321ae5de180b6253284e227d0d993",
+      "url": null,
+      "http_status": "RETAINED_OFFLINE"
+    },
+    {
+      "file": "gpcp_raw/gpcp_loess_plateau_box_p38.75_106.25.csv",
+      "lat": 38.75,
+      "lon": 106.25,
+      "bytes": 44617,
+      "sha256": "b68b25458443cee444f750938c1f0212cffedca1ce89543e55a1ae4c80c0ebc1",
+      "url": null,
+      "http_status": "RETAINED_OFFLINE"
+    },
+    {
+      "file": "gpcp_raw/gpcp_loess_plateau_box_p38.75_108.75.csv",
+      "lat": 38.75,
+      "lon": 108.75,
+      "bytes": 44511,
+      "sha256": "8e93938a46b80e92187e4a7688507d344909e6a21c394f32b8def9eceb807b00",
+      "url": null,
+      "http_status": "RETAINED_OFFLINE"
+    },
+    {
+      "file": "gpcp_raw/gpcp_loess_plateau_box_p38.75_111.25.csv",
+      "lat": 38.75,
+      "lon": 111.25,
+      "bytes": 44431,
+      "sha256": "d9fa5d9b79f117f275c75b23c12a11fc2f29b30d674249bd54c5a2285106f852",
+      "url": null,
+      "http_status": "RETAINED_OFFLINE"
+    },
+    {
+      "file": "gpcp_raw/gpcp_southern_mdb_box_m36.25_141.25.csv",
+      "lat": -36.25,
+      "lon": 141.25,
+      "bytes": 44804,
+      "sha256": "857812744113fa7faa53c81b6b4214d0b4f916229d79dc0cd4ab7fc6cb0ba6ab",
+      "url": null,
+      "http_status": "RETAINED_OFFLINE"
+    },
+    {
+      "file": "gpcp_raw/gpcp_southern_mdb_box_m36.25_143.75.csv",
+      "lat": -36.25,
+      "lon": 143.75,
+      "bytes": 44804,
+      "sha256": "321241bbb7560e7fb169f025a7ca3761e97c54713f6f4534bb4ec17edd39c9a4",
+      "url": null,
+      "http_status": "RETAINED_OFFLINE"
+    },
+    {
+      "file": "gpcp_raw/gpcp_southern_mdb_box_m36.25_146.25.csv",
+      "lat": -36.25,
+      "lon": 146.25,
+      "bytes": 44686,
+      "sha256": "05d54d0082e5001a3231a07ef1e77670d603295651c3f8650ecadd9f5d6bf5d7",
+      "url": null,
+      "http_status": "RETAINED_OFFLINE"
+    },
+    {
+      "file": "gpcp_raw/gpcp_southern_mdb_box_m33.75_141.25.csv",
+      "lat": -33.75,
+      "lon": 141.25,
+      "bytes": 44979,
+      "sha256": "a4602217d84f5baaa350bc7a75d349840eb6ae3378194017c297f8a28e85ba48",
+      "url": null,
+      "http_status": "RETAINED_OFFLINE"
+    },
+    {
+      "file": "gpcp_raw/gpcp_southern_mdb_box_m33.75_143.75.csv",
+      "lat": -33.75,
+      "lon": 143.75,
+      "bytes": 44988,
+      "sha256": "3455ded05efff2c434c0c2bc6943a9d721b7afb39eaec9f68938f0ecfdb528c7",
+      "url": null,
+      "http_status": "RETAINED_OFFLINE"
+    },
+    {
+      "file": "gpcp_raw/gpcp_southern_mdb_box_m33.75_146.25.csv",
+      "lat": -33.75,
+      "lon": 146.25,
+      "bytes": 44882,
+      "sha256": "bc082c91d12a677268c7a4c17b1918cee0d3085cd57a319bbefd3bde42c0aaaa",
+      "url": null,
+      "http_status": "RETAINED_OFFLINE"
+    }
+  ],
+  "runtime_s": 0.256,
+  "limitations": [
+    "GPCP is satellite-gauge merged product and distinct from NASA POWER/MERRA-2 but shares some gauge/satellite inputs; not fully statistically independent.",
+    "Boxes are proxies, not authoritative boundaries.",
+    "The record ends 2024-03 to align with archived GPCP V2.3; cannot validate recent event dates.",
+    "P20 single dry-month event; not drought or disaster.",
+    "No ENSO/IOD/SAM conditioning; fixed 13-lag family null has only 42 year shifts."
+  ]
+}

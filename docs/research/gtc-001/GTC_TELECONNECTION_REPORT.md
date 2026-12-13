@@ -1,9 +1,17 @@
-# 中澳降水同步：真实数据的探索性试算
+# 中澳降水同步：数据计算与统计纠错
 
-已实际查询NASA POWER月区域API `PRECTOTCORR`（MERRA-2 corrected precipitation）。黄土高原代理框34–40°N/104–112°E、Southern MDB代理框32–38°S/140–148°E；均为研究者矩形，不是官方边界。1981-01至2025-12，每框540个月、169网格、缺月0。COS(latitude)加权日均率mm/day乘日历月天数转月累计mm。两份API响应完整压缩保存，可离线重算，见脚本和SOURCE_REGISTER。
+NASA POWER/MERRA-2真实月降水 API 原始回复在本 PR 保存。黄土高原代理框34–40°N/104–112°E与Southern MDB代理框32–38°S/140–148°E；矩形不是正式边界。1981-01至2025-12，每框540个月/169格，缺月0。单位按mm/day月均率乘实际日历月长转mm/month，再作cos(latitude)面积近似加权。
 
-事件为每个区域、每个日历月独立按1991–2020的月降水p20定义“干月”；这不是多月干旱/灾害。扫描B相对A的-6至+6月滞后；2000次整年块bootstrap（seed 232001）；全家族检验以44个非零整年循环位移、13滞后max |log RR|统计量。
+事件定义不变：每区域每个日历月，1991–2020参考期的p20阈值；干月是一个月降水低值，不是灾害或长期干旱。扫描B相对A的-6..+6月；2000年块bootstrap用于逐lag描述性区间；44个非零整年循环位移检验全滞后max |log(RR)|。
 
-同月：540对，A/B干月104/107，共同20；P(B)=0.19815，P(B|A)=0.19231，RR=.971，RD=-.00584；95%块bootstrap RR [.608,1.364]、RD[-.077,.073]。+2月为未校正峰值：538对、共同31，RR=1.499、RD=.099，未校正逐滞后CI RR[1.103,1.875]、RD[.021,.178]。13滞后家族校正p=.0667，未达0.05。结论：未确认此设计中的稳健关联；+2月仅为候选。
+## 更正记录
 
-再分析数据不是独立站点观测；两区仍共用同一产品。未按ENSO/IOD/SAM条件化，没有因果识别，44个shift较粗。无灾害损失、澳洲四站或建筑负荷解释。NASA POWER月接口：https://power.larc.nasa.gov/docs/services/api/temporal/monthly/ 。
+本PR初始版本的置换统计量有配对错误：观测量使用B[i+lag]，而置换最大值将所有滞后都按B[i]计算。早先报告的 family-wise p=.0667 **撤回作废**。固定输入和 observed lag计算仍正确；修复后每一置换lag均用同一时间配对规则。
+
+NASA POWER 540月全期：lag0 RR=0.9705 (95%描述区间 [0.607582, 1.363636]); lag +2 RR=1.4987 (95%未作13项校正的描述区间 [1.102852, 1.874564]);正确max-stat family-wise p=0.3556 (44 shifts)。统计结论：该设计没有确认跨滞后稳健关联。
+
+独立产品GPCP V2.3同框/共同期1981-01至2024-03 (519月)：lag0 RR=1.1353，lag+2 RR=1.3464，正确max-stat family p=0.8605 (42 shifts)。不支持原+2峰是跨产品稳健结果。GPCP为卫星-雨量计融合产品，不等于独立站点真值；两产品的上游资料也不能视作统计完全独立。
+
+已检验共同期等权/余弦纬度权重及线性去趋势敏感性；统计细节见CROSS_PRODUCT_SENSITIVITY.md。月内季节性通过逐历月阈值处理；整年循环置换保留各序列内部顺序但检验分辨率有限。仍未控制ENSO/IOD/SAM或明确建模低频共同驱动；不做因果主张。
+
+NASA POWER API及引用：https://power.larc.nasa.gov/docs/services/api/temporal/monthly/ ，https://registry.opendata.aws/nasa-power/ 。GPCP来源及归因见GPCP_REPLICATION.md。

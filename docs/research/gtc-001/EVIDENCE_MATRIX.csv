@@ -1,9 +1,10 @@
 claim,evidence,method,status,limitation
-P0A metrics reproducible,fixed input plus original script,rerun and equality check,VERIFIED,24 pooled not per-site
-P0A tail gaps,date keys and values,independent audit,VERIFIED,ERA5 reanalysis
-China-Australia monthly data,NASA POWER responses and script,540-month offline rerun,EXPLORATORY,one shared reanalysis product
-+2 month local peak,teleconnection_results.json,13-lag scan plus block intervals,NOT_CONFIRMED,familywise p=0.0667
-CMA product details,official catalogue metadata,read-only,PARTIAL,id21 and licence unresolved
-Map freshness,branch JSON/workflow/map HTML,static remote read,VERIFIED_STATIC,no workflow/deploy validation
-HEAT boundary,existing frozen scope and variables,mapping,CONCEPTUAL,no frozen model change
-HEAT-002/EB-001 identity,repo search,read-only,NOT_VERIFIED,canonical links requested
+P0-A archive reruns,archive+benchmark script+logs,independent retrieval and exact rerun,VERIFIED,24 pooled plus 96 per-site; short ERA5 target
+P0-A completeness,input archive and audit JSON,independent date/null parse,VERIFIED,100 trailing nulls; ET0 not actual ET
+NASA POWER precipitation source hashes,compressed source responses,sha256 and offline parser,VERIFIED,shared reanalysis product
+Corrected family-wise NASA test,patched script and results JSON,13 lag observed and shifted pairing aligned,EXPLORATORY,p=.3556 over only 44 shifts
+NOAA GPCP cross-product,12 retained regional point files+script/results,519-month independent product replay,EXPLORATORY,p=.8605 over 42 shifts; not station truth
+Weight/trend sensitivity,cross_product_sensitivity.json,cosine/equal and linear detrend,EXPLORATORY,not ENSO/IOD/SAM adjusted
+Map publisher chain,map workflow/JSON/HTML/Pages source,read-only source inspection,VERIFIED_STATIC,deploy target/license/permissions/rollback unverified
+CMA id=21,public catalog check,metadata review,BLOCKED,exact product/account terms missing
+HEAT boundary relations,existing frozen HEAT materials plus variable map,read-only mapping,CONCEPTUAL,HEAT frozen model not changed
