@@ -1,0 +1,10 @@
+claim,evidence,method,status,limitation
+P0-A archive reruns,archive+benchmark script+logs,independent retrieval and exact rerun,VERIFIED,24 pooled plus 96 per-site; short ERA5 target
+P0-A completeness,input archive and audit JSON,independent date/null parse,VERIFIED,100 trailing nulls; ET0 not actual ET
+NASA POWER precipitation source hashes,compressed source responses,sha256 and offline parser,VERIFIED,shared reanalysis product
+Corrected family-wise NASA test,patched script and results JSON,13 lag observed and shifted pairing aligned,EXPLORATORY,p=.3556 over only 44 shifts
+NOAA GPCP cross-product,12 retained regional point files+script/results,519-month independent product replay,EXPLORATORY,p=.8605 over 42 shifts; not station truth
+Weight/trend sensitivity,cross_product_sensitivity.json,cosine/equal and linear detrend,EXPLORATORY,not ENSO/IOD/SAM adjusted
+Map publisher chain,map workflow/JSON/HTML/Pages source,read-only source inspection,VERIFIED_STATIC,deploy target/license/permissions/rollback unverified
+CMA id=21,public catalog check,metadata review,BLOCKED,exact product/account terms missing
+HEAT boundary relations,existing frozen HEAT materials plus variable map,read-only mapping,CONCEPTUAL,HEAT frozen model not changed
