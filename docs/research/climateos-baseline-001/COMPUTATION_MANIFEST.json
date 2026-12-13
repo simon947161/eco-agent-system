@@ -1,0 +1,19 @@
+{
+  "baseline": "ClimateOS Research Baseline v0.1 — December 2026",
+  "task": "CLIMATEOS-BASELINE-001",
+  "repo": "simon947161/eco-agent-system",
+  "source_pr233_fixed_head": "54849da9952d12d58d69a92208cecb1e2bff8205",
+  "ack_comment_id": 7663356004,
+  "fees_aud": 0,
+  "environment": {"host": "HOME-GPU-01", "python": "3.14.x", "dependencies": "Python standard library only", "gpu_used": false},
+  "runs": [
+    {"id":"P0A_independent_replay", "source_commit":"5e5389b15cf81742aaaf85856e393b122e75405c", "input":"input.json.gz", "sha256":"dff62ac6fa7e088e5d5ea970479cf7a3aba92d696c29ba6c237f9c13c5cb8e62", "command":"python benchmark_era5_baselines.py --input input.json.gz", "status":"PASS", "outputs":{"pooled_rows":24,"per_site_rows":96,"null_cells":100,"original_metrics_equal":true}, "wall_seconds_latest":0.013713},
+    {"id":"NASA_POWER_MERRA2_primary", "period":["1981-01","2025-12"], "months":540, "cells_per_box":169, "input_sha256":{"loess":"8bfe1109e29872200d96ad0323ac7c2e1b201331e1f3858d6d3e2493f95ff2e9","southern_mdb":"4e24a284704d0a2681cf32f866e62cbee09dc48cd1a5449597b9986787ac0dd1"}, "command":"python gtc_teleconnection.py --offline", "lag0_rr":0.9705248023, "lag2_rr":1.4987419123, "familywise_p_corrected":0.3555555556, "year_shifts":44, "status":"EXPLORATORY_NOT_CONFIRMED", "runtime_seconds_latest":1.905},
+    {"id":"NOAA_PSL_GPCP_V2_3_cross_product", "period":["1981-01","2024-03"], "months":519, "cells_per_box":6, "local_files":12, "command":"python gpcp_subset_reproduction.py --offline", "lag0_rr":1.1353125, "lag2_rr":1.3463541667, "familywise_p":0.8604651163, "year_shifts":42, "status":"EXPLORATORY_NOT_CONFIRMED", "runtime_seconds_initial_retrieval_and_compute":10.903},
+    {"id":"area_trend_sensitivity", "command":"python cross_product_sensitivity.py", "factors":["cosine_latitude_vs_equal_cell_weights","linear_detrend_vs_raw"], "status":"COMPLETED_NO_ROBUST_SIGNAL"}
+  ],
+  "statistical_correction": {"withdrawn_previous_family_p":0.0666666667, "reason":"permutation statistics failed to apply target lag pairing consistently", "corrected_test":"for each circular year shift and each of 13 lags, B is paired at i+lag; maximum absolute log risk ratio is compared with observed maximum"},
+  "source_access": {"nasa_power_public_free_citation_requested":true,"gpcp_product_free_use_copyright_and_acknowledgement_required":true,"restricted_data_accessed":false},
+  "production": {"map_changed":false,"workflows_triggered":false,"deployments":0,"merge_pr233":false},
+  "note":"The previous ChatGPT review was static-only and did not execute code. Codex reran from fresh remote contents in a separate isolated directory; the independent run log is in PR #233." 
+}

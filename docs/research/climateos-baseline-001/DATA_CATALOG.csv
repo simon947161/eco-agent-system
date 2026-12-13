@@ -1,0 +1,8 @@
+dataset,category,period,resolution/temporal,access/license,status,baseline_use
+Four-site ERA5-derived archive,weather reanalysis via Open-Meteo archived payload,2026-07-29/2026-12-01,4 sites; daily; 126 date keys/site,existing public GitHub archive,VERIFIED,rerun only; 100 trailing nulls; not forecast/station truth
+NASA POWER PRECTOTCORR MERRA-2,regional precipitation reanalysis,1981-2025,regional API; monthly 169 cells/box,free; no use restrictions; cite NASA POWER,VERIFIED,primary exploratory two-box analysis
+NOAA PSL GPCP V2.3,monthly satellite-gauge precipitation,1981-01/2024-03 in retained subset,2.5-degree; six cells/box,free use; requested copyright credit/ack/citation; CC BY 4.0 product terms documented,VERIFIED_LIMITED,independent product comparison; 12 CSVs retained
+CMA CRA first-gen global monthly,reanalysis,1979 onward,global T574 approx34km; monthly and higher frequency aggregates,registered catalog; exact license/API not confirmed,METADATA_ONLY,not ingested
+CMA-RA V1.5,hourly reanalysis,1979-2024,10km hourly; Australia coverage unclear,registered catalog; terms unclear,PARTIAL,not ingested
+CMA SPA id21,unknown product,unknown,unknown,login catalog not publicly inspectable,BLOCKED,Founder action needed
+GPCP/GPCC/ERSSTv5/ERA5-Land/SILO/JAXA/GSMaP/JASMES/AMSR/EarthCARE/GNSS,environmental candidates,product-specific,heterogeneous,each source needs product-specific terms/coverage/QC,NOT_INGESTED,not part of v0.1 calculations
