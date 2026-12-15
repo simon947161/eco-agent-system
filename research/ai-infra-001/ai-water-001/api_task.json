@@ -1,0 +1,50 @@
+{
+  "task": "AI-WATER-001-P2-198",
+  "enabled": false,
+  "human_approval_required": true,
+  "approval_received_for_paid_work": false,
+  "max_calls": 0,
+  "max_paid_AUD": 0,
+  "estimated_tokens": {
+    "input": 0,
+    "output": 0
+  },
+  "estimated_cost_AUD": 0,
+  "mode": "offline_only",
+  "inputs": [
+    "sources.csv",
+    "passport.csv",
+    "balance.py",
+    "REVIEW_ZH.md"
+  ],
+  "blocked_inputs": [
+    "UTS 16-slide original and right of reuse",
+    "Metered operation and site consent schedules"
+  ],
+  "output_schema": {
+    "case": "string",
+    "gate": "string",
+    "source_id": "string",
+    "locator": "string",
+    "status": [
+      "BINDING",
+      "DESIGN",
+      "SCENARIO",
+      "MEASURED",
+      "UNKNOWN"
+    ],
+    "value": "number or null",
+    "unit": "string or null",
+    "boundary": "string",
+    "period": "string or null",
+    "uncertainty": "string",
+    "evidence_gap": "string"
+  },
+  "stop_if": [
+    "missing evidence for requested claim",
+    "third-party data or rights unavailable",
+    "paid operation or credentials required",
+    "approval missing for future API work"
+  ],
+  "release": "Any future remote use requires new explicit approval of data, token estimate, price and cap."
+}
