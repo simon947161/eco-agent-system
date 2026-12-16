@@ -1,0 +1,50 @@
+{
+  "input": {
+    "site": "S1",
+    "t0": "2000-01-01T00:00Z",
+    "seconds": 3600,
+    "air": 300,
+    "largeScale": 296,
+    "surface": 302,
+    "conductance": 10,
+    "capacity": 200000,
+    "netRadiation": 200,
+    "water": 20,
+    "rain": 1,
+    "runoff": 0.2,
+    "evaporation": 0.1,
+    "latentHeat": 2450000,
+    "solute": 40,
+    "concentration": 2
+  },
+  "pair": [
+    {
+      "weight": 0,
+      "air": 300,
+      "H": 20,
+      "surface": 304.015,
+      "water": 20.7,
+      "solute": 39.6,
+      "residual": [
+        -6.938893903907228e-16,
+        -2.7939677238464355e-9,
+        1.4432899320127035e-15
+      ],
+      "skill": "INCONCLUSIVE"
+    },
+    {
+      "weight": 0.5,
+      "air": 298,
+      "H": 40,
+      "surface": 303.655,
+      "water": 20.7,
+      "solute": 39.6,
+      "residual": [
+        -6.938893903907228e-16,
+        -5.471520125865936e-9,
+        1.4432899320127035e-15
+      ],
+      "skill": "INCONCLUSIVE"
+    }
+  ]
+}
