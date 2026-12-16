@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>HEAT 001 · 研究草稿</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f5f2e9;color:#142f32;font:17px/1.55 system-ui,sans-serif}header,footer,main{width:min(1160px,94%);margin:auto}header,footer,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{padding:18px 0;border-bottom:1px solid #9aaea7}header b{letter-spacing:.12em;margin-right:auto;font-size:14px}button,select,a{color:#104a50;font:inherit}button,select{border:1px solid #799793;background:transparent;min-height:44px;border-radius:24px;padding:6px 16px;cursor:pointer}button:hover,#next{background:#12484b;color:white}button:disabled{opacity:.48;cursor:default}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:4px solid #da5b18;outline-offset:3px}progress{accent-color:#b64c20;width:100%;height:8px}section{padding:clamp(18px,4vw,55px) 0;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4vw}section[hidden]{display:none}h1{font-size:clamp(32px,4.2vw,61px);line-height:1.14;letter-spacing:-.025em;margin:.5em 0}h1:focus{outline:none}p{max-width:44em}article p{font-size:clamp(18px,1.7vw,23px)}small,.tag{color:#884022;font-size:14px;font-weight:700;letter-spacing:.07em}aside{background:#103a3d;color:#fffdf5;border-radius:22px;padding:clamp(18px,3vw,38px)}aside strong{color:#ffb071;font-size:clamp(23px,3vw,38px);line-height:1.25;display:block;margin-bottom:16px}aside button{color:white;border-color:#b6cfcc}aside p{margin:10px 0}.metric{border-bottom:1px solid #507071;padding:6px 0;font-variant-numeric:tabular-nums}.metric b,label b{float:right;color:#ffce9b}label{display:block}input{display:block;width:100%;accent-color:#ffc08a;height:28px;margin:0 0 9px}details{margin:24px 0 0;font-size:15px}summary{cursor:pointer;font-weight:700}details a{display:block;margin:8px 0}footer{border-top:1px solid #9aaea7;padding:16px 0 24px}footer span{margin-right:auto;font-size:14px}svg{width:100%;height:auto;display:block}output{display:block;margin:12px 0}code{font-size:14px;overflow-wrap:anywhere}a{overflow-wrap:anywhere}.legend{font-size:14px;color:#d1e6de}main{min-height:65vh}@media(max-width:760px){section{grid-template-columns:1fr}main{min-height:0}footer span{width:100%}header b{width:100%}button,select{padding:6px 12px}header,footer{gap:8px}}@media print{body{background:white;font-size:11pt}header,footer,progress,button,input{display:none!important}section,section[hidden]{display:block;break-after:page;padding:0}section:last-child{break-after:auto}h1{font-size:25pt}article p{font-size:13pt}aside,aside strong,.legend,.metric b,label b{background:white;color:black}aside{border:1px solid;padding:12px}svg{width:45%;background:#103a3d;print-color-adjust:exact}details{margin:8px 0}details a{margin:2px 0}}</style></head>
+<body><header><b>CLIMATEOS　/　HEAT LAB</b><select id="jump"></select><button id="language">English</button><button id="print">打印</button></header>
+<progress id="progress" max="16" value="1" aria-label="进度 / Progress"></progress>
+<main id="pages"><noscript>需要 JavaScript / Enable JavaScript</noscript></main>
+<footer><span id="tip"></span><b id="count" aria-live="polite"></b><button id="prev"></button><button id="next"></button></footer>
+<script>
+'use strict';
+const deck=[
+ [
+  "同样的服务，热往哪里去？",
+  "Same service. Where does the heat go?",
+  "冷库维持相同温度，邻楼得到同样热水。换一个供热时刻或缩短管线，能少买多少能源？谁承受排热？",
+  "Keep the cold store equally cold and deliver the same hot water next door. How much energy could a shorter pipe or a different schedule save? Who receives the heat?",
+  "比较前先固定产量、温度、时长与可靠性。",
+  "Fix output, temperatures, duration and reliability first.",
+  "P"
+ ],
+ [
+  "什么结果会推翻方案？",
+  "What would rule it out?",
+  "假设两地用热与排热重合，回收可降低购能。若错峰、升温、输送、待机和储热损失抵消节省，拒绝节能主张。",
+  "Coincident demand and rejection could reduce purchases. Reject savings if timing, temperature lift, transport, standby and storage losses cancel them.",
+  "同一小时少用 4 kWh 电，却多耗 5 kWh 泵电，净节省 −1 kWh。",
+  "Avoid 4 kWh of electricity but spend 5 kWh pumping in the same hour. Net saving is −1 kWh.",
+  "P"
+ ],
+ [
+  "三种量，三个问题",
+  "Three quantities, three questions",
+  "直接排热改变附近空气和水的热负荷。温室气体影响地球向外辐射。储热描述海洋、陆地、冰和空气的能量变化。",
+  "Direct heat loads nearby air and water. Greenhouse gases alter outgoing radiation. Storage tracks changes in the energy of ocean, land, ice and air.",
+  "回收会改变热的去向。全球减排要核对替代能源，局地适应要看暴露。",
+  "Recovery redirects heat. Check displaced energy for mitigation and exposure for local adaptation.",
+  "F,E"
+ ],
+ [
+  "深圳的树能替山区省多少电？",
+  "Can Shenzhen predict alpine savings?",
+  "候选论文研究植被、水体、气温与用电。二手摘要提到冷却与增温并存。原文数值暂不采信。",
+  "A candidate study links vegetation, water, air temperature and electricity. A secondary abstract describes both cooling and warming. Primary values remain unverified.",
+  "冬季遮阴可能增加供暖。要比较当地气象、树冠、建筑和分时电表。",
+  "Winter shade could raise heating demand. Match local weather, canopy, buildings and interval meters.",
+  "N"
+ ],
+ [
+  "把夏天的热留到冬天？",
+  "Can summer heat last until winter?",
+  "一篇综述讨论余热、地源热泵与区域供热。实用性取决于热源品位、季节错配与控制。",
+  "A review examines waste heat, ground-source heat pumps and district heating. Test temperature grade, seasonal mismatch and control.",
+  "逐月核对地下取热、注热和温漂。长期失衡可能抬高泵耗。",
+  "Track monthly extraction, injection and ground temperature drift. Imbalance could increase demand.",
+  "G"
+ ],
+ [
+  "地图上的热有多少能用？",
+  "How much mapped heat is usable?",
+  "一篇综述涵盖 1988–2025 年的 253 篇出版物。数量代表文献覆盖面，不能换算成可交付热量。",
+  "A review covers 253 publications from 1988–2025. This counts publications, not deliverable heat.",
+  "依次筛查距离、供回水温度与同时需求。远处低温热源的可用量可能为零。",
+  "Screen distance, supply and return temperatures, then simultaneous demand. A distant low-grade source may yield nothing.",
+  "R"
+ ],
+ [
+  "39% 的分母是什么？",
+  "What is under the 39%?",
+  "Fraley 两版原文未核。按待核输入 18.4 TW ÷ 46 TW = 40%。仅此算式无法重现约 39%，更不能给出变暖归因。",
+  "Neither Fraley version was verified. The proposed 18.4 TW ÷ 46 TW gives 40%. These rounded inputs cannot reproduce 39% or attribute warming.",
+  "年均能耗、增量热源与大气净储热口径不同。先核时间、边界和重复计算。",
+  "Annual energy use, incremental heat and net atmospheric storage differ. Audit time, boundaries and double counting.",
+  "V1,V2,F"
+ ],
+ [
+  "地球吸收了多少净能量？",
+  "How fast is Earth gaining energy?",
+  "地球能量不平衡 EEI，单位 W/m²。1976–1995 为 0.40 [−0.03, 0.84]，2006–2025 为 1.04 [0.82, 1.25]。2021–25 借助海洋代理。",
+  "Earth energy imbalance (EEI), W/m². 1976–1995 was 0.40 [−0.03, 0.84] and 2006–2025 was 1.04 [0.82, 1.25]. An ocean proxy covers 2021–25.",
+  "2006–2020 的 0.76 ± 0.2 与后期窗重叠。1971–2020 约 89/6/4/1% 分给海洋、陆地、冰、大气。",
+  "The 2006–2020 estimate 0.76 ± 0.2 overlaps the later window. In 1971–2020 about 89/6/4/1% went to ocean, land, ice and air.",
+  "E,H,W"
+ ],
+ [
+  "换一个分母",
+  "Change the denominator",
+  "假定地球面积 5.101×10¹⁴ m²。调整假设，观察总储热率与大气份额变化。",
+  "Assume Earth area 5.101×10¹⁴ m². Vary the inputs to compare total uptake with an assumed atmospheric share.",
+  "仅作量纲对照。大气份额是假设，比例不能解释变暖成因。",
+  "Scale comparison only. The atmospheric share is assumed. Ratios cannot attribute warming.",
+  "E,H,V1"
+ ],
+ [
+  "把镜头移到排口",
+  "Zoom in on the outlet",
+  "地球 → 区域 → 城市 → 建筑与工业 → 生态受体。逐层追踪风向、水流、排口温度、夜间暴露与栖息地。",
+  "Earth → region → city → buildings and industry → receptors. Track wind, water flow, discharge temperature, night exposure and habitats.",
+  "把热从街道转移到河里，可能把风险交给下游。",
+  "Moving heat from a street into a river may transfer risk downstream.",
+  "F,P"
+ ],
+ [
+  "三本账，各算各的",
+  "Keep three ledgers",
+  "能源账记录同服务购电和燃料。碳账按分时排放因子核算 kg CO₂e。环境账记录补水 L、排热 kWhₜₕ 和超温小时。",
+  "Record purchased electricity and fuel at equal service. Apply time-specific factors for kg CO₂e. Track makeup water in L, rejected heat in kWh thermal and hours above limits.",
+  "同一份电不能再按最终排热加一次。碳、水、热不能直接相加。",
+  "Do not count electricity again when it becomes heat. Keep carbon, water and heat in separate units.",
+  "P,F"
+ ],
+ [
+  "冷库热量实验",
+  "Cold-store heat lab",
+  "压缩机用电 W，搬运冷量 Q。回收比例只表示截获热量。",
+  "Compressor input W moves cooling load Q. The recovery fraction describes captured heat.",
+  "稳态、固定 COP，忽略辅助与管损。接收端需求、温度和安全性尚未验证。",
+  "Steady state, fixed COP, no auxiliaries or pipe losses. Demand, temperature and safety remain unverified.",
+  "P"
+ ],
+ [
+  "回收 80 kW，少排了多少？",
+  "Does capturing 80 kW avoid 80 kW?",
+  "排热比冷量大，因为压缩机也做功。默认捕获 80 kW，真正避免的购能取决于被替代设备及其效率。",
+  "Rejection exceeds cooling because the compressor adds work. At the default 80 kW captured, avoided purchases depend on the displaced equipment and efficiency.",
+  "夏天没有用户时，热须暂存或排出。即使回收，热也可能稍后在另一处释放。",
+  "With no summer user, store or discharge the heat. Even recovered heat may be released later elsewhere.",
+  "P"
+ ],
+ [
+  "同一份计算，两种冷却",
+  "One workload, two cooling paths",
+  "12 月 16 日补充 · #236 合成一小时。固定 1 kW IT、相同任务与可用性。热天干冷与蒸发塔用电分别为 1.240 和 1.140 kWh，补水 0 和 1.900 L。",
+  "Dec 16 supplement · #236 synthetic hour. Same 1 kW IT, work and availability. Hot-hour dry and evaporative cooling use 1.240 and 1.140 kWh, with 0 and 1.900 L makeup.",
+  "先测热天供液裕量和降频，再核对水质与接收端。若服务不同则剔除。无现场建议。",
+  "Measure hot-hour supply margin and throttling, then water quality and receiving impacts. Exclude unequal service. No field guidance.",
+  "T"
+ ],
+ [
+  "谁来复核？",
+  "Who checks the evidence?",
+  "从 #204 对照来源与测试记录。#187 仍冻结。先取得数据许可、复核不确定性与反例，再交 Founder 决定是否试验。",
+  "Trace sources and tests from #204. #187 remains frozen. Check data rights, uncertainty and counterexamples before the Founder decides on a trial.",
+  "CRP 记录假设、反证与版本。科学、无障碍和站点审核通过前暂停公开。",
+  "Record hypotheses, challenges and revisions in the CRP. Hold release pending science, accessibility and site review.",
+  "P,T"
+ ],
+ [
+  "请给出一个反例",
+  "Bring a counterexample",
+  "12 月 2 日问题快照 → 12 月 16 日核查与冷却补充。打开来源，复算你的参数，说明在何种边界下结论反转。",
+  "Dec 2 question snapshot → Dec 16 audit and cooling supplement. Open the sources, replay your inputs and explain when the answer reverses.",
+  "反馈入口 #204 对公众可见。请勿提交个人或场地资料。本页不会自动上传。",
+  "Feedback in #204 is public. Do not share personal or site data. This page uploads nothing automatically.",
+  "P,E,H,T"
+ ]
+];
+const refs={
+ "P": [
+  "HEAT · #204",
+  "https://github.com/simon947161/eco-agent-system/issues/204",
+  "任务与假设",
+  "Mandate & assumptions"
+ ],
+ "N": [
+  "Han et al. · PNAS",
+  "https://doi.org/10.1073/pnas.2619288123",
+  "原文未核",
+  "Primary unverified"
+ ],
+ "G": [
+  "Jodeiri et al. · Lund",
+  "https://portal.research.lu.se/en/publications/synergistic-integration-of-waste-heat-and-ground-source-heat-pump/",
+  "综述",
+  "Review"
+ ],
+ "R": [
+  "Sorknæs et al. · AAU",
+  "https://vbn.aau.dk/en/publications/review-of-tools-and-methods-to-identify-excess-heat-potentials-in/",
+  "综述",
+  "Review"
+ ],
+ "V1": [
+  "Fraley · v1",
+  "https://doi.org/10.22541/essoar.15002155/v1",
+  "未核",
+  "Unverified"
+ ],
+ "V2": [
+  "Fraley · v2",
+  "https://doi.org/10.22541/essoar.15002155/v2",
+  "未核",
+  "Unverified"
+ ],
+ "E": [
+  "Forster et al. · 2026",
+  "https://essd.copernicus.org/articles/18/3889/2026/",
+  "地球能量不平衡",
+  "EEI"
+ ],
+ "H": [
+  "von Schuckmann et al. · 2023",
+  "https://essd.copernicus.org/articles/15/1675/2023/",
+  "热库存",
+  "Heat inventory"
+ ],
+ "W": [
+  "WMO · 2026",
+  "https://wmo.int/media/press-release/earths-climate-swings-increasingly-out-of-balance",
+  "海洋超过 91%，陆地约 5%，冰 3%，大气 1%。非精确分配",
+  "Ocean over 91%, land about 5%, ice 3%, air 1%. Rounded"
+ ],
+ "F": [
+  "Flanner · 2009",
+  "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2008GL036465",
+  "区域模拟",
+  "Regional modelling"
+ ],
+ "T": [
+  "HEAT · #236",
+  "https://github.com/simon947161/eco-agent-system/blob/3e0f4022aa6961c773346f8c32d2b4b19bdbdf54/docs/tasks/climateos_heat_001/terminal_cooling_p0/COMPARISON_ZH.md",
+  "合成数据",
+  "Synthetic data"
+ ]
+};
+const ranges=[[10,40,.1,18.4],[.4,1.8,.01,1.04],[.5,10,.1,1],[20,300,1,100],[1.5,6,.1,3],[0,100,1,60]];
+function compute(values){
+ if(values.length!==6 || ranges.some(([lo,hi],i)=>!Number.isFinite(values[i])||values[i]<lo||values[i]>hi))throw RangeError('input');
+ const [power_TW,eei_W_m2,air_pct,cooling_kW,COP,recovery_pct]=values;
+ const input_kW=cooling_kW/COP,reject_kW=cooling_kW+input_kW,captured_kW=reject_kW*(recovery_pct/100);
+ const uptake_TW=510.1*eei_W_m2;
+ return {evidence:'HEAT-204.2026-12-16.1',assumptions:'Synthetic / 合成 · area 510.1 million km² · no attribution / 不作归因 · steady COP / 固定 COP · no auxiliary or pipe losses / 无辅机与管损',
+ power_TW,eei_W_m2,air_pct,cooling_kW,COP,recovery_pct,flux_W_m2:power_TW/510.1,uptake_TW,air_TW:uptake_TW*air_pct/100,ratio_pct:100*power_TW/uptake_TW,input_kW,reject_kW,captured_kW,remainder_kW:reject_kW-captured_kW};
+}
+function encode(data,type){
+ if(type==='json')return JSON.stringify(data,null,2);
+ const row=a=>a.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',');
+ return '\uFEFF'+row(Object.keys(data))+'\r\n'+row(Object.values(data))+'\r\n';
+}
+let lang=0,pos=0,values=ranges.map(r=>r[3]);
+const $=id=>document.getElementById(id),t=(a,b)=>lang?b:a;
+const fmt=(v,d=2)=>Number(v.toFixed(d)).toString();
+const labels=[['假设功率','Assumed power','TW'],['EEI','EEI','W/m²'],['大气份额','Air share','%'],['冷量 Q','Cooling Q','kW'],['制冷性能系数','Cooling COP',''],['截获比例 f','Capture f','%']];
+function lab(i){
+ const start=i===8?0:3;
+ return labels.slice(start,start+3).map(([zh,en,u],j)=>{
+ const n=start+j,[min,max,step]=ranges[n];
+ return '<label>'+t(zh,en)+' <b id="v'+n+'">'+values[n]+' '+u+'</b><input id="s'+n+'" type="range" aria-label="'+t(zh,en)+' '+u+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+values[n]+'"></label>'}).join('')+
+ '<code>'+(i===8?'P / 510.1 · EEI × 510.1 · P / (EEI × 510.1)':'W = Q / COP · R = Q + W · R × f · R × (1 − f)')+'</code><output aria-live="polite" id="out'+i+'"></output><div class="row"><button data-save="json">↓ JSON</button><button data-save="csv">↓ CSV</button><button data-reset>'+t('全部复位','Reset both')+'</button></div><p class="legend">'+t('导出两组实验的当前值','Exports both labs at current settings')+'</p>';
+}
+function refresh(){
+ const m=compute(values);
+ const row=(a,b,v,u,d)=>'<div class="metric"><b>'+fmt(v,d)+' '+u+'</b>'+t(a,b)+'</div>';
+ $('out8').innerHTML=row('功率密度','Power density',m.flux_W_m2,'W/m²',4)+row('全球储热率','Earth uptake',m.uptake_TW,'TW')+row('大气假设值','Air scenario',m.air_TW,'TW')+row('功率 / 全球','Power / uptake',m.ratio_pct,'%');
+ $('out11').innerHTML=row('压缩机','Compressor',m.input_kW,'kW')+row('排热 R','Rejection R',m.reject_kW,'kW')+row('截获','Captured',m.captured_kW,'kW')+row('剩余','Remainder',m.remainder_kW,'kW')+
+ '<svg viewBox="0 0 300 15" aria-hidden="true"><rect width="300" height="15" fill="#82cfc1"/><rect width="'+(3*m.recovery_pct)+'" height="15" fill="#ffb071"/></svg><div class="legend">'+t('橙色为截获比例，绿色为剩余','Orange captured, green remaining')+'</div>';
+}
+function save(type){
+ const url=URL.createObjectURL(new Blob([encode(compute(values),type)],{type:type==='csv'?'text/csv;charset=utf-8':'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download='HEAT-204.'+type;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+function graphic(i){
+ if(i===7||i===13){
+ const rows=i===7?[['1976–95',.40],['2006–20',.76],['2006–25',1.04]]:[[t('干冷','Dry'),1.24],[t('蒸发塔','Tower'),1.14]];
+ return '<strong>'+(i===7?'EEI · W/m²':t('热天用电 · kWh','Hot hour · kWh'))+'</strong>'+rows.map(([a,v])=>'<div>'+a+' · '+v.toFixed(i===7?2:3)+'</div><svg aria-hidden="true" viewBox="0 0 300 18"><rect width="'+v*230+'" height="12" fill="#ffb071"/></svg>').join('')+'<p class="legend">'+(i===7?t('从零起算，区间见正文，不可相加。','Zero baseline. See intervals. Do not sum.'):t('干球 40°C，湿球 24°C。假设供液 45/32°C，上限 46°C。','Dry/wet bulb 40/24°C. Assumed supply 45/32°C, limit 46°C.'))+'</p>';
+ }
+ const tags=[['冷库','热用户','环境'],['节省','泵耗','净值'],['排热','辐射','储热'],['树冠','气温','电表'],['夏季','地下','冬季'],['距离','温度','时刻'],['功率','分母','边界'],[],[],['排口','水流','受体'],['能源','碳','环境'],[],['截获','使用','排放'],[],['证据','复核','决策'],['复算','质疑','修订']];
+ const en=[['Store','User','Air'],['Saved','Pump','Net'],['Heat','Radiation','Storage'],['Canopy','Air','Meter'],['Summer','Ground','Winter'],['Distance','Grade','Time'],['Power','Base','Scope'],[],[],['Outlet','Flow','Habitat'],['Energy','Carbon','Impact'],[],['Capture','Use','Release'],[],['Trace','Check','Decide'],['Replay','Test','Revise']];
+ const words=(lang?en:tags)[i];
+ return '<svg viewBox="0 0 420 152" aria-hidden="true"><path d="M65 72 Q140 8 210 72 T355 72" fill="none" stroke="#8edbcc" stroke-width="2" stroke-dasharray="5 6"/>'+words.map((w,j)=>'<circle cx="'+(65+145*j)+'" cy="72" r="55" fill="'+['#ace1d7','#ffb071','#f4e7c8'][j]+'"/><text x="'+(65+145*j)+'" y="78" text-anchor="middle" font-size="19" fill="#103a3d">'+w+'</text>').join('')+'</svg><p class="legend">'+words.join(' · ')+'</p>';
+}
+function show(n,focus=true){
+ pos=Math.max(0,Math.min(deck.length-1,n));
+ deck.forEach((_,i)=>$('p'+i).hidden=pos!==i);
+ $('prev').disabled=!pos;$('next').disabled=pos===deck.length-1;
+ $('jump').value=pos;$('progress').value=pos+1;$('count').textContent=(pos+1)+' / '+deck.length;
+ if(focus){$('h'+pos).focus({preventScroll:true});window.scrollTo(0,0)}
+}
+function render(){
+ document.documentElement.lang=t('zh-CN','en');document.title=t('热往哪里去？','Where does the heat go?')+' · HEAT 001';
+ $('language').textContent=t('English','中文');$('print').textContent=t('打印','Print');$('prev').textContent=t('← 上一页','← Back');$('next').textContent=t('下一页 →','Next →');
+ $('tip').textContent=t('离线草稿 · 方向键或左右滑动','Offline draft · arrows or swipe');
+ $('jump').setAttribute('aria-label',t('跳转','Jump to slide'));
+ $('jump').innerHTML=deck.map((_,i)=>'<option value="'+i+'">'+String(i+1).padStart(2,'0')+' / 16</option>').join('');
+ $('pages').innerHTML=deck.map((p,i)=>{
+ const sources=p[6].split(',').map(k=>{const a=refs[k];return '<a target="_blank" rel="noopener noreferrer" href="'+a[1]+'">'+a[0]+' · '+a[2+lang]+' ↗</a>'}).join('');
+ return '<section hidden id="p'+i+'"><article><small>HEAT—001 / '+String(i+1).padStart(2,'0')+' · '+t('研究草稿','RESEARCH DRAFT')+'</small><h1 tabindex="-1" id="h'+i+'">'+p[lang]+'</h1><p>'+p[2+lang]+'</p><details><summary>'+t('来源与边界 · 链接需联网','Sources & limits · links require internet')+'</summary>'+sources+'</details></article><aside>'+(i===8||i===11?lab(i):graphic(i))+'<p>'+p[4+lang]+'</p>'+(i===12?'<button id="returnLab">'+t('调整冷量、COP 和回收率','Vary cooling, COP and recovery')+'</button>':'')+(i===15?'<a style="color:#fff" href="'+refs.P[1]+'" target="_blank" rel="noopener noreferrer">'+t('公开反馈 #204 ↗','Public feedback #204 ↗')+'</a>':'')+'</aside></section>';
+ }).join('');
+ $('returnLab').onclick=()=>show(11);
+ ranges.forEach((_,i)=>$('s'+i).oninput=e=>{values[i]=Number(e.target.value);$('v'+i).textContent=values[i]+' '+labels[i][2];refresh()});
+ document.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>save(b.dataset.save));
+ document.querySelectorAll('[data-reset]').forEach(b=>b.onclick=()=>{values=ranges.map(r=>r[3]);render();show(pos)});
+ refresh();show(pos,false);
+}
+$('language').onclick=()=>{lang=1-lang;render()};$('print').onclick=()=>window.print();
+$('prev').onclick=()=>show(pos-1);$('next').onclick=()=>show(pos+1);$('jump').onchange=e=>show(+e.target.value);
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,select,textarea'))return;
+ const n={ArrowLeft:pos-1,ArrowRight:pos+1,Home:0,End:15}[e.key];
+ if(typeof n==='number'){e.preventDefault();show(n)}
+});
+let start=null;
+$('pages').addEventListener('touchstart',e=>{start=e.touches.length===1&&!e.target.closest('input,button,a,summary')?e.touches[0]:null},{passive:true});
+$('pages').addEventListener('touchend',e=>{if(!start)return;const x=e.changedTouches[0].clientX-start.clientX,y=e.changedTouches[0].clientY-start.clientY;start=null;if(Math.abs(x)>65&&Math.abs(x)>Math.abs(y)*1.5)show(pos-Math.sign(x))});
+let opened=[];
+window.addEventListener('beforeprint',()=>{opened=Array.from(document.querySelectorAll('details:not([open])'));opened.forEach(x=>x.open=true)});
+window.addEventListener('afterprint',()=>opened.forEach(x=>x.open=false));
+render();
+</script></body></html>
