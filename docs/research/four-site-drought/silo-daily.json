@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-15T21:39:23.525027+00:00",
+  "checkedAt": "2026-12-16T21:40:48.016059+00:00",
   "status": "ok",
-  "latest": "2026-12-14",
-  "common": "2026-12-09",
-  "completedThrough": "2026-12-14",
+  "latest": "2026-12-15",
+  "common": "2026-12-10",
+  "completedThrough": "2026-12-15",
   "units": {
     "daily_rain": "mm",
     "max_temp": "Celsius",
@@ -36,54 +36,270 @@
     ]
   },
   "dates": {
-    "2026-12-14": {
+    "2026-12-15": {
       "Dinner Plain": {
         "daily_rain": {
-          "silo": 3.6,
+          "silo": 0.0,
           "siloFlag": "interpolated_grid",
-          "raw": -32729,
+          "raw": -32765,
           "era5": null,
           "eraFlag": "after_era5_cutoff"
         },
         "max_temp": {
+          "silo": 21.3,
+          "siloFlag": "interpolated_grid",
+          "raw": 213,
+          "era5": null,
+          "eraFlag": "after_era5_cutoff"
+        },
+        "min_temp": {
+          "silo": 11.2,
+          "siloFlag": "interpolated_grid",
+          "raw": 112,
+          "era5": null,
+          "eraFlag": "not_comparable"
+        },
+        "vp": {
+          "silo": 9.4,
+          "siloFlag": "interpolated_grid",
+          "raw": 94,
+          "era5": null,
+          "eraFlag": "not_comparable"
+        },
+        "vp_deficit": {
+          "silo": 12.3,
+          "siloFlag": "interpolated_grid",
+          "raw": 123,
+          "era5": null,
+          "eraFlag": "after_era5_cutoff"
+        },
+        "rh_tmax": {
+          "silo": 37.1,
+          "siloFlag": "interpolated_grid",
+          "raw": 371,
+          "era5": null,
+          "eraFlag": "not_comparable"
+        },
+        "rh_tmin": {
+          "silo": 70.7,
+          "siloFlag": "interpolated_grid",
+          "raw": 707,
+          "era5": null,
+          "eraFlag": "not_comparable"
+        },
+        "radiation": {
+          "silo": 31.8,
+          "siloFlag": "interpolated_grid",
+          "raw": 318,
+          "era5": null,
+          "eraFlag": "after_era5_cutoff"
+        },
+        "et_short_crop": {
+          "silo": 5.7,
+          "siloFlag": "interpolated_grid",
+          "raw": 57,
+          "era5": null,
+          "eraFlag": "after_era5_cutoff"
+        },
+        "et_morton_actual": {
+          "silo": 5.4,
+          "siloFlag": "interpolated_grid",
+          "raw": 54,
+          "era5": null,
+          "eraFlag": "not_comparable"
+        }
+      },
+      "Batlow": {
+        "daily_rain": {
+          "silo": 0.0,
+          "siloFlag": "interpolated_grid",
+          "raw": -32765,
+          "era5": null,
+          "eraFlag": "after_era5_cutoff"
+        },
+        "max_temp": {
+          "silo": 32.0,
+          "siloFlag": "interpolated_grid",
+          "raw": 320,
+          "era5": null,
+          "eraFlag": "after_era5_cutoff"
+        },
+        "min_temp": {
+          "silo": 14.0,
+          "siloFlag": "interpolated_grid",
+          "raw": 140,
+          "era5": null,
+          "eraFlag": "not_comparable"
+        },
+        "vp": {
+          "silo": 12.4,
+          "siloFlag": "interpolated_grid",
+          "raw": 124,
+          "era5": null,
+          "eraFlag": "not_comparable"
+        },
+        "vp_deficit": {
           "silo": 24.3,
           "siloFlag": "interpolated_grid",
           "raw": 243,
           "era5": null,
           "eraFlag": "after_era5_cutoff"
         },
-        "min_temp": {
-          "silo": 13.2,
-          "siloFlag": "interpolated_grid",
-          "raw": 132,
-          "era5": null,
-          "eraFlag": "not_comparable"
-        },
-        "vp": {
-          "silo": 12.6,
-          "siloFlag": "interpolated_grid",
-          "raw": 126,
-          "era5": null,
-          "eraFlag": "not_comparable"
-        },
-        "vp_deficit": {
-          "silo": 13.1,
-          "siloFlag": "interpolated_grid",
-          "raw": 131,
-          "era5": null,
-          "eraFlag": "after_era5_cutoff"
-        },
         "rh_tmax": {
-          "silo": 41.5,
+          "silo": 26.1,
           "siloFlag": "interpolated_grid",
-          "raw": 415,
+          "raw": 261,
           "era5": null,
           "eraFlag": "not_comparable"
         },
         "rh_tmin": {
-          "silo": 83.1,
+          "silo": 77.6,
           "siloFlag": "interpolated_grid",
-          "raw": 831,
+          "raw": 776,
+          "era5": null,
+          "eraFlag": "not_comparable"
+        },
+        "radiation": {
+          "silo": 31.2,
+          "siloFlag": "interpolated_grid",
+          "raw": 312,
+          "era5": null,
+          "eraFlag": "after_era5_cutoff"
+        },
+        "et_short_crop": {
+          "silo": 7.2,
+          "siloFlag": "interpolated_grid",
+          "raw": 72,
+          "era5": null,
+          "eraFlag": "after_era5_cutoff"
+        },
+        "et_morton_actual": {
+          "silo": 4.5,
+          "siloFlag": "interpolated_grid",
+          "raw": 45,
+          "era5": null,
+          "eraFlag": "not_comparable"
+        }
+      },
+      "Tumut": {
+        "daily_rain": {
+          "silo": 0.0,
+          "siloFlag": "interpolated_grid",
+          "raw": -32765,
+          "era5": null,
+          "eraFlag": "after_era5_cutoff"
+        },
+        "max_temp": {
+          "silo": 35.3,
+          "siloFlag": "interpolated_grid",
+          "raw": 353,
+          "era5": null,
+          "eraFlag": "after_era5_cutoff"
+        },
+        "min_temp": {
+          "silo": 15.9,
+          "siloFlag": "interpolated_grid",
+          "raw": 159,
+          "era5": null,
+          "eraFlag": "not_comparable"
+        },
+        "vp": {
+          "silo": 16.0,
+          "siloFlag": "interpolated_grid",
+          "raw": 160,
+          "era5": null,
+          "eraFlag": "not_comparable"
+        },
+        "vp_deficit": {
+          "silo": 27.5,
+          "siloFlag": "interpolated_grid",
+          "raw": 275,
+          "era5": null,
+          "eraFlag": "after_era5_cutoff"
+        },
+        "rh_tmax": {
+          "silo": 28.0,
+          "siloFlag": "interpolated_grid",
+          "raw": 280,
+          "era5": null,
+          "eraFlag": "not_comparable"
+        },
+        "rh_tmin": {
+          "silo": 88.6,
+          "siloFlag": "interpolated_grid",
+          "raw": 886,
+          "era5": null,
+          "eraFlag": "not_comparable"
+        },
+        "radiation": {
+          "silo": 29.3,
+          "siloFlag": "interpolated_grid",
+          "raw": 293,
+          "era5": null,
+          "eraFlag": "after_era5_cutoff"
+        },
+        "et_short_crop": {
+          "silo": 7.3,
+          "siloFlag": "interpolated_grid",
+          "raw": 73,
+          "era5": null,
+          "eraFlag": "after_era5_cutoff"
+        },
+        "et_morton_actual": {
+          "silo": 4.5,
+          "siloFlag": "interpolated_grid",
+          "raw": 45,
+          "era5": null,
+          "eraFlag": "not_comparable"
+        }
+      },
+      "Wagga Wagga": {
+        "daily_rain": {
+          "silo": 0.0,
+          "siloFlag": "interpolated_grid",
+          "raw": -32765,
+          "era5": null,
+          "eraFlag": "after_era5_cutoff"
+        },
+        "max_temp": {
+          "silo": 37.0,
+          "siloFlag": "interpolated_grid",
+          "raw": 370,
+          "era5": null,
+          "eraFlag": "after_era5_cutoff"
+        },
+        "min_temp": {
+          "silo": 17.6,
+          "siloFlag": "interpolated_grid",
+          "raw": 176,
+          "era5": null,
+          "eraFlag": "not_comparable"
+        },
+        "vp": {
+          "silo": 9.8,
+          "siloFlag": "interpolated_grid",
+          "raw": 98,
+          "era5": null,
+          "eraFlag": "not_comparable"
+        },
+        "vp_deficit": {
+          "silo": 38.1,
+          "siloFlag": "interpolated_grid",
+          "raw": 381,
+          "era5": null,
+          "eraFlag": "after_era5_cutoff"
+        },
+        "rh_tmax": {
+          "silo": 15.6,
+          "siloFlag": "interpolated_grid",
+          "raw": 156,
+          "era5": null,
+          "eraFlag": "not_comparable"
+        },
+        "rh_tmin": {
+          "silo": 48.7,
+          "siloFlag": "interpolated_grid",
+          "raw": 487,
           "era5": null,
           "eraFlag": "not_comparable"
         },
@@ -95,238 +311,22 @@
           "eraFlag": "after_era5_cutoff"
         },
         "et_short_crop": {
-          "silo": 6.0,
+          "silo": 8.4,
           "siloFlag": "interpolated_grid",
-          "raw": 60,
+          "raw": 84,
           "era5": null,
           "eraFlag": "after_era5_cutoff"
         },
         "et_morton_actual": {
-          "silo": 6.1,
+          "silo": 2.3,
           "siloFlag": "interpolated_grid",
-          "raw": 61,
-          "era5": null,
-          "eraFlag": "not_comparable"
-        }
-      },
-      "Batlow": {
-        "daily_rain": {
-          "silo": 0.0,
-          "siloFlag": "interpolated_grid",
-          "raw": -32765,
-          "era5": null,
-          "eraFlag": "after_era5_cutoff"
-        },
-        "max_temp": {
-          "silo": 33.6,
-          "siloFlag": "interpolated_grid",
-          "raw": 336,
-          "era5": null,
-          "eraFlag": "after_era5_cutoff"
-        },
-        "min_temp": {
-          "silo": 18.3,
-          "siloFlag": "interpolated_grid",
-          "raw": 183,
-          "era5": null,
-          "eraFlag": "not_comparable"
-        },
-        "vp": {
-          "silo": 15.4,
-          "siloFlag": "interpolated_grid",
-          "raw": 154,
-          "era5": null,
-          "eraFlag": "not_comparable"
-        },
-        "vp_deficit": {
-          "silo": 26.5,
-          "siloFlag": "interpolated_grid",
-          "raw": 265,
-          "era5": null,
-          "eraFlag": "after_era5_cutoff"
-        },
-        "rh_tmax": {
-          "silo": 29.6,
-          "siloFlag": "interpolated_grid",
-          "raw": 296,
-          "era5": null,
-          "eraFlag": "not_comparable"
-        },
-        "rh_tmin": {
-          "silo": 73.3,
-          "siloFlag": "interpolated_grid",
-          "raw": 733,
-          "era5": null,
-          "eraFlag": "not_comparable"
-        },
-        "radiation": {
-          "silo": 23.4,
-          "siloFlag": "interpolated_grid",
-          "raw": 234,
-          "era5": null,
-          "eraFlag": "after_era5_cutoff"
-        },
-        "et_short_crop": {
-          "silo": 6.4,
-          "siloFlag": "interpolated_grid",
-          "raw": 64,
-          "era5": null,
-          "eraFlag": "after_era5_cutoff"
-        },
-        "et_morton_actual": {
-          "silo": 2.6,
-          "siloFlag": "interpolated_grid",
-          "raw": 26,
-          "era5": null,
-          "eraFlag": "not_comparable"
-        }
-      },
-      "Tumut": {
-        "daily_rain": {
-          "silo": 0.0,
-          "siloFlag": "interpolated_grid",
-          "raw": -32765,
-          "era5": null,
-          "eraFlag": "after_era5_cutoff"
-        },
-        "max_temp": {
-          "silo": 36.8,
-          "siloFlag": "interpolated_grid",
-          "raw": 368,
-          "era5": null,
-          "eraFlag": "after_era5_cutoff"
-        },
-        "min_temp": {
-          "silo": 20.0,
-          "siloFlag": "interpolated_grid",
-          "raw": 200,
-          "era5": null,
-          "eraFlag": "not_comparable"
-        },
-        "vp": {
-          "silo": 16.7,
-          "siloFlag": "interpolated_grid",
-          "raw": 167,
-          "era5": null,
-          "eraFlag": "not_comparable"
-        },
-        "vp_deficit": {
-          "silo": 32.5,
-          "siloFlag": "interpolated_grid",
-          "raw": 325,
-          "era5": null,
-          "eraFlag": "after_era5_cutoff"
-        },
-        "rh_tmax": {
-          "silo": 26.9,
-          "siloFlag": "interpolated_grid",
-          "raw": 269,
-          "era5": null,
-          "eraFlag": "not_comparable"
-        },
-        "rh_tmin": {
-          "silo": 71.5,
-          "siloFlag": "interpolated_grid",
-          "raw": 715,
-          "era5": null,
-          "eraFlag": "not_comparable"
-        },
-        "radiation": {
-          "silo": 27.4,
-          "siloFlag": "interpolated_grid",
-          "raw": 274,
-          "era5": null,
-          "eraFlag": "after_era5_cutoff"
-        },
-        "et_short_crop": {
-          "silo": 7.5,
-          "siloFlag": "interpolated_grid",
-          "raw": 75,
-          "era5": null,
-          "eraFlag": "after_era5_cutoff"
-        },
-        "et_morton_actual": {
-          "silo": 3.5,
-          "siloFlag": "interpolated_grid",
-          "raw": 35,
-          "era5": null,
-          "eraFlag": "not_comparable"
-        }
-      },
-      "Wagga Wagga": {
-        "daily_rain": {
-          "silo": 0.0,
-          "siloFlag": "interpolated_grid",
-          "raw": -32765,
-          "era5": null,
-          "eraFlag": "after_era5_cutoff"
-        },
-        "max_temp": {
-          "silo": 38.5,
-          "siloFlag": "interpolated_grid",
-          "raw": 385,
-          "era5": null,
-          "eraFlag": "after_era5_cutoff"
-        },
-        "min_temp": {
-          "silo": 24.6,
-          "siloFlag": "interpolated_grid",
-          "raw": 246,
-          "era5": null,
-          "eraFlag": "not_comparable"
-        },
-        "vp": {
-          "silo": 14.6,
-          "siloFlag": "interpolated_grid",
-          "raw": 146,
-          "era5": null,
-          "eraFlag": "not_comparable"
-        },
-        "vp_deficit": {
-          "silo": 41.7,
-          "siloFlag": "interpolated_grid",
-          "raw": 417,
-          "era5": null,
-          "eraFlag": "after_era5_cutoff"
-        },
-        "rh_tmax": {
-          "silo": 21.4,
-          "siloFlag": "interpolated_grid",
-          "raw": 214,
-          "era5": null,
-          "eraFlag": "not_comparable"
-        },
-        "rh_tmin": {
-          "silo": 47.2,
-          "siloFlag": "interpolated_grid",
-          "raw": 472,
-          "era5": null,
-          "eraFlag": "not_comparable"
-        },
-        "radiation": {
-          "silo": 30.0,
-          "siloFlag": "interpolated_grid",
-          "raw": 300,
-          "era5": null,
-          "eraFlag": "after_era5_cutoff"
-        },
-        "et_short_crop": {
-          "silo": 8.5,
-          "siloFlag": "interpolated_grid",
-          "raw": 85,
-          "era5": null,
-          "eraFlag": "after_era5_cutoff"
-        },
-        "et_morton_actual": {
-          "silo": 2.5,
-          "siloFlag": "interpolated_grid",
-          "raw": 25,
+          "raw": 23,
           "era5": null,
           "eraFlag": "not_comparable"
         }
       }
     },
-    "2026-12-09": {
+    "2026-12-10": {
       "Dinner Plain": {
         "daily_rain": {
           "silo": 0.0,
@@ -336,232 +336,16 @@
           "eraFlag": "era5_reanalysis"
         },
         "max_temp": {
-          "silo": 14.6,
+          "silo": 17.8,
           "siloFlag": "interpolated_grid",
-          "raw": 146,
+          "raw": 178,
           "era5": null,
           "eraFlag": "era5_missing"
         },
         "min_temp": {
-          "silo": 3.7,
+          "silo": 3.8,
           "siloFlag": "interpolated_grid",
-          "raw": 37,
-          "era5": null,
-          "eraFlag": "not_comparable"
-        },
-        "vp": {
-          "silo": 6.3,
-          "siloFlag": "interpolated_grid",
-          "raw": 63,
-          "era5": null,
-          "eraFlag": "not_comparable"
-        },
-        "vp_deficit": {
-          "silo": 7.6,
-          "siloFlag": "interpolated_grid",
-          "raw": 76,
-          "era5": 10.1,
-          "eraFlag": "daily_max_different_definition"
-        },
-        "rh_tmax": {
-          "silo": 37.9,
-          "siloFlag": "interpolated_grid",
-          "raw": 379,
-          "era5": null,
-          "eraFlag": "not_comparable"
-        },
-        "rh_tmin": {
-          "silo": 79.2,
-          "siloFlag": "interpolated_grid",
-          "raw": 792,
-          "era5": null,
-          "eraFlag": "not_comparable"
-        },
-        "radiation": {
-          "silo": 31.3,
-          "siloFlag": "interpolated_grid",
-          "raw": 313,
-          "era5": 32.03,
-          "eraFlag": "era5_reanalysis"
-        },
-        "et_short_crop": {
-          "silo": 4.5,
-          "siloFlag": "interpolated_grid",
-          "raw": 45,
-          "era5": 4.68,
-          "eraFlag": "era5_reanalysis"
-        },
-        "et_morton_actual": {
-          "silo": 5.2,
-          "siloFlag": "interpolated_grid",
-          "raw": 52,
-          "era5": null,
-          "eraFlag": "not_comparable"
-        }
-      },
-      "Batlow": {
-        "daily_rain": {
-          "silo": 0.0,
-          "siloFlag": "interpolated_grid",
-          "raw": -32765,
-          "era5": 0.0,
-          "eraFlag": "era5_reanalysis"
-        },
-        "max_temp": {
-          "silo": 23.0,
-          "siloFlag": "interpolated_grid",
-          "raw": 230,
-          "era5": null,
-          "eraFlag": "era5_missing"
-        },
-        "min_temp": {
-          "silo": 5.4,
-          "siloFlag": "interpolated_grid",
-          "raw": 54,
-          "era5": null,
-          "eraFlag": "not_comparable"
-        },
-        "vp": {
-          "silo": 8.7,
-          "siloFlag": "interpolated_grid",
-          "raw": 87,
-          "era5": null,
-          "eraFlag": "not_comparable"
-        },
-        "vp_deficit": {
-          "silo": 12.7,
-          "siloFlag": "interpolated_grid",
-          "raw": 127,
-          "era5": 14.2,
-          "eraFlag": "daily_max_different_definition"
-        },
-        "rh_tmax": {
-          "silo": 31.0,
-          "siloFlag": "interpolated_grid",
-          "raw": 310,
-          "era5": null,
-          "eraFlag": "not_comparable"
-        },
-        "rh_tmin": {
-          "silo": 97.0,
-          "siloFlag": "interpolated_grid",
-          "raw": 970,
-          "era5": null,
-          "eraFlag": "not_comparable"
-        },
-        "radiation": {
-          "silo": 31.5,
-          "siloFlag": "interpolated_grid",
-          "raw": 315,
-          "era5": 33.56,
-          "eraFlag": "era5_reanalysis"
-        },
-        "et_short_crop": {
-          "silo": 5.5,
-          "siloFlag": "interpolated_grid",
-          "raw": 55,
-          "era5": 5.63,
-          "eraFlag": "era5_reanalysis"
-        },
-        "et_morton_actual": {
-          "silo": 5.2,
-          "siloFlag": "interpolated_grid",
-          "raw": 52,
-          "era5": null,
-          "eraFlag": "not_comparable"
-        }
-      },
-      "Tumut": {
-        "daily_rain": {
-          "silo": 0.0,
-          "siloFlag": "interpolated_grid",
-          "raw": -32765,
-          "era5": 0.0,
-          "eraFlag": "era5_reanalysis"
-        },
-        "max_temp": {
-          "silo": 26.5,
-          "siloFlag": "interpolated_grid",
-          "raw": 265,
-          "era5": null,
-          "eraFlag": "era5_missing"
-        },
-        "min_temp": {
-          "silo": 6.5,
-          "siloFlag": "interpolated_grid",
-          "raw": 65,
-          "era5": null,
-          "eraFlag": "not_comparable"
-        },
-        "vp": {
-          "silo": 9.7,
-          "siloFlag": "interpolated_grid",
-          "raw": 97,
-          "era5": null,
-          "eraFlag": "not_comparable"
-        },
-        "vp_deficit": {
-          "silo": 15.9,
-          "siloFlag": "interpolated_grid",
-          "raw": 159,
-          "era5": 20.0,
-          "eraFlag": "daily_max_different_definition"
-        },
-        "rh_tmax": {
-          "silo": 28.0,
-          "siloFlag": "interpolated_grid",
-          "raw": 280,
-          "era5": null,
-          "eraFlag": "not_comparable"
-        },
-        "rh_tmin": {
-          "silo": 100.0,
-          "siloFlag": "interpolated_grid",
-          "raw": 1000,
-          "era5": null,
-          "eraFlag": "not_comparable"
-        },
-        "radiation": {
-          "silo": 30.5,
-          "siloFlag": "interpolated_grid",
-          "raw": 305,
-          "era5": 33.52,
-          "eraFlag": "era5_reanalysis"
-        },
-        "et_short_crop": {
-          "silo": 5.9,
-          "siloFlag": "interpolated_grid",
-          "raw": 59,
-          "era5": 6.45,
-          "eraFlag": "era5_reanalysis"
-        },
-        "et_morton_actual": {
-          "silo": 4.7,
-          "siloFlag": "interpolated_grid",
-          "raw": 47,
-          "era5": null,
-          "eraFlag": "not_comparable"
-        }
-      },
-      "Wagga Wagga": {
-        "daily_rain": {
-          "silo": 0.0,
-          "siloFlag": "interpolated_grid",
-          "raw": -32765,
-          "era5": 0.0,
-          "eraFlag": "era5_reanalysis"
-        },
-        "max_temp": {
-          "silo": 27.0,
-          "siloFlag": "interpolated_grid",
-          "raw": 270,
-          "era5": null,
-          "eraFlag": "era5_missing"
-        },
-        "min_temp": {
-          "silo": 7.9,
-          "siloFlag": "interpolated_grid",
-          "raw": 79,
+          "raw": 38,
           "era5": null,
           "eraFlag": "not_comparable"
         },
@@ -573,23 +357,239 @@
           "eraFlag": "not_comparable"
         },
         "vp_deficit": {
-          "silo": 18.7,
+          "silo": 8.2,
           "siloFlag": "interpolated_grid",
-          "raw": 187,
-          "era5": 26.9,
+          "raw": 82,
+          "era5": 13.5,
           "eraFlag": "daily_max_different_definition"
         },
         "rh_tmax": {
-          "silo": 22.7,
+          "silo": 39.8,
           "siloFlag": "interpolated_grid",
-          "raw": 227,
+          "raw": 398,
           "era5": null,
           "eraFlag": "not_comparable"
         },
         "rh_tmin": {
-          "silo": 76.1,
+          "silo": 100.0,
           "siloFlag": "interpolated_grid",
-          "raw": 761,
+          "raw": 1000,
+          "era5": null,
+          "eraFlag": "not_comparable"
+        },
+        "radiation": {
+          "silo": 31.8,
+          "siloFlag": "interpolated_grid",
+          "raw": 318,
+          "era5": 33.46,
+          "eraFlag": "era5_reanalysis"
+        },
+        "et_short_crop": {
+          "silo": 4.8,
+          "siloFlag": "interpolated_grid",
+          "raw": 48,
+          "era5": 5.46,
+          "eraFlag": "era5_reanalysis"
+        },
+        "et_morton_actual": {
+          "silo": 6.0,
+          "siloFlag": "interpolated_grid",
+          "raw": 60,
+          "era5": null,
+          "eraFlag": "not_comparable"
+        }
+      },
+      "Batlow": {
+        "daily_rain": {
+          "silo": 0.0,
+          "siloFlag": "interpolated_grid",
+          "raw": -32765,
+          "era5": 0.0,
+          "eraFlag": "era5_reanalysis"
+        },
+        "max_temp": {
+          "silo": 24.2,
+          "siloFlag": "interpolated_grid",
+          "raw": 242,
+          "era5": null,
+          "eraFlag": "era5_missing"
+        },
+        "min_temp": {
+          "silo": 6.3,
+          "siloFlag": "interpolated_grid",
+          "raw": 63,
+          "era5": null,
+          "eraFlag": "not_comparable"
+        },
+        "vp": {
+          "silo": 8.7,
+          "siloFlag": "interpolated_grid",
+          "raw": 87,
+          "era5": null,
+          "eraFlag": "not_comparable"
+        },
+        "vp_deficit": {
+          "silo": 14.3,
+          "siloFlag": "interpolated_grid",
+          "raw": 143,
+          "era5": 14.1,
+          "eraFlag": "daily_max_different_definition"
+        },
+        "rh_tmax": {
+          "silo": 28.8,
+          "siloFlag": "interpolated_grid",
+          "raw": 288,
+          "era5": null,
+          "eraFlag": "not_comparable"
+        },
+        "rh_tmin": {
+          "silo": 91.2,
+          "siloFlag": "interpolated_grid",
+          "raw": 912,
+          "era5": null,
+          "eraFlag": "not_comparable"
+        },
+        "radiation": {
+          "silo": 31.5,
+          "siloFlag": "interpolated_grid",
+          "raw": 315,
+          "era5": 33.38,
+          "eraFlag": "era5_reanalysis"
+        },
+        "et_short_crop": {
+          "silo": 5.8,
+          "siloFlag": "interpolated_grid",
+          "raw": 58,
+          "era5": 5.68,
+          "eraFlag": "era5_reanalysis"
+        },
+        "et_morton_actual": {
+          "silo": 5.0,
+          "siloFlag": "interpolated_grid",
+          "raw": 50,
+          "era5": null,
+          "eraFlag": "not_comparable"
+        }
+      },
+      "Tumut": {
+        "daily_rain": {
+          "silo": 0.0,
+          "siloFlag": "interpolated_grid",
+          "raw": -32765,
+          "era5": 0.0,
+          "eraFlag": "era5_reanalysis"
+        },
+        "max_temp": {
+          "silo": 27.5,
+          "siloFlag": "interpolated_grid",
+          "raw": 275,
+          "era5": null,
+          "eraFlag": "era5_missing"
+        },
+        "min_temp": {
+          "silo": 9.1,
+          "siloFlag": "interpolated_grid",
+          "raw": 91,
+          "era5": null,
+          "eraFlag": "not_comparable"
+        },
+        "vp": {
+          "silo": 10.1,
+          "siloFlag": "interpolated_grid",
+          "raw": 101,
+          "era5": null,
+          "eraFlag": "not_comparable"
+        },
+        "vp_deficit": {
+          "silo": 17.8,
+          "siloFlag": "interpolated_grid",
+          "raw": 178,
+          "era5": 19.6,
+          "eraFlag": "daily_max_different_definition"
+        },
+        "rh_tmax": {
+          "silo": 27.5,
+          "siloFlag": "interpolated_grid",
+          "raw": 275,
+          "era5": null,
+          "eraFlag": "not_comparable"
+        },
+        "rh_tmin": {
+          "silo": 87.4,
+          "siloFlag": "interpolated_grid",
+          "raw": 874,
+          "era5": null,
+          "eraFlag": "not_comparable"
+        },
+        "radiation": {
+          "silo": 30.5,
+          "siloFlag": "interpolated_grid",
+          "raw": 305,
+          "era5": 33.33,
+          "eraFlag": "era5_reanalysis"
+        },
+        "et_short_crop": {
+          "silo": 6.2,
+          "siloFlag": "interpolated_grid",
+          "raw": 62,
+          "era5": 6.28,
+          "eraFlag": "era5_reanalysis"
+        },
+        "et_morton_actual": {
+          "silo": 4.4,
+          "siloFlag": "interpolated_grid",
+          "raw": 44,
+          "era5": null,
+          "eraFlag": "not_comparable"
+        }
+      },
+      "Wagga Wagga": {
+        "daily_rain": {
+          "silo": 0.0,
+          "siloFlag": "interpolated_grid",
+          "raw": -32765,
+          "era5": 0.0,
+          "eraFlag": "era5_reanalysis"
+        },
+        "max_temp": {
+          "silo": 28.1,
+          "siloFlag": "interpolated_grid",
+          "raw": 281,
+          "era5": null,
+          "eraFlag": "era5_missing"
+        },
+        "min_temp": {
+          "silo": 8.7,
+          "siloFlag": "interpolated_grid",
+          "raw": 87,
+          "era5": null,
+          "eraFlag": "not_comparable"
+        },
+        "vp": {
+          "silo": 9.3,
+          "siloFlag": "interpolated_grid",
+          "raw": 93,
+          "era5": null,
+          "eraFlag": "not_comparable"
+        },
+        "vp_deficit": {
+          "silo": 19.2,
+          "siloFlag": "interpolated_grid",
+          "raw": 192,
+          "era5": 26.8,
+          "eraFlag": "daily_max_different_definition"
+        },
+        "rh_tmax": {
+          "silo": 24.5,
+          "siloFlag": "interpolated_grid",
+          "raw": 245,
+          "era5": null,
+          "eraFlag": "not_comparable"
+        },
+        "rh_tmin": {
+          "silo": 82.7,
+          "siloFlag": "interpolated_grid",
+          "raw": 827,
           "era5": null,
           "eraFlag": "not_comparable"
         },
@@ -597,20 +597,20 @@
           "silo": 31.9,
           "siloFlag": "interpolated_grid",
           "raw": 319,
-          "era5": 33.24,
+          "era5": 33.08,
           "eraFlag": "era5_reanalysis"
         },
         "et_short_crop": {
-          "silo": 6.4,
+          "silo": 6.5,
           "siloFlag": "interpolated_grid",
-          "raw": 64,
-          "era5": 7.65,
+          "raw": 65,
+          "era5": 6.94,
           "eraFlag": "era5_reanalysis"
         },
         "et_morton_actual": {
-          "silo": 4.1,
+          "silo": 4.4,
           "siloFlag": "interpolated_grid",
-          "raw": 41,
+          "raw": 44,
           "era5": null,
           "eraFlag": "not_comparable"
         }
@@ -621,12 +621,12 @@
     "2026": {
       "daily_rain": {
         "url": "https://silo-open-data.s3.ap-southeast-2.amazonaws.com/Official/annual/daily_rain/2026.daily_rain.nc",
-        "etag": "\"ff45ee86990f99d88f65b8155a0f83a9-48\"",
-        "last_modified": "Tue, 15 Dec 2026 11:12:12 GMT",
-        "retrieved_utc": "2026-12-15T21:39:29.531087+00:00",
-        "native_bytes": 399814901,
-        "requested_ranges": 12,
-        "transferred_bytes": 148282,
+        "etag": "\"829e557cc0f392b587951e0a53a0dc60-48\"",
+        "last_modified": "Wed, 16 Dec 2026 11:13:16 GMT",
+        "retrieved_utc": "2026-12-16T21:40:51.394749+00:00",
+        "native_bytes": 400963479,
+        "requested_ranges": 13,
+        "transferred_bytes": 151418,
         "native": {
           "units": "mm",
           "scale_factor": 0.1,
@@ -654,14 +654,14 @@
           ]
         },
         "dtype": "<i2",
-        "latestLabel": "2026-12-15"
+        "latestLabel": "2026-12-16"
       },
       "max_temp": {
         "url": "https://silo-open-data.s3.ap-southeast-2.amazonaws.com/Official/annual/max_temp/2026.max_temp.nc",
-        "etag": "\"19e6cc948dbff982b00ef5bd6b67e3a9-48\"",
-        "last_modified": "Tue, 15 Dec 2026 11:10:54 GMT",
-        "retrieved_utc": "2026-12-15T21:39:34.564604+00:00",
-        "native_bytes": 398669473,
+        "etag": "\"e80905399af3e21cc8dc5896bbc080fd-48\"",
+        "last_modified": "Wed, 16 Dec 2026 11:12:00 GMT",
+        "retrieved_utc": "2026-12-16T21:40:53.732920+00:00",
+        "native_bytes": 399814915,
         "requested_ranges": 12,
         "transferred_bytes": 148282,
         "native": {
@@ -691,16 +691,16 @@
           ]
         },
         "dtype": "<i2",
-        "latestLabel": "2026-12-14"
+        "latestLabel": "2026-12-15"
       },
       "min_temp": {
         "url": "https://silo-open-data.s3.ap-southeast-2.amazonaws.com/Official/annual/min_temp/2026.min_temp.nc",
-        "etag": "\"a88dff377c78f557b8456233fd803221-48\"",
-        "last_modified": "Tue, 15 Dec 2026 11:11:00 GMT",
-        "retrieved_utc": "2026-12-15T21:39:39.836125+00:00",
-        "native_bytes": 399814915,
-        "requested_ranges": 12,
-        "transferred_bytes": 148282,
+        "etag": "\"993afc890245fc103e9b4386cb3f5e1d-48\"",
+        "last_modified": "Wed, 16 Dec 2026 11:12:05 GMT",
+        "retrieved_utc": "2026-12-16T21:40:56.538329+00:00",
+        "native_bytes": 400963493,
+        "requested_ranges": 13,
+        "transferred_bytes": 151418,
         "native": {
           "units": "Celsius",
           "scale_factor": 0.1,
@@ -728,16 +728,16 @@
           ]
         },
         "dtype": "<i2",
-        "latestLabel": "2026-12-15"
+        "latestLabel": "2026-12-16"
       },
       "vp": {
         "url": "https://silo-open-data.s3.ap-southeast-2.amazonaws.com/Official/annual/vp/2026.vp.nc",
-        "etag": "\"31e34b6f73d1c8a073c79af15bcf6977-48\"",
-        "last_modified": "Tue, 15 Dec 2026 11:11:10 GMT",
-        "retrieved_utc": "2026-12-15T21:39:45.616590+00:00",
-        "native_bytes": 399814786,
-        "requested_ranges": 12,
-        "transferred_bytes": 148282,
+        "etag": "\"4389159a6c7ace85881f2b5dc40965ec-48\"",
+        "last_modified": "Wed, 16 Dec 2026 11:12:15 GMT",
+        "retrieved_utc": "2026-12-16T21:41:00.012640+00:00",
+        "native_bytes": 400963364,
+        "requested_ranges": 13,
+        "transferred_bytes": 151418,
         "native": {
           "units": "hPa",
           "scale_factor": 0.1,
@@ -765,14 +765,14 @@
           ]
         },
         "dtype": "<i2",
-        "latestLabel": "2026-12-15"
+        "latestLabel": "2026-12-16"
       },
       "vp_deficit": {
         "url": "https://silo-open-data.s3.ap-southeast-2.amazonaws.com/Official/annual/vp_deficit/2026.vp_deficit.nc",
-        "etag": "\"b640b68372b26b9213df7362cb14b6e1-48\"",
-        "last_modified": "Tue, 15 Dec 2026 11:12:07 GMT",
-        "retrieved_utc": "2026-12-15T21:39:51.598345+00:00",
-        "native_bytes": 398669545,
+        "etag": "\"66f3250cf8fea13ffaaf475163caf968-48\"",
+        "last_modified": "Wed, 16 Dec 2026 11:13:11 GMT",
+        "retrieved_utc": "2026-12-16T21:41:02.633804+00:00",
+        "native_bytes": 399814987,
         "requested_ranges": 12,
         "transferred_bytes": 148282,
         "native": {
@@ -802,14 +802,14 @@
           ]
         },
         "dtype": "<i2",
-        "latestLabel": "2026-12-14"
+        "latestLabel": "2026-12-15"
       },
       "rh_tmax": {
         "url": "https://silo-open-data.s3.ap-southeast-2.amazonaws.com/Official/annual/rh_tmax/2026.rh_tmax.nc",
-        "etag": "\"59be41e11c857d6be9daed8071c413d6-48\"",
-        "last_modified": "Tue, 15 Dec 2026 11:11:58 GMT",
-        "retrieved_utc": "2026-12-15T21:39:57.091800+00:00",
-        "native_bytes": 398669430,
+        "etag": "\"4de63a4bccafb98b4c0156afb99e6937-48\"",
+        "last_modified": "Wed, 16 Dec 2026 11:13:02 GMT",
+        "retrieved_utc": "2026-12-16T21:41:05.499331+00:00",
+        "native_bytes": 399814872,
         "requested_ranges": 12,
         "transferred_bytes": 148282,
         "native": {
@@ -839,14 +839,14 @@
           ]
         },
         "dtype": "<i2",
-        "latestLabel": "2026-12-14"
+        "latestLabel": "2026-12-15"
       },
       "rh_tmin": {
         "url": "https://silo-open-data.s3.ap-southeast-2.amazonaws.com/Official/annual/rh_tmin/2026.rh_tmin.nc",
-        "etag": "\"c9ef6b41161b5a5fa15cc92c934712f6-48\"",
-        "last_modified": "Tue, 15 Dec 2026 11:12:03 GMT",
-        "retrieved_utc": "2026-12-15T21:40:02.400525+00:00",
-        "native_bytes": 398669430,
+        "etag": "\"48cdd966a51243d52a420cb71d67d859-48\"",
+        "last_modified": "Wed, 16 Dec 2026 11:13:07 GMT",
+        "retrieved_utc": "2026-12-16T21:41:07.949531+00:00",
+        "native_bytes": 399814872,
         "requested_ranges": 12,
         "transferred_bytes": 148282,
         "native": {
@@ -876,14 +876,14 @@
           ]
         },
         "dtype": "<i2",
-        "latestLabel": "2026-12-14"
+        "latestLabel": "2026-12-15"
       },
       "radiation": {
         "url": "https://silo-open-data.s3.ap-southeast-2.amazonaws.com/Official/annual/radiation/2026.radiation.nc",
-        "etag": "\"f624c70f68549d33fa9243767c383240-48\"",
-        "last_modified": "Tue, 15 Dec 2026 11:12:41 GMT",
-        "retrieved_utc": "2026-12-15T21:40:08.246238+00:00",
-        "native_bytes": 398669607,
+        "etag": "\"8f1dfed0fc5f1cee5ae2b813c07b7f62-48\"",
+        "last_modified": "Wed, 16 Dec 2026 11:13:45 GMT",
+        "retrieved_utc": "2026-12-16T21:41:11.127603+00:00",
+        "native_bytes": 399815049,
         "requested_ranges": 13,
         "transferred_bytes": 148392,
         "native": {
@@ -913,14 +913,14 @@
           ]
         },
         "dtype": "<i2",
-        "latestLabel": "2026-12-14"
+        "latestLabel": "2026-12-15"
       },
       "et_short_crop": {
         "url": "https://silo-open-data.s3.ap-southeast-2.amazonaws.com/Official/annual/et_short_crop/2026.et_short_crop.nc",
-        "etag": "\"5d9e5ffbea37394797fe58b7773774d1-48\"",
-        "last_modified": "Tue, 15 Dec 2026 11:11:39 GMT",
-        "retrieved_utc": "2026-12-15T21:40:14.079274+00:00",
-        "native_bytes": 398669535,
+        "etag": "\"ec0454a5dd42e1fc29f75acbcc90c2ae-48\"",
+        "last_modified": "Wed, 16 Dec 2026 11:12:43 GMT",
+        "retrieved_utc": "2026-12-16T21:41:13.905309+00:00",
+        "native_bytes": 399814977,
         "requested_ranges": 12,
         "transferred_bytes": 148282,
         "native": {
@@ -950,14 +950,14 @@
           ]
         },
         "dtype": "<i2",
-        "latestLabel": "2026-12-14"
+        "latestLabel": "2026-12-15"
       },
       "et_morton_actual": {
         "url": "https://silo-open-data.s3.ap-southeast-2.amazonaws.com/Official/annual/et_morton_actual/2026.et_morton_actual.nc",
-        "etag": "\"fd56ec09266f6337e1a550da79561494-48\"",
-        "last_modified": "Tue, 15 Dec 2026 11:11:24 GMT",
-        "retrieved_utc": "2026-12-15T21:40:19.870535+00:00",
-        "native_bytes": 398669535,
+        "etag": "\"73759f0bf2bf62bca7da85ddcabefda8-48\"",
+        "last_modified": "Wed, 16 Dec 2026 11:12:29 GMT",
+        "retrieved_utc": "2026-12-16T21:41:16.400183+00:00",
+        "native_bytes": 399814977,
         "requested_ranges": 12,
         "transferred_bytes": 148282,
         "native": {
@@ -987,20 +987,20 @@
           ]
         },
         "dtype": "<i2",
-        "latestLabel": "2026-12-14"
+        "latestLabel": "2026-12-15"
       }
     }
   },
   "eraSource": {
     "source": "Open-Meteo Historical Weather API / Copernicus ERA5 reanalysis",
-    "cutoff": "2026-12-09",
-    "inputSha256": "a5b8593837503fceb383e8e156cd8c1068c07d8627bd7bc2c6b2dfab4b559b10",
-    "retrievedAt": "2026-12-15T21:38:53.986718+00:00",
+    "cutoff": "2026-12-10",
+    "inputSha256": "9274678ce7874615ce3d19f02a493c5aeea332f4d4fabe2244722c2bee989f04",
+    "retrievedAt": "2026-12-16T21:40:23.914177+00:00",
     "requests": {
-      "Batlow": "https://archive-api.open-meteo.com/v1/archive?latitude=-35.5199&longitude=148.1472&models=era5&start_date=2026-08-12&end_date=2026-12-15&timezone=GMT&daily=precipitation_sum%2Cet0_fao_evapotranspiration%2Csoil_moisture_0_to_100cm_mean%2Cpressure_msl_mean%2Cwind_speed_10m_mean%2Cwind_direction_10m_dominant%2Cdew_point_2m_mean%2Cvapour_pressure_deficit_max%2Cshortwave_radiation_sum%2Ctemperature_2m_max",
-      "Dinner Plain": "https://archive-api.open-meteo.com/v1/archive?latitude=-37.023&longitude=147.241&models=era5&start_date=2026-08-12&end_date=2026-12-15&timezone=GMT&daily=precipitation_sum%2Cet0_fao_evapotranspiration%2Csoil_moisture_0_to_100cm_mean%2Cpressure_msl_mean%2Cwind_speed_10m_mean%2Cwind_direction_10m_dominant%2Cdew_point_2m_mean%2Cvapour_pressure_deficit_max%2Cshortwave_radiation_sum%2Ctemperature_2m_max",
-      "Tumut": "https://archive-api.open-meteo.com/v1/archive?latitude=-35.3002&longitude=148.2251&models=era5&start_date=2026-08-12&end_date=2026-12-15&timezone=GMT&daily=precipitation_sum%2Cet0_fao_evapotranspiration%2Csoil_moisture_0_to_100cm_mean%2Cpressure_msl_mean%2Cwind_speed_10m_mean%2Cwind_direction_10m_dominant%2Cdew_point_2m_mean%2Cvapour_pressure_deficit_max%2Cshortwave_radiation_sum%2Ctemperature_2m_max",
-      "Wagga Wagga": "https://archive-api.open-meteo.com/v1/archive?latitude=-35.1082&longitude=147.3598&models=era5&start_date=2026-08-12&end_date=2026-12-15&timezone=GMT&daily=precipitation_sum%2Cet0_fao_evapotranspiration%2Csoil_moisture_0_to_100cm_mean%2Cpressure_msl_mean%2Cwind_speed_10m_mean%2Cwind_direction_10m_dominant%2Cdew_point_2m_mean%2Cvapour_pressure_deficit_max%2Cshortwave_radiation_sum%2Ctemperature_2m_max"
+      "Batlow": "https://archive-api.open-meteo.com/v1/archive?latitude=-35.5199&longitude=148.1472&models=era5&start_date=2026-08-13&end_date=2026-12-16&timezone=GMT&daily=precipitation_sum%2Cet0_fao_evapotranspiration%2Csoil_moisture_0_to_100cm_mean%2Cpressure_msl_mean%2Cwind_speed_10m_mean%2Cwind_direction_10m_dominant%2Cdew_point_2m_mean%2Cvapour_pressure_deficit_max%2Cshortwave_radiation_sum%2Ctemperature_2m_max",
+      "Dinner Plain": "https://archive-api.open-meteo.com/v1/archive?latitude=-37.023&longitude=147.241&models=era5&start_date=2026-08-13&end_date=2026-12-16&timezone=GMT&daily=precipitation_sum%2Cet0_fao_evapotranspiration%2Csoil_moisture_0_to_100cm_mean%2Cpressure_msl_mean%2Cwind_speed_10m_mean%2Cwind_direction_10m_dominant%2Cdew_point_2m_mean%2Cvapour_pressure_deficit_max%2Cshortwave_radiation_sum%2Ctemperature_2m_max",
+      "Tumut": "https://archive-api.open-meteo.com/v1/archive?latitude=-35.3002&longitude=148.2251&models=era5&start_date=2026-08-13&end_date=2026-12-16&timezone=GMT&daily=precipitation_sum%2Cet0_fao_evapotranspiration%2Csoil_moisture_0_to_100cm_mean%2Cpressure_msl_mean%2Cwind_speed_10m_mean%2Cwind_direction_10m_dominant%2Cdew_point_2m_mean%2Cvapour_pressure_deficit_max%2Cshortwave_radiation_sum%2Ctemperature_2m_max",
+      "Wagga Wagga": "https://archive-api.open-meteo.com/v1/archive?latitude=-35.1082&longitude=147.3598&models=era5&start_date=2026-08-13&end_date=2026-12-16&timezone=GMT&daily=precipitation_sum%2Cet0_fao_evapotranspiration%2Csoil_moisture_0_to_100cm_mean%2Cpressure_msl_mean%2Cwind_speed_10m_mean%2Cwind_direction_10m_dominant%2Cdew_point_2m_mean%2Cvapour_pressure_deficit_max%2Cshortwave_radiation_sum%2Ctemperature_2m_max"
     },
     "grid": {
       "Dinner Plain": {
@@ -1028,10 +1028,10 @@
   "siloSource": "Queensland Government SILO, 0.05 degree station-derived grid, CC BY 4.0",
   "nativeCellQualityCode": null,
   "cost": {
-    "requests": 121,
-    "bytes": 1482930,
-    "seconds": 84.06
+    "requests": 124,
+    "bytes": 1492338,
+    "seconds": 64.2
   },
-  "retrievedAt": "2026-12-15T21:39:23.525027+00:00",
-  "liveCommit": "b6a55598d50b28f2693fe32482b09c1a2ab15379"
+  "retrievedAt": "2026-12-16T21:40:48.016059+00:00",
+  "liveCommit": "b555c7267e6b54a4403ff18f5ac14cc447aa173f"
 }
