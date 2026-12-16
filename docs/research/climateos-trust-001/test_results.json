@@ -1,0 +1,193 @@
+{
+  "schema": "climateos.trust.p0.local_checks.v1",
+  "scope": "OFFLINE_SYNTHETIC_ONLY",
+  "runtime": {
+    "node": "v24.18.0",
+    "openssl": "3.5.7",
+    "fipsMode": 0
+  },
+  "summary": {
+    "PASS": 43,
+    "FAIL": 0,
+    "BLOCKED": 0
+  },
+  "results": [
+    {
+      "id": "C01 current-valid signed profile",
+      "status": "PASS"
+    },
+    {
+      "id": "C02 changed evidence rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "C03 unknown signed algorithm rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "C04 current expired key rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "C05 current revoked key rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "C06 independently anchored old evidence allowed only in historical fixture mode",
+      "status": "PASS"
+    },
+    {
+      "id": "C07 self-asserted time without anchor cannot recover expired key",
+      "status": "PASS"
+    },
+    {
+      "id": "C08 wrong-envelope anchor not transferable",
+      "status": "PASS"
+    },
+    {
+      "id": "C09 pre-anchor compromise invalidates historical evidence",
+      "status": "PASS"
+    },
+    {
+      "id": "C10 post-anchor administrative revocation retains earlier fixture history",
+      "status": "PASS"
+    },
+    {
+      "id": "C11 unknown verifier key rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "C12 future or earlier-than-statement witness rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "C13 rotation renewal preserves original bytes, digest, and PENDING",
+      "status": "PASS"
+    },
+    {
+      "id": "C14 renewal cannot launder unverifiable history",
+      "status": "PASS"
+    },
+    {
+      "id": "C15 renewal cannot use expired replacement key",
+      "status": "PASS"
+    },
+    {
+      "id": "C16 invalid/missing key validity policy fails closed",
+      "status": "PASS"
+    },
+    {
+      "id": "C17 authenticated unsupported physical statement stays unproven",
+      "status": "PASS"
+    },
+    {
+      "id": "C18 native ML-DSA-65 genuine sign and verify",
+      "status": "PASS"
+    },
+    {
+      "id": "C19 native ML-DSA-65 changed message rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "C20 native ML-DSA-65 unrelated ephemeral key rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "G01 missing trusted grant defaults to BLOCK",
+      "status": "PASS"
+    },
+    {
+      "id": "G02 missing ACK defaults to BLOCK",
+      "status": "PASS"
+    },
+    {
+      "id": "G03 ACK must bind exact grant digest",
+      "status": "PASS"
+    },
+    {
+      "id": "G04 repeated ACK is idempotent",
+      "status": "PASS"
+    },
+    {
+      "id": "G05 valid zero-cost fixture allows no actual execution",
+      "status": "PASS"
+    },
+    {
+      "id": "G06 all five permission dimensions are enforced",
+      "status": "PASS"
+    },
+    {
+      "id": "G07 expiry is exclusive; future grant also blocked",
+      "status": "PASS"
+    },
+    {
+      "id": "G08 replay cannot reserve twice",
+      "status": "PASS"
+    },
+    {
+      "id": "G09 zero budget rejects any positive proposed cost",
+      "status": "PASS"
+    },
+    {
+      "id": "G10 missing, unknown, negative, fractional or unsafe costs rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "G11 model suggestion cannot introduce an approval field",
+      "status": "PASS"
+    },
+    {
+      "id": "G12 audit unavailable prevents any allow or reservation",
+      "status": "PASS"
+    },
+    {
+      "id": "G13 receipt must refer to an allowed decision and cannot claim real execution",
+      "status": "PASS"
+    },
+    {
+      "id": "G14 duplicate identical receipt is idempotent; alternate id conflicts",
+      "status": "PASS"
+    },
+    {
+      "id": "G15 receipt id cannot be reassigned to another decision",
+      "status": "PASS"
+    },
+    {
+      "id": "G16 actual decisions and rejections use reused PR209 audit chain",
+      "status": "PASS"
+    },
+    {
+      "id": "G17 post-construction caller mutation cannot expand grant",
+      "status": "PASS"
+    },
+    {
+      "id": "G18 cumulative synthetic reservation cannot exceed declared toy budget",
+      "status": "PASS"
+    },
+    {
+      "id": "E01 complete synthetic passport does not promote scientific maturity",
+      "status": "PASS"
+    },
+    {
+      "id": "E02 missing licence or unknown retention pauses reliance",
+      "status": "PASS"
+    },
+    {
+      "id": "E03 private permission or promoted review rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "E04 malformed digest rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "L01 two contradictory authorized statements both verify; neither establishes physical truth",
+      "status": "PASS"
+    }
+  ],
+  "externalCalls": 0,
+  "keysPersisted": false,
+  "scientificAdmission": "PENDING",
+  "interoperability": "NOT_TESTED",
+  "productionSecurity": "NOT_ESTABLISHED"
+}
