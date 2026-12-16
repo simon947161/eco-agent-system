@@ -1,0 +1,30 @@
+{
+ "access_date":"2026-12-16 UTC",
+ "licence":"Links and original factual notes only. No rights to redistribute source bodies, raw data, graphics or site records assumed. Source byte hashes unavailable.",
+ "R0_mapping":{"PRIMARY_VERIFIED":"PRIMARY_REPORTED where institution rechecked, no validation","SECONDARY_REPORTED":"context only","UNVERIFIED":"exclude","CONFLICT":"exclude","NOT_IDENTIFIABLE":"exclude","BLOCKED":"exclude"},
+ "admission":{"REPRODUCED_ARITHMETIC":"arithmetic on published rounded values only","SCENARIO_ONLY":"hypothetical inputs in assumptions.json only","EMPIRICAL_VALIDATED":[]},
+ "source_urls":{
+  "NG":"https://www.nationalgrid.com/about-us/innovation/emerald-ai",
+  "PRE":"https://arxiv.org/html/2606.25098v1",
+  "DK":"https://www.daikin.co.jp/press/2026/20260317",
+  "DOE":"https://www.energy.gov/cmei/femp/best-management-practice-10-cooling-tower-management",
+  "AEMO":"https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/market-operations/settlements-and-payments/settlements/carbon-dioxide-equivalent-intensity-index"
+ },
+ "records":[
+  {"id":"uk-01","source":"NG","locator":"A live trial of AI grid technology in the UK","scope":"London, Nebius cluster, five days Dec 2025","value":96,"unit":"GPU/cluster","grade":"PRIMARY_REPORTED"},
+  {"id":"uk-02","source":"NG","locator":"Reducing power demand by a third in under 60 seconds","scope":"London, Dec 2025, peak response upper result, baseline interval not recovered","value":40,"unit":"% demand reduction, up to","grade":"PRIMARY_REPORTED"},
+  {"id":"uk-events","source":"NG","locator":"A live trial","scope":"December 2025, London","value":200,"unit":"simulated signals, strict lower bound","grade":"PRIMARY_REPORTED"},
+  {"id":"uk-dispatch","source":"PRE","locator":"§4, §5.5","scope":"London 130 kW cluster, five days, 5 min carbon signal experiment, preprint. 22 dispatches and >200 events may differ in scope. No reconciliation or recovery telemetry.","value":22,"unit":"dispatch events","recovery_kWh":null,"grade":"PRIMARY_REPORTED"},
+  {"id":"au-ef","source":"AEMO","locator":"CDEII summary results, search extract","scope":"NEM regional daily summaries cannot identify hourly NSW marginal effects","value":null,"unit":"kgCO2e/kWh marginal","grade":"NOT_IDENTIFIABLE"},
+  {"id":"jp-01","source":"DK","locator":"2026-03-17 results, annual row and test conditions","scope":"Tokyo Ichibancho Tokyu Building, part of ITFOR tenancy ~500 m2. Jan-Dec 2025 vs prior year HVAC plus ventilation, comfort survey. Floor count not independently established.","value":24.6,"unit":"% annual reduction","saved_kWh":7912,"grade":"PRIMARY_REPORTED"},
+  {"id":"jp-02","source":"DK","locator":"heating row","scope":"same Tokyo zone Jan-Mar & Dec heating period vs previous year","value":52.1,"unit":"% heating period reduction","saved_kWh":4969,"grade":"PRIMARY_REPORTED"},
+  {"id":"jp-season","source":"DK","locator":"cooling, intermediate rows and footnotes 8/9","scope":"Tokyo 2025, intermediate months table 4/6/10/11 vs footnote 4/5/10/11. Do not infer monthly series.","value":[1637,1306],"unit":"kWh reduction cooling, intermediate respectively","grade":"PRIMARY_REPORTED"},
+  {"id":"tower","source":"DOE","locator":"Best Management Practice 10, makeup and cycles of concentration","scope":"open evaporative tower physics, no site measurements","value":null,"unit":"m3 per interval","grade":"PRIMARY_REPORTED"},
+  {"id":"sa-02","source":"csc-sa","locator":"2030 expansion paragraph","scope":"Saudi Arabia, lower-bound projection, withdrawal vs consumption and facilities unknown. No ratio with sa-01.","value":426000000000,"unit":"L/yr lower bound","grade":"NOT_IDENTIFIABLE"}
+ ],
+ "model_links":{
+  "W1":{"claim_ids":["uk-01","uk-02","uk-events","uk-dispatch","au-ef","au-01"],"source_ids":["csc-uk","NG","PRE","AEMO","csc-au"],"functional_unit":"80 identical completed tasks and fixed workload, one synthetic day"},
+  "W2":{"claim_ids":["jp-01","jp-02","jp-season","au-03"],"source_ids":["DK","csc-jp","csc-au"],"functional_unit":"one zone-day, 10 occupied hours, same scheduled outdoor air per person"},
+  "W3":{"claim_ids":["tower","sa-01","sa-02","au-01","za-03","in-01"],"source_ids":["DOE","csc-sa","csc-au","csc-za","csc-in"],"functional_unit":"1000 kWh IT, one hour of identical useful compute assumed"}
+ }
+}

@@ -1,0 +1,2 @@
+# Attribution
+Climate Scorecard tag 105, 13 Dec 2026; source URLs in index. All Rights Reserved; no article body, images or primary report tables redistributed. Original notes/code contributed under repository MIT license; Natural Earth public-domain 1:110m land geometry, inherited from the supplied preview (blob 04811d72fff2701ec67587e30ad8942675b511e3 per preview receipt; exact source geometry bytes not independently fetched here). https://www.naturalearthdata.com/about/terms-of-use/ . Geometry rounded in preview; no facility-level geolocation. External links optional.

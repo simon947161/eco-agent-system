@@ -1,0 +1,4 @@
+# CSC-ATLAS-001 · Research review build / 研究验收候选包
+PARTIAL — not approved for publication or production integration. Extract and open index.html directly (file://) or upload the extracted static files only after approval. No CDN/API keys or runtime network dependencies; links require voluntary navigation. 16 representative nodes, 15 explicit candidate comparisons (not actual partners), selected quantitative claims and evidence states. Evidence/case detail is partially bilingual (technical claim and condition fields retain English); no final scientific acceptance. Reduced motion respected by inherited controls. Desktop/mobile screenshots and real browser receipt in review package. 地球旋转、暂停、二维、拖动、缩放、主题/证据/图层筛选和导出；所有连线为待证假设。需复查来源正文、完整量化主张和生产接口；不自行部署。
+
+Test note: file:// navigation was blocked by this managed test environment; actual Chromium offline rendering of identical HTML passed. Direct opening in a normal browser and hosting still require acceptance.
