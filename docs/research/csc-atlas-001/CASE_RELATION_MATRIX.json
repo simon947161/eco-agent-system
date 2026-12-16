@@ -1,0 +1,317 @@
+[
+  {
+    "id": "hyp-br-au",
+    "a": "br",
+    "b": "au",
+    "from_id": "br",
+    "to_id": "au",
+    "theme": "nature",
+    "status": "HYPOTHESIS",
+    "en": "Compare lightweight rainfall and forest monitoring; test rainfall skill under Australian storm regimes",
+    "zh": "轻量降雨与森林监测迁移；测试澳洲暴雨环境技能",
+    "evidence_ids": [
+      "csc-br",
+      "csc-au"
+    ],
+    "variables": "rainfall intensity, precision/recall, forecast lead, energy per forecast",
+    "conditions": "Local radar/ground truth; climate regime differences and training leakage",
+    "validation_method": "paired hindcast with spatially held-out storms; measure energy at same skill",
+    "counterexample": "Brazil hydrological conditions not Australia",
+    "limitations": "No actual partnership, physical flow, finance or data transfer established. Comparable functional unit and independent evidence required.",
+    "direction": "candidate knowledge transfer to Australian research; not real flow"
+  },
+  {
+    "id": "hyp-ca-au",
+    "a": "ca",
+    "b": "au",
+    "from_id": "ca",
+    "to_id": "au",
+    "theme": "weather",
+    "status": "HYPOTHESIS",
+    "en": "Compare municipal heat risk and weather emulators",
+    "zh": "比较城市热风险与气象模拟器",
+    "evidence_ids": [
+      "csc-ca",
+      "csc-au"
+    ],
+    "variables": "air temperature, heat exposure, forecast error, compute kWh",
+    "conditions": "Comparable exposure, grid resolution, observation coverage and governance",
+    "validation_method": "holdout heat-event test against independent sensors",
+    "counterexample": "Canadian urban climate differs from regional NSW",
+    "limitations": "No actual partnership, physical flow, finance or data transfer established. Comparable functional unit and independent evidence required.",
+    "direction": "candidate knowledge transfer to Australian research; not real flow"
+  },
+  {
+    "id": "hyp-cn-au",
+    "a": "cn",
+    "b": "au",
+    "from_id": "cn",
+    "to_id": "au",
+    "theme": "weather",
+    "status": "HYPOTHESIS",
+    "en": "Compare Pangu-like forecast information with local observation network",
+    "zh": "比较盘古类预报与本地观测网络",
+    "evidence_ids": [
+      "csc-cn",
+      "csc-au"
+    ],
+    "variables": "rainfall, wind, skill, lead time",
+    "conditions": "Licensing, observation quality, comparable grid/time resolution",
+    "validation_method": "compare against BOM baseline and out-of-sample events",
+    "counterexample": "No inferred monsoon causal link",
+    "limitations": "No actual partnership, physical flow, finance or data transfer established. Comparable functional unit and independent evidence required.",
+    "direction": "candidate knowledge transfer to Australian research; not real flow"
+  },
+  {
+    "id": "hyp-eu-au",
+    "a": "eu",
+    "b": "au",
+    "from_id": "eu",
+    "to_id": "au",
+    "theme": "policy",
+    "status": "HYPOTHESIS",
+    "en": "Compare data-centre disclosure and Destination Earth evidence semantics",
+    "zh": "比较数据中心披露及地球数字孪生证据语义",
+    "evidence_ids": [
+      "csc-eu",
+      "csc-au"
+    ],
+    "variables": "PUE, WUE, energy, reporting coverage",
+    "conditions": "Regional boundaries and harmonised definitions; local regulatory fit",
+    "validation_method": "audit same facility-year indicators and independent observation coverage",
+    "counterexample": "EU overlap with member states; no aggregation",
+    "limitations": "No actual partnership, physical flow, finance or data transfer established. Comparable functional unit and independent evidence required.",
+    "direction": "candidate knowledge transfer to Australian research; not real flow"
+  },
+  {
+    "id": "hyp-fr-au",
+    "a": "fr",
+    "b": "au",
+    "from_id": "fr",
+    "to_id": "au",
+    "theme": "energy",
+    "status": "HYPOTHESIS",
+    "en": "Compare low-carbon grid conditions and cooling constraints",
+    "zh": "比较低碳电网条件与冷却限制",
+    "evidence_ids": [
+      "csc-fr",
+      "csc-au"
+    ],
+    "variables": "hourly marginal gCO2e/kWh, kWh, water withdrawal",
+    "conditions": "Time-specific grid mix, water stress, same workload",
+    "validation_method": "matched workload and hourly emissions sensitivity",
+    "counterexample": "Annual clean-grid share not marginal emissions",
+    "limitations": "No actual partnership, physical flow, finance or data transfer established. Comparable functional unit and independent evidence required.",
+    "direction": "candidate knowledge transfer to Australian research; not real flow"
+  },
+  {
+    "id": "hyp-de-au",
+    "a": "de",
+    "b": "au",
+    "from_id": "de",
+    "to_id": "au",
+    "theme": "energy",
+    "status": "HYPOTHESIS",
+    "en": "Compare grid flexibility and useful waste heat near demand",
+    "zh": "比较电网柔性及靠近热用户的余热利用",
+    "evidence_ids": [
+      "csc-de",
+      "csc-au"
+    ],
+    "variables": "MW, MWh, heat temperature, seasonal demand",
+    "conditions": "Network capacity, heat offtake, COP, economics and permits",
+    "validation_method": "hourly heat sink plus matched workload baseline",
+    "counterexample": "NSW demand for low-grade heat may be seasonal/too distant",
+    "limitations": "No actual partnership, physical flow, finance or data transfer established. Comparable functional unit and independent evidence required.",
+    "direction": "candidate knowledge transfer to Australian research; not real flow"
+  },
+  {
+    "id": "hyp-in-au",
+    "a": "in",
+    "b": "au",
+    "from_id": "in",
+    "to_id": "au",
+    "theme": "nature",
+    "status": "HYPOTHESIS",
+    "en": "Test precision irrigation and drought monitoring",
+    "zh": "检验精准灌溉及干旱监测",
+    "evidence_ids": [
+      "csc-in",
+      "csc-au"
+    ],
+    "variables": "soil moisture, ET0, irrigation m3, yield",
+    "conditions": "Crop, soil depth, calibration, water rights and access",
+    "validation_method": "paired seasonal field trial; water balance and yield",
+    "counterexample": "Potential water savings not measured for Australia",
+    "limitations": "No actual partnership, physical flow, finance or data transfer established. Comparable functional unit and independent evidence required.",
+    "direction": "candidate knowledge transfer to Australian research; not real flow"
+  },
+  {
+    "id": "hyp-id-au",
+    "a": "id",
+    "b": "au",
+    "from_id": "id",
+    "to_id": "au",
+    "theme": "nature",
+    "status": "HYPOTHESIS",
+    "en": "Compare radar nowcasts and peat/fire warning methods",
+    "zh": "比较雷达临近预报与火险预警方法",
+    "evidence_ids": [
+      "csc-id",
+      "csc-au"
+    ],
+    "variables": "forecast resolution, rainfall error, false alarm, warning lead",
+    "conditions": "Tropical vs temperate climate and sensor quality",
+    "validation_method": "local out-of-sample event evaluation",
+    "counterexample": "Peat fire mechanisms not identical to Australian bushfires",
+    "limitations": "No actual partnership, physical flow, finance or data transfer established. Comparable functional unit and independent evidence required.",
+    "direction": "candidate knowledge transfer to Australian research; not real flow"
+  },
+  {
+    "id": "hyp-jp-au",
+    "a": "jp",
+    "b": "au",
+    "from_id": "jp",
+    "to_id": "au",
+    "theme": "build",
+    "status": "HYPOTHESIS",
+    "en": "Transfer HVAC control evaluation protocol to Australian buildings",
+    "zh": "将暖通控制评价方法用于澳洲建筑",
+    "evidence_ids": [
+      "csc-jp",
+      "csc-au"
+    ],
+    "variables": "HVAC kWh, temperature, RH, occupancy, CO2",
+    "conditions": "Same comfort/service; climate zones, equipment and BMS access",
+    "validation_method": "weather-normalised M&V; independent baseline; compare energy and comfort",
+    "counterexample": "24.6% trial cannot be extrapolated",
+    "limitations": "No actual partnership, physical flow, finance or data transfer established. Comparable functional unit and independent evidence required.",
+    "direction": "candidate knowledge transfer to Australian research; not real flow"
+  },
+  {
+    "id": "hyp-ng-au",
+    "a": "ng",
+    "b": "au",
+    "from_id": "ng",
+    "to_id": "au",
+    "theme": "nature",
+    "status": "HYPOTHESIS",
+    "en": "Compare low-compute warnings and off-grid resilience",
+    "zh": "比较低算力预警与离网韧性",
+    "evidence_ids": [
+      "csc-ng",
+      "csc-au"
+    ],
+    "variables": "warning lead, uptime, energy/alert, sensor coverage",
+    "conditions": "Observation density, connectivity, governance and accessibility",
+    "validation_method": "test warning performance on local events and service continuity",
+    "counterexample": "No evidence of partnership; rural context differs",
+    "limitations": "No actual partnership, physical flow, finance or data transfer established. Comparable functional unit and independent evidence required.",
+    "direction": "candidate knowledge transfer to Australian research; not real flow"
+  },
+  {
+    "id": "hyp-sa-au",
+    "a": "sa",
+    "b": "au",
+    "from_id": "sa",
+    "to_id": "au",
+    "theme": "water",
+    "status": "HYPOTHESIS",
+    "en": "Compare dry/closed-loop cooling, desalination and treated wastewater scenarios",
+    "zh": "比较干冷/闭环、淡化和再生水冷却情景",
+    "evidence_ids": [
+      "csc-sa",
+      "csc-au"
+    ],
+    "variables": "heat rejection MWth, wet-bulb, withdrawal m3, consumption m3, salinity",
+    "conditions": "Same IT load, weather, water source, discharge permits and energy",
+    "validation_method": "hourly thermal/water balance with primary metering",
+    "counterexample": "426bn L estimate unverified; desalination has energy/brine trade-offs",
+    "limitations": "No actual partnership, physical flow, finance or data transfer established. Comparable functional unit and independent evidence required.",
+    "direction": "candidate knowledge transfer to Australian research; not real flow"
+  },
+  {
+    "id": "hyp-za-au",
+    "a": "za",
+    "b": "au",
+    "from_id": "za",
+    "to_id": "au",
+    "theme": "water",
+    "status": "HYPOTHESIS",
+    "en": "Compare orchard water-stress sensing and compute-water tradeoffs",
+    "zh": "比较果园水分胁迫观测与算力用水权衡",
+    "evidence_ids": [
+      "csc-za",
+      "csc-au"
+    ],
+    "variables": "ET, soil water, yield, withdrawal, marginal emissions",
+    "conditions": "Crop/soil/climate match, metering, consent and water allocation",
+    "validation_method": "paired orchard trial; separate water footprints by catchment",
+    "counterexample": "Cape Town 580 MW planned; no physical flow",
+    "limitations": "No actual partnership, physical flow, finance or data transfer established. Comparable functional unit and independent evidence required.",
+    "direction": "candidate knowledge transfer to Australian research; not real flow"
+  },
+  {
+    "id": "hyp-es-au",
+    "a": "es",
+    "b": "au",
+    "from_id": "es",
+    "to_id": "au",
+    "theme": "water",
+    "status": "HYPOTHESIS",
+    "en": "Compare wind forecasts and drought/flood decision value",
+    "zh": "比较风电预报及旱涝决策价值",
+    "evidence_ids": [
+      "csc-es",
+      "csc-au"
+    ],
+    "variables": "forecast MAE, curtailment MWh, water balance",
+    "conditions": "Wind regime, dispatch rules, validation data",
+    "validation_method": "paired forecast comparison plus avoided curtailment audit",
+    "counterexample": "2030 target not current output",
+    "limitations": "No actual partnership, physical flow, finance or data transfer established. Comparable functional unit and independent evidence required.",
+    "direction": "candidate knowledge transfer to Australian research; not real flow"
+  },
+  {
+    "id": "hyp-uk-au",
+    "a": "uk",
+    "b": "au",
+    "from_id": "uk",
+    "to_id": "au",
+    "theme": "energy",
+    "status": "HYPOTHESIS",
+    "en": "Test flexible compute loads under Australian grid signals",
+    "zh": "测试澳洲电网信号下的柔性算力负荷",
+    "evidence_ids": [
+      "csc-uk",
+      "csc-au"
+    ],
+    "variables": "MW, response seconds, recovery kWh, latency, SLA",
+    "conditions": "Deferrable tasks, grid signals, workload quality, reliability and cybersecurity",
+    "validation_method": "same completed work; peak and rebound energy; fail-safe test",
+    "counterexample": "96-GPU short trial does not establish scalable or net annual savings",
+    "limitations": "No actual partnership, physical flow, finance or data transfer established. Comparable functional unit and independent evidence required.",
+    "direction": "candidate knowledge transfer to Australian research; not real flow"
+  },
+  {
+    "id": "hyp-us-au",
+    "a": "us",
+    "b": "au",
+    "from_id": "us",
+    "to_id": "au",
+    "theme": "weather",
+    "status": "HYPOTHESIS",
+    "en": "Compare wildfire warning and long-lived infrastructure cost",
+    "zh": "比较山火预警与长寿命基础设施成本",
+    "evidence_ids": [
+      "csc-us",
+      "csc-au"
+    ],
+    "variables": "precision, lead, lifetime CO2e, grid capacity",
+    "conditions": "Local fuel/weather, sensors, power contracts, governance",
+    "validation_method": "held-out fire events; life-cycle baseline at same delivered service",
+    "counterexample": "No proof of international operation or emissions offset",
+    "limitations": "No actual partnership, physical flow, finance or data transfer established. Comparable functional unit and independent evidence required.",
+    "direction": "candidate knowledge transfer to Australian research; not real flow"
+  }
+]

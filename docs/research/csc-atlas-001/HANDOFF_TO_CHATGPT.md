@@ -1,0 +1,2 @@
+# Independent acceptance handoff
+Status PARTIAL. Review source_index, selected claims, unit conversions, byline discrepancies, India CEEW date conflict and Saudi missing provenance; verify eight indexed articles in full. Check P3 browser receipt and adapter fixture; do not equate UI success with scientific validity. Reconcile #217/#220 fixed heads, run full upstream regressions only on authorised isolated branch. Do not merge, deploy, send email or publish pending Founder/independent review. No assertion of external Codex ACK.
