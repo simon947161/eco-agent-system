@@ -11,3 +11,12 @@
 |删除|具写权限者按编号可更新或删除他人的附件，按精确名称只能处理自己的，重名歧义可返回 409。不能依赖附件长期存在。|
 
 建议复核者独立保留许可允许的原件、来源和时间、许可范围、HEAD、路径、Git blob ID、原始字节 SHA-256、执行回执及复核结论。附件若存在还须记录编号、版本、更新时间和正文及附属文件摘要。缺失、错配或更新后未复核均暂停依赖该证据。未绑定展示件不得替代提交。本次仅使用版本化文件，原始输出与脚本同提交，独立归档待复核者确认。没有改变审批或历史记录。
+
+## 复核补充 · 持续工作与消息边界
+
+|官方资料|能支持的判断|本轮证据与未知|
+|---|---|---|
+|[Codex Goals](https://developers.openai.com/cookbook/examples/codex/using_goals_in_codex)、[Ona 公告](https://openai.com/index/openai-to-acquire-ona/)|目标可跨轮保留。公告介绍持久环境技术与后续计划|本轮从原 PR 和固定文件继续工作。无人值守进程存活、断线恢复、持久磁盘及账号可用性 UNKNOWN，不能从任务续接推定|
+|[Dot 通信指南](https://developers.openai.com/training/walkthroughs/dots/reach-your-dot)、[邮件说明](https://help.openai.com/en/articles/20001732-set-up-and-use-your-dots-email)|平台描述多种联系途径，邮件需设置，渠道受众和可见范围不同|仅见 GitHub #238 → 执行线程 ACK → Draft #239 → 线程复核回执 → 同一 PR 补充。未验证 Dot 投递、自动转发、通知到达或跨渠道同步，均 UNKNOWN|
+
+本次未发测试消息或邮件，未创建持久任务、连接器或附件。上述路径是本轮发生的步骤，不能推定步骤之间已自动化。

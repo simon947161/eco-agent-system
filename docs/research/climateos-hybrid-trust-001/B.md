@@ -20,3 +20,9 @@
 3. 沿用 Passport 记录脱敏提案摘要、策略版本、建议及来源、规则决定、原因、时间、预算、关联 ID 和实际结果。追踪信息不参与授权。
 
 纸面例子（未执行）：授权内的零费用合成表格只读汇总可 ALLOW。已在允许范围但政策要求复核的公开图表发布为 REVIEW。未授予写入、零预算下付费或受限数据外传均 BLOCK，即使模型建议放行。删除分类器也不能使上述三种禁止动作获准。
+
+## 复核补充 · 产品边界
+
+- Google 官方名称为 [Gemini Decisions API](https://docs.cloud.google.com/gemini/platform/models/capabilities/decisions)。[官方示例](https://codelabs.developers.google.com/getting-started-with-gemini-decisions-api)演示二元、多选和有序评分问题的概率输出。它和 NVIDIA Decision 都可作为建议来源。Confidential Agents 讨论执行环境与合规，不能代替分类接口。云端调用前须另核数据出口、缓存、区域、权限和费用，当前只作接口参考。
+- [DeepSeek Computer Use](https://api-docs.deepseek.com/zh-cn/guides/computer_use/) 的官方说明涵盖客户端执行、窗口反馈及 Harness 默认关闭的内置插件，列出 V4.1-Flash-1214 起的支持范围和按应用授权。与 OpenAI Computer Use 分属独立产品，不能互证协议兼容或安全。前台控制和截图出口须独立审查，当前 HOLD。未启用插件或访问设备。
+- [NVIDIA](https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/) 描述约 8B 参数。按 8×10⁹ × 每参数位数 ÷ 8，16/8/4 位理论裸权重约 16/8/4 GB（十进制），不含量化元数据、缓存、激活、框架、工作区或并发开销。未验证量化可用性、显存适配、吞吐或延迟。仅建议保留分类器设计供审阅。

@@ -29,4 +29,14 @@
 |[#234](https://github.com/simon947161/eco-agent-system/pull/234)|[b1ff6cf1733f672f85128194f917f5484e2aa8bc](https://github.com/simon947161/eco-agent-system/tree/b1ff6cf1733f672f85128194f917f5484e2aa8bc)|EVIDENCE_MATRIX.csv 中 EB-001 身份未证，不猜测模型|
 |[#236](https://github.com/simon947161/eco-agent-system/pull/236)|[3e0f4022aa6961c773346f8c32d2b4b19bdbdf54](https://github.com/simon947161/eco-agent-system/tree/3e0f4022aa6961c773346f8c32d2b4b19bdbdf54)|对应 #188，既有两时段合成冷却比较不作为 S1 观测|
 
-[任务 #238](https://github.com/simon947161/eco-agent-system/issues/238) 与 [#235](https://github.com/simon947161/eco-agent-system/issues/235) 仅作为范围与治理依赖引用。11 项兼容性评分缺项：在 #230、#232、#231 的 MASTER_RESEARCH_PLAN.md、SOURCE_REGISTRY.csv 及 #234 的 EVIDENCE_MATRIX.csv 所查范围未定位到权威十一项定义、权重和门槛。登记字段数量不能替代评分。十一项均未评分，待提供固定量表后再映射，不以零分填充。
+[任务 #238](https://github.com/simon947161/eco-agent-system/issues/238) 与 [#235](https://github.com/simon947161/eco-agent-system/issues/235) 仅作为范围与治理依赖引用。
+
+## 补充来源与许可（2026-12-16）
+
+|一手资料|用途|许可处理|
+|---|---|---|
+|[Google Decisions](https://docs.cloud.google.com/gemini/platform/models/capabilities/decisions) · [Codelab](https://codelabs.developers.google.com/getting-started-with-gemini-decisions-api)|分类与数据边界|引用说明，未使用 API 或复制样例|
+|[DeepSeek](https://api-docs.deepseek.com/zh-cn/guides/computer_use/)|电脑操作支持范围|仅引用，插件、模型及目标应用条款另核|
+|[Goals](https://developers.openai.com/cookbook/examples/codex/using_goals_in_codex) · [Ona](https://openai.com/index/openai-to-acquire-ona/)|跨轮目标与持久环境计划|仅引用，不推定服务权益|
+|[Dot 指南](https://developers.openai.com/training/walkthroughs/dots/reach-your-dot) · [邮件](https://help.openai.com/en/articles/20001732-set-up-and-use-your-dots-email)|渠道边界|仅引用，不推定账号已开通|
+|Radar 2026-11-04、11-18 一致口径，由复核方提供|[十一项权重](RADAR.md)|仅转录指标、权重和门槛，未独立核对原版|
