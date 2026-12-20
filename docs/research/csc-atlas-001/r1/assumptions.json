@@ -1,0 +1,30 @@
+{
+  "grade":"SCENARIO_ONLY",
+  "clock":"SYNTHETIC local standard day UTC+10, interval start, 24 x 1 h. No actual dates or measured weather.",
+  "W1": {
+    "region":"NSW-like, synthetic average EF (not marginal)",
+    "fixed_IT_kW":60,"other_kW":8,"one_job_kWh":1,"job_count":80,
+    "release_h":17,"base_end_h":19,"recovery_start_h":20,"deadline_h":24,
+    "facility_cap_kW":140,"cooling_kW_per_IT_kW":0.2,
+    "background_EF_kgCO2e_kWh":0.45,"event_EF":0.8,"recovery_EF":0.3,"rebound_fraction":0.05,
+    "sensitivities":{"neutral":{"recovery_EF":0.8,"rebound_fraction":0},"dirty":{"recovery_EF":0.95},"capacity":{"facility_cap_kW":115},"late":{"deadline_h":21},"free_recovery":{"rebound_fraction":0}}
+  },
+  "W2":{
+    "C_Wh_K":5000,"UA_W_K":300,"COP_heat":3,"COP_cool":3.5,
+    "T_initial_C":23,"T_min_C":21,"T_max_C":25,"Q_limit_W":45000,
+    "outdoor_mean_C":8,"diurnal_amplitude_C":6,"peak_solar_W":2000,"person_W":90,"people":20,
+    "occupied_start":8,"occupied_end":18,"vent_L_s_person":10,"fan_W":600,
+    "rho_cp_J_L_K":1.2,"controller_W":25,"assumed_RH_pct":50,"assumed_CO2_ppm":800,
+    "sensitivities":{"warm":{"outdoor_mean_C":30},"leaky":{"UA_W_K":500},"high_COP":{"COP_heat":4.5},"busy":{"people":40},"flat":{"outdoor_mean_C":23,"diurnal_amplitude_C":0,"peak_solar_W":0,"person_W":0},"undersized":{"Q_limit_W":3000}}
+  },
+  "W3":{
+    "regions":{"SA_hot":{"dry_C":44,"wet_C":29,"EF":0.65,"water_cap_m3":1},"AU_temperate":{"dry_C":26,"wet_C":17,"EF":0.4,"water_cap_m3":2}},
+    "IT_kWh":1000,"hours":1,"latent_kJ_kg":2430,"density_kg_m3":1000,
+    "cycles":4,"drift_over_evap":0.002,"export_kWh_th":0,"storage_kWh_th":0,
+    "tank_change_m3":0,"coincident_sink_kWh_th":250,"recovery_fraction_ceiling":0.3,
+    "technology_PUE_at_26dry_17wet_slope_per_K_evap_share_service_m3":{
+      "dry":[1.21,0.006,0,0,0.02],"evaporative":[1.12,0,0.008,0.8,0.02],"closed_hybrid":[1.16,0.003,0.004,0.35,0.03]
+    },
+    "sensitivities":{"humid":{"wet_C_delta":5},"efficient":{"PUE_delta":-0.04},"carbon_light":{"EF":0.12},"low_cycles":{"cycles":2},"less_latent":{"evap_multiplier":0.7}}
+  }
+}
