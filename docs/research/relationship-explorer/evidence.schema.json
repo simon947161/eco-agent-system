@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "climateos:relationship-explorer:evidence:1",
+  "title": "Linked evidence catalogue; admission is a separate decision",
+  "type": "object",
+  "required": ["schema_version", "as_of", "scope", "assets"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "as_of": {"type": "string"},
+    "scope": {"type": "string"},
+    "assets": {"type": "array", "items": {"$ref": "#/$defs/asset"}}
+  },
+  "$defs": {
+    "asset": {
+      "type": "object",
+      "required": ["id", "title", "themes", "source_type", "availability", "canonical_ref", "url", "provenance", "licence", "units", "depth_support", "valid_time", "available_time", "freshness", "qc", "uncertainty", "lineage", "exploration_eligible", "validation_eligible", "admission", "limitations"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "source_type": {"enum": ["observation", "model", "reanalysis", "forecast", "synthetic", "metadata-only"]},
+        "availability": {"enum": ["available_bytes", "metadata-only", "restricted", "missing"]},
+        "canonical_ref": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+        "url": {"type": "string", "pattern": "^https://"},
+        "licence": {"type": "object", "required": ["status", "basis"], "properties": {"status": {"enum": ["permitted", "unknown", "restricted"]}}},
+        "units": {"type": ["object", "null"]},
+        "depth_support": {"type": "string"},
+        "available_time": {"type": ["string", "null"]},
+        "lineage": {"type": "array", "items": {"type": "string"}},
+        "exploration_eligible": {"type": "boolean"},
+        "validation_eligible": {"type": "boolean"},
+        "limitations": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

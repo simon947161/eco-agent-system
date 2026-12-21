@@ -1,0 +1,36 @@
+<section id="explorer" class="details-section rx-panel" aria-labelledby="rx-title">
+  <p class="eyebrow">#216 · 离线研究扩展 · 固定资料</p>
+  <h2 id="rx-title">相似条件下，环境怎样变化？</h2>
+  <p>先比较，再验证。这里使用四个代表位置的 <b>ERA5 再分析</b>，保留原地图和同日游标。条件取日 <i>t</i>，响应取同地 <i>t + lag</i>；不补值、不外推。</p>
+  <div class="rx-tabs" role="group" aria-label="研究双轨"><button id="rx-explore-tab" aria-pressed="true">环境关系探索</button><button id="rx-validate-tab" aria-pressed="false">科学验证准入</button></div>
+  <div id="rx-exploration">
+    <form id="rx-form">
+      <div class="rx-controls">
+        <label>响应变量<select id="rx-response"><option value="soilDaily">0–100 cm 模型日均储水 · mm</option><option value="rain">日降水 · mm</option><option value="et0">参考蒸散 ET₀ · mm</option><option value="vpd">日最大 VPD · kPa</option></select></label>
+        <label>时滞<select id="rx-lag"><option value="0">0 日 · 同期</option><option value="7" selected>7 日</option><option value="30">30 日</option><option value="90">90 日</option></select></label>
+        <label>最高温中心 · °C<input id="rx-temperature" type="number" value="20" min="-60" max="60" step="0.1" required></label>
+        <label>温度容差 ± °C<input id="rx-tolerance" type="number" value="2" min="0" max="50" step="0.1" required></label>
+        <label>海拔来源<select id="rx-elevationKind"><option value="api_returned">API 返回海拔 · 语义待核</option><option value="measured_site">现场实测高程 · 未知</option><option value="native_grid">ERA5 原生地形高程 · 未知</option></select></label>
+        <label>海拔下限 · m<input id="rx-elevationMin" type="number" value="0" step="1" required></label>
+        <label>海拔上限 · m<input id="rx-elevationMax" type="number" value="2000" step="1" required></label>
+        <label>条件日降水下限 · mm<input id="rx-rainfallMin" type="number" value="0" min="0" step="0.1" required></label>
+        <label>条件日降水上限 · mm<input id="rx-rainfallMax" type="number" value="1" min="0" step="0.1" required></label>
+        <label>条件日季节<select id="rx-season"><option value="SON">春季 · SON</option><option value="DJF">夏季 · DJF</option><option value="MAM">秋季 · MAM</option><option value="JJA">冬季 · JJA</option><option value="all">全部</option></select></label>
+        <label>分组<select id="rx-grouping"><option value="elevation">API 海拔带 · 500 / 1000 m</option><option value="site">四地分别</option></select></label>
+        <label>位置<select id="rx-site"><option value="all">全部四地</option><option>Dinner Plain</option><option>Batlow</option><option>Tumut</option><option>Wagga Wagga</option></select></label>
+      </div>
+      <div class="rx-actions"><button type="submit" id="rx-run">比较这个条件</button><button type="button" id="rx-example">Founder 示例 · 90 日</button><button type="button" id="rx-reset">恢复固定示例</button><button type="button" id="rx-export">导出本次 JSON</button><span id="rx-budget"></span></div>
+    </form>
+    <p class="source-note">温度与雨量均取条件日；边界包含端点。API 返回海拔不能当作现场实测或 ERA5 原生地形高程。结果中的 n 是站点日对数，受时间自相关、空间相关、共同驱动和季节混杂影响；不等于独立重复样本。每次打开最多 20 次查询，不批量搜索或排名。</p>
+    <div id="rx-result" role="status" aria-live="polite"></div>
+    <div class="rx-scroll"><table id="rx-table"><thead><tr><th>分组</th><th>匹配 n / 均值</th><th>未匹配 n / 均值</th><th>全部合格 n / 均值</th><th>匹配 − 未匹配</th></tr></thead><tbody></tbody></table></div>
+    <details><summary>实际重叠日期、样本与排除原因</summary><pre id="rx-details"></pre></details>
+    <p id="rx-map-link" class="source-note"></p>
+  </div>
+  <div id="rx-validation" hidden>
+    <h3>VALIDATION_BLOCKED · 科学准入尚未通过</h3>
+    <p>工程检查通过只能证明页面和计算契约可工作。当前再分析资料不能充当自己的独立真值。原 DESF P2-B、C1、PR187 继续冻结；P1 合成案例中，等值线相对精确点位平衡的增量为零。</p>
+    <ol><li>先确认独立、同地、同深度/空间支持的观测及转载许可。</li><li>核验仪器校准、传感器更换、日界、质量码、有效时间和可获得时间。</li><li>另行预注册事件、独立检验集、季节/初始状态/共同驱动控制和有效样本门。</li><li>独立科学审查和 Founder 批准后，才可开展下一阶段。此页不执行后续阶段。</li></ol>
+  </div>
+  <details id="rx-catalog"><summary>统一研究索引与图层准入</summary><p>只有明确准入的 ERA5 固定层参与本次数值查询。其他条目是有来源的研究链接；有文件不等于获准科学验证。外部水文/雨雪站保持独立证据位置。</p><label>按主题筛选 <select id="rx-theme"><option value="all">所有主题</option></select></label><div id="rx-assets"></div></details>
+</section>

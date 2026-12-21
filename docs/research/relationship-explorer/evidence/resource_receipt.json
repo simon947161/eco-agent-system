@@ -1,0 +1,36 @@
+{
+  "executor": "Codex",
+  "start_utc": "2026-12-08T07:21:50+00:00",
+  "package_snapshot_utc": "2026-12-08T07:40:12.294950+00:00",
+  "elapsed_minutes_to_package_snapshot": 18.3715825,
+  "hard_stop_utc": "2026-12-08T11:21:50Z",
+  "limit_hours": 4,
+  "incremental_AUD": 0,
+  "external_environmental_payload_requests": 0,
+  "existing_repository_payload_files": 15,
+  "existing_repository_payload_bytes": 375424,
+  "metadata_scope": "GitHub issue/PR/tree/file metadata and read-only Sites status; network overhead not metered",
+  "engine": {
+    "elapsed_ms": 20.941000000000003,
+    "CPU_ms": 31,
+    "rss_bytes_at_end": 56836096
+  },
+  "browser_runner": {
+    "elapsed_ms": 7520.3058,
+    "runner_CPU_ms": 531,
+    "runner_rss_bytes": 131506176,
+    "browser_child_CPU": "NOT_METERED"
+  },
+  "independent_checker": {
+    "cpu_seconds": 0.015625,
+    "elapsed_seconds": 0.017160399998829234
+  },
+  "memory_note": "End-process RSS snapshots, not whole-task peak memory; no full host CPU/RSS instrumentation",
+  "unmetered": "Connector/browser network overhead and total browser child CPU; package snapshot excludes later GitHub publication time",
+  "models_or_collectors_run": 0,
+  "cloud_GPU_jobs": 0,
+  "new_packages_installed": 0,
+  "deployment_or_merge": false,
+  "local_bounds": "Single 84x4 snapshot, five fixed numerical queries, <=20 UI attempts per opening, four response choices, no mining",
+  "source_environmental_downloads_note": "Only existing repository artifacts read. No OzFlux/BoM/Open-Meteo/SILO environmental API called in this task."
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "climateos:relationship-explorer:layers:1",
+  "type": "object",
+  "required": ["schema_version", "canonical_sites", "layers", "catalogue_links", "source_types", "validation_gate", "frozen"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "canonical_sites": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "object", "required": ["id", "representative_coordinates", "returned_coordinates", "api_returned_elevation_m", "measured_site_elevation_m", "native_grid_orography_m", "elevation_caveat"]}},
+    "layers": {"type": "array", "maxItems": 1, "items": {"allOf": [{"$ref": "evidence.schema.json#/$defs/asset"}, {"type": "object", "required": ["variables", "time_support", "spatial_support"]}]}},
+    "catalogue_links": {"type": "array", "items": {"type": "string"}},
+    "source_types": {"type": "array", "items": {"enum": ["observation", "model", "reanalysis", "forecast", "synthetic", "metadata-only"]}},
+    "validation_gate": {"type": "object", "required": ["status", "missing"], "properties": {"status": {"const": "BLOCKED"}}},
+    "frozen": {"type": "object", "required": ["DESF_P2_B", "C1", "PR187", "P1_contour_increment"]}
+  }
+}
