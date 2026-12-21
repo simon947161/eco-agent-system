@@ -1,0 +1,1976 @@
+{
+  "source_url": "https://climateactiondata.org/wp-content/uploads/2026/01/CAD-Trust-Data-Dictionary-v2.0.2-27Jan.xlsx",
+  "version": "2.0.2",
+  "source_sha256": "d4e001252bcf68afac338a0780f3bc8082a77a5fbf65dd43ff1c1d53fa557feb",
+  "rights": "Public read; no full workbook redistribution. Selected field identifiers transcribed for interoperability research. No registry dataset rights implied.",
+  "fields": [
+    {
+      "excel_row": 8,
+      "table": "project",
+      "column": "cad_trust_project_id",
+      "api_field": "cadTrustProjectId",
+      "type": "GUID (Primary Key)",
+      "required": "Required"
+    },
+    {
+      "excel_row": 9,
+      "table": "project",
+      "column": "org_uid",
+      "api_field": "orgUid",
+      "type": "GUID (Foreign Key)",
+      "required": "Required"
+    },
+    {
+      "excel_row": 10,
+      "table": "project",
+      "column": "project_registry_name",
+      "api_field": "projectRegistryName",
+      "type": "String",
+      "required": "Required"
+    },
+    {
+      "excel_row": 11,
+      "table": "project",
+      "column": "project_id",
+      "api_field": "projectId",
+      "type": "String",
+      "required": "Required"
+    },
+    {
+      "excel_row": 12,
+      "table": "project",
+      "column": "project_crediting_program",
+      "api_field": "projectCreditingProgram",
+      "type": "String",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 13,
+      "table": "project",
+      "column": "project_name",
+      "api_field": "projectName",
+      "type": "String",
+      "required": "Required"
+    },
+    {
+      "excel_row": 14,
+      "table": "project",
+      "column": "project_link",
+      "api_field": "projectLink",
+      "type": "URL",
+      "required": "Required"
+    },
+    {
+      "excel_row": 15,
+      "table": "project",
+      "column": "project_description",
+      "api_field": "projectDescription",
+      "type": "Text",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 16,
+      "table": "project",
+      "column": "project_sector",
+      "api_field": "projectSector",
+      "type": "Sector Picklist, Multi-Select",
+      "required": "Required"
+    },
+    {
+      "excel_row": 17,
+      "table": "project",
+      "column": "project_type",
+      "api_field": "projectType",
+      "type": "Project Type Picklist, Multi-Select",
+      "required": "Required"
+    },
+    {
+      "excel_row": 18,
+      "table": "project",
+      "column": "project_subtype",
+      "api_field": "projectSubtype",
+      "type": "Text",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 19,
+      "table": "project",
+      "column": "project_status",
+      "api_field": "projectStatus",
+      "type": "Status Picklist, Single Select",
+      "required": "Required"
+    },
+    {
+      "excel_row": 20,
+      "table": "project",
+      "column": "project_status_date",
+      "api_field": "projectStatusDate",
+      "type": "Date",
+      "required": "Required"
+    },
+    {
+      "excel_row": 21,
+      "table": "project",
+      "column": "project_unit_metric",
+      "api_field": "projectUnitMetric",
+      "type": "Unit Picklist, Single Select",
+      "required": "Required"
+    },
+    {
+      "excel_row": 22,
+      "table": "project",
+      "column": "created_at",
+      "api_field": "createdAt",
+      "type": "API",
+      "required": "Required"
+    },
+    {
+      "excel_row": 23,
+      "table": "project",
+      "column": "updated_at",
+      "api_field": "updatedAt",
+      "type": "API",
+      "required": "Required"
+    },
+    {
+      "excel_row": 24,
+      "table": "project",
+      "column": "cad_trust_reference_project_id",
+      "api_field": "cadTrustReferenceProjectID",
+      "type": "String",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 25,
+      "table": "project",
+      "column": "cad_trust_program_id",
+      "api_field": "cadTrustProgramID",
+      "type": "GUID (Foreign Key)",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 29,
+      "table": "methodology",
+      "column": "cad_trust_methodology_id",
+      "api_field": "cadTrustMethodologyId",
+      "type": "GUID",
+      "required": "Required"
+    },
+    {
+      "excel_row": 30,
+      "table": "methodology",
+      "column": "methodology_code",
+      "api_field": "methodologyCode",
+      "type": "String",
+      "required": "Required"
+    },
+    {
+      "excel_row": 31,
+      "table": "methodology",
+      "column": "methodology_name",
+      "api_field": "methodologyName",
+      "type": "String",
+      "required": "Required"
+    },
+    {
+      "excel_row": 32,
+      "table": "methodology",
+      "column": "methodology_type",
+      "api_field": "methodologyType",
+      "type": "Picklist",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 33,
+      "table": "methodology",
+      "column": "methodology_version",
+      "api_field": "methodologyVersion",
+      "type": "String",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 34,
+      "table": "methodology",
+      "column": "methodology_date",
+      "api_field": "methodologyDate",
+      "type": "Date",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 35,
+      "table": "methodology",
+      "column": "methodology_link",
+      "api_field": "methodologyLink",
+      "type": "URL",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 36,
+      "table": "methodology",
+      "column": "created_at",
+      "api_field": "createdAt",
+      "type": "API",
+      "required": "Required"
+    },
+    {
+      "excel_row": 37,
+      "table": "methodology",
+      "column": "updated_at",
+      "api_field": "updatedAt",
+      "type": "API",
+      "required": "Required"
+    },
+    {
+      "excel_row": 41,
+      "table": "project_methodology",
+      "column": "cad_trust_project_methodology_id",
+      "api_field": "cadTrustProjectMethodologyId",
+      "type": "GUID",
+      "required": "Required"
+    },
+    {
+      "excel_row": 42,
+      "table": "project_methodology",
+      "column": "cad_trust_project_id",
+      "api_field": "cadTrustProjectId",
+      "type": "GUID (Composite PK, Foreign Key)",
+      "required": "Required"
+    },
+    {
+      "excel_row": 43,
+      "table": "project_methodology",
+      "column": "cad_trust_methodology_id",
+      "api_field": "cadTrustMethodologyId",
+      "type": "GUID (Composite PK, Foreign Key)",
+      "required": "Required"
+    },
+    {
+      "excel_row": 44,
+      "table": "project_methodology",
+      "column": "project_methodology_date",
+      "api_field": "projectMethodologyDate",
+      "type": "Date",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 45,
+      "table": "project_methodology",
+      "column": "project_methodology_description",
+      "api_field": "projectMethodologyDescription",
+      "type": "Text",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 46,
+      "table": "project_methodology",
+      "column": "created_at",
+      "api_field": "createdAt",
+      "type": "API",
+      "required": "Required"
+    },
+    {
+      "excel_row": 47,
+      "table": "project_methodology",
+      "column": "updated_at",
+      "api_field": "updatedAt",
+      "type": "API",
+      "required": "Required"
+    },
+    {
+      "excel_row": 51,
+      "table": "location",
+      "column": "cad_trust_location_id",
+      "api_field": "cadTrustLocationId",
+      "type": "GUID",
+      "required": "Required"
+    },
+    {
+      "excel_row": 52,
+      "table": "location",
+      "column": "location_country",
+      "api_field": "locationCountry",
+      "type": "Country Picklist, Single Select",
+      "required": "Required"
+    },
+    {
+      "excel_row": 53,
+      "table": "location",
+      "column": "location_region",
+      "api_field": "locationRegion",
+      "type": "Text",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 54,
+      "table": "location",
+      "column": "location_gis",
+      "api_field": "locationGis",
+      "type": "String",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 55,
+      "table": "location",
+      "column": "location_map_type",
+      "api_field": "locationMapType",
+      "type": "Picklist",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 56,
+      "table": "location",
+      "column": "location_map_file_link",
+      "api_field": "locationMapFileLink",
+      "type": "URL",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 57,
+      "table": "location",
+      "column": "created_at",
+      "api_field": "createdAt",
+      "type": "API",
+      "required": "Required"
+    },
+    {
+      "excel_row": 58,
+      "table": "location",
+      "column": "updated_at",
+      "api_field": "updatedAt",
+      "type": "API",
+      "required": "Required"
+    },
+    {
+      "excel_row": 59,
+      "table": "location",
+      "column": "cad_trust_project_id",
+      "api_field": "cadTrustProjectId",
+      "type": "GUID (Foreign Key)",
+      "required": "Required"
+    },
+    {
+      "excel_row": 63,
+      "table": "validation",
+      "column": "cad_trust_validation_id",
+      "api_field": "cadTrustValidationId",
+      "type": "GUID",
+      "required": "Required"
+    },
+    {
+      "excel_row": 64,
+      "table": "validation",
+      "column": "validation_id",
+      "api_field": "validationId",
+      "type": "String",
+      "required": "Required"
+    },
+    {
+      "excel_row": 65,
+      "table": "validation",
+      "column": "validation_type",
+      "api_field": "validationType",
+      "type": "Picklist, Single Select",
+      "required": "Required"
+    },
+    {
+      "excel_row": 66,
+      "table": "validation",
+      "column": "validation_body",
+      "api_field": "validationBody",
+      "type": "VVB Picklist, Single Select",
+      "required": "Required"
+    },
+    {
+      "excel_row": 67,
+      "table": "validation",
+      "column": "validation_date",
+      "api_field": "validationDate",
+      "type": "Date",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 68,
+      "table": "validation",
+      "column": "validation_credit_period_start_date",
+      "api_field": "validationCreditPeriodStartDate",
+      "type": "Date",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 69,
+      "table": "validation",
+      "column": "validation_credit_period_end_date",
+      "api_field": "validationCreditPeriodEndDate",
+      "type": "Date",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 70,
+      "table": "validation",
+      "column": "created_at",
+      "api_field": "createdAt",
+      "type": "API",
+      "required": "Required"
+    },
+    {
+      "excel_row": 71,
+      "table": "validation",
+      "column": "updated_at",
+      "api_field": "updatedAt",
+      "type": "API",
+      "required": "Required"
+    },
+    {
+      "excel_row": 72,
+      "table": "validation",
+      "column": "cad_trust_project_id",
+      "api_field": "cadTrustProjectId",
+      "type": "GUID (Foreign Key)",
+      "required": "Required"
+    },
+    {
+      "excel_row": 76,
+      "table": "verification",
+      "column": "cad_trust_verification_id",
+      "api_field": "cadTrustVerificationId",
+      "type": "GUID",
+      "required": "Required"
+    },
+    {
+      "excel_row": 77,
+      "table": "verification",
+      "column": "verification_id",
+      "api_field": "verificationId",
+      "type": "String",
+      "required": "Required"
+    },
+    {
+      "excel_row": 78,
+      "table": "verification",
+      "column": "verification_start_date",
+      "api_field": "verificationStartDate",
+      "type": "Date",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 79,
+      "table": "verification",
+      "column": "verification_end_date",
+      "api_field": "verificationEndDate",
+      "type": "Date",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 80,
+      "table": "verification",
+      "column": "verification_body",
+      "api_field": "verificationBody",
+      "type": "VVB Picklist, Single Select",
+      "required": "Required"
+    },
+    {
+      "excel_row": 81,
+      "table": "verification",
+      "column": "created_at",
+      "api_field": "createdAt",
+      "type": "API",
+      "required": "Required"
+    },
+    {
+      "excel_row": 82,
+      "table": "verification",
+      "column": "updated_at",
+      "api_field": "updatedAt",
+      "type": "API",
+      "required": "Required"
+    },
+    {
+      "excel_row": 83,
+      "table": "verification",
+      "column": "cad_trust_project_id",
+      "api_field": "cadTrustProjectId",
+      "type": "GUID (Foreign Key)",
+      "required": "Required"
+    },
+    {
+      "excel_row": 84,
+      "table": "verification",
+      "column": "cad_trust_validation_id",
+      "api_field": "cadTrustValidationId",
+      "type": "GUID (Foreign Key)",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 88,
+      "table": "issuance",
+      "column": "cad_trust_issuance_id",
+      "api_field": "cadTrustIssuanceId",
+      "type": "GUID",
+      "required": "Required"
+    },
+    {
+      "excel_row": 89,
+      "table": "issuance",
+      "column": "issuance_id",
+      "api_field": "issuanceId",
+      "type": "String",
+      "required": "Required"
+    },
+    {
+      "excel_row": 90,
+      "table": "issuance",
+      "column": "issuance_date",
+      "api_field": "issuanceDate",
+      "type": "Date",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 91,
+      "table": "issuance",
+      "column": "created_at",
+      "api_field": "createdAt",
+      "type": "API",
+      "required": "Required"
+    },
+    {
+      "excel_row": 92,
+      "table": "issuance",
+      "column": "updated_at",
+      "api_field": "updatedAt",
+      "type": "API",
+      "required": "Required"
+    },
+    {
+      "excel_row": 93,
+      "table": "issuance",
+      "column": "cad_trust_verification_id",
+      "api_field": "cadTrustVerificationId",
+      "type": "GUID (Foreign Key)",
+      "required": "Required"
+    },
+    {
+      "excel_row": 94,
+      "table": "issuance",
+      "column": "cad_trust_project_methodology_id",
+      "api_field": "cadTrustProjectMethodologyId",
+      "type": "GUID (Foreign Key)",
+      "required": "Required"
+    },
+    {
+      "excel_row": 95,
+      "table": "issuance",
+      "column": "cad_trust_location_id",
+      "api_field": "cadTrustLocationId",
+      "type": "GUID (Foreign Key)",
+      "required": "Required"
+    },
+    {
+      "excel_row": 99,
+      "table": "unit",
+      "column": "cad_trust_unit_id",
+      "api_field": "cadTrustUnitId",
+      "type": "GUID",
+      "required": "Required"
+    },
+    {
+      "excel_row": 100,
+      "table": "unit",
+      "column": "org_uid",
+      "api_field": "orgUid",
+      "type": "GUID (Foreign Key)",
+      "required": "Required"
+    },
+    {
+      "excel_row": 101,
+      "table": "unit",
+      "column": "unit_serial_id",
+      "api_field": "unitSerialId",
+      "type": "String",
+      "required": "Required"
+    },
+    {
+      "excel_row": 102,
+      "table": "unit",
+      "column": "unit_start_block",
+      "api_field": "unitStartBlock",
+      "type": "String",
+      "required": "Required"
+    },
+    {
+      "excel_row": 103,
+      "table": "unit",
+      "column": "unit_end_block",
+      "api_field": "unitEndBlock",
+      "type": "String",
+      "required": "Required"
+    },
+    {
+      "excel_row": 104,
+      "table": "unit",
+      "column": "unit_count",
+      "api_field": "unitCount",
+      "type": "Decimal",
+      "required": "Required"
+    },
+    {
+      "excel_row": 105,
+      "table": "unit",
+      "column": "unit_type",
+      "api_field": "unitType",
+      "type": "Picklist, Single Select",
+      "required": "Required"
+    },
+    {
+      "excel_row": 106,
+      "table": "unit",
+      "column": "unit_vintage_year",
+      "api_field": "unitVintageYear",
+      "type": "Year",
+      "required": "Required"
+    },
+    {
+      "excel_row": 107,
+      "table": "unit",
+      "column": "unit_status",
+      "api_field": "unitStatus",
+      "type": "Picklist, Single Select",
+      "required": "Required"
+    },
+    {
+      "excel_row": 108,
+      "table": "unit",
+      "column": "unit_status_reason",
+      "api_field": "unitStatusReason",
+      "type": "Text",
+      "required": "Required"
+    },
+    {
+      "excel_row": 109,
+      "table": "unit",
+      "column": "unit_status_date",
+      "api_field": "unitStatusDate",
+      "type": "Date",
+      "required": "Required"
+    },
+    {
+      "excel_row": 110,
+      "table": "unit",
+      "column": "unit_retirement_detail",
+      "api_field": "unitRetirementDetail",
+      "type": "Text",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 111,
+      "table": "unit",
+      "column": "unit_retirement_beneficiary",
+      "api_field": "unitRetirementBeneficiary",
+      "type": "String",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 112,
+      "table": "unit",
+      "column": "unit_retirement_beneficiary_id",
+      "api_field": "unitRetirementBeneficiaryId",
+      "type": "String",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 113,
+      "table": "unit",
+      "column": "unit_link",
+      "api_field": "unitLink",
+      "type": "URL",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 114,
+      "table": "unit",
+      "column": "unit_metric",
+      "api_field": "unitMetric",
+      "type": "Picklist, Single Select",
+      "required": "Required"
+    },
+    {
+      "excel_row": 115,
+      "table": "unit",
+      "column": "unit_current_owner",
+      "api_field": "unitCurrentOwner",
+      "type": "String",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 116,
+      "table": "unit",
+      "column": "unit_itmos_reference_id",
+      "api_field": "unitItmosReferenceId",
+      "type": "String",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 117,
+      "table": "unit",
+      "column": "created_at",
+      "api_field": "createdAt",
+      "type": "API",
+      "required": "Required"
+    },
+    {
+      "excel_row": 118,
+      "table": "unit",
+      "column": "updated_at",
+      "api_field": "updatedAt",
+      "type": "API",
+      "required": "Required"
+    },
+    {
+      "excel_row": 119,
+      "table": "unit",
+      "column": "cad_trust_issuance_id",
+      "api_field": "cadTrustIssuanceId",
+      "type": "GUID (Foreign Key)",
+      "required": "Required"
+    },
+    {
+      "excel_row": 123,
+      "table": "stakeholder",
+      "column": "cad_trust_stakeholder_id",
+      "api_field": "cadTrustStakeholderId",
+      "type": "GUID",
+      "required": "Required"
+    },
+    {
+      "excel_row": 124,
+      "table": "stakeholder",
+      "column": "stakeholder_name",
+      "api_field": "stakeholderName",
+      "type": "String",
+      "required": "Required"
+    },
+    {
+      "excel_row": 125,
+      "table": "stakeholder",
+      "column": "stakeholder_type",
+      "api_field": "stakeholderType",
+      "type": "Picklist, Single Select",
+      "required": "Required"
+    },
+    {
+      "excel_row": 126,
+      "table": "stakeholder",
+      "column": "stakeholder_link",
+      "api_field": "stakeholderLink",
+      "type": "URL",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 127,
+      "table": "stakeholder",
+      "column": "created_at",
+      "api_field": "createdAt",
+      "type": "API",
+      "required": "Required"
+    },
+    {
+      "excel_row": 128,
+      "table": "stakeholder",
+      "column": "updated_at",
+      "api_field": "updatedAt",
+      "type": "API",
+      "required": "Required"
+    },
+    {
+      "excel_row": 129,
+      "table": "stakeholder",
+      "column": "cad_trust_project_id",
+      "api_field": "cadTrustProjectId",
+      "type": "GUID (Foreign Key)",
+      "required": "Required"
+    },
+    {
+      "excel_row": 133,
+      "table": "label",
+      "column": "cad_trust_label_id",
+      "api_field": "cadTrustLabelId",
+      "type": "GUID",
+      "required": "Required"
+    },
+    {
+      "excel_row": 134,
+      "table": "label",
+      "column": "label_name",
+      "api_field": "labelName",
+      "type": "Picklist, Single Select",
+      "required": "Required"
+    },
+    {
+      "excel_row": 135,
+      "table": "label",
+      "column": "label_type",
+      "api_field": "labelType",
+      "type": "Picklist, Single Select",
+      "required": "Required"
+    },
+    {
+      "excel_row": 136,
+      "table": "label",
+      "column": "label_link",
+      "api_field": "labelLink",
+      "type": "URL",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 137,
+      "table": "label",
+      "column": "label_date",
+      "api_field": "labelDate",
+      "type": "Date",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 138,
+      "table": "label",
+      "column": "created_at",
+      "api_field": "createdAt",
+      "type": "API",
+      "required": "Required"
+    },
+    {
+      "excel_row": 139,
+      "table": "label",
+      "column": "updated_at",
+      "api_field": "updatedAt",
+      "type": "API",
+      "required": "Required"
+    },
+    {
+      "excel_row": 143,
+      "table": "unit_label",
+      "column": "cad_trust_unit_label_id",
+      "api_field": "cadTrustUnitLabelId",
+      "type": "GUID",
+      "required": "Required"
+    },
+    {
+      "excel_row": 144,
+      "table": "unit_label",
+      "column": "cad_trust_label_id",
+      "api_field": "cadTrustLabelId",
+      "type": "GUID (Composite PK, Foreign Key)",
+      "required": "Required"
+    },
+    {
+      "excel_row": 145,
+      "table": "unit_label",
+      "column": "cad_trust_unit_id",
+      "api_field": "cadTrustUnitId",
+      "type": "GUID (Composite PK, Foreign Key)",
+      "required": "Required"
+    },
+    {
+      "excel_row": 146,
+      "table": "unit_label",
+      "column": "label_unit_date",
+      "api_field": "labeUnitDate",
+      "type": "Date (Composite PK)",
+      "required": "Required"
+    },
+    {
+      "excel_row": 147,
+      "table": "unit_label",
+      "column": "label_unit_description",
+      "api_field": "label",
+      "type": "Text",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 148,
+      "table": "unit_label",
+      "column": "created_at",
+      "api_field": "createdAt",
+      "type": "API",
+      "required": "Required"
+    },
+    {
+      "excel_row": 149,
+      "table": "unit_label",
+      "column": "updated_at",
+      "api_field": "updatedAt",
+      "type": "API",
+      "required": "Required"
+    },
+    {
+      "excel_row": 153,
+      "table": "co_benefit",
+      "column": "cad_trust_co_benefit_id",
+      "api_field": "cadTrustCobenefitId",
+      "type": "GUID",
+      "required": "Required"
+    },
+    {
+      "excel_row": 154,
+      "table": "co_benefit",
+      "column": "co_benefit_id",
+      "api_field": "cobenefit",
+      "type": "Picklist, Single Select",
+      "required": "Required"
+    },
+    {
+      "excel_row": 155,
+      "table": "co_benefit",
+      "column": "created_at",
+      "api_field": "createdAt",
+      "type": "API",
+      "required": "Required"
+    },
+    {
+      "excel_row": 156,
+      "table": "co_benefit",
+      "column": "updated_at",
+      "api_field": "updatedAt",
+      "type": "API",
+      "required": "Required"
+    },
+    {
+      "excel_row": 157,
+      "table": "co_benefit",
+      "column": "cad_trust_project_id",
+      "api_field": "cadTrustProjectId",
+      "type": "GUID (Foreign Key)",
+      "required": "Required"
+    },
+    {
+      "excel_row": 161,
+      "table": "estimation",
+      "column": "cad_trust_estimation_id",
+      "api_field": "cadTrustEstimationId",
+      "type": "GUID",
+      "required": "Required"
+    },
+    {
+      "excel_row": 162,
+      "table": "estimation",
+      "column": "estimation_start_date",
+      "api_field": "estimationStartDate",
+      "type": "Date",
+      "required": "Required"
+    },
+    {
+      "excel_row": 163,
+      "table": "estimation",
+      "column": "estimation_end_date",
+      "api_field": "estimationEndDate",
+      "type": "Date",
+      "required": "Required"
+    },
+    {
+      "excel_row": 164,
+      "table": "estimation",
+      "column": "estimation_unit_count",
+      "api_field": "estimationUnitCount",
+      "type": "Decimal",
+      "required": "Required"
+    },
+    {
+      "excel_row": 165,
+      "table": "estimation",
+      "column": "estimation_reference_no",
+      "api_field": "estimationReferenceNo",
+      "type": "String",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 166,
+      "table": "estimation",
+      "column": "created_at",
+      "api_field": "createdAt",
+      "type": "API",
+      "required": "Required"
+    },
+    {
+      "excel_row": 167,
+      "table": "estimation",
+      "column": "updated_at",
+      "api_field": "updatedAt",
+      "type": "API",
+      "required": "Required"
+    },
+    {
+      "excel_row": 168,
+      "table": "estimation",
+      "column": "cad_trust_project_id",
+      "api_field": "cadTrustProjectId",
+      "type": "GUID (Foreign Key)",
+      "required": "Required"
+    },
+    {
+      "excel_row": 172,
+      "table": "rating",
+      "column": "cad_trust_rating_id",
+      "api_field": "cadTrustRatingId",
+      "type": "GUID",
+      "required": "Required"
+    },
+    {
+      "excel_row": 173,
+      "table": "rating",
+      "column": "rating_type",
+      "api_field": "ratingType",
+      "type": "Rating Type Picklist, Single Select",
+      "required": "Required"
+    },
+    {
+      "excel_row": 174,
+      "table": "rating",
+      "column": "rating_name",
+      "api_field": "ratingName",
+      "type": "String",
+      "required": "Required"
+    },
+    {
+      "excel_row": 175,
+      "table": "rating",
+      "column": "rating_value",
+      "api_field": "ratingValue",
+      "type": "String",
+      "required": "Required"
+    },
+    {
+      "excel_row": 176,
+      "table": "rating",
+      "column": "rating_link",
+      "api_field": "ratingLink",
+      "type": "URL",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 177,
+      "table": "rating",
+      "column": "created_at",
+      "api_field": "createdAt",
+      "type": "API",
+      "required": "Required"
+    },
+    {
+      "excel_row": 178,
+      "table": "rating",
+      "column": "updated_at",
+      "api_field": "updatedAt",
+      "type": "API",
+      "required": "Required"
+    },
+    {
+      "excel_row": 179,
+      "table": "rating",
+      "column": "cad_trust_project_id",
+      "api_field": "cadTrustProjectId",
+      "type": "GUID (Foreign Key)",
+      "required": "Required"
+    },
+    {
+      "excel_row": 183,
+      "table": "program",
+      "column": "cad_trust_program_id",
+      "api_field": "cadTrustProgramId",
+      "type": "GUID",
+      "required": "Required"
+    },
+    {
+      "excel_row": 184,
+      "table": "program",
+      "column": "program_name",
+      "api_field": "programName",
+      "type": "String",
+      "required": "Required"
+    },
+    {
+      "excel_row": 185,
+      "table": "program",
+      "column": "program_registry",
+      "api_field": "programRegistry",
+      "type": "String",
+      "required": "Required"
+    },
+    {
+      "excel_row": 186,
+      "table": "program",
+      "column": "program_registry_id",
+      "api_field": "programRegistryId",
+      "type": "String",
+      "required": "Required"
+    },
+    {
+      "excel_row": 187,
+      "table": "program",
+      "column": "program_description",
+      "api_field": "programDescription",
+      "type": "Text",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 188,
+      "table": "program",
+      "column": "created_at",
+      "api_field": "createdAt",
+      "type": "API",
+      "required": "Required"
+    },
+    {
+      "excel_row": 189,
+      "table": "program",
+      "column": "updated_at",
+      "api_field": "updatedAt",
+      "type": "API",
+      "required": "Required"
+    },
+    {
+      "excel_row": 193,
+      "table": "aef_t1_submission",
+      "column": "cad_trust_aef_t1_submission_id",
+      "api_field": "cadTrustAefT1SubmissionId",
+      "type": "GUID",
+      "required": "Required"
+    },
+    {
+      "excel_row": 194,
+      "table": "aef_t1_submission",
+      "column": "aef_t1_submission_party",
+      "api_field": "aefT1SubmissionParty",
+      "type": "String",
+      "required": "Required"
+    },
+    {
+      "excel_row": 195,
+      "table": "aef_t1_submission",
+      "column": "aef_t1_submission_version",
+      "api_field": "aefT1SubmissionVersion",
+      "type": "Decimal",
+      "required": "Required"
+    },
+    {
+      "excel_row": 196,
+      "table": "aef_t1_submission",
+      "column": "aef_t1_submission_report_year",
+      "api_field": "aefT1SubmissionReportYear",
+      "type": "Year",
+      "required": "Required"
+    },
+    {
+      "excel_row": 197,
+      "table": "aef_t1_submission",
+      "column": "aef_t1_submission_submission_date",
+      "api_field": "aefT1SubmissionSubmissionDate",
+      "type": "Date",
+      "required": "Required"
+    },
+    {
+      "excel_row": 198,
+      "table": "aef_t1_submission",
+      "column": "aef_t1_submission_review_status",
+      "api_field": "aefT1SubmissionReviewStatus",
+      "type": "Text",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 199,
+      "table": "aef_t1_submission",
+      "column": "aef_t1_submission_result_check",
+      "api_field": "aefT1SubmissionResultCheck",
+      "type": "Text",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 200,
+      "table": "aef_t1_submission",
+      "column": "aef_t1_submission_ndc_first_year",
+      "api_field": "aefT1SubmissionNdcFirstYear",
+      "type": "Year",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 201,
+      "table": "aef_t1_submission",
+      "column": "aef_t1_submission_ndc_last_year",
+      "api_field": "aefT1SubmissionNdcLastYear",
+      "type": "Year",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 202,
+      "table": "aef_t1_submission",
+      "column": "aef_t1_submission_reference_review_report",
+      "api_field": "aefT1SubmissionReferenceReviewReport",
+      "type": "URL",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 203,
+      "table": "aef_t1_submission",
+      "column": "created_at",
+      "api_field": "createdAt",
+      "type": "API",
+      "required": "Required"
+    },
+    {
+      "excel_row": 204,
+      "table": "aef_t1_submission",
+      "column": "updated_at",
+      "api_field": "updatedAt",
+      "type": "API",
+      "required": "Required"
+    },
+    {
+      "excel_row": 208,
+      "table": "aef_t2_authorizations",
+      "column": "cad_trust_aef_t2_authorizations_id",
+      "api_field": "cadTrustAefT2AuthorizationsId",
+      "type": "GUID",
+      "required": "Required"
+    },
+    {
+      "excel_row": 209,
+      "table": "aef_t2_authorizations",
+      "column": "aef_t2_authorizations_id",
+      "api_field": "aefT2AuthorizationsId",
+      "type": "String",
+      "required": "Required"
+    },
+    {
+      "excel_row": 210,
+      "table": "aef_t2_authorizations",
+      "column": "aef_t2_authorizations_date",
+      "api_field": "aefT2AuthorizationsDate",
+      "type": "Date",
+      "required": "Required"
+    },
+    {
+      "excel_row": 211,
+      "table": "aef_t2_authorizations",
+      "column": "aef_t2_authorizations_cooperative_approach_id",
+      "api_field": "aefT2AuthorizationsCooperativeApproachId",
+      "type": "String",
+      "required": "Required"
+    },
+    {
+      "excel_row": 212,
+      "table": "aef_t2_authorizations",
+      "column": "aef_t2_authorizations_version",
+      "api_field": "aefT2AuthorizationsVersion",
+      "type": "String",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 213,
+      "table": "aef_t2_authorizations",
+      "column": "aef_t2_authorizations_quantity",
+      "api_field": "aefT2AuthorizationsQuantity",
+      "type": "Decimal",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 214,
+      "table": "aef_t2_authorizations",
+      "column": "aef_t2_authorizations_metric",
+      "api_field": "aefT2AuthorizationsMetric",
+      "type": "Picklist",
+      "required": "Required"
+    },
+    {
+      "excel_row": 215,
+      "table": "aef_t2_authorizations",
+      "column": "aef_t2_authorizations_gwp_value",
+      "api_field": "aefT2AuthorizationsGwpValue",
+      "type": "String",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 216,
+      "table": "aef_t2_authorizations",
+      "column": "aef_t2_authorizations_applicable_non_ghg_metric",
+      "api_field": "aefT2AuthorizationsApplicableNonGhgMetric",
+      "type": "String",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 217,
+      "table": "aef_t2_authorizations",
+      "column": "aef_t2_authorizations_sector",
+      "api_field": "aefT2AuthorizationsSector",
+      "type": "Picklist",
+      "required": "Required"
+    },
+    {
+      "excel_row": 218,
+      "table": "aef_t2_authorizations",
+      "column": "aef_t2_authorizations_activity_type",
+      "api_field": "aefT2AuthorizationsActivityType",
+      "type": "Picklist",
+      "required": "Required"
+    },
+    {
+      "excel_row": 219,
+      "table": "aef_t2_authorizations",
+      "column": "aef_t2_authorizations_purposes_for_authorization",
+      "api_field": "aefT2AuthorizationsPurposesForAuthorization",
+      "type": "Picklist",
+      "required": "Required"
+    },
+    {
+      "excel_row": 220,
+      "table": "aef_t2_authorizations",
+      "column": "aef_t2_authorizations_authorized_party_id",
+      "api_field": "aefT2AuthorizationsAuthorizedPartyId",
+      "type": "String",
+      "required": "Required"
+    },
+    {
+      "excel_row": 221,
+      "table": "aef_t2_authorizations",
+      "column": "aef_t2_authorizations_authorized_entity_id",
+      "api_field": "aefT2AuthorizationsAuthorizedEntityId",
+      "type": "String",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 222,
+      "table": "aef_t2_authorizations",
+      "column": "aef_t2_authorizations_oimp_authorized_party",
+      "api_field": "aefT2AuthorizationsOimpAuthorizedParty",
+      "type": "String",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 223,
+      "table": "aef_t2_authorizations",
+      "column": "aef_t2_authorizations_authorized_timeframe",
+      "api_field": "aefT2AuthorizationsAuthorizedTimeframe",
+      "type": "String",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 224,
+      "table": "aef_t2_authorizations",
+      "column": "aef_t2_authorizations_authorization_terms",
+      "api_field": "aefT2AuthorizationsAuthorizationTerms",
+      "type": "Text",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 225,
+      "table": "aef_t2_authorizations",
+      "column": "aef_t2_authorizations_authorization_documentation",
+      "api_field": "aefT2AuthorizationsAuthorizationDocumentation",
+      "type": "URL",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 226,
+      "table": "aef_t2_authorizations",
+      "column": "aef_t2_authorizations_first_transfer_definition_oimp",
+      "api_field": "aefT2AuthorizationsFirstTransferDefinitionOimp",
+      "type": "Text",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 227,
+      "table": "aef_t2_authorizations",
+      "column": "aef_t2_authorizations_additional_information",
+      "api_field": "aefT2AuthorizationsAdditionalInformation",
+      "type": "Text",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 228,
+      "table": "aef_t2_authorizations",
+      "column": "created_at",
+      "api_field": "createdAt",
+      "type": "API",
+      "required": "Required"
+    },
+    {
+      "excel_row": 229,
+      "table": "aef_t2_authorizations",
+      "column": "updated_at",
+      "api_field": "updatedAt",
+      "type": "API",
+      "required": "Required"
+    },
+    {
+      "excel_row": 231,
+      "table": "aef_t2_authorizations",
+      "column": "cad_trust_unit_id",
+      "api_field": "cadTrustUnitId",
+      "type": "GUID (Foreign Key)",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 232,
+      "table": "aef_t2_authorizations",
+      "column": "cad_trust_project_id",
+      "api_field": "cadTrustProjectId",
+      "type": "GUID (Foreign Key)",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 233,
+      "table": "aef_t2_authorizations",
+      "column": "cad_trust_aef_t5_authorized_entities_id",
+      "api_field": "cadTrustAefT5AuthorizedEntitiesId",
+      "type": "GUID (Foreign Key)",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 237,
+      "table": "aef_t3_actions",
+      "column": "cad_trust_aef_t3_actions_id",
+      "api_field": "cadTrustAefT3ActionsId",
+      "type": "GUID",
+      "required": "Required"
+    },
+    {
+      "excel_row": 238,
+      "table": "aef_t3_actions",
+      "column": "aef_t3_actions_date",
+      "api_field": "aefT3ActionsDate",
+      "type": "Date",
+      "required": "Required"
+    },
+    {
+      "excel_row": 239,
+      "table": "aef_t3_actions",
+      "column": "aef_t3_actions_type",
+      "api_field": "aefT3ActionsType",
+      "type": "Picklist",
+      "required": "Required"
+    },
+    {
+      "excel_row": 240,
+      "table": "aef_t3_actions",
+      "column": "aef_t3_actions_subtype",
+      "api_field": "aefT3ActionsSubtype",
+      "type": "String",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 241,
+      "table": "aef_t3_actions",
+      "column": "aef_t3_actions_cooperative_approach_id",
+      "api_field": "aefT3ActionsCooperativeApproachId",
+      "type": "String",
+      "required": "Required"
+    },
+    {
+      "excel_row": 242,
+      "table": "aef_t3_actions",
+      "column": "aef_t3_actions_authorization_id",
+      "api_field": "aefT3ActionsAuthorizationId",
+      "type": "String",
+      "required": "Required"
+    },
+    {
+      "excel_row": 243,
+      "table": "aef_t3_actions",
+      "column": "aef_t3_actions_first_transferring_party_id",
+      "api_field": "aefT3ActionsFirstTransferringPartyId",
+      "type": "String",
+      "required": "Required"
+    },
+    {
+      "excel_row": 244,
+      "table": "aef_t3_actions",
+      "column": "aef_t3_actions_party_itmo_registry_id",
+      "api_field": "aefT3ActionsPartyItmoRegistryId",
+      "type": "String",
+      "required": "Required"
+    },
+    {
+      "excel_row": 245,
+      "table": "aef_t3_actions",
+      "column": "aef_t3_actions_itmo_first_id",
+      "api_field": "aefT3ActionsItmoFirstId",
+      "type": "String",
+      "required": "Required"
+    },
+    {
+      "excel_row": 246,
+      "table": "aef_t3_actions",
+      "column": "aef_t3_actions_itmo_last_id",
+      "api_field": "aefT3ActionsItmoLastId",
+      "type": "String",
+      "required": "Required"
+    },
+    {
+      "excel_row": 247,
+      "table": "aef_t3_actions",
+      "column": "aef_t3_actions_unit_registry_id",
+      "api_field": "aefT3ActionsUnitRegistryId",
+      "type": "String",
+      "required": "Required"
+    },
+    {
+      "excel_row": 248,
+      "table": "aef_t3_actions",
+      "column": "aef_t3_actions_unit_first_id",
+      "api_field": "aefT3ActionsUnitFirstId",
+      "type": "String",
+      "required": "Required"
+    },
+    {
+      "excel_row": 249,
+      "table": "aef_t3_actions",
+      "column": "aef_t3_actions_unit_last_id",
+      "api_field": "aefT3ActionsUnitLastId",
+      "type": "String",
+      "required": "Required"
+    },
+    {
+      "excel_row": 250,
+      "table": "aef_t3_actions",
+      "column": "aef_t3_actions_metric",
+      "api_field": "aefT3ActionsMetric",
+      "type": "Picklist",
+      "required": "Required"
+    },
+    {
+      "excel_row": 251,
+      "table": "aef_t3_actions",
+      "column": "aef_t3_actions_gwp_value",
+      "api_field": "aefT3ActionsGwpValue",
+      "type": "String",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 252,
+      "table": "aef_t3_actions",
+      "column": "aef_t3_actions_applicable_non_ghg_metric",
+      "api_field": "aefT3ActionsApplicableNonGhgMetric",
+      "type": "String",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 253,
+      "table": "aef_t3_actions",
+      "column": "aef_t3_actions_quantity_t_co2",
+      "api_field": "aefT3ActionsQuantityTCo2",
+      "type": "Decimal",
+      "required": "Required"
+    },
+    {
+      "excel_row": 254,
+      "table": "aef_t3_actions",
+      "column": "aef_t3_actions_quantity_non_ghg",
+      "api_field": "aefT3ActionsQuantityNonGhg",
+      "type": "String",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 255,
+      "table": "aef_t3_actions",
+      "column": "aef_t3_actions_mitigation_type",
+      "api_field": "aefT3ActionsMitigationType",
+      "type": "Picklist",
+      "required": "Required"
+    },
+    {
+      "excel_row": 256,
+      "table": "aef_t3_actions",
+      "column": "aef_t3_actions_vintage_year",
+      "api_field": "aefT3ActionsVintageYear",
+      "type": "Picklist",
+      "required": "Required"
+    },
+    {
+      "excel_row": 257,
+      "table": "aef_t3_actions",
+      "column": "aef_t3_actions_transferring_party_id",
+      "api_field": "aefT3ActionsTransferringPartyId",
+      "type": "String",
+      "required": "Required"
+    },
+    {
+      "excel_row": 258,
+      "table": "aef_t3_actions",
+      "column": "aef_t3_actions_acquiring_party_id",
+      "api_field": "aefT3ActionsAcquiringPartyId",
+      "type": "String",
+      "required": "Required"
+    },
+    {
+      "excel_row": 259,
+      "table": "aef_t3_actions",
+      "column": "aef_t3_actions_purpose_of_use_oimp",
+      "api_field": "aefT3ActionsPurposeOfUseOimp",
+      "type": "String",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 260,
+      "table": "aef_t3_actions",
+      "column": "aef_t3_actions_using_participating_party_id",
+      "api_field": "aefT3ActionsUsingParticipatingPartyId",
+      "type": "String",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 261,
+      "table": "aef_t3_actions",
+      "column": "aef_t3_actions_using_authorized_entity_id",
+      "api_field": "aefT3ActionsUsingAuthorizedEntityId",
+      "type": "String",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 262,
+      "table": "aef_t3_actions",
+      "column": "aef_t3_actions_itmo_used_year",
+      "api_field": "aefT3ActionsItmoUsedYear",
+      "type": "Year",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 263,
+      "table": "aef_t3_actions",
+      "column": "aef_t3_actions_consistency_check_result",
+      "api_field": "aefT3ActionsConsistencyCheckResult",
+      "type": "Text",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 264,
+      "table": "aef_t3_actions",
+      "column": "aef_t3_actions_additional_information",
+      "api_field": "aefT3ActionsAdditionalInformation",
+      "type": "Text",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 265,
+      "table": "aef_t3_actions",
+      "column": "created_at",
+      "api_field": "createdAt",
+      "type": "API",
+      "required": "Required"
+    },
+    {
+      "excel_row": 266,
+      "table": "aef_t3_actions",
+      "column": "updated_at",
+      "api_field": "updatedAt",
+      "type": "API",
+      "required": "Required"
+    },
+    {
+      "excel_row": 268,
+      "table": "aef_t3_actions",
+      "column": "cad_trust_unit_id",
+      "api_field": "cadTrustUnitId",
+      "type": "GUID (Foreign Key)",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 269,
+      "table": "aef_t3_actions",
+      "column": "cad_trust_project_id",
+      "api_field": "cadTrustProjectId",
+      "type": "GUID (Foreign Key)",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 270,
+      "table": "aef_t3_actions",
+      "column": "cad_trust_aef_t2_authorizations_id",
+      "api_field": "cadTrustAefT2AuthorizationsId",
+      "type": "GUID (Foreign Key)",
+      "required": "Required"
+    },
+    {
+      "excel_row": 274,
+      "table": "aef_t4_holdings",
+      "column": "cad_trust_aef_t4_holdings_id",
+      "api_field": "cadTrustAefT4HoldingsId",
+      "type": "GUID",
+      "required": "Required"
+    },
+    {
+      "excel_row": 275,
+      "table": "aef_t4_holdings",
+      "column": "aef_t4_holdings_cooperative_approach_id",
+      "api_field": "aefT4HoldingsCooperativeApproachId",
+      "type": "String",
+      "required": "Required"
+    },
+    {
+      "excel_row": 276,
+      "table": "aef_t4_holdings",
+      "column": "aef_t4_holdings_authorization_id",
+      "api_field": "aefT4HoldingsAuthorizationId",
+      "type": "String",
+      "required": "Required"
+    },
+    {
+      "excel_row": 277,
+      "table": "aef_t4_holdings",
+      "column": "aef_t4_holdings_first_transferring_party_id",
+      "api_field": "aefT4HoldingsFirstTransferringPartyId",
+      "type": "String",
+      "required": "Required"
+    },
+    {
+      "excel_row": 278,
+      "table": "aef_t4_holdings",
+      "column": "aef_t4_holdings_party_itmo_registry_id",
+      "api_field": "aefT4HoldingsPartyItmoRegistryId",
+      "type": "String",
+      "required": "Required"
+    },
+    {
+      "excel_row": 279,
+      "table": "aef_t4_holdings",
+      "column": "aef_t4_holdings_itmo_first_id",
+      "api_field": "aefT4HoldingsItmoFirstId",
+      "type": "String",
+      "required": "Required"
+    },
+    {
+      "excel_row": 280,
+      "table": "aef_t4_holdings",
+      "column": "aef_t4_holdings_itmo_last_id",
+      "api_field": "aefT4HoldingsItmoLastId",
+      "type": "String",
+      "required": "Required"
+    },
+    {
+      "excel_row": 281,
+      "table": "aef_t4_holdings",
+      "column": "aef_t4_holdings_unit_registry_id",
+      "api_field": "aefT4HoldingsUnitRegistryId",
+      "type": "String",
+      "required": "Required"
+    },
+    {
+      "excel_row": 282,
+      "table": "aef_t4_holdings",
+      "column": "aef_t4_holdings_unit_first_id",
+      "api_field": "aefT4HoldingsUnitFirstId",
+      "type": "String",
+      "required": "Required"
+    },
+    {
+      "excel_row": 283,
+      "table": "aef_t4_holdings",
+      "column": "aef_t4_holdings_unit_last_id",
+      "api_field": "aefT4HoldingsUnitLastId",
+      "type": "String",
+      "required": "Required"
+    },
+    {
+      "excel_row": 284,
+      "table": "aef_t4_holdings",
+      "column": "aef_t4_holdings_metric",
+      "api_field": "aefT4HoldingsMetric",
+      "type": "Picklist",
+      "required": "Required"
+    },
+    {
+      "excel_row": 285,
+      "table": "aef_t4_holdings",
+      "column": "aef_t4_holdings_gwp_value",
+      "api_field": "aefT4HoldingsGwpValue",
+      "type": "String",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 286,
+      "table": "aef_t4_holdings",
+      "column": "aef_t4_holdings_applicable_non_ghg_metric",
+      "api_field": "aefT4HoldingsApplicableNonGhgMetric",
+      "type": "String",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 287,
+      "table": "aef_t4_holdings",
+      "column": "aef_t4_holdings_quantity_t_co2",
+      "api_field": "aefT4HoldingsQuantityTCo2",
+      "type": "Decimal",
+      "required": "Required"
+    },
+    {
+      "excel_row": 288,
+      "table": "aef_t4_holdings",
+      "column": "aef_t4_holdings_quantity_non_ghg",
+      "api_field": "aefT4HoldingsQuantityNonGhg",
+      "type": "String",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 289,
+      "table": "aef_t4_holdings",
+      "column": "aef_t4_holdings_mitigation_type",
+      "api_field": "aefT4HoldingsMitigationType",
+      "type": "Picklist",
+      "required": "Required"
+    },
+    {
+      "excel_row": 290,
+      "table": "aef_t4_holdings",
+      "column": "aef_t4_holdings_vintage_year",
+      "api_field": "aefT4HoldingsVintageYear",
+      "type": "Year",
+      "required": "Required"
+    },
+    {
+      "excel_row": 291,
+      "table": "aef_t4_holdings",
+      "column": "created_at",
+      "api_field": "createdAt",
+      "type": "API",
+      "required": "Required"
+    },
+    {
+      "excel_row": 292,
+      "table": "aef_t4_holdings",
+      "column": "updated_at",
+      "api_field": "updatedAt",
+      "type": "API",
+      "required": "Required"
+    },
+    {
+      "excel_row": 294,
+      "table": "aef_t4_holdings",
+      "column": "cad_trust_unit_id",
+      "api_field": "cadTrustUnitId",
+      "type": "GUID (Foreign Key)",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 295,
+      "table": "aef_t4_holdings",
+      "column": "cad_trust_project_id",
+      "api_field": "cadTrustProjectId",
+      "type": "GUID (Foreign Key)",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 296,
+      "table": "aef_t4_holdings",
+      "column": "cad_trust_aef_t2_authorizations_id",
+      "api_field": "cadTrustAefT2AuthorizationsId",
+      "type": "GUID (Foreign Key)",
+      "required": "Required"
+    },
+    {
+      "excel_row": 300,
+      "table": "aef_t5_authorized_entities",
+      "column": "cad_trust_aef_t5_authorized_entities_id",
+      "api_field": "cadTrustAefT5AuthorizedEntitiesId",
+      "type": "GUID",
+      "required": "Required"
+    },
+    {
+      "excel_row": 301,
+      "table": "aef_t5_authorized_entities",
+      "column": "aef_t5_authorized_entities_authorization_date",
+      "api_field": "aefT5AuthorizedEntitiesAuthorizationDate",
+      "type": "Date",
+      "required": "Required"
+    },
+    {
+      "excel_row": 302,
+      "table": "aef_t5_authorized_entities",
+      "column": "aef_t5_authorized_entities_name",
+      "api_field": "aefT5AuthorizedEntitiesName",
+      "type": "String",
+      "required": "Required"
+    },
+    {
+      "excel_row": 303,
+      "table": "aef_t5_authorized_entities",
+      "column": "aef_t5_authorized_entities_incorporation_country",
+      "api_field": "aefT5AuthorizedEntitiesIncorporationCountry",
+      "type": "Picklist",
+      "required": "Required"
+    },
+    {
+      "excel_row": 304,
+      "table": "aef_t5_authorized_entities",
+      "column": "aef_t5_authorized_entities_Id",
+      "api_field": "aefT5AuthorizedEntitiesId",
+      "type": "String",
+      "required": "Required"
+    },
+    {
+      "excel_row": 305,
+      "table": "aef_t5_authorized_entities",
+      "column": "aef_t5_authorized_entities_cooperative_approach_Id",
+      "api_field": "aefT5AuthorizedEntitiesCooperativeApproachId",
+      "type": "String",
+      "required": "Required"
+    },
+    {
+      "excel_row": 306,
+      "table": "aef_t5_authorized_entities",
+      "column": "aef_t5_authorized_entities_conditions",
+      "api_field": "aefT5AuthorizedEntitiesConditions",
+      "type": "Text",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 307,
+      "table": "aef_t5_authorized_entities",
+      "column": "aef_t5_authorized_entities_change_conditions",
+      "api_field": "aefT5AuthorizedEntitiesChangeConditions",
+      "type": "Text",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 308,
+      "table": "aef_t5_authorized_entities",
+      "column": "aef_t5_authorized_entities_additional_information",
+      "api_field": "aefT5AuthorizedEntitiesAdditionalInformation",
+      "type": "Text",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 309,
+      "table": "aef_t5_authorized_entities",
+      "column": "created_at",
+      "api_field": "createdAt",
+      "type": "API",
+      "required": "Required"
+    },
+    {
+      "excel_row": 310,
+      "table": "aef_t5_authorized_entities",
+      "column": "updated_at",
+      "api_field": "updatedAt",
+      "type": "API",
+      "required": "Required"
+    },
+    {
+      "excel_row": 312,
+      "table": "aef_t5_authorized_entities",
+      "column": "cad_trust_unit_id",
+      "api_field": "cadTrustUnitId",
+      "type": "GUID (Foreign Key)",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 313,
+      "table": "aef_t5_authorized_entities",
+      "column": "cad_trust_project_id",
+      "api_field": "cadTrustProjectId",
+      "type": "GUID (Foreign Key)",
+      "required": "Optional"
+    },
+    {
+      "excel_row": 314,
+      "table": "aef_t5_authorized_entities",
+      "column": "cad_trust_aef_t2_authorizations_id",
+      "api_field": "cadTrustAefT2AuthorizationsId",
+      "type": "GUID (Foreign Key)",
+      "required": "Optional"
+    }
+  ]
+}

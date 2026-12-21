@@ -1,0 +1,28 @@
+✔ RFC8032 Ed25519 test1 empty-message known answer (0.9765ms)
+✔ canonical order and deterministic signing (1.2472ms)
+✔ unsupported numeric/Unicode inputs fail closed (0.2623ms)
+✔ positive mixed pinned-key rotation log (1.1179ms)
+✔ changed signed input rejected (0.6467ms)
+✔ invalid signature rejected (0.4893ms)
+✔ wrong key rejected (0.3107ms)
+✔ unknown key and mock current revocation rejected (0.5074ms)
+✔ duplicate event append rejected (0.25ms)
+✔ signed duplicate replay in chain rejected (0.7347ms)
+✔ reorder and middle deletion rejected (0.7443ms)
+✔ tail truncation rejected against retained checkpoint (0.3667ms)
+✔ checkpoint signature mutation rejected (0.3297ms)
+✔ explicit limitation: trusted witness can sign two forks (0.6892ms)
+✔ explicit limitation: valid signature does not establish physical truth (0.402ms)
+✔ candidate cannot silently become registry credit or missing quantity zero (0.1639ms)
+✔ payload bytes change when an assumption changes (0.089ms)
+✔ energy illustrative golden result and first-law residual (0.1285ms)
+✔ energy zero recovery and full recovery boundaries (0.055ms)
+✔ energy invalid input rejected (0.0984ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 85.5996
