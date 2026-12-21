@@ -1,0 +1,402 @@
+[
+  {
+    "id": "S01",
+    "title": "RBA daily FX",
+    "url": "https://www.rba.gov.au/statistics/frequency/exchange-rates.html",
+    "accessed_aedt": "2026-12-09",
+    "version": "2026-12-09",
+    "observation": "1 AUD = 0.6593 USD = 4.4006 CNY; research conversion only.",
+    "rights": "public official table; no commercial-rate guarantee",
+    "status": "READ"
+  },
+  {
+    "id": "S02",
+    "title": "DFRobot SEN0604",
+    "url": "https://www.dfrobot.com/product-2830.html",
+    "accessed_aedt": "2026-12-09",
+    "version": "unversioned; read 2026-12-09",
+    "observation": "USD69 single/65 at10+; moisture ±2/3 percentage-point bands, temperature ±0.5C; EC ±3/5% FS; 0.5W@24V; 5–30V; RS485. Accuracy not independently verified.",
+    "rights": "manufacturer copyright; link and short paraphrase only; footer $0 widget ignored",
+    "status": "READ"
+  },
+  {
+    "id": "S03",
+    "title": "SenseCAP S2105",
+    "url": "https://www.seeedstudio.com/SenseCAP-S2105-LoRaWAN-Soil-Temperature-Moisture-and-EC-Sensor-p-5358.html",
+    "accessed_aedt": "2026-12-09",
+    "version": "unversioned",
+    "observation": "LoRaWAN Class A AU915 option; soil VWC ±3/5 percentage-point bands; EC ±5/10%; IP66 and replaceable non-rechargeable battery; gateway separate.",
+    "rights": "manufacturer copyright; price absent in parsed current page",
+    "status": "READ"
+  },
+  {
+    "id": "S04",
+    "title": "METER TEROS12",
+    "url": "https://metergroup.com/products/teros-12/",
+    "accessed_aedt": "2026-12-09",
+    "version": "unversioned current product",
+    "observation": "Generic VWC ±0.03 m3/m3; medium-specific ±0.01–0.02; SDI12/DDI; current temperature ±0.5C at0–60C. Reference candidate, no price confirmed.",
+    "rights": "manufacturer copyright; not a metrological certificate",
+    "status": "READ"
+  },
+  {
+    "id": "S05",
+    "title": "Seeed Wio-E5 module",
+    "url": "https://www.seeedstudio.com/LoRa-E5-Wireless-Module-p-4745.html",
+    "accessed_aedt": "2026-12-09",
+    "version": "unversioned",
+    "observation": "STM32WLE5JC integrated MCU/radio module candidate. Exact AU firmware/security/price need validation.",
+    "rights": "manufacturer copyright; engineering price assumption only",
+    "status": "READ"
+  },
+  {
+    "id": "S06",
+    "title": "Espressif ESP32-C3",
+    "url": "https://www.espressif.com/sites/default/files/documentation/esp32-c3_datasheet_en.pdf",
+    "accessed_aedt": "2026-12-09",
+    "version": "v2.2 returned",
+    "observation": "Chip deep-sleep 5uA; secure boot/flash encryption capability; board power is not chip power.",
+    "rights": "manufacturer datasheet; no firmware copied",
+    "status": "READ"
+  },
+  {
+    "id": "S07",
+    "title": "TI BQ25185",
+    "url": "https://www.ti.com/product/BQ25185",
+    "accessed_aedt": "2026-12-09",
+    "version": "RevB 2026-08-25",
+    "observation": "Single-cell linear solar-input/power-path charger supporting LiFePO4 and thermal monitoring. Candidate, not validated circuit.",
+    "rights": "manufacturer copyright; 4W energy scenario not a reference design",
+    "status": "READ"
+  },
+  {
+    "id": "S08",
+    "title": "Ecowitt WH51",
+    "url": "https://shop.ecowitt.com/products/wh51",
+    "accessed_aedt": "2026-12-09",
+    "version": "unversioned live product",
+    "observation": "USD17.99 displayed one pack/CN/NA915 selection; Oceania433 option; gateway separate; free app/server described; not absolute root-zone reference.",
+    "rights": "manufacturer copyright; variant/shipping/tax differ",
+    "status": "READ"
+  },
+  {
+    "id": "S09",
+    "title": "Davis EnviroMonitor",
+    "url": "https://www.davisinstruments.com/pages/enviromonitor",
+    "accessed_aedt": "2026-12-09",
+    "version": "unversioned",
+    "observation": "Cellular gateway USD1095; IP gateway USD495 displayed; annual service/activation extra; nodes/sensors separate.",
+    "rights": "manufacturer copyright; bundled examples and old service table conflict with S10",
+    "status": "READ"
+  },
+  {
+    "id": "S10",
+    "title": "Davis annual plans",
+    "url": "https://www.davisinstruments.com/pages/annual-service-plans-1",
+    "accessed_aedt": "2026-12-09",
+    "version": "unversioned",
+    "observation": "Published cellular RegionA USD240–432/year, RegionB288–480; IP120–216. Country availability unconfirmed; authoritative dedicated page preferred over S09 examples.",
+    "rights": "manufacturer copyright; not an Australian quote",
+    "status": "READ"
+  },
+  {
+    "id": "S11",
+    "title": "FAO56 chapter2",
+    "url": "https://www.fao.org/4/x0490e/x0490e06.htm",
+    "accessed_aedt": "2026-12-09",
+    "version": "FAO56 1998",
+    "observation": "Daily Penman-Monteith reference ET and required meteorological basis.",
+    "rights": "public reference; equations implemented independently, no document redistribution",
+    "status": "READ"
+  },
+  {
+    "id": "S12",
+    "title": "FAO56 chapter8",
+    "url": "https://www.fao.org/4/x0490e/x0490e0e.htm",
+    "accessed_aedt": "2026-12-09",
+    "version": "FAO56 1998",
+    "observation": "TAW/RAW, stress-adjusted ET and root-zone balance; effective rainfall and management required.",
+    "rights": "public reference; synthetic simplification explicitly bounded",
+    "status": "READ"
+  },
+  {
+    "id": "S13",
+    "title": "SHT45",
+    "url": "https://sensirion.com/products/catalog/SHT45",
+    "accessed_aedt": "2026-12-09",
+    "version": "unversioned",
+    "observation": "Typical ±1%RH/±0.1C chip specs, factory calibration; installed shield/exposure error additional.",
+    "rights": "manufacturer copyright; no assembled outdoor accuracy claim",
+    "status": "READ"
+  },
+  {
+    "id": "S14",
+    "title": "JLCPCB PCBA fees",
+    "url": "https://jlcpcb.com/help/article/pcb-assembly-price",
+    "accessed_aedt": "2026-12-09",
+    "version": "updated 2026-09-09",
+    "observation": "Economic setup USD8.18/stencil1.53 and joint/feeder fees listed; not total board cost.",
+    "rights": "manufacturer copyright; FAQ differs, exact BOM not uploaded",
+    "status": "READ"
+  },
+  {
+    "id": "S15",
+    "title": "Seeed Fusion lead time",
+    "url": "https://support.seeed.cc/portal/en/kb/articles/how-long-do-fusion-pcb-pcba-orders-take",
+    "accessed_aedt": "2026-12-09",
+    "version": "unversioned",
+    "observation": "Indicative PCBA ~7 business days OPL/~20 non-OPL; shipping and design issues extra.",
+    "rights": "manufacturer copyright; not committed lead time",
+    "status": "READ"
+  },
+  {
+    "id": "S16",
+    "title": "PCBWay assembly capabilities",
+    "url": "https://www.pcbway.com/assembly-capabilities.html",
+    "accessed_aedt": "2026-12-09",
+    "version": "unversioned",
+    "observation": "Minimum as low as5; AOI/Xray/ICT/customer functional test offered; yield marketing not accepted as BOX yield.",
+    "rights": "manufacturer copyright; quotation/lot traceability not verified",
+    "status": "READ"
+  },
+  {
+    "id": "S17",
+    "title": "ACMA supplier pathway",
+    "url": "https://www.acma.gov.au/5-steps-suppliers",
+    "accessed_aedt": "2026-12-09",
+    "version": "current read",
+    "observation": "Rules, compliance evidence, records, responsible-supplier registration, labelling pathway.",
+    "rights": "official public guidance; applicability not certified",
+    "status": "READ"
+  },
+  {
+    "id": "S18",
+    "title": "LIPD2025",
+    "url": "https://www.legislation.gov.au/F2025L01047/asmade/2025-09-05/text/original/epub/OEBPS/document_1/document_1.html",
+    "accessed_aedt": "2026-12-09",
+    "version": "F2025L01047; commenced 2025-10-01",
+    "observation": "Table8 digital modulation915–928MHz1W EIRP subject clause43 peakPSD≤25mW/3kHz; frequency hopping has different conditions. Product assessment pending.",
+    "rights": "official legal source; short reference only; no operating authorization inferred",
+    "status": "READ"
+  },
+  {
+    "id": "S19",
+    "title": "EESS scope",
+    "url": "https://www.eess.gov.au/Equipment/",
+    "accessed_aedt": "2026-12-09",
+    "version": "current read",
+    "observation": "Extra-low-voltage equipment differs from in-scope mains equipment; AC adaptor and overall safety need separate classification.",
+    "rights": "official guidance; no safety exemption asserted",
+    "status": "READ"
+  },
+  {
+    "id": "S20",
+    "title": "IATA battery guidance",
+    "url": "https://www.iata.org/contentassets/05e6d8742b0047259bf3a700bc9d42b9/lithium-battery-guidance-document.pdf",
+    "accessed_aedt": "2026-12-09",
+    "version": "2026",
+    "observation": "Lithium battery transport classification/testing summaries including UN38.3; final packing/mode/carrier requirements pending.",
+    "rights": "copyright guidance; no document copied; final pack unselected",
+    "status": "READ"
+  },
+  {
+    "id": "S21",
+    "title": "OAIC APP concepts",
+    "url": "https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-b-key-concepts",
+    "accessed_aedt": "2026-12-09",
+    "version": "current read",
+    "observation": "APP entity scope and exceptions require assessment; location/account data privacy by design.",
+    "rights": "official guidance; no blanket small-business exemption assumed",
+    "status": "READ"
+  },
+  {
+    "id": "S22",
+    "title": "ATO GST",
+    "url": "https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/how-gst-works",
+    "accessed_aedt": "2026-12-09",
+    "version": "updated 2026-09-14",
+    "observation": "10% GST generally; eligible input credits distinguish cash flow and cost.",
+    "rights": "official guidance; scenario tax status not tax advice",
+    "status": "READ"
+  },
+  {
+    "id": "S23",
+    "title": "EU RED",
+    "url": "https://single-market-economy.ec.europa.eu/sectors/electrical-and-electronic-engineering-industries-eei/radio-equipment-directive-red_en",
+    "accessed_aedt": "2026-12-09",
+    "version": "current read",
+    "observation": "Radio conformity/export assessment; cybersecurity/CRA transition requires current review at release.",
+    "rights": "official guidance; no EU conformity claim",
+    "status": "READ"
+  },
+  {
+    "id": "S24",
+    "title": "IPAustralia ATMS",
+    "url": "https://search.ipaustralia.gov.au/trademarks/search",
+    "accessed_aedt": "2026-12-09",
+    "version": "current read",
+    "observation": "Public search interface exposed unresolved result template/error; no reliable returned mark result set.",
+    "rights": "official search; brand NOT_CLEARED; no absence claim",
+    "status": "READ"
+  },
+  {
+    "id": "S25",
+    "title": "US11674944B2",
+    "url": "https://patents.google.com/patent/US11674944B2/en",
+    "accessed_aedt": "2026-12-09",
+    "version": "publication identifier fixed",
+    "observation": "In-ground wireless soil-moisture sensing with integrated power/solar embodiments; potential overlap to review.",
+    "rights": "public patent publication; claims/family/legal status not cleared",
+    "status": "READ"
+  },
+  {
+    "id": "S26",
+    "title": "US7216659B2",
+    "url": "https://patents.google.com/patent/US7216659B2/en",
+    "accessed_aedt": "2026-12-09",
+    "version": "publication identifier fixed",
+    "observation": "Low-power wireless environmental monitoring/irrigation family; broad prior-art warning.",
+    "rights": "public patent publication; Google status not official FTO",
+    "status": "READ"
+  },
+  {
+    "id": "S27",
+    "title": "US20160157446A1",
+    "url": "https://patents.google.com/patent/US20160157446A1/en",
+    "accessed_aedt": "2026-12-09",
+    "version": "publication identifier fixed",
+    "observation": "CropX topographic/soil-zone irrigation interface and sensor extrapolation; relevant spatial-claims caution.",
+    "rights": "public patent publication; abandoned label does not clear related rights",
+    "status": "READ"
+  },
+  {
+    "id": "S28",
+    "title": "DFRobot SEN0575",
+    "url": "https://wiki.dfrobot.com/sen0575/",
+    "accessed_aedt": "2026-12-09",
+    "version": "unversioned",
+    "observation": "Rain gauge resolution0.28mm; resolution is not accuracy; flow calibration/exposure pending.",
+    "rights": "manufacturer copyright; short specification only",
+    "status": "READ"
+  },
+  {
+    "id": "S29",
+    "title": "Apogee SP110 manual",
+    "url": "https://www.apogeeinstruments.com/content/SP-110-manual.pdf",
+    "accessed_aedt": "2026-12-09",
+    "version": "returned current manual",
+    "observation": "Calibration uncertainty<3% at1000W/m2; drift<2%/year; classC; silicon spectral response matters.",
+    "rights": "manufacturer copyright; genericFAQ5% differs, exact model/version must be fixed",
+    "status": "READ"
+  },
+  {
+    "id": "S30",
+    "title": "IRROMETER200SS",
+    "url": "https://irrometer.com/pdf/403.pdf",
+    "accessed_aedt": "2026-12-09",
+    "version": "returned current sheet",
+    "observation": "Watermark matric tension candidate; sheet0–239kPa vs catalog0–200; interface/readout range must be fixed.",
+    "rights": "manufacturer copyright; no numerical accuracy verified",
+    "status": "READ"
+  },
+  {
+    "id": "S31",
+    "title": "Davis6410",
+    "url": "https://www.davisinstruments.com/collections/weather/products/anemometer-for-vantage-pro2-vantage-pro",
+    "accessed_aedt": "2026-12-09",
+    "version": "unversioned",
+    "observation": "USD216 sale/240 list; no full operational accuracy extracted; wind-tunnel upper limit not accuracy.",
+    "rights": "manufacturer copyright; sensor and siting validation pending",
+    "status": "READ"
+  },
+  {
+    "id": "S32",
+    "title": "Seeed customization",
+    "url": "https://www.seeed.cc/customization",
+    "accessed_aedt": "2026-12-09",
+    "version": "unversioned",
+    "observation": "Light customization through end-to-end design/manufacturing offered; product-specific MOQ/NRE unconfirmed.",
+    "rights": "manufacturer copyright; no contact or submission",
+    "status": "READ"
+  },
+  {
+    "id": "S33",
+    "title": "Quectel BG95",
+    "url": "https://www.quectel.com/product/lpwa-bg95-cat-m1-cat-nb2-egprs-series/",
+    "accessed_aedt": "2026-12-09",
+    "version": "unversioned",
+    "observation": "LTE-M/NB-IoT family candidate; exact AU bands/operator approval/PSM/subscription unresolved.",
+    "rights": "manufacturer copyright; no coverage or tariff claim",
+    "status": "READ"
+  },
+  {
+    "id": "S34",
+    "title": "SenseCAP campaign price",
+    "url": "https://www.seeedstudio.com/sensecap-anniversary-week.html",
+    "accessed_aedt": "2026-12-09",
+    "version": "campaign age not confirmed",
+    "observation": "Search index returns S2105 USD179; historical/indicative only, not confirmed current purchasable price.",
+    "rights": "manufacturer copyright; not used as procurement quote",
+    "status": "INDEX_INDICATIVE"
+  },
+  {
+    "id": "S35",
+    "title": "FCC access attempt",
+    "url": "https://www.fcc.gov/engineering-technology/laboratory-division/general/equipment-authorization",
+    "accessed_aedt": "2026-12-09",
+    "version": "2026-12-09 attempt",
+    "observation": "Tool could not access page; US authorization details remain access gap.",
+    "rights": "NOT_RETRIEVED; no substantive claim based on page",
+    "status": "ACCESS_GAP"
+  },
+  {
+    "id": "S36",
+    "title": "IPAustralia classes",
+    "url": "https://tmgns.search.ipaustralia.gov.au/",
+    "accessed_aedt": "2026-12-09",
+    "version": "current read",
+    "observation": "45-class classification search; candidate9/42/44 need professional scope and similarity review.",
+    "rights": "official search; classes here preliminary analyst mapping",
+    "status": "READ"
+  },
+  {
+    "id": "S37",
+    "title": "JLCPCB FAQ discrepancy",
+    "url": "https://jlcpcb.com/help/article/pcb-assembly-faqs",
+    "accessed_aedt": "2026-12-09",
+    "version": "updated2026-09-09",
+    "observation": "FAQ displays setup8/stencil1.50 unlike detailed price page; price uncertainty recorded.",
+    "rights": "manufacturer copyright; no copied table",
+    "status": "READ"
+  },
+  {
+    "id": "S38",
+    "title": "Seeed ODM leadtime",
+    "url": "https://www.seeed.cc/post/unveiling-seeed-studios-odm-offerings-tailored-solutions-for-your-needs",
+    "accessed_aedt": "2026-12-09",
+    "version": "historical public article",
+    "observation": "Light customization advertised2–8weeks; not hardware engineering/field validation duration.",
+    "rights": "manufacturer copyright; commitment absent",
+    "status": "READ"
+  },
+  {
+    "id": "S39",
+    "title": "CIPO CLIMATEOS",
+    "url": "https://ised-isde.canada.ca/cipo/trademark-search/2150902",
+    "accessed_aedt": "2026-12-09",
+    "version": "official search result retrieved; direct page failed",
+    "observation": "Official indexed record lists ClimateView AB, application2150902, international1629419, registrationTMA1259329, class42, registered2024-09-30. Current status and AU/CN rights not independently cleared.",
+    "rights": "Official public record search excerpt; direct fetch ACCESS_GAP; brand risk only, no legal conclusion",
+    "status": "INDEX_READ_DIRECT_ACCESS_GAP"
+  },
+  {
+    "id": "S40",
+    "title": "CIPO journal2024-07-10",
+    "url": "https://www.ic.gc.ca/opic-cipo/tmj/eng/10Jul2024_en.pdf?edition=07-10&year=2024",
+    "accessed_aedt": "2026-12-09",
+    "version": "Vol71 No3637 page1083 indexed excerpt",
+    "observation": "Official journal search excerpt identifies CLIMATEOS application2150902/ClimateView AB/class42. Same evidence family as S39, not independent verification.",
+    "rights": "Direct PDF fetch failed; no PDF redistributed or full record verification claimed",
+    "status": "INDEX_READ_DIRECT_ACCESS_GAP"
+  }
+]

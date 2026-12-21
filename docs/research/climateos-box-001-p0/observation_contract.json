@@ -1,0 +1,25 @@
+{
+  "status": "DESIGN_ONLY_NOT_INGESTION_IMPLEMENTATION",
+  "proposed_schema": "climateos.device-observation.v1",
+  "default_admission": "QUARANTINE",
+  "canonical_store": "existing private ClimateOS evidence store; no new store or publisher",
+  "required": {
+    "identity": ["owner_id", "device_id", "sensor_serial", "hardware_version", "firmware_version"],
+    "time": ["observed_at_utc", "available_at_utc", "received_at_utc", "clock_uncertainty_seconds"],
+    "support": ["private_location_reference", "coordinate_datum", "point_depth_m", "support_kind", "installation_id"],
+    "measurement": ["variable", "value_or_null", "unit", "source_kind", "qc", "missing_reason", "uncertainty", "calibration_id", "calibration_valid_to"],
+    "governance": ["consent_version", "permitted_use", "licence", "retention_policy", "model_version_if_derived"]
+  },
+  "source_kind": ["measured", "modelled", "remote"],
+  "rules": [
+    "null is missing, never zero",
+    "point support cannot be promoted to layer mean without independent evidence",
+    "do not publish exact coordinates or account identity by default",
+    "retain immutable raw record and versioned calibration; corrections do not overwrite history",
+    "derived records cite all parents, model version and issue-time availability",
+    "stale or restored records retain original timestamps and explicit age",
+    "regional sharing requires separate opt-in and withdrawal policy",
+    "new device schema requires explicit versioned adapter and admission; never bypass existing PR220 validator"
+  ],
+  "not_authorized": ["production_intake", "cloud_publish", "actuation", "DESF_P2B", "C1_unfreeze"]
+}
