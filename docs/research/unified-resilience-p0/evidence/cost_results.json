@@ -1,0 +1,127 @@
+{
+  "rows": [
+    {
+      "node": "reuse",
+      "node_wall_w_assumed": 20,
+      "network_wall_w_assumed": 20,
+      "grid_w_including_ups": 47.44444444444444,
+      "annual_kwh": 415.6133333333333,
+      "annual_energy_aud": 145.46466666666663,
+      "capex_aud": 269,
+      "annual_energy_low_aud": 50.48526315789474,
+      "annual_energy_high_aud": 344.3452941176471,
+      "tco_3y_aud": 785.3939999999999,
+      "tco_3y_low_aud": 500.45578947368426,
+      "tco_3y_high_aud": 1382.0358823529414,
+      "tco_5y_aud": 1076.3233333333333,
+      "tco_5y_low_aud": 601.4263157894737,
+      "tco_5y_high_aud": 2070.7264705882353,
+      "five_year_hot_battery_extra_aud": 80
+    },
+    {
+      "node": "refurb_m720q",
+      "node_wall_w_assumed": 12,
+      "network_wall_w_assumed": 20,
+      "grid_w_including_ups": 38.55555555555556,
+      "annual_kwh": 337.74666666666667,
+      "annual_energy_aud": 118.21133333333333,
+      "capex_aud": 548,
+      "annual_energy_low_aud": 41.264210526315786,
+      "annual_energy_high_aud": 297.96882352941174,
+      "tco_3y_aud": 982.634,
+      "tco_3y_low_aud": 751.7926315789473,
+      "tco_3y_high_aud": 1521.9064705882352,
+      "tco_5y_aud": 1219.0566666666666,
+      "tco_5y_low_aud": 834.3210526315789,
+      "tco_5y_high_aud": 2117.8441176470587,
+      "five_year_hot_battery_extra_aud": 80
+    },
+    {
+      "node": "fanless_dl30n",
+      "node_wall_w_assumed": 10,
+      "network_wall_w_assumed": 20,
+      "grid_w_including_ups": 36.333333333333336,
+      "annual_kwh": 318.28,
+      "annual_energy_aud": 111.39799999999998,
+      "capex_aud": 958,
+      "annual_energy_low_aud": 38.95894736842105,
+      "annual_energy_high_aud": 274.78058823529415,
+      "tco_3y_aud": 1372.194,
+      "tco_3y_low_aud": 1154.8768421052632,
+      "tco_3y_high_aud": 1862.3417647058825,
+      "tco_5y_aud": 1594.9899999999998,
+      "tco_5y_low_aud": 1232.7947368421053,
+      "tco_5y_high_aud": 2411.9029411764704,
+      "five_year_hot_battery_extra_aud": 80
+    },
+    {
+      "node": "pi5_ssd",
+      "node_wall_w_assumed": 7,
+      "network_wall_w_assumed": 20,
+      "grid_w_including_ups": 33.0,
+      "annual_kwh": 289.08,
+      "annual_energy_aud": 101.17799999999998,
+      "capex_aud": 757,
+      "annual_energy_low_aud": 36.653684210526315,
+      "annual_energy_high_aud": 251.59235294117653,
+      "tco_3y_aud": 1140.5339999999999,
+      "tco_3y_low_aud": 946.9610526315789,
+      "tco_3y_high_aud": 1591.7770588235296,
+      "tco_5y_aud": 1342.8899999999999,
+      "tco_5y_low_aud": 1020.2684210526315,
+      "tco_5y_high_aud": 2094.9617647058826,
+      "five_year_hot_battery_extra_aud": 80
+    }
+  ],
+  "optional_cellular": {
+    "capex_aud": 305,
+    "annual_plan_aud": 173.64000000000001,
+    "annual_energy_aud": 13.626666666666667,
+    "incremental_3y_aud": 866.8000000000001,
+    "incremental_5y_aud": 1241.3333333333335
+  },
+  "optional_gpu_ups_overhead_only": {
+    "annual_overhead_aud": 24.528,
+    "incremental_3y_aud": 712.5840000000001,
+    "incremental_5y_aud": 761.64
+  },
+  "gpu_duty_example": {
+    "assumed_compute_hours_daily": 4,
+    "assumed_active_w": 350,
+    "assumed_old_idle_w": 80,
+    "assumed_off_w": 3,
+    "assumed_new_box_w": 12,
+    "before_average_w": 125.0,
+    "after_average_w": 72.83333333333334,
+    "saved_kwh_year": 456.97999999999996,
+    "saved_aud_year": 159.94299999999998,
+    "excludes": "differential UPS losses and capex; not GPU01 measurement or performance equivalence proof"
+  },
+  "runtime_anchor_scenarios": [
+    {
+      "model": "CP1600EPFCLCD",
+      "manufacturer_load_w": 500,
+      "manufacturer_minutes": 9.7,
+      "assumed_derating": 0.7,
+      "assumed_shutdown_reserve_min": 2,
+      "illustrative_ride_through_min": 4.789999999999999,
+      "is_gpu01_measurement": false
+    },
+    {
+      "model": "CP1600EPFCLCD",
+      "manufacturer_load_w": 1000,
+      "manufacturer_minutes": 2.6,
+      "assumed_derating": 0.7,
+      "assumed_shutdown_reserve_min": 2,
+      "illustrative_ride_through_min": 0,
+      "is_gpu01_measurement": false
+    }
+  ],
+  "validation": {
+    "status": "PASS",
+    "scope": "arithmetic units, independent anchor, monotonicity, ranges, runtime reserve and monthly-to-annual billing only",
+    "calculated_utc": "2026-12-08T20:37:22.257613+00:00",
+    "wall_power_measurements": 0,
+    "network_requests": 0
+  }
+}
