@@ -1,0 +1,72 @@
+{
+  "protocol_id": "C1-Gingin-observational-feasibility-v1",
+  "authority": "https://github.com/simon947161/eco-agent-system/issues/210#issuecomment-7508944755",
+  "parent_head": "d790061a2c2530b652be14f40802cfe39b329b7c",
+  "dataset": "Gingin 2025_v2 / DOI 10.25901/bff6-n141 / L3/default/Gingin_L3.nc",
+  "role": "retrospective observational feasibility only",
+  "baseline": ["2012-01-01", "2016-12-31"],
+  "gap": ["2017-01-01", "2017-12-31"],
+  "exploratory_audit": ["2018-01-01", "2019-12-31"],
+  "previously_inspected_date": "2018-08-17",
+  "untouched_test_claim": false,
+  "primary_variable": "Sws_10cma",
+  "primary_qc": "Sws_10cma_QCFlag",
+  "sensitivity_variable": "Sws_10cmb",
+  "sensitivity_qc": "Sws_10cmb_QCFlag",
+  "optional_80cm": "not requested in this run",
+  "depth_aggregation": false,
+  "time": {
+    "required_zone": "AWST UTC+08:00 fixed, Australia/Perth",
+    "interpretation_status": "must verify exact file time coordinate and averaging timestamp convention before any daily aggregation",
+    "daily_assignment_if_end_stamped_verified": "interval ending at 00:00 belongs to preceding day; subtract one microsecond from verified interval-end timestamps before local calendar grouping",
+    "otherwise": "STOP rather than assume UTC, AWST or interval placement"
+  },
+  "observed_mask": {
+    "status": "UNVERIFIED; no accepted flag code until file/version and control-file lineage prove observed-only",
+    "candidate_flag": 0,
+    "reject": ["nonfinite", "missing sentinel", "out of documented variable range", "unknown flag", "model gapfill", "cross-depth merge", "unresolved calibration/sensor epoch"],
+    "no_interpolation": true
+  },
+  "daily_quality": {
+    "expected_half_hours": 48,
+    "min_valid_half_hours": 36,
+    "max_consecutive_invalid_slots": 12,
+    "mean": "arithmetic mean of valid equal-duration half-hours only",
+    "annual_min_valid_fraction": 0.90,
+    "max_consecutive_invalid_days": 30,
+    "failure": "stop affected year; do not replace years or silently reduce baseline"
+  },
+  "seasonal_reference": {
+    "calendar": "365-day climatological calendar; exclude February 29 from baseline pool and yearly coverage denominator; after February 28 map leap-year day-of-year down by one",
+    "window": "circular day-of-year distance <=15, baseline years only",
+    "effective_year": "annual quality passes and >=ceil(0.90*31)=28 valid days in that year's circular 31-day seasonal window",
+    "minimum_effective_years_per_window": 5,
+    "reference": "pooled baseline-window median",
+    "quantiles": "Hyndman-Fan type 7 linear interpolation, h=(n-1)*p",
+    "anomaly": "theta10(t) - baseline seasonal median, m3/m3",
+    "audit_leap_day": "none in fixed 2018-2019; do not extend dates to introduce leap days"
+  },
+  "events": {
+    "initialization": "At 2018-01-01 state is left-censored/unknown; first seven consecutive valid days strictly above Q40 establish recovered state. Episodes before this are left-censored and not complete events.",
+    "onset": "From recovered state, first valid daily mean strictly below that day's baseline Q20 starts a candidate dry episode; one-day onset rule, no additional seven-day onset requirement.",
+    "recovery": "First run of seven consecutive valid daily means strictly above each day's baseline Q40; recovery date is day seven (confirmation), also retain first day of run separately.",
+    "threshold_equality": "Equality with Q20 does not start; equality with Q40 does not count towards seven-day recovery.",
+    "missingness": "Any invalid day while dry causes right-censoring; no bridging or interpolation. Reinitialize unknown and require a new seven-day recovered run before another onset.",
+    "end_of_audit": "Open episode at 2019-12-31 is right-censored; no acquisition beyond 2019 to complete it.",
+    "separation": "For feasibility count require >=30 calendar days from previous counted recovery confirmation to next onset; list closer episodes but do not count them as separated complete events.",
+    "paired_channels": "Build events independently using each channel's own baseline. Pair complete episodes in chronological order by overlapping onset-to-confirmation intervals; if one-to-many, pair maximal overlap, break ties by earlier onset; report unmatched episodes and no posthoc rematching.",
+    "boundary_difference": "For paired counted episodes, report separate medians of absolute onset and confirmation-date differences; both <=7 days required. Report unmatched fraction; no pairing is insufficient.",
+    "minimum_complete_separated_events": 3,
+    "sensitivity": "Predeclared joint thresholds (Q15,Q35), (Q20,Q40), (Q25,Q45); no selection of best variant, no changes to daily QC, dates, or channels",
+    "interpretation": "Feasibility gate only, not original 30-event science gate or ecological/forecast validation"
+  },
+  "larger_slice_authorized": false,
+  "approved_new_observation_urls": [],
+  "new_observation_bytes_authorized": 0,
+  "stop_if_prerequisite_unresolved": true,
+  "automatic_pivot": false,
+  "original_p2b_status": "HOLD / DATA_NOT_READY / SCIENCE_PENDING",
+  "caps": {"local_research_processes": 1, "local_research_threads": 1, "memory_bytes": 536870912, "aggregate_new_slice_bytes": 10485760, "output_bytes": 10485760, "elapsed_seconds": 1800, "incremental_AUD": 0},
+  "start_utc": "2026-12-08T07:00:32Z",
+  "hard_stop_utc": "2026-12-08T07:30:32Z"
+}

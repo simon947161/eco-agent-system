@@ -1,0 +1,69 @@
+{
+  "decision": "STOP_PREREQUISITES",
+  "gates": [
+    {
+      "id": "G01",
+      "name": "Dataset/file licence",
+      "status": "PASS_METADATA",
+      "evidence": "Fresh DAS CC BY4; prior fixed PR214 versioned release CC BY4; current release-page HTTP refresh timed out",
+      "limitation": "Licence does not authorize unreviewed acquisition or establish quality"
+    },
+    {
+      "id": "G02",
+      "name": "Version identity",
+      "status": "PASS_METADATA",
+      "evidence": "2025_v2 exact DAS SHA256 equals PR214 record; PyFluxPro V3.4.21 string retained",
+      "limitation": "Not a hash of755492606-byte full data or proof of processing commit"
+    },
+    {
+      "id": "G03",
+      "name": "Declared10cm channels",
+      "status": "PASS_METADATA",
+      "evidence": "Sws_10cma/b height=-0.10m;CS616;m3/m3;valid_range0..0.25",
+      "limitation": "Point support only; no root-zone averaging"
+    },
+    {
+      "id": "G04",
+      "name": "Soil-specific calibration",
+      "status": "BLOCKED",
+      "evidence": "Inspected10cm attributes lack coefficients, calibration dates and linked calibration record",
+      "limitation": "Unknown calibration validity, not evidence that sensor was uncalibrated"
+    },
+    {
+      "id": "G05",
+      "name": "Sensor changes/epochs",
+      "status": "BLOCKED",
+      "evidence": "No version-bound10cm serial/replacement/depth-change ledger established",
+      "limitation": "Other-instrument maintenance notes do not identify soil-moisture sensor epochs"
+    },
+    {
+      "id": "G06",
+      "name": "L3 control files",
+      "status": "BLOCKED",
+      "evidence": "No dataset-specific control-file link/hash established; generic public PyFluxPro tree has no Gingin path",
+      "limitation": "Generic templates/current main are not the actual site processing record;404 tags not proof of nonexistence"
+    },
+    {
+      "id": "G07",
+      "name": "Observed-only QC",
+      "status": "BLOCKED",
+      "evidence": "QC variables have units/long_name only, noflag_values/flag_meanings; no approved row mask",
+      "limitation": "Prior8-rowQC0 and genericL2good meaning do not certify site-specificL3 lineage"
+    },
+    {
+      "id": "G08",
+      "name": "AWST encoding/day assignment",
+      "status": "BLOCKED",
+      "evidence": "GlobalAustralia/Perth;time unitsdays since1800-01-01 without offset;30min",
+      "limitation": "Time-coordinate convention and interval-end assignment not independently tied to exact processing files; do not assume UTC or AWST conversion"
+    },
+    {
+      "id": "G09",
+      "name": "Larger slice approval",
+      "status": "NOT_AUTHORIZED",
+      "evidence": "No separate approval, approved URL list empty,0newobservationbytes",
+      "limitation": "Not requested while scientific prerequisites remain unresolved"
+    }
+  ],
+  "absence_of_evidence_not_evidence_of_absence": true
+}

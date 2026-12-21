@@ -1,0 +1,280 @@
+{
+  "status": "PASS",
+  "checks_passed": 68,
+  "checks_failed": 0,
+  "scope": "Offline evidence/scope integrity, including expected prerequisite STOP; not scientific feasibility or successful data acquisition",
+  "checks": [
+    {
+      "name": "protocol_hash_matches_public_freeze",
+      "passed": true
+    },
+    {
+      "name": "release_and_parent_fixed",
+      "passed": true
+    },
+    {
+      "name": "ack_then_freeze_then_inspection",
+      "passed": true
+    },
+    {
+      "name": "stop_receipt_after_timeout",
+      "passed": true
+    },
+    {
+      "name": "exact_declared_date_periods",
+      "passed": true
+    },
+    {
+      "name": "onset_leap_and_pairing_frozen",
+      "passed": true
+    },
+    {
+      "name": "no_untouched_test_or_depth_aggregation",
+      "passed": true
+    },
+    {
+      "name": "daily_and_event_gates_preserved",
+      "passed": true
+    },
+    {
+      "name": "two_metadata_attempts_only",
+      "passed": true
+    },
+    {
+      "name": "DAS_success_then_timeout_is_recorded",
+      "passed": true
+    },
+    {
+      "name": "no_values_in_HTTP_requests",
+      "passed": true
+    },
+    {
+      "name": "fresh_DAS_identity_matches_fixed_prior",
+      "passed": true
+    },
+    {
+      "name": "recorded_metadata_bytes_not_bulk_data",
+      "passed": true
+    },
+    {
+      "name": "10cm_channels_and_units_exact",
+      "passed": true
+    },
+    {
+      "name": "coverage_is_provider_metadata_not_daily_result",
+      "passed": true
+    },
+    {
+      "name": "QC_does_not_fabricate_flag_meanings",
+      "passed": true
+    },
+    {
+      "name": "AWST_does_not_silently_become_UTC",
+      "passed": true
+    },
+    {
+      "name": "licence_is_metadata_pass_not_science_pass",
+      "passed": true
+    },
+    {
+      "name": "all_five_scientific_prerequisites_block",
+      "passed": true
+    },
+    {
+      "name": "no_larger_acquisition_request_or_approval",
+      "passed": true
+    },
+    {
+      "name": "zero_new_observation_requests_and_bytes",
+      "passed": true
+    },
+    {
+      "name": "no_automatic_retry_or_pivot",
+      "passed": true
+    },
+    {
+      "name": "not_computed_is_not_zero_events",
+      "passed": true
+    },
+    {
+      "name": "event_gate_not_misreported_as_failure",
+      "passed": true
+    },
+    {
+      "name": "no_old_sample_relabelled_as_new",
+      "passed": true
+    },
+    {
+      "name": "no_model_fitting_or_claims",
+      "passed": true
+    },
+    {
+      "name": "P2B_stays_HOLD",
+      "passed": true
+    },
+    {
+      "name": "worker_memory_enforced_and_below_cap",
+      "passed": true
+    },
+    {
+      "name": "elapsed_and_spend_cap",
+      "passed": true
+    },
+    {
+      "name": "slice_limit_not_spent_on_unapproved_data",
+      "passed": true
+    },
+    {
+      "name": "offline_worker_guarded",
+      "passed": true
+    },
+    {
+      "name": "link:FOUNDER_BRIEF_ZH.md:EXECUTION_RECEIPT.md",
+      "passed": true
+    },
+    {
+      "name": "link:PREREQUISITES.md:evidence/github_metadata_audit.json",
+      "passed": true
+    },
+    {
+      "name": "link:PREREQUISITES.md:prerequisite_gates.json",
+      "passed": true
+    },
+    {
+      "name": "link:README.md:FOUNDER_BRIEF_ZH.md",
+      "passed": true
+    },
+    {
+      "name": "link:README.md:PREREQUISITES.md",
+      "passed": true
+    },
+    {
+      "name": "link:README.md:protocol.json",
+      "passed": true
+    },
+    {
+      "name": "link:README.md:METHOD_FREEZE.md",
+      "passed": true
+    },
+    {
+      "name": "link:README.md:evidence/protocol_freeze.json",
+      "passed": true
+    },
+    {
+      "name": "link:README.md:acquisition_decision.json",
+      "passed": true
+    },
+    {
+      "name": "link:README.md:results.json",
+      "passed": true
+    },
+    {
+      "name": "link:README.md:EXECUTION_RECEIPT.md",
+      "passed": true
+    },
+    {
+      "name": "link:README.md:VALIDATION.md",
+      "passed": true
+    },
+    {
+      "name": "link:README.md:CONVERSATION_RADAR.md",
+      "passed": true
+    },
+    {
+      "name": "exact_manifest_inventory",
+      "passed": true
+    },
+    {
+      "name": "output_below_10MiB",
+      "passed": true
+    },
+    {
+      "name": "no_NetCDF_or_data_slice_deliverable",
+      "passed": true
+    },
+    {
+      "name": "hash:acquisition_decision.json",
+      "passed": true
+    },
+    {
+      "name": "hash:CONVERSATION_RADAR.md",
+      "passed": true
+    },
+    {
+      "name": "hash:evidence/authority.json",
+      "passed": true
+    },
+    {
+      "name": "hash:evidence/github_metadata_audit.json",
+      "passed": true
+    },
+    {
+      "name": "hash:evidence/http_inspection.json",
+      "passed": true
+    },
+    {
+      "name": "hash:evidence/metadata_facts.json",
+      "passed": true
+    },
+    {
+      "name": "hash:evidence/offline_resources.json",
+      "passed": true
+    },
+    {
+      "name": "hash:evidence/protocol_freeze.json",
+      "passed": true
+    },
+    {
+      "name": "hash:evidence/resource_receipt.json",
+      "passed": true
+    },
+    {
+      "name": "hash:evidence/tools/guard_offline.py",
+      "passed": true
+    },
+    {
+      "name": "hash:evidence/tools/inspect_prerequisites.py",
+      "passed": true
+    },
+    {
+      "name": "hash:EXECUTION_RECEIPT.md",
+      "passed": true
+    },
+    {
+      "name": "hash:FOUNDER_BRIEF_ZH.md",
+      "passed": true
+    },
+    {
+      "name": "hash:METHOD_FREEZE.md",
+      "passed": true
+    },
+    {
+      "name": "hash:prerequisite_gates.json",
+      "passed": true
+    },
+    {
+      "name": "hash:PREREQUISITES.md",
+      "passed": true
+    },
+    {
+      "name": "hash:protocol.json",
+      "passed": true
+    },
+    {
+      "name": "hash:README.md",
+      "passed": true
+    },
+    {
+      "name": "hash:results.json",
+      "passed": true
+    },
+    {
+      "name": "hash:validate_package.py",
+      "passed": true
+    },
+    {
+      "name": "hash:VALIDATION.md",
+      "passed": true
+    }
+  ]
+}

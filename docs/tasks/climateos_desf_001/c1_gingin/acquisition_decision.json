@@ -1,0 +1,47 @@
+{
+  "status": "NOT_REQUESTED_PREREQUISITES_BLOCKED",
+  "new_observation_requests": 0,
+  "new_observation_bytes": 0,
+  "approved_observation_urls": [],
+  "larger_slice_authorized": false,
+  "candidate_slice_urls": [],
+  "candidate_time_indices": null,
+  "estimated_larger_slice_bytes": null,
+  "reason": "Do not invent time indices or seek bulk approval before version-specific calibration, control files, observed-only mask and time convention are established. If those gates are later satisfied, submit exact constrained URLs/variables/indices/estimated bytes/allowlist to#210 and STOP for separate approval.",
+  "metadata_requests_allowlist": [
+    {
+      "id": "gingin_das_current",
+      "url": "https://dap.tern.org.au/thredds/dodsC/ecosystem_process/ozflux/Gingin/2025_v2/L3/default/Gingin_L3.nc.das",
+      "limit_bytes": 262144,
+      "purpose": "Version-specific soil-channel, QC, calibration, time and licence attributes"
+    },
+    {
+      "id": "gingin_release_current",
+      "url": "https://portal.tern.org.au/metadata/cf502362-4bed-4f6e-9f0d-ca039ba8c74f",
+      "limit_bytes": 1048576,
+      "purpose": "Version-specific release licence and provenance"
+    },
+    {
+      "id": "gingin_version_catalog",
+      "url": "https://dap.tern.org.au/thredds/catalog/ecosystem_process/ozflux/Gingin/2025_v2/catalog.html",
+      "limit_bytes": 65536,
+      "purpose": "Published version ancillary/control-file discovery"
+    },
+    {
+      "id": "gingin_l3_catalog_current",
+      "url": "https://dap.tern.org.au/thredds/catalog/ecosystem_process/ozflux/Gingin/2025_v2/L3/default/catalog.html",
+      "limit_bytes": 65536,
+      "purpose": "Exact L3 folder contents; no file data read"
+    }
+  ],
+  "metadata_requests_attempted": 2,
+  "metadata_requests_succeeded": 1,
+  "metadata_requests_failed": 1,
+  "metadata_requests_not_sent": [
+    "gingin_version_catalog",
+    "gingin_l3_catalog_current"
+  ],
+  "no_retry_after_stop": true,
+  "original_p2b_status": "HOLD",
+  "automatic_pivot": false
+}
