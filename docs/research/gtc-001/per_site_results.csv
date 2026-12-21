@@ -1,0 +1,97 @@
+site,variable,unit,horizon_days,baseline,n_samples,mae,rmse,bias_pred_minus_truth,soil_moisture_train_p10_threshold,soil_moisture_low_tail_n,soil_moisture_low_tail_mae
+Batlow,temperature_2m_max,C,1,persistence,12,2.533333,2.850439,0.266667,,,
+Batlow,temperature_2m_max,C,1,trailing_7d_mean,12,2.133333,2.498898,-0.630952,,,
+Batlow,temperature_2m_max,C,3,persistence,10,3.43,4.092799,-0.49,,,
+Batlow,temperature_2m_max,C,3,trailing_7d_mean,10,2.277143,2.590674,-1.16,,,
+Batlow,temperature_2m_max,C,7,persistence,6,3.416667,4.289328,-2.383333,,,
+Batlow,temperature_2m_max,C,7,trailing_7d_mean,6,2.595238,3.109017,-2.4,,,
+Batlow,precipitation_sum,mm/day,1,persistence,13,9.753846,13.53315,0.0,,,
+Batlow,precipitation_sum,mm/day,1,trailing_7d_mean,13,7.468132,9.930283,-1.652747,,,
+Batlow,precipitation_sum,mm/day,3,persistence,11,10.518182,14.425199,1.7,,,
+Batlow,precipitation_sum,mm/day,3,trailing_7d_mean,11,5.994805,9.103731,-1.503896,,,
+Batlow,precipitation_sum,mm/day,7,persistence,7,9.342857,13.392642,-4.6,,,
+Batlow,precipitation_sum,mm/day,7,trailing_7d_mean,7,8.055102,11.710825,-5.3,,,
+Batlow,et0_fao_evapotranspiration,mm/day,1,persistence,13,1.150769,1.365639,0.076923,,,
+Batlow,et0_fao_evapotranspiration,mm/day,1,trailing_7d_mean,13,0.793187,1.05257,0.189011,,,
+Batlow,et0_fao_evapotranspiration,mm/day,3,persistence,11,1.300909,1.466663,-0.259091,,,
+Batlow,et0_fao_evapotranspiration,mm/day,3,trailing_7d_mean,11,0.703636,0.926518,0.000519,,,
+Batlow,et0_fao_evapotranspiration,mm/day,7,persistence,7,0.807143,0.840451,0.11,,,
+Batlow,et0_fao_evapotranspiration,mm/day,7,trailing_7d_mean,7,0.762041,1.068095,0.281633,,,
+Batlow,soil_moisture_0_to_100cm_mean,m3/m3,1,persistence,13,0.005154,0.006343,-0.001923,0.334,11,0.004364
+Batlow,soil_moisture_0_to_100cm_mean,m3/m3,1,trailing_7d_mean,13,0.008143,0.010811,-0.005198,0.334,11,0.005935
+Batlow,soil_moisture_0_to_100cm_mean,m3/m3,3,persistence,11,0.010727,0.012534,-0.007091,0.334,9,0.009667
+Batlow,soil_moisture_0_to_100cm_mean,m3/m3,3,trailing_7d_mean,11,0.011182,0.013999,-0.007961,0.334,9,0.008143
+Batlow,soil_moisture_0_to_100cm_mean,m3/m3,7,persistence,7,0.016429,0.018543,-0.016429,0.334,5,0.0124
+Batlow,soil_moisture_0_to_100cm_mean,m3/m3,7,trailing_7d_mean,7,0.016531,0.018398,-0.013755,0.334,5,0.012371
+Dinner Plain,temperature_2m_max,C,1,persistence,12,3.575,4.200694,0.675,,,
+Dinner Plain,temperature_2m_max,C,1,trailing_7d_mean,12,2.996429,3.493388,-0.196429,,,
+Dinner Plain,temperature_2m_max,C,3,persistence,10,4.96,5.863446,-0.2,,,
+Dinner Plain,temperature_2m_max,C,3,trailing_7d_mean,10,3.125714,3.347689,-0.911429,,,
+Dinner Plain,temperature_2m_max,C,7,persistence,6,4.783333,5.597767,-2.35,,,
+Dinner Plain,temperature_2m_max,C,7,trailing_7d_mean,6,3.161905,3.58112,-2.02381,,,
+Dinner Plain,precipitation_sum,mm/day,1,persistence,13,7.2,9.979286,0.0,,,
+Dinner Plain,precipitation_sum,mm/day,1,trailing_7d_mean,13,6.63956,7.488671,-1.167033,,,
+Dinner Plain,precipitation_sum,mm/day,3,persistence,11,9.781818,11.545326,1.072727,,,
+Dinner Plain,precipitation_sum,mm/day,3,trailing_7d_mean,11,6.487013,7.830331,-1.494805,,,
+Dinner Plain,precipitation_sum,mm/day,7,persistence,7,5.971429,7.923924,-3.685714,,,
+Dinner Plain,precipitation_sum,mm/day,7,trailing_7d_mean,7,7.17551,9.336102,-4.265306,,,
+Dinner Plain,et0_fao_evapotranspiration,mm/day,1,persistence,13,1.201538,1.577915,0.064615,,,
+Dinner Plain,et0_fao_evapotranspiration,mm/day,1,trailing_7d_mean,13,0.994505,1.194132,0.151648,,,
+Dinner Plain,et0_fao_evapotranspiration,mm/day,3,persistence,11,1.493636,1.841316,-0.320909,,,
+Dinner Plain,et0_fao_evapotranspiration,mm/day,3,trailing_7d_mean,11,0.929221,1.085214,-0.12974,,,
+Dinner Plain,et0_fao_evapotranspiration,mm/day,7,persistence,7,1.037143,1.220855,-0.2,,,
+Dinner Plain,et0_fao_evapotranspiration,mm/day,7,trailing_7d_mean,7,0.87898,1.126243,0.029592,,,
+Dinner Plain,soil_moisture_0_to_100cm_mean,m3/m3,1,persistence,13,0.003615,0.004341,-0.000846,0.361,0,
+Dinner Plain,soil_moisture_0_to_100cm_mean,m3/m3,1,trailing_7d_mean,13,0.005714,0.006734,-0.001648,0.361,0,
+Dinner Plain,soil_moisture_0_to_100cm_mean,m3/m3,3,persistence,11,0.007818,0.009055,-0.003273,0.361,0,
+Dinner Plain,soil_moisture_0_to_100cm_mean,m3/m3,3,trailing_7d_mean,11,0.007234,0.008227,-0.002558,0.361,0,
+Dinner Plain,soil_moisture_0_to_100cm_mean,m3/m3,7,persistence,7,0.008429,0.009327,-0.007,0.361,0,
+Dinner Plain,soil_moisture_0_to_100cm_mean,m3/m3,7,trailing_7d_mean,7,0.008306,0.009317,-0.004102,0.361,0,
+Tumut,temperature_2m_max,C,1,persistence,12,3.025,3.360679,0.458333,,,
+Tumut,temperature_2m_max,C,1,trailing_7d_mean,12,2.522619,2.935297,-0.439286,,,
+Tumut,temperature_2m_max,C,3,persistence,10,3.71,4.584866,-0.09,,,
+Tumut,temperature_2m_max,C,3,trailing_7d_mean,10,2.354286,2.702501,-0.814286,,,
+Tumut,temperature_2m_max,C,7,persistence,6,3.5,4.431704,-2.066667,,,
+Tumut,temperature_2m_max,C,7,trailing_7d_mean,6,2.807143,3.408468,-2.045238,,,
+Tumut,precipitation_sum,mm/day,1,persistence,13,6.007692,9.462842,-0.007692,,,
+Tumut,precipitation_sum,mm/day,1,trailing_7d_mean,13,4.576923,7.518639,-1.669231,,,
+Tumut,precipitation_sum,mm/day,3,persistence,11,7.3,10.857465,-0.209091,,,
+Tumut,precipitation_sum,mm/day,3,trailing_7d_mean,11,5.042857,8.550675,-3.084416,,,
+Tumut,precipitation_sum,mm/day,7,persistence,7,6.742857,10.467637,-6.742857,,,
+Tumut,precipitation_sum,mm/day,7,trailing_7d_mean,7,7.046939,10.690536,-6.855102,,,
+Tumut,et0_fao_evapotranspiration,mm/day,1,persistence,13,1.286923,1.513165,0.094615,,,
+Tumut,et0_fao_evapotranspiration,mm/day,1,trailing_7d_mean,13,0.852088,1.11636,0.251648,,,
+Tumut,et0_fao_evapotranspiration,mm/day,3,persistence,11,1.352727,1.53033,-0.187273,,,
+Tumut,et0_fao_evapotranspiration,mm/day,3,trailing_7d_mean,11,0.771688,1.034863,0.114805,,,
+Tumut,et0_fao_evapotranspiration,mm/day,7,persistence,7,0.807143,0.862016,0.31,,,
+Tumut,et0_fao_evapotranspiration,mm/day,7,trailing_7d_mean,7,0.936122,1.201043,0.48551,,,
+Tumut,soil_moisture_0_to_100cm_mean,m3/m3,1,persistence,13,0.004538,0.006057,-0.000846,0.306,13,0.004538
+Tumut,soil_moisture_0_to_100cm_mean,m3/m3,1,trailing_7d_mean,13,0.011022,0.011981,-0.000604,0.306,13,0.011022
+Tumut,soil_moisture_0_to_100cm_mean,m3/m3,3,persistence,11,0.010273,0.012034,-0.004273,0.306,11,0.010273
+Tumut,soil_moisture_0_to_100cm_mean,m3/m3,3,trailing_7d_mean,11,0.014429,0.015587,-0.001,0.306,11,0.014429
+Tumut,soil_moisture_0_to_100cm_mean,m3/m3,7,persistence,7,0.014,0.016937,-0.010857,0.306,7,0.014
+Tumut,soil_moisture_0_to_100cm_mean,m3/m3,7,trailing_7d_mean,7,0.012959,0.015219,-0.002755,0.306,7,0.012959
+Wagga Wagga,temperature_2m_max,C,1,persistence,12,4.15,4.740781,0.666667,,,
+Wagga Wagga,temperature_2m_max,C,1,trailing_7d_mean,12,3.238095,3.892374,-0.388095,,,
+Wagga Wagga,temperature_2m_max,C,3,persistence,10,4.75,5.830009,-0.25,,,
+Wagga Wagga,temperature_2m_max,C,3,trailing_7d_mean,10,3.334286,3.75541,-1.045714,,,
+Wagga Wagga,temperature_2m_max,C,7,persistence,6,4.35,5.631015,-2.816667,,,
+Wagga Wagga,temperature_2m_max,C,7,trailing_7d_mean,6,3.890476,4.502917,-2.47619,,,
+Wagga Wagga,precipitation_sum,mm/day,1,persistence,13,2.876923,4.517828,-0.0,,,
+Wagga Wagga,precipitation_sum,mm/day,1,trailing_7d_mean,13,2.720879,3.807375,-0.597802,,,
+Wagga Wagga,precipitation_sum,mm/day,3,persistence,11,3.309091,5.23589,0.145455,,,
+Wagga Wagga,precipitation_sum,mm/day,3,trailing_7d_mean,11,2.888312,4.264188,-1.192208,,,
+Wagga Wagga,precipitation_sum,mm/day,7,persistence,7,3.314286,5.024796,-3.228571,,,
+Wagga Wagga,precipitation_sum,mm/day,7,trailing_7d_mean,7,3.506122,5.221664,-3.228571,,,
+Wagga Wagga,et0_fao_evapotranspiration,mm/day,1,persistence,13,1.666154,2.022854,0.055385,,,
+Wagga Wagga,et0_fao_evapotranspiration,mm/day,1,trailing_7d_mean,13,1.236264,1.511176,0.080659,,,
+Wagga Wagga,et0_fao_evapotranspiration,mm/day,3,persistence,11,1.801818,2.084719,-0.452727,,,
+Wagga Wagga,et0_fao_evapotranspiration,mm/day,3,trailing_7d_mean,11,1.252987,1.472299,-0.225974,,,
+Wagga Wagga,et0_fao_evapotranspiration,mm/day,7,persistence,7,1.15,1.491457,-0.118571,,,
+Wagga Wagga,et0_fao_evapotranspiration,mm/day,7,trailing_7d_mean,7,1.287347,1.500596,0.022857,,,
+Wagga Wagga,soil_moisture_0_to_100cm_mean,m3/m3,1,persistence,13,0.003846,0.00493,0.0,0.229,13,0.003846
+Wagga Wagga,soil_moisture_0_to_100cm_mean,m3/m3,1,trailing_7d_mean,13,0.005484,0.006626,-0.000187,0.229,13,0.005484
+Wagga Wagga,soil_moisture_0_to_100cm_mean,m3/m3,3,persistence,11,0.008818,0.010423,-0.000273,0.229,11,0.008818
+Wagga Wagga,soil_moisture_0_to_100cm_mean,m3/m3,3,trailing_7d_mean,11,0.007091,0.008114,-0.000831,0.229,11,0.007091
+Wagga Wagga,soil_moisture_0_to_100cm_mean,m3/m3,7,persistence,7,0.006714,0.007606,-0.006429,0.229,7,0.006714
+Wagga Wagga,soil_moisture_0_to_100cm_mean,m3/m3,7,trailing_7d_mean,7,0.006163,0.006882,-0.003265,0.229,7,0.006163
