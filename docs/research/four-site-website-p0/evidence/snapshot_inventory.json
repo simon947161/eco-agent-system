@@ -1,0 +1,150 @@
+{
+  "status": "PASS",
+  "observed_utc": "2026-12-08T19:49:57.945023+00:00",
+  "head": "a9cd38c97281825b61ddd0b25a74dc2fbdeab787",
+  "files": [
+    {
+      "file": "live.json",
+      "blob": "485f1aa81950e8042fb166aeb44c84a053db8f67",
+      "sha256": "24ec96ad598796c3766a330fdadab2358d3b581362673976856058c59cc1b935",
+      "bytes": 45756,
+      "schema": 1,
+      "checkedAt": "2026-12-07T21:44:51.377206+00:00",
+      "status": null,
+      "latest": null,
+      "common": null,
+      "top_level_keys": [
+        "schema",
+        "checkedAt",
+        "history",
+        "weather",
+        "archiveStatus",
+        "weatherStatus",
+        "p1Review"
+      ],
+      "raw_values_republished": false
+    },
+    {
+      "file": "silo-daily.json",
+      "blob": "01787d546da49051c94cabeaa716874064e4f088",
+      "sha256": "fefbc20dafbaae99322068f6c42a2d29cfe62326f7c01bec6d26292109a2b074",
+      "bytes": 28975,
+      "schema": 1,
+      "checkedAt": "2026-12-07T21:46:00.624062+00:00",
+      "status": "ok",
+      "latest": "2026-12-06",
+      "common": "2026-12-01",
+      "top_level_keys": [
+        "schema",
+        "checkedAt",
+        "status",
+        "latest",
+        "common",
+        "completedThrough",
+        "units",
+        "requested",
+        "dates",
+        "sources",
+        "eraSource",
+        "siloSource",
+        "nativeCellQualityCode",
+        "cost",
+        "retrievedAt",
+        "liveCommit"
+      ],
+      "raw_values_republished": false
+    },
+    {
+      "file": "snowy-monaro-daily.json",
+      "blob": "58460c0b1b3eeed18b654897b5cb94570d506da3",
+      "sha256": "de99e608815a9dd7371c3e2e388ca2b233872874bd4c64c96dd1f4b222cc7277",
+      "bytes": 49148,
+      "schema": 1,
+      "checkedAt": "2026-12-07T21:48:26.879917+00:00",
+      "status": "ok",
+      "latest": "2026-12-06",
+      "common": "2026-12-01",
+      "top_level_keys": [
+        "schema",
+        "status",
+        "latest",
+        "common",
+        "checkedAt",
+        "retrievedAt",
+        "parentSha256",
+        "registerSha256",
+        "siloGrid",
+        "eraGrid",
+        "dates",
+        "siloSources",
+        "eraSources",
+        "cost",
+        "units",
+        "eraModel",
+        "siloQuality"
+      ],
+      "raw_values_republished": false
+    },
+    {
+      "file": "park-observations.json",
+      "blob": "4f5503ed3e3de4ec7e70e0765b73bf68868b4870",
+      "sha256": "0febec161eefc3743373230c7bea90da71c8efe48cdc433273f69c32bf182b4b",
+      "bytes": 77438,
+      "schema": 1,
+      "checkedAt": "2026-12-07T21:44:51.371481+00:00",
+      "status": null,
+      "latest": null,
+      "common": null,
+      "top_level_keys": [
+        "schema",
+        "checkedAt",
+        "providers",
+        "stations",
+        "counts",
+        "stationCount",
+        "seriesCount"
+      ],
+      "raw_values_republished": false
+    }
+  ],
+  "checks": [
+    {
+      "name": "live.json pinned Git blob",
+      "pass": true
+    },
+    {
+      "name": "silo-daily.json pinned Git blob",
+      "pass": true
+    },
+    {
+      "name": "snowy-monaro-daily.json pinned Git blob",
+      "pass": true
+    },
+    {
+      "name": "park-observations.json pinned Git blob",
+      "pass": true
+    },
+    {
+      "name": "Regional parent hash equals exact SILO bytes",
+      "pass": true
+    },
+    {
+      "name": "SILO identifies actual live-changing commit",
+      "pass": true
+    },
+    {
+      "name": "Canonical four live site identities",
+      "pass": true
+    }
+  ],
+  "check_count": 7,
+  "park_metadata": {
+    "station_count": 15,
+    "series_count": 19,
+    "counts": {
+      "rain": 101,
+      "flow": 55
+    }
+  },
+  "limits": "Sibling raw numeric parity/rights not revalidated; not eligible for new relationship analyses. Git hashes and parent link checked only."
+}

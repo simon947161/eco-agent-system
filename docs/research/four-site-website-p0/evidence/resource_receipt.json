@@ -1,0 +1,36 @@
+{
+  "audit_started_utc": "2026-12-08T19:38:53+00:00",
+  "package_sealed_utc": "2026-12-08T19:50:20.905603+00:00",
+  "elapsed_minutes_to_package_seal": 11.465093383333334,
+  "cap_hours": 4,
+  "deadline_utc": "2026-12-08T23:38:53Z",
+  "within_cap_at_seal": true,
+  "incremental_cost_AUD": 0,
+  "paid_resources_started": [],
+  "environmental_data_requests": 0,
+  "production_mutations": 0,
+  "software_installs": 0,
+  "python": "3.14.6",
+  "node": "v24.18.0",
+  "measured_tests": {
+    "data_CPU_seconds": 0.015625,
+    "data_elapsed_seconds": 0.06474520000006123,
+    "contract_CPU_ms": 62,
+    "contract_elapsed_ms": 42.9262,
+    "contract_rss_bytes": 66117632
+  },
+  "not_metered": [
+    "Connector request totals and response transfer bytes",
+    "Browser child CPU/RSS",
+    "Total host peak memory",
+    "Remote GitHub internal processing"
+  ],
+  "test_assertions": {
+    "data": 65,
+    "contract": 30,
+    "gap_reproductions_in_contract": 9,
+    "snapshot_inventory": 7
+  },
+  "delivery_accounting": "This seal precedes GitHub object/PR/comment creation. Final total wall time and delivery identifiers are recorded in the #216 completion receipt.",
+  "resource_enforcement": "No automatic escalation; browser/CIM access boundaries recorded and stopped. No paid API/cloud/GPU, new environmental source call or bulk download."
+}
