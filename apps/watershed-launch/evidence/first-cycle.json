@@ -1,0 +1,214 @@
+{
+  "execution": "owner-private deployed Site",
+  "origin": "https://climateos-watershed-launch.minshu.chatgpt.site",
+  "submitted": {
+    "id": "81b80c0d-e89b-4790-b6b5-d96e95bbfddb",
+    "mode": "public",
+    "language": "zh",
+    "site": "示例河段 · 流域公约启动研究",
+    "service": "在同一河段、相同观察频率和相同志愿工时下记录水情",
+    "change": "邀请农户与下游居民共同记录观察，保留原始账单，只分享获准的摘要",
+    "question": "公众参与流域监测时，哪些方法能让下游居民和上游农户的观察相互核对？"
+  },
+  "replay_identical": true,
+  "readback_identical": true,
+  "cycle": {
+    "first": {
+      "id": "81b80c0d-e89b-4790-b6b5-d96e95bbfddb",
+      "status": "completed",
+      "created_at": "2026-11-29T09:55:42.735Z",
+      "mode": "public",
+      "language": "zh",
+      "site": {
+        "alias": "示例河段 · 流域公约启动研究",
+        "service": "在同一河段、相同观察频率和相同志愿工时下记录水情"
+      },
+      "proposal": {
+        "change": "邀请农户与下游居民共同记录观察，保留原始账单，只分享获准的摘要",
+        "question": "公众参与流域监测时，哪些方法能让下游居民和上游农户的观察相互核对？",
+        "comparison": "按同一服务、同期基线比较"
+      },
+      "contribution": {
+        "kind": "research_question",
+        "source": "client",
+        "actor": "authenticated_workspace_client",
+        "executor": "climateos_watershed_worker",
+        "input_sha256": "b286131103aaa0972193bc72e6b2a6350f8637034c24707a40222b114cc377e4"
+      },
+      "permissions": {
+        "workspace": "owner_private",
+        "public_lookup": "topic_keywords_only",
+        "model_transfer": "none",
+        "publish": "not_requested"
+      },
+      "environment": {
+        "conclusion": "DATA_NOT_READY",
+        "missing": "场地基线、相同服务及受纳环境实测",
+        "next_question": "在相同记录投入下，独立复核者能否复现志愿小组的结果？"
+      },
+      "discovery": {
+        "status": "found",
+        "query": "citizen science water quality monitoring",
+        "url": "https://api.crossref.org/works?query.title=citizen+science+water+quality+monitoring&rows=16&select=DOI%2Ctitle%2Cpublished%2Ctype",
+        "retrieved_at": "2026-11-29T09:55:43.023Z",
+        "source": "Crossref",
+        "scope": "bibliographic_metadata_only",
+        "rights": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+        "candidates": [
+          {
+            "title": "Monitoring water quality: A citizen science success story",
+            "doi": "10.1016/j.isci.2021.103267",
+            "url": "https://doi.org/10.1016/j.isci.2021.103267",
+            "year": 2021
+          },
+          {
+            "title": "CITIZEN SCIENCE FOR WATER QUALITY MONITORING APPLYING FOSS",
+            "doi": "10.5194/isprs-archives-xlii-4-w14-119-2019",
+            "url": "https://doi.org/10.5194/isprs-archives-xlii-4-w14-119-2019",
+            "year": 2019
+          },
+          {
+            "title": "Citizen science for water quality monitoring: Data implications of citizen perspectives",
+            "doi": "10.1016/j.jenvman.2017.05.083",
+            "url": "https://doi.org/10.1016/j.jenvman.2017.05.083",
+            "year": 2017
+          },
+          {
+            "title": "Citizen Science Applications for Water Quality Monitoring. A Review",
+            "doi": "10.5194/egusphere-2024-1170",
+            "url": "https://doi.org/10.5194/egusphere-2024-1170",
+            "year": 2024
+          }
+        ],
+        "screening": {
+          "pass": "discovery",
+          "field": "title",
+          "domain": "water or watershed",
+          "method": "citizen science, volunteers or public participation",
+          "examined": 16,
+          "excluded": 1,
+          "duplicates": 3,
+          "qualified": 12,
+          "shown": 4
+        },
+        "http_attempts": 1,
+        "http_status": 200,
+        "result_sha256": "b6c2d1ee9c6700162c8cc604efac38b87b3e9c36545c782bb1438c96e2f0e4fe"
+      },
+      "model": {
+        "status": "not_requested"
+      },
+      "billing": {
+        "held_micro_usd": 0,
+        "estimated_micro_usd": 0
+      },
+      "completed_at": "2026-11-29T09:55:43.311Z"
+    },
+    "followup": {
+      "id": "41040011-332b-8f21-b61d-f46d9b6eff4f",
+      "status": "completed",
+      "created_at": "2026-11-29T09:55:44.095Z",
+      "mode": "public",
+      "language": "zh",
+      "site": {
+        "alias": "示例河段 · 流域公约启动研究",
+        "service": "在同一河段、相同观察频率和相同志愿工时下记录水情"
+      },
+      "proposal": {
+        "change": "邀请农户与下游居民共同记录观察，保留原始账单，只分享获准的摘要",
+        "question": "核对证据：在相同记录投入下，独立复核者能否复现志愿小组的结果？ （候选文献 DOI 10.1016/j.isci.2021.103267）",
+        "comparison": "按同一服务、同期基线比较"
+      },
+      "contribution": {
+        "kind": "research_question",
+        "source": "client",
+        "actor": "authenticated_workspace_client",
+        "executor": "climateos_watershed_worker",
+        "input_sha256": "baed4acb0fc4c47bdc11effff55198493bb5c1623badc2ac28384a75cc8b4804",
+        "parent_id": "81b80c0d-e89b-4790-b6b5-d96e95bbfddb"
+      },
+      "permissions": {
+        "workspace": "owner_private",
+        "public_lookup": "topic_keywords_only",
+        "model_transfer": "none",
+        "publish": "not_requested"
+      },
+      "environment": {
+        "conclusion": "DATA_NOT_READY",
+        "missing": "场地基线、相同服务及受纳环境实测",
+        "next_question": "第二位复核者要重复此比较，需要哪些数据授权和来源记录？"
+      },
+      "discovery": {
+        "status": "found",
+        "query": "volunteer water quality monitoring quality assurance",
+        "url": "https://api.crossref.org/works?query.title=volunteer+water+quality+monitoring+quality+assurance&rows=16&select=DOI%2Ctitle%2Cpublished%2Ctype",
+        "retrieved_at": "2026-11-29T09:55:44.366Z",
+        "source": "Crossref",
+        "scope": "bibliographic_metadata_only",
+        "rights": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+        "candidates": [
+          {
+            "title": "A Quality Assurance Program for Water Quality Monitoring Studies",
+            "doi": "10.1080/00139307409437400",
+            "url": "https://doi.org/10.1080/00139307409437400",
+            "year": 1974
+          },
+          {
+            "title": "Aligning Quality Assurance Requirements and Water Quality Monitoring Goals",
+            "doi": "10.1002/awwa.1803",
+            "url": "https://doi.org/10.1002/awwa.1803",
+            "year": 2021
+          },
+          {
+            "title": "Digital Monitoring Tools for Rural Water Quality Assurance",
+            "doi": "10.3362/waterlines.v44i1.613",
+            "url": "https://doi.org/10.3362/waterlines.v44i1.613",
+            "year": 2026
+          },
+          {
+            "title": "Quality assurance plan for water quality monitoring in the Pacific Island Network",
+            "doi": "10.36967/2300662",
+            "url": "https://doi.org/10.36967/2300662",
+            "year": 2023
+          }
+        ],
+        "screening": {
+          "pass": "verification",
+          "field": "title",
+          "domain": "water or watershed",
+          "method": "monitoring quality, validation or citizen science",
+          "examined": 16,
+          "excluded": 10,
+          "duplicates": 0,
+          "qualified": 6,
+          "shown": 4
+        },
+        "http_attempts": 1,
+        "http_status": 200,
+        "result_sha256": "5bb286aef08016f5d3a4009c661f122ae484097c509c7397dd6e030ea8087572",
+        "source_check": {
+          "doi": "10.1016/j.isci.2021.103267",
+          "url": "https://api.crossref.org/works/10.1016%2Fj.isci.2021.103267",
+          "retrieved_at": "2026-11-29T09:55:44.513Z",
+          "status": "record_matched",
+          "reference_dois": [
+            "10.1016/j.isci.2021.102881"
+          ],
+          "http_attempts": 1,
+          "http_status": 200,
+          "metadata_sha256": "d5c14a2f1ae6941ca06a8ef4ace9b0e08fea55c8fd67eec05609762bfb73d626"
+        }
+      },
+      "model": {
+        "status": "not_requested"
+      },
+      "billing": {
+        "held_micro_usd": 0,
+        "estimated_micro_usd": 0
+      },
+      "completed_at": "2026-11-29T09:55:44.549Z"
+    },
+    "stop_reason": "two_round_limit",
+    "article_url": "/api/runs/81b80c0d-e89b-4790-b6b5-d96e95bbfddb/article.md"
+  }
+}

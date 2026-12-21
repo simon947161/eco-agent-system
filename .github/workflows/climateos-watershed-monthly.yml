@@ -1,0 +1,45 @@
+name: ClimateOS public-interest monthly study
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Monthly project operation
+        type: choice
+        required: true
+        default: rehearse
+        options: [rehearse, funded]
+  schedule:
+    - cron: '23 0 2 * *'
+permissions:
+  contents: read
+concurrency:
+  group: climateos-monthly-pilot
+  cancel-in-progress: false
+jobs:
+  rehearse:
+    if: github.repository == 'simon947161/eco-agent-system' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node apps/watershed-portal/pilot/monthly.mjs
+  funded:
+    needs: rehearse
+    if: github.repository == 'simon947161/eco-agent-system' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && vars.WATERSHED_MONTHLY_ENABLED == 'true' && (github.event_name == 'schedule' || inputs.mode == 'funded')
+    environment: climateos-monthly
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Submit once and read the private receipt
+        env:
+          WATERSHED_SITE_TOKEN: ${{ secrets.WATERSHED_SITE_TOKEN }}
+          WATERSHED_FUNDED_THROUGH: ${{ vars.WATERSHED_FUNDED_THROUGH }}
+          WATERSHED_MONTHLY_CAP_MICRO_USD: ${{ vars.WATERSHED_MONTHLY_CAP_MICRO_USD }}
+        run: |
+          node apps/watershed-portal/pilot/monthly.mjs --execute > "$RUNNER_TEMP/monthly-status.json"
+          echo "Review the cycle in the owner's private watershed workspace."
