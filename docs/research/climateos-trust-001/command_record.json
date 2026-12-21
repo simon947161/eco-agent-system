@@ -1,0 +1,25 @@
+{
+  "started_at_utc": "2026-12-16T07:28:23.304637+00:00",
+  "finished_at_utc": "2026-12-16T07:28:24.937920+00:00",
+  "command": "python docs/research/climateos-trust-001/run_checks.py",
+  "node_command": [
+    "node",
+    "docs/research/climateos-trust-001/checks.mjs"
+  ],
+  "base": "9eb7577e145e76161f9f1cd8509348b19c2904cc",
+  "reuse_heads": {
+    "PR209": "76d87f8c4a89881e3d3bf7101ff0f1d2d7f0c4e9",
+    "PR239": "a8309749d3c70235239cf02f7c6c02008e4fa56c"
+  },
+  "exit_code": 0,
+  "summary": {
+    "PASS": 43,
+    "FAIL": 0,
+    "BLOCKED": 0
+  },
+  "scope": "OFFLINE_SYNTHETIC_ONLY",
+  "incremental_external_spend_aud": 0,
+  "prior_suites_recounted": false,
+  "network_calls_by_runner": 0,
+  "scientific_admission": "PENDING"
+}
