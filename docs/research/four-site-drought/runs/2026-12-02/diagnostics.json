@@ -1,0 +1,2409 @@
+{
+  "as_of": "2026-12-02",
+  "cutoff_utc": "2026-11-25",
+  "source": "Open-Meteo Historical Weather API / Copernicus ERA5 reanalysis",
+  "data_age_days": 7,
+  "sites": {
+    "Dinner Plain": {
+      "direction": "回湿",
+      "storage_delta_mm": 7.000000000000006,
+      "soil": {
+        "value": 0.3812857142857143,
+        "percentile": null,
+        "valid_days": 7,
+        "reference_windows": 0
+      },
+      "previous_soil": {
+        "value": 0.3742857142857143,
+        "percentile": null,
+        "valid_days": 7,
+        "reference_windows": 0
+      },
+      "precip_28d": {
+        "value": 119.60000000000001,
+        "percentile": null,
+        "valid_days": 28,
+        "reference_windows": 0
+      },
+      "et0_28d": {
+        "value": 94.26,
+        "percentile": null,
+        "valid_days": 28,
+        "reference_windows": 0
+      },
+      "et0_minus_precip_mm": -25.340000000000003,
+      "deficit_delta_mm": 36.379999999999995,
+      "precip_term_mm": 22.89999999999999,
+      "et0_term_mm": 13.480000000000004,
+      "paired_days": 28,
+      "low_precip_days": 16,
+      "low_precip_low_wind_days": 12,
+      "low_precip_nonlight_wind_sectors": {
+        "N": 1,
+        "NE": 0,
+        "E": 0,
+        "SE": 1,
+        "S": 0,
+        "SW": 0,
+        "W": 0,
+        "NW": 2
+      },
+      "drivers_7d": {
+        "mslp": {
+          "value": 1016.5714285714286,
+          "percentile": null,
+          "valid_days": 7,
+          "reference_windows": 0
+        },
+        "wind": {
+          "value": 10.8,
+          "percentile": null,
+          "valid_days": 7,
+          "reference_windows": 0
+        },
+        "dewpoint": {
+          "value": 6.185714285714286,
+          "percentile": null,
+          "valid_days": 7,
+          "reference_windows": 0
+        },
+        "vpd": {
+          "value": 1.012857142857143,
+          "percentile": null,
+          "valid_days": 7,
+          "reference_windows": 0
+        },
+        "radiation": {
+          "value": 21.548571428571428,
+          "percentile": null,
+          "valid_days": 7,
+          "reference_windows": 0
+        },
+        "tmax": {
+          "value": null,
+          "percentile": null,
+          "valid_days": 6,
+          "reference_windows": 0
+        }
+      },
+      "mslp_change_hpa": -0.5,
+      "low_precip_comparison": {
+        "light": {
+          "n": 11,
+          "median_soil_change_mm": -6.000000000000005
+        },
+        "other": {
+          "n": 2,
+          "median_soil_change_mm": null
+        }
+      },
+      "series": [
+        {
+          "date": "2026-09-03",
+          "soil_pct": null,
+          "soil_storage_mm": 396.57142857142856,
+          "et0_minus_precip_mm": -68.14
+        },
+        {
+          "date": "2026-09-04",
+          "soil_pct": null,
+          "soil_storage_mm": 394.2857142857143,
+          "et0_minus_precip_mm": -78.41999999999999
+        },
+        {
+          "date": "2026-09-05",
+          "soil_pct": null,
+          "soil_storage_mm": 394.7142857142857,
+          "et0_minus_precip_mm": -100.17999999999998
+        },
+        {
+          "date": "2026-09-06",
+          "soil_pct": null,
+          "soil_storage_mm": 395.7142857142857,
+          "et0_minus_precip_mm": -62.300000000000004
+        },
+        {
+          "date": "2026-09-07",
+          "soil_pct": null,
+          "soil_storage_mm": 396.85714285714283,
+          "et0_minus_precip_mm": -52.04
+        },
+        {
+          "date": "2026-09-08",
+          "soil_pct": null,
+          "soil_storage_mm": 398.0,
+          "et0_minus_precip_mm": -48.37
+        },
+        {
+          "date": "2026-09-09",
+          "soil_pct": null,
+          "soil_storage_mm": 398.85714285714283,
+          "et0_minus_precip_mm": -44.08
+        },
+        {
+          "date": "2026-09-10",
+          "soil_pct": null,
+          "soil_storage_mm": 399.42857142857144,
+          "et0_minus_precip_mm": -42.300000000000004
+        },
+        {
+          "date": "2026-09-11",
+          "soil_pct": null,
+          "soil_storage_mm": 399.7142857142857,
+          "et0_minus_precip_mm": -40.74
+        },
+        {
+          "date": "2026-09-12",
+          "soil_pct": null,
+          "soil_storage_mm": 397.42857142857144,
+          "et0_minus_precip_mm": -39.440000000000005
+        },
+        {
+          "date": "2026-09-13",
+          "soil_pct": null,
+          "soil_storage_mm": 394.7142857142857,
+          "et0_minus_precip_mm": -39.550000000000004
+        },
+        {
+          "date": "2026-09-14",
+          "soil_pct": null,
+          "soil_storage_mm": 392.14285714285717,
+          "et0_minus_precip_mm": -41.38
+        },
+        {
+          "date": "2026-09-15",
+          "soil_pct": null,
+          "soil_storage_mm": 389.7142857142857,
+          "et0_minus_precip_mm": -41.49
+        },
+        {
+          "date": "2026-09-16",
+          "soil_pct": null,
+          "soil_storage_mm": 387.42857142857144,
+          "et0_minus_precip_mm": -31.04
+        },
+        {
+          "date": "2026-09-17",
+          "soil_pct": null,
+          "soil_storage_mm": 385.14285714285717,
+          "et0_minus_precip_mm": -23.730000000000004
+        },
+        {
+          "date": "2026-09-18",
+          "soil_pct": null,
+          "soil_storage_mm": 382.85714285714283,
+          "et0_minus_precip_mm": -21.730000000000004
+        },
+        {
+          "date": "2026-09-19",
+          "soil_pct": null,
+          "soil_storage_mm": 380.42857142857144,
+          "et0_minus_precip_mm": -19.17
+        },
+        {
+          "date": "2026-09-20",
+          "soil_pct": null,
+          "soil_storage_mm": 378.0,
+          "et0_minus_precip_mm": -16.740000000000002
+        },
+        {
+          "date": "2026-09-21",
+          "soil_pct": null,
+          "soil_storage_mm": 375.42857142857144,
+          "et0_minus_precip_mm": 5.959999999999994
+        },
+        {
+          "date": "2026-09-22",
+          "soil_pct": null,
+          "soil_storage_mm": 373.0,
+          "et0_minus_precip_mm": 13.379999999999995
+        },
+        {
+          "date": "2026-09-23",
+          "soil_pct": null,
+          "soil_storage_mm": 370.2857142857143,
+          "et0_minus_precip_mm": 15.329999999999998
+        },
+        {
+          "date": "2026-09-24",
+          "soil_pct": null,
+          "soil_storage_mm": 367.7142857142857,
+          "et0_minus_precip_mm": 15.93
+        },
+        {
+          "date": "2026-09-25",
+          "soil_pct": null,
+          "soil_storage_mm": 365.0,
+          "et0_minus_precip_mm": 17.269999999999996
+        },
+        {
+          "date": "2026-09-26",
+          "soil_pct": null,
+          "soil_storage_mm": 363.7142857142857,
+          "et0_minus_precip_mm": 6.850000000000001
+        },
+        {
+          "date": "2026-09-27",
+          "soil_pct": null,
+          "soil_storage_mm": 362.85714285714283,
+          "et0_minus_precip_mm": 5.6299999999999955
+        },
+        {
+          "date": "2026-09-28",
+          "soil_pct": null,
+          "soil_storage_mm": 362.0,
+          "et0_minus_precip_mm": 6.460000000000001
+        },
+        {
+          "date": "2026-09-29",
+          "soil_pct": null,
+          "soil_storage_mm": 361.0,
+          "et0_minus_precip_mm": 8.049999999999997
+        },
+        {
+          "date": "2026-09-30",
+          "soil_pct": null,
+          "soil_storage_mm": 360.2857142857143,
+          "et0_minus_precip_mm": 14.490000000000002
+        },
+        {
+          "date": "2026-10-01",
+          "soil_pct": null,
+          "soil_storage_mm": 360.2857142857143,
+          "et0_minus_precip_mm": -6.1499999999999915
+        },
+        {
+          "date": "2026-10-02",
+          "soil_pct": null,
+          "soil_storage_mm": 364.42857142857144,
+          "et0_minus_precip_mm": -22.549999999999997
+        },
+        {
+          "date": "2026-10-03",
+          "soil_pct": null,
+          "soil_storage_mm": 369.85714285714283,
+          "et0_minus_precip_mm": -21.929999999999993
+        },
+        {
+          "date": "2026-10-04",
+          "soil_pct": null,
+          "soil_storage_mm": 375.57142857142856,
+          "et0_minus_precip_mm": -23.0
+        },
+        {
+          "date": "2026-10-05",
+          "soil_pct": null,
+          "soil_storage_mm": 381.42857142857144,
+          "et0_minus_precip_mm": -25.099999999999994
+        },
+        {
+          "date": "2026-10-06",
+          "soil_pct": null,
+          "soil_storage_mm": 387.2857142857143,
+          "et0_minus_precip_mm": -25.849999999999994
+        },
+        {
+          "date": "2026-10-07",
+          "soil_pct": null,
+          "soil_storage_mm": 392.85714285714283,
+          "et0_minus_precip_mm": -24.179999999999993
+        },
+        {
+          "date": "2026-10-08",
+          "soil_pct": null,
+          "soil_storage_mm": 397.42857142857144,
+          "et0_minus_precip_mm": -22.819999999999993
+        },
+        {
+          "date": "2026-10-09",
+          "soil_pct": null,
+          "soil_storage_mm": 397.85714285714283,
+          "et0_minus_precip_mm": -21.97999999999999
+        },
+        {
+          "date": "2026-10-10",
+          "soil_pct": null,
+          "soil_storage_mm": 395.85714285714283,
+          "et0_minus_precip_mm": -21.700000000000003
+        },
+        {
+          "date": "2026-10-11",
+          "soil_pct": null,
+          "soil_storage_mm": 393.14285714285717,
+          "et0_minus_precip_mm": -19.89
+        },
+        {
+          "date": "2026-10-12",
+          "soil_pct": null,
+          "soil_storage_mm": 391.0,
+          "et0_minus_precip_mm": -30.539999999999992
+        },
+        {
+          "date": "2026-10-13",
+          "soil_pct": null,
+          "soil_storage_mm": 388.85714285714283,
+          "et0_minus_precip_mm": -29.700000000000003
+        },
+        {
+          "date": "2026-10-14",
+          "soil_pct": null,
+          "soil_storage_mm": 386.7142857142857,
+          "et0_minus_precip_mm": -28.289999999999992
+        },
+        {
+          "date": "2026-10-15",
+          "soil_pct": null,
+          "soil_storage_mm": 384.85714285714283,
+          "et0_minus_precip_mm": -27.659999999999997
+        },
+        {
+          "date": "2026-10-16",
+          "soil_pct": null,
+          "soil_storage_mm": 383.14285714285717,
+          "et0_minus_precip_mm": -26.950000000000003
+        },
+        {
+          "date": "2026-10-17",
+          "soil_pct": null,
+          "soil_storage_mm": 381.42857142857144,
+          "et0_minus_precip_mm": -26.840000000000003
+        },
+        {
+          "date": "2026-10-18",
+          "soil_pct": null,
+          "soil_storage_mm": 379.7142857142857,
+          "et0_minus_precip_mm": -27.25999999999999
+        },
+        {
+          "date": "2026-10-19",
+          "soil_pct": null,
+          "soil_storage_mm": 377.0,
+          "et0_minus_precip_mm": -25.319999999999993
+        },
+        {
+          "date": "2026-10-20",
+          "soil_pct": null,
+          "soil_storage_mm": 374.14285714285717,
+          "et0_minus_precip_mm": -25.22999999999999
+        },
+        {
+          "date": "2026-10-21",
+          "soil_pct": null,
+          "soil_storage_mm": 371.2857142857143,
+          "et0_minus_precip_mm": -25.159999999999997
+        },
+        {
+          "date": "2026-10-22",
+          "soil_pct": null,
+          "soil_storage_mm": 368.14285714285717,
+          "et0_minus_precip_mm": -23.439999999999998
+        },
+        {
+          "date": "2026-10-23",
+          "soil_pct": null,
+          "soil_storage_mm": 364.85714285714283,
+          "et0_minus_precip_mm": -23.689999999999998
+        },
+        {
+          "date": "2026-10-24",
+          "soil_pct": null,
+          "soil_storage_mm": 362.0,
+          "et0_minus_precip_mm": -21.75
+        },
+        {
+          "date": "2026-10-25",
+          "soil_pct": null,
+          "soil_storage_mm": 362.85714285714283,
+          "et0_minus_precip_mm": -60.489999999999995
+        },
+        {
+          "date": "2026-10-26",
+          "soil_pct": null,
+          "soil_storage_mm": 364.85714285714283,
+          "et0_minus_precip_mm": -61.0
+        },
+        {
+          "date": "2026-10-27",
+          "soil_pct": null,
+          "soil_storage_mm": 367.2857142857143,
+          "et0_minus_precip_mm": -61.3
+        },
+        {
+          "date": "2026-10-28",
+          "soil_pct": null,
+          "soil_storage_mm": 369.7142857142857,
+          "et0_minus_precip_mm": -61.72
+        },
+        {
+          "date": "2026-10-29",
+          "soil_pct": null,
+          "soil_storage_mm": 372.2857142857143,
+          "et0_minus_precip_mm": -35.44
+        },
+        {
+          "date": "2026-10-30",
+          "soil_pct": null,
+          "soil_storage_mm": 374.85714285714283,
+          "et0_minus_precip_mm": -3.8599999999999994
+        },
+        {
+          "date": "2026-10-31",
+          "soil_pct": null,
+          "soil_storage_mm": 377.14285714285717,
+          "et0_minus_precip_mm": 15.490000000000009
+        },
+        {
+          "date": "2026-11-01",
+          "soil_pct": null,
+          "soil_storage_mm": 376.0,
+          "et0_minus_precip_mm": 18.179999999999993
+        },
+        {
+          "date": "2026-11-02",
+          "soil_pct": null,
+          "soil_storage_mm": 375.2857142857143,
+          "et0_minus_precip_mm": 2.3799999999999955
+        },
+        {
+          "date": "2026-11-03",
+          "soil_pct": null,
+          "soil_storage_mm": 375.42857142857144,
+          "et0_minus_precip_mm": 0.9699999999999989
+        },
+        {
+          "date": "2026-11-04",
+          "soil_pct": null,
+          "soil_storage_mm": 376.42857142857144,
+          "et0_minus_precip_mm": -10.620000000000005
+        },
+        {
+          "date": "2026-11-05",
+          "soil_pct": null,
+          "soil_storage_mm": 377.85714285714283,
+          "et0_minus_precip_mm": -11.230000000000004
+        },
+        {
+          "date": "2026-11-06",
+          "soil_pct": null,
+          "soil_storage_mm": 379.42857142857144,
+          "et0_minus_precip_mm": -13.870000000000005
+        },
+        {
+          "date": "2026-11-07",
+          "soil_pct": null,
+          "soil_storage_mm": 381.57142857142856,
+          "et0_minus_precip_mm": -22.14999999999999
+        },
+        {
+          "date": "2026-11-08",
+          "soil_pct": null,
+          "soil_storage_mm": 383.7142857142857,
+          "et0_minus_precip_mm": -23.179999999999993
+        },
+        {
+          "date": "2026-11-09",
+          "soil_pct": null,
+          "soil_storage_mm": 384.57142857142856,
+          "et0_minus_precip_mm": -8.239999999999995
+        },
+        {
+          "date": "2026-11-10",
+          "soil_pct": null,
+          "soil_storage_mm": 384.0,
+          "et0_minus_precip_mm": -6.569999999999993
+        },
+        {
+          "date": "2026-11-11",
+          "soil_pct": null,
+          "soil_storage_mm": 382.57142857142856,
+          "et0_minus_precip_mm": -5.249999999999986
+        },
+        {
+          "date": "2026-11-12",
+          "soil_pct": null,
+          "soil_storage_mm": 380.57142857142856,
+          "et0_minus_precip_mm": -3.8299999999999983
+        },
+        {
+          "date": "2026-11-13",
+          "soil_pct": null,
+          "soil_storage_mm": 379.14285714285717,
+          "et0_minus_precip_mm": -10.069999999999993
+        },
+        {
+          "date": "2026-11-14",
+          "soil_pct": null,
+          "soil_storage_mm": 377.85714285714283,
+          "et0_minus_precip_mm": -20.05000000000001
+        },
+        {
+          "date": "2026-11-15",
+          "soil_pct": null,
+          "soil_storage_mm": 377.0,
+          "et0_minus_precip_mm": -31.11
+        },
+        {
+          "date": "2026-11-16",
+          "soil_pct": null,
+          "soil_storage_mm": 376.14285714285717,
+          "et0_minus_precip_mm": -31.790000000000006
+        },
+        {
+          "date": "2026-11-17",
+          "soil_pct": null,
+          "soil_storage_mm": 375.2857142857143,
+          "et0_minus_precip_mm": -29.690000000000012
+        },
+        {
+          "date": "2026-11-18",
+          "soil_pct": null,
+          "soil_storage_mm": 374.2857142857143,
+          "et0_minus_precip_mm": -28.39
+        },
+        {
+          "date": "2026-11-19",
+          "soil_pct": null,
+          "soil_storage_mm": 373.57142857142856,
+          "et0_minus_precip_mm": -39.05
+        },
+        {
+          "date": "2026-11-20",
+          "soil_pct": null,
+          "soil_storage_mm": 374.2857142857143,
+          "et0_minus_precip_mm": -58.67
+        },
+        {
+          "date": "2026-11-21",
+          "soil_pct": null,
+          "soil_storage_mm": 375.0,
+          "et0_minus_precip_mm": -49.59
+        },
+        {
+          "date": "2026-11-22",
+          "soil_pct": null,
+          "soil_storage_mm": 375.7142857142857,
+          "et0_minus_precip_mm": -27.599999999999994
+        },
+        {
+          "date": "2026-11-23",
+          "soil_pct": null,
+          "soil_storage_mm": 377.42857142857144,
+          "et0_minus_precip_mm": -26.91000000000001
+        },
+        {
+          "date": "2026-11-24",
+          "soil_pct": null,
+          "soil_storage_mm": 379.2857142857143,
+          "et0_minus_precip_mm": -26.41000000000001
+        },
+        {
+          "date": "2026-11-25",
+          "soil_pct": null,
+          "soil_storage_mm": 381.2857142857143,
+          "et0_minus_precip_mm": -25.340000000000003
+        }
+      ]
+    },
+    "Batlow": {
+      "direction": "回湿",
+      "storage_delta_mm": 16.42857142857146,
+      "soil": {
+        "value": 0.32771428571428574,
+        "percentile": null,
+        "valid_days": 7,
+        "reference_windows": 0
+      },
+      "previous_soil": {
+        "value": 0.3112857142857143,
+        "percentile": null,
+        "valid_days": 7,
+        "reference_windows": 0
+      },
+      "precip_28d": {
+        "value": 100.9,
+        "percentile": null,
+        "valid_days": 28,
+        "reference_windows": 0
+      },
+      "et0_28d": {
+        "value": 116.91,
+        "percentile": null,
+        "valid_days": 28,
+        "reference_windows": 0
+      },
+      "et0_minus_precip_mm": 16.00999999999999,
+      "deficit_delta_mm": 27.98999999999998,
+      "precip_term_mm": 4.199999999999989,
+      "et0_term_mm": 23.789999999999992,
+      "paired_days": 28,
+      "low_precip_days": 16,
+      "low_precip_low_wind_days": 15,
+      "low_precip_nonlight_wind_sectors": {
+        "N": 0,
+        "NE": 0,
+        "E": 0,
+        "SE": 0,
+        "S": 0,
+        "SW": 1,
+        "W": 0,
+        "NW": 0
+      },
+      "drivers_7d": {
+        "mslp": {
+          "value": 1017.1142857142858,
+          "percentile": null,
+          "valid_days": 7,
+          "reference_windows": 0
+        },
+        "wind": {
+          "value": 8.842857142857143,
+          "percentile": null,
+          "valid_days": 7,
+          "reference_windows": 0
+        },
+        "dewpoint": {
+          "value": 12.82857142857143,
+          "percentile": null,
+          "valid_days": 7,
+          "reference_windows": 0
+        },
+        "vpd": {
+          "value": 1.4057142857142857,
+          "percentile": null,
+          "valid_days": 7,
+          "reference_windows": 0
+        },
+        "radiation": {
+          "value": 22.56142857142857,
+          "percentile": null,
+          "valid_days": 7,
+          "reference_windows": 0
+        },
+        "tmax": {
+          "value": null,
+          "percentile": null,
+          "valid_days": 6,
+          "reference_windows": 0
+        }
+      },
+      "mslp_change_hpa": 0.8999999999999773,
+      "low_precip_comparison": {
+        "light": {
+          "n": 14,
+          "median_soil_change_mm": -7.99999999999998
+        },
+        "other": {
+          "n": 0,
+          "median_soil_change_mm": null
+        }
+      },
+      "series": [
+        {
+          "date": "2026-09-03",
+          "soil_pct": null,
+          "soil_storage_mm": 395.0,
+          "et0_minus_precip_mm": -86.94
+        },
+        {
+          "date": "2026-09-04",
+          "soil_pct": null,
+          "soil_storage_mm": 392.14285714285717,
+          "et0_minus_precip_mm": -92.47999999999999
+        },
+        {
+          "date": "2026-09-05",
+          "soil_pct": null,
+          "soil_storage_mm": 392.0,
+          "et0_minus_precip_mm": -113.52000000000001
+        },
+        {
+          "date": "2026-09-06",
+          "soil_pct": null,
+          "soil_storage_mm": 392.7142857142857,
+          "et0_minus_precip_mm": -69.16
+        },
+        {
+          "date": "2026-09-07",
+          "soil_pct": null,
+          "soil_storage_mm": 393.57142857142856,
+          "et0_minus_precip_mm": -53.559999999999995
+        },
+        {
+          "date": "2026-09-08",
+          "soil_pct": null,
+          "soil_storage_mm": 394.42857142857144,
+          "et0_minus_precip_mm": -47.970000000000006
+        },
+        {
+          "date": "2026-09-09",
+          "soil_pct": null,
+          "soil_storage_mm": 394.7142857142857,
+          "et0_minus_precip_mm": -41.0
+        },
+        {
+          "date": "2026-09-10",
+          "soil_pct": null,
+          "soil_storage_mm": 394.7142857142857,
+          "et0_minus_precip_mm": -39.23
+        },
+        {
+          "date": "2026-09-11",
+          "soil_pct": null,
+          "soil_storage_mm": 394.57142857142856,
+          "et0_minus_precip_mm": -37.779999999999994
+        },
+        {
+          "date": "2026-09-12",
+          "soil_pct": null,
+          "soil_storage_mm": 392.0,
+          "et0_minus_precip_mm": -36.669999999999995
+        },
+        {
+          "date": "2026-09-13",
+          "soil_pct": null,
+          "soil_storage_mm": 388.7142857142857,
+          "et0_minus_precip_mm": -36.23
+        },
+        {
+          "date": "2026-09-14",
+          "soil_pct": null,
+          "soil_storage_mm": 385.42857142857144,
+          "et0_minus_precip_mm": -36.98
+        },
+        {
+          "date": "2026-09-15",
+          "soil_pct": null,
+          "soil_storage_mm": 382.57142857142856,
+          "et0_minus_precip_mm": -36.51
+        },
+        {
+          "date": "2026-09-16",
+          "soil_pct": null,
+          "soil_storage_mm": 380.14285714285717,
+          "et0_minus_precip_mm": -33.53
+        },
+        {
+          "date": "2026-09-17",
+          "soil_pct": null,
+          "soil_storage_mm": 377.57142857142856,
+          "et0_minus_precip_mm": -18.210000000000008
+        },
+        {
+          "date": "2026-09-18",
+          "soil_pct": null,
+          "soil_storage_mm": 375.0,
+          "et0_minus_precip_mm": -15.68
+        },
+        {
+          "date": "2026-09-19",
+          "soil_pct": null,
+          "soil_storage_mm": 372.2857142857143,
+          "et0_minus_precip_mm": -13.559999999999995
+        },
+        {
+          "date": "2026-09-20",
+          "soil_pct": null,
+          "soil_storage_mm": 369.2857142857143,
+          "et0_minus_precip_mm": -11.170000000000002
+        },
+        {
+          "date": "2026-09-21",
+          "soil_pct": null,
+          "soil_storage_mm": 366.2857142857143,
+          "et0_minus_precip_mm": 12.799999999999997
+        },
+        {
+          "date": "2026-09-22",
+          "soil_pct": null,
+          "soil_storage_mm": 363.0,
+          "et0_minus_precip_mm": 31.04
+        },
+        {
+          "date": "2026-09-23",
+          "soil_pct": null,
+          "soil_storage_mm": 359.7142857142857,
+          "et0_minus_precip_mm": 33.190000000000005
+        },
+        {
+          "date": "2026-09-24",
+          "soil_pct": null,
+          "soil_storage_mm": 356.57142857142856,
+          "et0_minus_precip_mm": 35.12
+        },
+        {
+          "date": "2026-09-25",
+          "soil_pct": null,
+          "soil_storage_mm": 353.42857142857144,
+          "et0_minus_precip_mm": 36.75000000000001
+        },
+        {
+          "date": "2026-09-26",
+          "soil_pct": null,
+          "soil_storage_mm": 350.57142857142856,
+          "et0_minus_precip_mm": 37.28
+        },
+        {
+          "date": "2026-09-27",
+          "soil_pct": null,
+          "soil_storage_mm": 348.14285714285717,
+          "et0_minus_precip_mm": 36.730000000000004
+        },
+        {
+          "date": "2026-09-28",
+          "soil_pct": null,
+          "soil_storage_mm": 345.7142857142857,
+          "et0_minus_precip_mm": 37.629999999999995
+        },
+        {
+          "date": "2026-09-29",
+          "soil_pct": null,
+          "soil_storage_mm": 343.42857142857144,
+          "et0_minus_precip_mm": 39.370000000000005
+        },
+        {
+          "date": "2026-09-30",
+          "soil_pct": null,
+          "soil_storage_mm": 341.0,
+          "et0_minus_precip_mm": 46.28
+        },
+        {
+          "date": "2026-10-01",
+          "soil_pct": null,
+          "soil_storage_mm": 338.85714285714283,
+          "et0_minus_precip_mm": 45.13
+        },
+        {
+          "date": "2026-10-02",
+          "soil_pct": null,
+          "soil_storage_mm": 339.2857142857143,
+          "et0_minus_precip_mm": 17.220000000000006
+        },
+        {
+          "date": "2026-10-03",
+          "soil_pct": null,
+          "soil_storage_mm": 342.85714285714283,
+          "et0_minus_precip_mm": 31.18
+        },
+        {
+          "date": "2026-10-04",
+          "soil_pct": null,
+          "soil_storage_mm": 346.7142857142857,
+          "et0_minus_precip_mm": 30.42
+        },
+        {
+          "date": "2026-10-05",
+          "soil_pct": null,
+          "soil_storage_mm": 350.8571428571429,
+          "et0_minus_precip_mm": 27.49000000000001
+        },
+        {
+          "date": "2026-10-06",
+          "soil_pct": null,
+          "soil_storage_mm": 355.0,
+          "et0_minus_precip_mm": 27.25
+        },
+        {
+          "date": "2026-10-07",
+          "soil_pct": null,
+          "soil_storage_mm": 359.42857142857144,
+          "et0_minus_precip_mm": 28.75999999999999
+        },
+        {
+          "date": "2026-10-08",
+          "soil_pct": null,
+          "soil_storage_mm": 363.42857142857144,
+          "et0_minus_precip_mm": 29.89
+        },
+        {
+          "date": "2026-10-09",
+          "soil_pct": null,
+          "soil_storage_mm": 364.7142857142857,
+          "et0_minus_precip_mm": 28.119999999999997
+        },
+        {
+          "date": "2026-10-10",
+          "soil_pct": null,
+          "soil_storage_mm": 362.85714285714283,
+          "et0_minus_precip_mm": 25.910000000000004
+        },
+        {
+          "date": "2026-10-11",
+          "soil_pct": null,
+          "soil_storage_mm": 360.42857142857144,
+          "et0_minus_precip_mm": 28.119999999999997
+        },
+        {
+          "date": "2026-10-12",
+          "soil_pct": null,
+          "soil_storage_mm": 357.7142857142857,
+          "et0_minus_precip_mm": 24.159999999999997
+        },
+        {
+          "date": "2026-10-13",
+          "soil_pct": null,
+          "soil_storage_mm": 355.0,
+          "et0_minus_precip_mm": 24.560000000000002
+        },
+        {
+          "date": "2026-10-14",
+          "soil_pct": null,
+          "soil_storage_mm": 352.2857142857143,
+          "et0_minus_precip_mm": 24.010000000000005
+        },
+        {
+          "date": "2026-10-15",
+          "soil_pct": null,
+          "soil_storage_mm": 349.7142857142857,
+          "et0_minus_precip_mm": 24.64
+        },
+        {
+          "date": "2026-10-16",
+          "soil_pct": null,
+          "soil_storage_mm": 347.2857142857143,
+          "et0_minus_precip_mm": 24.820000000000007
+        },
+        {
+          "date": "2026-10-17",
+          "soil_pct": null,
+          "soil_storage_mm": 344.7142857142857,
+          "et0_minus_precip_mm": 25.710000000000008
+        },
+        {
+          "date": "2026-10-18",
+          "soil_pct": null,
+          "soil_storage_mm": 342.1428571428571,
+          "et0_minus_precip_mm": 25.760000000000005
+        },
+        {
+          "date": "2026-10-19",
+          "soil_pct": null,
+          "soil_storage_mm": 339.1428571428571,
+          "et0_minus_precip_mm": 26.239999999999995
+        },
+        {
+          "date": "2026-10-20",
+          "soil_pct": null,
+          "soil_storage_mm": 336.1428571428571,
+          "et0_minus_precip_mm": 26.64
+        },
+        {
+          "date": "2026-10-21",
+          "soil_pct": null,
+          "soil_storage_mm": 332.85714285714283,
+          "et0_minus_precip_mm": 27.720000000000013
+        },
+        {
+          "date": "2026-10-22",
+          "soil_pct": null,
+          "soil_storage_mm": 329.57142857142856,
+          "et0_minus_precip_mm": 27.120000000000005
+        },
+        {
+          "date": "2026-10-23",
+          "soil_pct": null,
+          "soil_storage_mm": 326.42857142857144,
+          "et0_minus_precip_mm": 25.650000000000006
+        },
+        {
+          "date": "2026-10-24",
+          "soil_pct": null,
+          "soil_storage_mm": 323.42857142857144,
+          "et0_minus_precip_mm": 20.99000000000001
+        },
+        {
+          "date": "2026-10-25",
+          "soil_pct": null,
+          "soil_storage_mm": 324.14285714285717,
+          "et0_minus_precip_mm": -10.790000000000006
+        },
+        {
+          "date": "2026-10-26",
+          "soil_pct": null,
+          "soil_storage_mm": 326.2857142857143,
+          "et0_minus_precip_mm": -10.5
+        },
+        {
+          "date": "2026-10-27",
+          "soil_pct": null,
+          "soil_storage_mm": 328.42857142857144,
+          "et0_minus_precip_mm": -10.829999999999998
+        },
+        {
+          "date": "2026-10-28",
+          "soil_pct": null,
+          "soil_storage_mm": 330.57142857142856,
+          "et0_minus_precip_mm": -11.97999999999999
+        },
+        {
+          "date": "2026-10-29",
+          "soil_pct": null,
+          "soil_storage_mm": 332.42857142857144,
+          "et0_minus_precip_mm": -6.689999999999998
+        },
+        {
+          "date": "2026-10-30",
+          "soil_pct": null,
+          "soil_storage_mm": 334.14285714285717,
+          "et0_minus_precip_mm": 30.739999999999995
+        },
+        {
+          "date": "2026-10-31",
+          "soil_pct": null,
+          "soil_storage_mm": 336.57142857142856,
+          "et0_minus_precip_mm": 32.760000000000005
+        },
+        {
+          "date": "2026-11-01",
+          "soil_pct": null,
+          "soil_storage_mm": 335.57142857142856,
+          "et0_minus_precip_mm": 36.040000000000006
+        },
+        {
+          "date": "2026-11-02",
+          "soil_pct": null,
+          "soil_storage_mm": 333.42857142857144,
+          "et0_minus_precip_mm": 33.03
+        },
+        {
+          "date": "2026-11-03",
+          "soil_pct": null,
+          "soil_storage_mm": 332.0,
+          "et0_minus_precip_mm": 32.870000000000005
+        },
+        {
+          "date": "2026-11-04",
+          "soil_pct": null,
+          "soil_storage_mm": 331.14285714285717,
+          "et0_minus_precip_mm": 26.58
+        },
+        {
+          "date": "2026-11-05",
+          "soil_pct": null,
+          "soil_storage_mm": 331.0,
+          "et0_minus_precip_mm": 25.680000000000007
+        },
+        {
+          "date": "2026-11-06",
+          "soil_pct": null,
+          "soil_storage_mm": 330.7142857142857,
+          "et0_minus_precip_mm": 29.070000000000007
+        },
+        {
+          "date": "2026-11-07",
+          "soil_pct": null,
+          "soil_storage_mm": 329.85714285714283,
+          "et0_minus_precip_mm": 31.680000000000007
+        },
+        {
+          "date": "2026-11-08",
+          "soil_pct": null,
+          "soil_storage_mm": 328.85714285714283,
+          "et0_minus_precip_mm": 31.590000000000003
+        },
+        {
+          "date": "2026-11-09",
+          "soil_pct": null,
+          "soil_storage_mm": 327.7142857142857,
+          "et0_minus_precip_mm": 39.32000000000001
+        },
+        {
+          "date": "2026-11-10",
+          "soil_pct": null,
+          "soil_storage_mm": 325.57142857142856,
+          "et0_minus_precip_mm": 41.879999999999995
+        },
+        {
+          "date": "2026-11-11",
+          "soil_pct": null,
+          "soil_storage_mm": 322.42857142857144,
+          "et0_minus_precip_mm": 43.599999999999994
+        },
+        {
+          "date": "2026-11-12",
+          "soil_pct": null,
+          "soil_storage_mm": 318.7142857142857,
+          "et0_minus_precip_mm": 45.66
+        },
+        {
+          "date": "2026-11-13",
+          "soil_pct": null,
+          "soil_storage_mm": 315.85714285714283,
+          "et0_minus_precip_mm": 43.03
+        },
+        {
+          "date": "2026-11-14",
+          "soil_pct": null,
+          "soil_storage_mm": 314.42857142857144,
+          "et0_minus_precip_mm": 23.560000000000002
+        },
+        {
+          "date": "2026-11-15",
+          "soil_pct": null,
+          "soil_storage_mm": 313.2857142857143,
+          "et0_minus_precip_mm": 22.72
+        },
+        {
+          "date": "2026-11-16",
+          "soil_pct": null,
+          "soil_storage_mm": 312.42857142857144,
+          "et0_minus_precip_mm": 21.72
+        },
+        {
+          "date": "2026-11-17",
+          "soil_pct": null,
+          "soil_storage_mm": 311.7142857142857,
+          "et0_minus_precip_mm": 24.309999999999988
+        },
+        {
+          "date": "2026-11-18",
+          "soil_pct": null,
+          "soil_storage_mm": 311.2857142857143,
+          "et0_minus_precip_mm": 25.480000000000004
+        },
+        {
+          "date": "2026-11-19",
+          "soil_pct": null,
+          "soil_storage_mm": 311.7142857142857,
+          "et0_minus_precip_mm": 22.549999999999997
+        },
+        {
+          "date": "2026-11-20",
+          "soil_pct": null,
+          "soil_storage_mm": 313.42857142857144,
+          "et0_minus_precip_mm": 0.3199999999999932
+        },
+        {
+          "date": "2026-11-21",
+          "soil_pct": null,
+          "soil_storage_mm": 314.85714285714283,
+          "et0_minus_precip_mm": 4.269999999999996
+        },
+        {
+          "date": "2026-11-22",
+          "soil_pct": null,
+          "soil_storage_mm": 316.7142857142857,
+          "et0_minus_precip_mm": 13.400000000000006
+        },
+        {
+          "date": "2026-11-23",
+          "soil_pct": null,
+          "soil_storage_mm": 320.7142857142857,
+          "et0_minus_precip_mm": 12.090000000000003
+        },
+        {
+          "date": "2026-11-24",
+          "soil_pct": null,
+          "soil_storage_mm": 324.2857142857143,
+          "et0_minus_precip_mm": 14.180000000000007
+        },
+        {
+          "date": "2026-11-25",
+          "soil_pct": null,
+          "soil_storage_mm": 327.7142857142857,
+          "et0_minus_precip_mm": 16.00999999999999
+        }
+      ]
+    },
+    "Tumut": {
+      "direction": "回湿",
+      "storage_delta_mm": 10.857142857142843,
+      "soil": {
+        "value": 0.2745714285714286,
+        "percentile": null,
+        "valid_days": 7,
+        "reference_windows": 0
+      },
+      "previous_soil": {
+        "value": 0.26371428571428573,
+        "percentile": null,
+        "valid_days": 7,
+        "reference_windows": 0
+      },
+      "precip_28d": {
+        "value": 67.2,
+        "percentile": null,
+        "valid_days": 28,
+        "reference_windows": 0
+      },
+      "et0_28d": {
+        "value": 131.53,
+        "percentile": null,
+        "valid_days": 28,
+        "reference_windows": 0
+      },
+      "et0_minus_precip_mm": 64.33,
+      "deficit_delta_mm": 57.93000000000001,
+      "precip_term_mm": 29.400000000000006,
+      "et0_term_mm": 28.53,
+      "paired_days": 28,
+      "low_precip_days": 18,
+      "low_precip_low_wind_days": 12,
+      "low_precip_nonlight_wind_sectors": {
+        "N": 0,
+        "NE": 0,
+        "E": 4,
+        "SE": 0,
+        "S": 0,
+        "SW": 1,
+        "W": 1,
+        "NW": 0
+      },
+      "drivers_7d": {
+        "mslp": {
+          "value": 1016.6857142857143,
+          "percentile": null,
+          "valid_days": 7,
+          "reference_windows": 0
+        },
+        "wind": {
+          "value": 9.957142857142857,
+          "percentile": null,
+          "valid_days": 7,
+          "reference_windows": 0
+        },
+        "dewpoint": {
+          "value": 15.128571428571428,
+          "percentile": null,
+          "valid_days": 7,
+          "reference_windows": 0
+        },
+        "vpd": {
+          "value": 1.8842857142857143,
+          "percentile": null,
+          "valid_days": 7,
+          "reference_windows": 0
+        },
+        "radiation": {
+          "value": 22.36857142857143,
+          "percentile": null,
+          "valid_days": 7,
+          "reference_windows": 0
+        },
+        "tmax": {
+          "value": null,
+          "percentile": null,
+          "valid_days": 6,
+          "reference_windows": 0
+        }
+      },
+      "mslp_change_hpa": 0.7857142857143344,
+      "low_precip_comparison": {
+        "light": {
+          "n": 14,
+          "median_soil_change_mm": -10.000000000000009
+        },
+        "other": {
+          "n": 2,
+          "median_soil_change_mm": null
+        }
+      },
+      "series": [
+        {
+          "date": "2026-09-03",
+          "soil_pct": null,
+          "soil_storage_mm": 383.2857142857143,
+          "et0_minus_precip_mm": -73.85000000000001
+        },
+        {
+          "date": "2026-09-04",
+          "soil_pct": null,
+          "soil_storage_mm": 379.57142857142856,
+          "et0_minus_precip_mm": -76.63
+        },
+        {
+          "date": "2026-09-05",
+          "soil_pct": null,
+          "soil_storage_mm": 377.57142857142856,
+          "et0_minus_precip_mm": -87.45
+        },
+        {
+          "date": "2026-09-06",
+          "soil_pct": null,
+          "soil_storage_mm": 376.14285714285717,
+          "et0_minus_precip_mm": -45.92000000000001
+        },
+        {
+          "date": "2026-09-07",
+          "soil_pct": null,
+          "soil_storage_mm": 375.14285714285717,
+          "et0_minus_precip_mm": -31.389999999999993
+        },
+        {
+          "date": "2026-09-08",
+          "soil_pct": null,
+          "soil_storage_mm": 374.2857142857143,
+          "et0_minus_precip_mm": -26.310000000000002
+        },
+        {
+          "date": "2026-09-09",
+          "soil_pct": null,
+          "soil_storage_mm": 373.57142857142856,
+          "et0_minus_precip_mm": -16.090000000000003
+        },
+        {
+          "date": "2026-09-10",
+          "soil_pct": null,
+          "soil_storage_mm": 372.7142857142857,
+          "et0_minus_precip_mm": -14.340000000000003
+        },
+        {
+          "date": "2026-09-11",
+          "soil_pct": null,
+          "soil_storage_mm": 371.57142857142856,
+          "et0_minus_precip_mm": -12.830000000000005
+        },
+        {
+          "date": "2026-09-12",
+          "soil_pct": null,
+          "soil_storage_mm": 368.7142857142857,
+          "et0_minus_precip_mm": -11.610000000000007
+        },
+        {
+          "date": "2026-09-13",
+          "soil_pct": null,
+          "soil_storage_mm": 365.42857142857144,
+          "et0_minus_precip_mm": -11.32
+        },
+        {
+          "date": "2026-09-14",
+          "soil_pct": null,
+          "soil_storage_mm": 362.14285714285717,
+          "et0_minus_precip_mm": -11.489999999999995
+        },
+        {
+          "date": "2026-09-15",
+          "soil_pct": null,
+          "soil_storage_mm": 359.14285714285717,
+          "et0_minus_precip_mm": -11.52000000000001
+        },
+        {
+          "date": "2026-09-16",
+          "soil_pct": null,
+          "soil_storage_mm": 356.14285714285717,
+          "et0_minus_precip_mm": -9.859999999999992
+        },
+        {
+          "date": "2026-09-17",
+          "soil_pct": null,
+          "soil_storage_mm": 353.14285714285717,
+          "et0_minus_precip_mm": 2.219999999999999
+        },
+        {
+          "date": "2026-09-18",
+          "soil_pct": null,
+          "soil_storage_mm": 350.14285714285717,
+          "et0_minus_precip_mm": 4.590000000000003
+        },
+        {
+          "date": "2026-09-19",
+          "soil_pct": null,
+          "soil_storage_mm": 347.0,
+          "et0_minus_precip_mm": 6.909999999999997
+        },
+        {
+          "date": "2026-09-20",
+          "soil_pct": null,
+          "soil_storage_mm": 343.42857142857144,
+          "et0_minus_precip_mm": 9.400000000000006
+        },
+        {
+          "date": "2026-09-21",
+          "soil_pct": null,
+          "soil_storage_mm": 339.85714285714283,
+          "et0_minus_precip_mm": 33.18
+        },
+        {
+          "date": "2026-09-22",
+          "soil_pct": null,
+          "soil_storage_mm": 336.2857142857143,
+          "et0_minus_precip_mm": 51.15
+        },
+        {
+          "date": "2026-09-23",
+          "soil_pct": null,
+          "soil_storage_mm": 332.7142857142857,
+          "et0_minus_precip_mm": 53.93000000000001
+        },
+        {
+          "date": "2026-09-24",
+          "soil_pct": null,
+          "soil_storage_mm": 329.14285714285717,
+          "et0_minus_precip_mm": 56.040000000000006
+        },
+        {
+          "date": "2026-09-25",
+          "soil_pct": null,
+          "soil_storage_mm": 325.57142857142856,
+          "et0_minus_precip_mm": 58.019999999999996
+        },
+        {
+          "date": "2026-09-26",
+          "soil_pct": null,
+          "soil_storage_mm": 322.2857142857143,
+          "et0_minus_precip_mm": 59.419999999999995
+        },
+        {
+          "date": "2026-09-27",
+          "soil_pct": null,
+          "soil_storage_mm": 319.57142857142856,
+          "et0_minus_precip_mm": 59.449999999999996
+        },
+        {
+          "date": "2026-09-28",
+          "soil_pct": null,
+          "soil_storage_mm": 316.85714285714283,
+          "et0_minus_precip_mm": 60.330000000000005
+        },
+        {
+          "date": "2026-09-29",
+          "soil_pct": null,
+          "soil_storage_mm": 314.14285714285717,
+          "et0_minus_precip_mm": 61.82
+        },
+        {
+          "date": "2026-09-30",
+          "soil_pct": null,
+          "soil_storage_mm": 311.42857142857144,
+          "et0_minus_precip_mm": 66.88
+        },
+        {
+          "date": "2026-10-01",
+          "soil_pct": null,
+          "soil_storage_mm": 308.85714285714283,
+          "et0_minus_precip_mm": 65.15
+        },
+        {
+          "date": "2026-10-02",
+          "soil_pct": null,
+          "soil_storage_mm": 309.57142857142856,
+          "et0_minus_precip_mm": 24.690000000000005
+        },
+        {
+          "date": "2026-10-03",
+          "soil_pct": null,
+          "soil_storage_mm": 314.57142857142856,
+          "et0_minus_precip_mm": 29.839999999999996
+        },
+        {
+          "date": "2026-10-04",
+          "soil_pct": null,
+          "soil_storage_mm": 319.85714285714283,
+          "et0_minus_precip_mm": 29.729999999999997
+        },
+        {
+          "date": "2026-10-05",
+          "soil_pct": null,
+          "soil_storage_mm": 325.4285714285714,
+          "et0_minus_precip_mm": 29.03
+        },
+        {
+          "date": "2026-10-06",
+          "soil_pct": null,
+          "soil_storage_mm": 330.99999999999994,
+          "et0_minus_precip_mm": 28.96
+        },
+        {
+          "date": "2026-10-07",
+          "soil_pct": null,
+          "soil_storage_mm": 336.2857142857143,
+          "et0_minus_precip_mm": 30.479999999999997
+        },
+        {
+          "date": "2026-10-08",
+          "soil_pct": null,
+          "soil_storage_mm": 341.2857142857143,
+          "et0_minus_precip_mm": 31.65
+        },
+        {
+          "date": "2026-10-09",
+          "soil_pct": null,
+          "soil_storage_mm": 343.0,
+          "et0_minus_precip_mm": 31.060000000000002
+        },
+        {
+          "date": "2026-10-10",
+          "soil_pct": null,
+          "soil_storage_mm": 340.0,
+          "et0_minus_precip_mm": 31.270000000000003
+        },
+        {
+          "date": "2026-10-11",
+          "soil_pct": null,
+          "soil_storage_mm": 336.57142857142856,
+          "et0_minus_precip_mm": 33.54
+        },
+        {
+          "date": "2026-10-12",
+          "soil_pct": null,
+          "soil_storage_mm": 332.85714285714283,
+          "et0_minus_precip_mm": 29.24000000000001
+        },
+        {
+          "date": "2026-10-13",
+          "soil_pct": null,
+          "soil_storage_mm": 329.2857142857143,
+          "et0_minus_precip_mm": 30.810000000000002
+        },
+        {
+          "date": "2026-10-14",
+          "soil_pct": null,
+          "soil_storage_mm": 326.2857142857143,
+          "et0_minus_precip_mm": 30.75999999999999
+        },
+        {
+          "date": "2026-10-15",
+          "soil_pct": null,
+          "soil_storage_mm": 323.57142857142856,
+          "et0_minus_precip_mm": 31.629999999999995
+        },
+        {
+          "date": "2026-10-16",
+          "soil_pct": null,
+          "soil_storage_mm": 321.0,
+          "et0_minus_precip_mm": 31.929999999999993
+        },
+        {
+          "date": "2026-10-17",
+          "soil_pct": null,
+          "soil_storage_mm": 318.85714285714283,
+          "et0_minus_precip_mm": 32.89
+        },
+        {
+          "date": "2026-10-18",
+          "soil_pct": null,
+          "soil_storage_mm": 316.2857142857143,
+          "et0_minus_precip_mm": 32.980000000000004
+        },
+        {
+          "date": "2026-10-19",
+          "soil_pct": null,
+          "soil_storage_mm": 313.2857142857143,
+          "et0_minus_precip_mm": 34.36
+        },
+        {
+          "date": "2026-10-20",
+          "soil_pct": null,
+          "soil_storage_mm": 310.0,
+          "et0_minus_precip_mm": 35.82000000000001
+        },
+        {
+          "date": "2026-10-21",
+          "soil_pct": null,
+          "soil_storage_mm": 306.2857142857143,
+          "et0_minus_precip_mm": 37.22
+        },
+        {
+          "date": "2026-10-22",
+          "soil_pct": null,
+          "soil_storage_mm": 302.42857142857144,
+          "et0_minus_precip_mm": 37.33
+        },
+        {
+          "date": "2026-10-23",
+          "soil_pct": null,
+          "soil_storage_mm": 298.7142857142857,
+          "et0_minus_precip_mm": 36.43000000000001
+        },
+        {
+          "date": "2026-10-24",
+          "soil_pct": null,
+          "soil_storage_mm": 295.2857142857143,
+          "et0_minus_precip_mm": 32.42999999999999
+        },
+        {
+          "date": "2026-10-25",
+          "soil_pct": null,
+          "soil_storage_mm": 295.0,
+          "et0_minus_precip_mm": 6.689999999999998
+        },
+        {
+          "date": "2026-10-26",
+          "soil_pct": null,
+          "soil_storage_mm": 296.14285714285717,
+          "et0_minus_precip_mm": 7.239999999999995
+        },
+        {
+          "date": "2026-10-27",
+          "soil_pct": null,
+          "soil_storage_mm": 297.2857142857143,
+          "et0_minus_precip_mm": 7.25
+        },
+        {
+          "date": "2026-10-28",
+          "soil_pct": null,
+          "soil_storage_mm": 298.42857142857144,
+          "et0_minus_precip_mm": 6.3999999999999915
+        },
+        {
+          "date": "2026-10-29",
+          "soil_pct": null,
+          "soil_storage_mm": 299.14285714285717,
+          "et0_minus_precip_mm": 11.459999999999994
+        },
+        {
+          "date": "2026-10-30",
+          "soil_pct": null,
+          "soil_storage_mm": 299.57142857142856,
+          "et0_minus_precip_mm": 58.650000000000006
+        },
+        {
+          "date": "2026-10-31",
+          "soil_pct": null,
+          "soil_storage_mm": 300.14285714285717,
+          "et0_minus_precip_mm": 64.9
+        },
+        {
+          "date": "2026-11-01",
+          "soil_pct": null,
+          "soil_storage_mm": 298.0,
+          "et0_minus_precip_mm": 68.09
+        },
+        {
+          "date": "2026-11-02",
+          "soil_pct": null,
+          "soil_storage_mm": 296.0,
+          "et0_minus_precip_mm": 63.66000000000001
+        },
+        {
+          "date": "2026-11-03",
+          "soil_pct": null,
+          "soil_storage_mm": 295.14285714285717,
+          "et0_minus_precip_mm": 62.010000000000005
+        },
+        {
+          "date": "2026-11-04",
+          "soil_pct": null,
+          "soil_storage_mm": 294.7142857142857,
+          "et0_minus_precip_mm": 59.72
+        },
+        {
+          "date": "2026-11-05",
+          "soil_pct": null,
+          "soil_storage_mm": 294.85714285714283,
+          "et0_minus_precip_mm": 59.03
+        },
+        {
+          "date": "2026-11-06",
+          "soil_pct": null,
+          "soil_storage_mm": 294.85714285714283,
+          "et0_minus_precip_mm": 61.48
+        },
+        {
+          "date": "2026-11-07",
+          "soil_pct": null,
+          "soil_storage_mm": 294.42857142857144,
+          "et0_minus_precip_mm": 62.739999999999995
+        },
+        {
+          "date": "2026-11-08",
+          "soil_pct": null,
+          "soil_storage_mm": 294.14285714285717,
+          "et0_minus_precip_mm": 62.870000000000005
+        },
+        {
+          "date": "2026-11-09",
+          "soil_pct": null,
+          "soil_storage_mm": 292.2857142857143,
+          "et0_minus_precip_mm": 70.6
+        },
+        {
+          "date": "2026-11-10",
+          "soil_pct": null,
+          "soil_storage_mm": 289.0,
+          "et0_minus_precip_mm": 73.0
+        },
+        {
+          "date": "2026-11-11",
+          "soil_pct": null,
+          "soil_storage_mm": 285.14285714285717,
+          "et0_minus_precip_mm": 76.36000000000001
+        },
+        {
+          "date": "2026-11-12",
+          "soil_pct": null,
+          "soil_storage_mm": 280.85714285714283,
+          "et0_minus_precip_mm": 78.78999999999999
+        },
+        {
+          "date": "2026-11-13",
+          "soil_pct": null,
+          "soil_storage_mm": 277.4285714285714,
+          "et0_minus_precip_mm": 77.48
+        },
+        {
+          "date": "2026-11-14",
+          "soil_pct": null,
+          "soil_storage_mm": 274.4285714285714,
+          "et0_minus_precip_mm": 75.78999999999999
+        },
+        {
+          "date": "2026-11-15",
+          "soil_pct": null,
+          "soil_storage_mm": 271.42857142857144,
+          "et0_minus_precip_mm": 76.10999999999999
+        },
+        {
+          "date": "2026-11-16",
+          "soil_pct": null,
+          "soil_storage_mm": 268.7142857142857,
+          "et0_minus_precip_mm": 74.74000000000001
+        },
+        {
+          "date": "2026-11-17",
+          "soil_pct": null,
+          "soil_storage_mm": 266.14285714285717,
+          "et0_minus_precip_mm": 76.5
+        },
+        {
+          "date": "2026-11-18",
+          "soil_pct": null,
+          "soil_storage_mm": 263.7142857142857,
+          "et0_minus_precip_mm": 77.69
+        },
+        {
+          "date": "2026-11-19",
+          "soil_pct": null,
+          "soil_storage_mm": 262.14285714285717,
+          "et0_minus_precip_mm": 74.59
+        },
+        {
+          "date": "2026-11-20",
+          "soil_pct": null,
+          "soil_storage_mm": 262.14285714285717,
+          "et0_minus_precip_mm": 54.94999999999999
+        },
+        {
+          "date": "2026-11-21",
+          "soil_pct": null,
+          "soil_storage_mm": 262.85714285714283,
+          "et0_minus_precip_mm": 57.28
+        },
+        {
+          "date": "2026-11-22",
+          "soil_pct": null,
+          "soil_storage_mm": 264.14285714285717,
+          "et0_minus_precip_mm": 64.3
+        },
+        {
+          "date": "2026-11-23",
+          "soil_pct": null,
+          "soil_storage_mm": 267.85714285714283,
+          "et0_minus_precip_mm": 60.239999999999995
+        },
+        {
+          "date": "2026-11-24",
+          "soil_pct": null,
+          "soil_storage_mm": 271.2857142857143,
+          "et0_minus_precip_mm": 62.55
+        },
+        {
+          "date": "2026-11-25",
+          "soil_pct": null,
+          "soil_storage_mm": 274.57142857142856,
+          "et0_minus_precip_mm": 64.33
+        }
+      ]
+    },
+    "Wagga Wagga": {
+      "direction": "回湿",
+      "storage_delta_mm": 6.428571428571423,
+      "soil": {
+        "value": 0.20085714285714285,
+        "percentile": null,
+        "valid_days": 7,
+        "reference_windows": 0
+      },
+      "previous_soil": {
+        "value": 0.19442857142857142,
+        "percentile": null,
+        "valid_days": 7,
+        "reference_windows": 0
+      },
+      "precip_28d": {
+        "value": 30.9,
+        "percentile": null,
+        "valid_days": 28,
+        "reference_windows": 0
+      },
+      "et0_28d": {
+        "value": 164.77,
+        "percentile": null,
+        "valid_days": 28,
+        "reference_windows": 0
+      },
+      "et0_minus_precip_mm": 133.87,
+      "deficit_delta_mm": 55.17000000000001,
+      "precip_term_mm": 14.899999999999999,
+      "et0_term_mm": 40.27000000000001,
+      "paired_days": 28,
+      "low_precip_days": 23,
+      "low_precip_low_wind_days": 3,
+      "low_precip_nonlight_wind_sectors": {
+        "N": 1,
+        "NE": 5,
+        "E": 3,
+        "SE": 1,
+        "S": 1,
+        "SW": 6,
+        "W": 3,
+        "NW": 0
+      },
+      "drivers_7d": {
+        "mslp": {
+          "value": 1015.3000000000001,
+          "percentile": null,
+          "valid_days": 7,
+          "reference_windows": 0
+        },
+        "wind": {
+          "value": 16.0,
+          "percentile": null,
+          "valid_days": 7,
+          "reference_windows": 0
+        },
+        "dewpoint": {
+          "value": 12.842857142857143,
+          "percentile": null,
+          "valid_days": 7,
+          "reference_windows": 0
+        },
+        "vpd": {
+          "value": 3.0385714285714283,
+          "percentile": null,
+          "valid_days": 7,
+          "reference_windows": 0
+        },
+        "radiation": {
+          "value": 24.102857142857143,
+          "percentile": null,
+          "valid_days": 7,
+          "reference_windows": 0
+        },
+        "tmax": {
+          "value": null,
+          "percentile": null,
+          "valid_days": 6,
+          "reference_windows": 0
+        }
+      },
+      "mslp_change_hpa": 0.22857142857151302,
+      "low_precip_comparison": {
+        "light": {
+          "n": 2,
+          "median_soil_change_mm": null
+        },
+        "other": {
+          "n": 16,
+          "median_soil_change_mm": -9.000000000000007
+        }
+      },
+      "series": [
+        {
+          "date": "2026-09-03",
+          "soil_pct": null,
+          "soil_storage_mm": 338.0,
+          "et0_minus_precip_mm": -23.700000000000003
+        },
+        {
+          "date": "2026-09-04",
+          "soil_pct": null,
+          "soil_storage_mm": 335.57142857142856,
+          "et0_minus_precip_mm": -26.520000000000003
+        },
+        {
+          "date": "2026-09-05",
+          "soil_pct": null,
+          "soil_storage_mm": 333.85714285714283,
+          "et0_minus_precip_mm": -27.620000000000005
+        },
+        {
+          "date": "2026-09-06",
+          "soil_pct": null,
+          "soil_storage_mm": 332.57142857142856,
+          "et0_minus_precip_mm": 2.4699999999999918
+        },
+        {
+          "date": "2026-09-07",
+          "soil_pct": null,
+          "soil_storage_mm": 331.0,
+          "et0_minus_precip_mm": 6.239999999999995
+        },
+        {
+          "date": "2026-09-08",
+          "soil_pct": null,
+          "soil_storage_mm": 329.42857142857144,
+          "et0_minus_precip_mm": 9.009999999999998
+        },
+        {
+          "date": "2026-09-09",
+          "soil_pct": null,
+          "soil_storage_mm": 328.14285714285717,
+          "et0_minus_precip_mm": 11.449999999999996
+        },
+        {
+          "date": "2026-09-10",
+          "soil_pct": null,
+          "soil_storage_mm": 326.57142857142856,
+          "et0_minus_precip_mm": 13.379999999999995
+        },
+        {
+          "date": "2026-09-11",
+          "soil_pct": null,
+          "soil_storage_mm": 324.85714285714283,
+          "et0_minus_precip_mm": 15.239999999999995
+        },
+        {
+          "date": "2026-09-12",
+          "soil_pct": null,
+          "soil_storage_mm": 322.14285714285717,
+          "et0_minus_precip_mm": 16.619999999999997
+        },
+        {
+          "date": "2026-09-13",
+          "soil_pct": null,
+          "soil_storage_mm": 318.85714285714283,
+          "et0_minus_precip_mm": 16.610000000000007
+        },
+        {
+          "date": "2026-09-14",
+          "soil_pct": null,
+          "soil_storage_mm": 315.42857142857144,
+          "et0_minus_precip_mm": 17.15
+        },
+        {
+          "date": "2026-09-15",
+          "soil_pct": null,
+          "soil_storage_mm": 312.2857142857143,
+          "et0_minus_precip_mm": 17.6
+        },
+        {
+          "date": "2026-09-16",
+          "soil_pct": null,
+          "soil_storage_mm": 309.0,
+          "et0_minus_precip_mm": 19.33
+        },
+        {
+          "date": "2026-09-17",
+          "soil_pct": null,
+          "soil_storage_mm": 305.7142857142857,
+          "et0_minus_precip_mm": 26.479999999999997
+        },
+        {
+          "date": "2026-09-18",
+          "soil_pct": null,
+          "soil_storage_mm": 302.14285714285717,
+          "et0_minus_precip_mm": 28.72
+        },
+        {
+          "date": "2026-09-19",
+          "soil_pct": null,
+          "soil_storage_mm": 298.2857142857143,
+          "et0_minus_precip_mm": 31.440000000000005
+        },
+        {
+          "date": "2026-09-20",
+          "soil_pct": null,
+          "soil_storage_mm": 293.8571428571429,
+          "et0_minus_precip_mm": 34.910000000000004
+        },
+        {
+          "date": "2026-09-21",
+          "soil_pct": null,
+          "soil_storage_mm": 289.42857142857144,
+          "et0_minus_precip_mm": 50.66000000000001
+        },
+        {
+          "date": "2026-09-22",
+          "soil_pct": null,
+          "soil_storage_mm": 284.7142857142857,
+          "et0_minus_precip_mm": 66.82000000000001
+        },
+        {
+          "date": "2026-09-23",
+          "soil_pct": null,
+          "soil_storage_mm": 280.0,
+          "et0_minus_precip_mm": 69.27999999999999
+        },
+        {
+          "date": "2026-09-24",
+          "soil_pct": null,
+          "soil_storage_mm": 275.2857142857143,
+          "et0_minus_precip_mm": 71.5
+        },
+        {
+          "date": "2026-09-25",
+          "soil_pct": null,
+          "soil_storage_mm": 270.85714285714283,
+          "et0_minus_precip_mm": 74.27999999999999
+        },
+        {
+          "date": "2026-09-26",
+          "soil_pct": null,
+          "soil_storage_mm": 267.0,
+          "et0_minus_precip_mm": 76.28999999999999
+        },
+        {
+          "date": "2026-09-27",
+          "soil_pct": null,
+          "soil_storage_mm": 264.14285714285717,
+          "et0_minus_precip_mm": 77.36
+        },
+        {
+          "date": "2026-09-28",
+          "soil_pct": null,
+          "soil_storage_mm": 261.42857142857144,
+          "et0_minus_precip_mm": 78.96
+        },
+        {
+          "date": "2026-09-29",
+          "soil_pct": null,
+          "soil_storage_mm": 259.0,
+          "et0_minus_precip_mm": 80.17999999999999
+        },
+        {
+          "date": "2026-09-30",
+          "soil_pct": null,
+          "soil_storage_mm": 256.85714285714283,
+          "et0_minus_precip_mm": 84.53
+        },
+        {
+          "date": "2026-10-01",
+          "soil_pct": null,
+          "soil_storage_mm": 255.28571428571428,
+          "et0_minus_precip_mm": 85.95
+        },
+        {
+          "date": "2026-10-02",
+          "soil_pct": null,
+          "soil_storage_mm": 255.42857142857144,
+          "et0_minus_precip_mm": 74.57
+        },
+        {
+          "date": "2026-10-03",
+          "soil_pct": null,
+          "soil_storage_mm": 256.2857142857143,
+          "et0_minus_precip_mm": 79.31
+        },
+        {
+          "date": "2026-10-04",
+          "soil_pct": null,
+          "soil_storage_mm": 257.0,
+          "et0_minus_precip_mm": 79.99000000000001
+        },
+        {
+          "date": "2026-10-05",
+          "soil_pct": null,
+          "soil_storage_mm": 258.0,
+          "et0_minus_precip_mm": 81.09
+        },
+        {
+          "date": "2026-10-06",
+          "soil_pct": null,
+          "soil_storage_mm": 258.85714285714283,
+          "et0_minus_precip_mm": 82.37
+        },
+        {
+          "date": "2026-10-07",
+          "soil_pct": null,
+          "soil_storage_mm": 259.2857142857143,
+          "et0_minus_precip_mm": 84.14
+        },
+        {
+          "date": "2026-10-08",
+          "soil_pct": null,
+          "soil_storage_mm": 259.14285714285717,
+          "et0_minus_precip_mm": 85.68
+        },
+        {
+          "date": "2026-10-09",
+          "soil_pct": null,
+          "soil_storage_mm": 257.0,
+          "et0_minus_precip_mm": 87.83
+        },
+        {
+          "date": "2026-10-10",
+          "soil_pct": null,
+          "soil_storage_mm": 253.71428571428572,
+          "et0_minus_precip_mm": 89.15
+        },
+        {
+          "date": "2026-10-11",
+          "soil_pct": null,
+          "soil_storage_mm": 250.14285714285717,
+          "et0_minus_precip_mm": 91.83
+        },
+        {
+          "date": "2026-10-12",
+          "soil_pct": null,
+          "soil_storage_mm": 246.42857142857142,
+          "et0_minus_precip_mm": 87.63000000000001
+        },
+        {
+          "date": "2026-10-13",
+          "soil_pct": null,
+          "soil_storage_mm": 243.0,
+          "et0_minus_precip_mm": 89.43
+        },
+        {
+          "date": "2026-10-14",
+          "soil_pct": null,
+          "soil_storage_mm": 240.0,
+          "et0_minus_precip_mm": 90.5
+        },
+        {
+          "date": "2026-10-15",
+          "soil_pct": null,
+          "soil_storage_mm": 237.2857142857143,
+          "et0_minus_precip_mm": 92.12
+        },
+        {
+          "date": "2026-10-16",
+          "soil_pct": null,
+          "soil_storage_mm": 234.85714285714286,
+          "et0_minus_precip_mm": 93.07000000000001
+        },
+        {
+          "date": "2026-10-17",
+          "soil_pct": null,
+          "soil_storage_mm": 232.85714285714283,
+          "et0_minus_precip_mm": 93.93
+        },
+        {
+          "date": "2026-10-18",
+          "soil_pct": null,
+          "soil_storage_mm": 230.85714285714286,
+          "et0_minus_precip_mm": 93.16
+        },
+        {
+          "date": "2026-10-19",
+          "soil_pct": null,
+          "soil_storage_mm": 228.28571428571428,
+          "et0_minus_precip_mm": 95.25
+        },
+        {
+          "date": "2026-10-20",
+          "soil_pct": null,
+          "soil_storage_mm": 225.14285714285714,
+          "et0_minus_precip_mm": 96.96000000000001
+        },
+        {
+          "date": "2026-10-21",
+          "soil_pct": null,
+          "soil_storage_mm": 221.71428571428572,
+          "et0_minus_precip_mm": 98.94
+        },
+        {
+          "date": "2026-10-22",
+          "soil_pct": null,
+          "soil_storage_mm": 218.14285714285714,
+          "et0_minus_precip_mm": 100.34
+        },
+        {
+          "date": "2026-10-23",
+          "soil_pct": null,
+          "soil_storage_mm": 214.57142857142858,
+          "et0_minus_precip_mm": 99.66
+        },
+        {
+          "date": "2026-10-24",
+          "soil_pct": null,
+          "soil_storage_mm": 210.85714285714286,
+          "et0_minus_precip_mm": 101.49000000000001
+        },
+        {
+          "date": "2026-10-25",
+          "soil_pct": null,
+          "soil_storage_mm": 210.14285714285714,
+          "et0_minus_precip_mm": 79.13
+        },
+        {
+          "date": "2026-10-26",
+          "soil_pct": null,
+          "soil_storage_mm": 210.85714285714286,
+          "et0_minus_precip_mm": 79.5
+        },
+        {
+          "date": "2026-10-27",
+          "soil_pct": null,
+          "soil_storage_mm": 212.0,
+          "et0_minus_precip_mm": 79.77
+        },
+        {
+          "date": "2026-10-28",
+          "soil_pct": null,
+          "soil_storage_mm": 213.0,
+          "et0_minus_precip_mm": 78.7
+        },
+        {
+          "date": "2026-10-29",
+          "soil_pct": null,
+          "soil_storage_mm": 213.57142857142858,
+          "et0_minus_precip_mm": 80.75
+        },
+        {
+          "date": "2026-10-30",
+          "soil_pct": null,
+          "soil_storage_mm": 214.14285714285714,
+          "et0_minus_precip_mm": 100.4
+        },
+        {
+          "date": "2026-10-31",
+          "soil_pct": null,
+          "soil_storage_mm": 215.0,
+          "et0_minus_precip_mm": 103.72999999999999
+        },
+        {
+          "date": "2026-11-01",
+          "soil_pct": null,
+          "soil_storage_mm": 213.14285714285714,
+          "et0_minus_precip_mm": 106.31
+        },
+        {
+          "date": "2026-11-02",
+          "soil_pct": null,
+          "soil_storage_mm": 211.71428571428572,
+          "et0_minus_precip_mm": 107.89999999999999
+        },
+        {
+          "date": "2026-11-03",
+          "soil_pct": null,
+          "soil_storage_mm": 210.14285714285714,
+          "et0_minus_precip_mm": 109.01
+        },
+        {
+          "date": "2026-11-04",
+          "soil_pct": null,
+          "soil_storage_mm": 209.71428571428572,
+          "et0_minus_precip_mm": 107.32999999999998
+        },
+        {
+          "date": "2026-11-05",
+          "soil_pct": null,
+          "soil_storage_mm": 210.14285714285714,
+          "et0_minus_precip_mm": 107.35999999999999
+        },
+        {
+          "date": "2026-11-06",
+          "soil_pct": null,
+          "soil_storage_mm": 210.28571428571428,
+          "et0_minus_precip_mm": 107.76
+        },
+        {
+          "date": "2026-11-07",
+          "soil_pct": null,
+          "soil_storage_mm": 210.42857142857142,
+          "et0_minus_precip_mm": 108.57000000000001
+        },
+        {
+          "date": "2026-11-08",
+          "soil_pct": null,
+          "soil_storage_mm": 210.57142857142858,
+          "et0_minus_precip_mm": 109.08
+        },
+        {
+          "date": "2026-11-09",
+          "soil_pct": null,
+          "soil_storage_mm": 209.14285714285714,
+          "et0_minus_precip_mm": 115.77000000000001
+        },
+        {
+          "date": "2026-11-10",
+          "soil_pct": null,
+          "soil_storage_mm": 207.85714285714286,
+          "et0_minus_precip_mm": 118.18
+        },
+        {
+          "date": "2026-11-11",
+          "soil_pct": null,
+          "soil_storage_mm": 205.14285714285717,
+          "et0_minus_precip_mm": 122.03
+        },
+        {
+          "date": "2026-11-12",
+          "soil_pct": null,
+          "soil_storage_mm": 201.7142857142857,
+          "et0_minus_precip_mm": 125.21000000000001
+        },
+        {
+          "date": "2026-11-13",
+          "soil_pct": null,
+          "soil_storage_mm": 200.0,
+          "et0_minus_precip_mm": 122.85000000000001
+        },
+        {
+          "date": "2026-11-14",
+          "soil_pct": null,
+          "soil_storage_mm": 198.57142857142856,
+          "et0_minus_precip_mm": 122.86000000000001
+        },
+        {
+          "date": "2026-11-15",
+          "soil_pct": null,
+          "soil_storage_mm": 197.28571428571428,
+          "et0_minus_precip_mm": 124.42000000000002
+        },
+        {
+          "date": "2026-11-16",
+          "soil_pct": null,
+          "soil_storage_mm": 196.14285714285714,
+          "et0_minus_precip_mm": 123.38
+        },
+        {
+          "date": "2026-11-17",
+          "soil_pct": null,
+          "soil_storage_mm": 195.0,
+          "et0_minus_precip_mm": 124.72
+        },
+        {
+          "date": "2026-11-18",
+          "soil_pct": null,
+          "soil_storage_mm": 194.42857142857142,
+          "et0_minus_precip_mm": 126.88
+        },
+        {
+          "date": "2026-11-19",
+          "soil_pct": null,
+          "soil_storage_mm": 195.28571428571428,
+          "et0_minus_precip_mm": 119.74999999999999
+        },
+        {
+          "date": "2026-11-20",
+          "soil_pct": null,
+          "soil_storage_mm": 196.71428571428572,
+          "et0_minus_precip_mm": 108.76000000000002
+        },
+        {
+          "date": "2026-11-21",
+          "soil_pct": null,
+          "soil_storage_mm": 198.14285714285714,
+          "et0_minus_precip_mm": 107.80999999999999
+        },
+        {
+          "date": "2026-11-22",
+          "soil_pct": null,
+          "soil_storage_mm": 199.57142857142856,
+          "et0_minus_precip_mm": 125.97
+        },
+        {
+          "date": "2026-11-23",
+          "soil_pct": null,
+          "soil_storage_mm": 200.7142857142857,
+          "et0_minus_precip_mm": 128.7
+        },
+        {
+          "date": "2026-11-24",
+          "soil_pct": null,
+          "soil_storage_mm": 201.0,
+          "et0_minus_precip_mm": 131.21
+        },
+        {
+          "date": "2026-11-25",
+          "soil_pct": null,
+          "soil_storage_mm": 200.85714285714283,
+          "et0_minus_precip_mm": 133.87
+        }
+      ]
+    }
+  },
+  "reference_mode": "recent_only"
+}
