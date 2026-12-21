@@ -1,0 +1,603 @@
+{
+  "note": "Retained command receipts only, not a complete byte meter for web search/tool traffic. Anonymous region POST changes navigation preference only; no account credentials. Raw HTML/cookies/current readings are not published.",
+  "receipts": [
+    {
+      "url": "https://farmingforecaster.com.au/Dashboard?handler=SoilMoisture&&id=kyeamba",
+      "retrieved_utc": "2026-12-08T02:07:49.386027+00:00",
+      "limit_bytes": 524288,
+      "timeseries_archives_requested": false,
+      "current_display_sample": true,
+      "error": "HTTP Error 500: Internal Server Error",
+      "retained_log_file": "1f80cc8f18ca.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://www.oznet.org.au/mdbdata/jsonData.json",
+      "retrieved_utc": "2026-12-08T02:06:08.002407+00:00",
+      "limit_bytes": 524288,
+      "error": "metadata response exceeds 512 KiB cap",
+      "retained_log_file": "2f918b3240c1.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/Dashboard?handler=SoilMoisture&&id=murray-culcairn",
+      "retrieved_utc": "2026-12-08T02:07:49.715334+00:00",
+      "limit_bytes": 524288,
+      "timeseries_archives_requested": false,
+      "current_display_sample": true,
+      "error": "HTTP Error 500: Internal Server Error",
+      "retained_log_file": "38e253fa3bdb.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/Dashboard?handler=SoilMoisture&&id=nthwagga",
+      "retrieved_utc": "2026-12-08T02:07:49.218161+00:00",
+      "limit_bytes": 524288,
+      "timeseries_archives_requested": false,
+      "current_display_sample": true,
+      "error": "HTTP Error 500: Internal Server Error",
+      "retained_log_file": "3c2ae021ad5e.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/Dashboard?handler=SoilMoisture&&id=murray-kyeamba",
+      "retrieved_utc": "2026-12-08T02:07:49.533503+00:00",
+      "limit_bytes": 524288,
+      "timeseries_archives_requested": false,
+      "current_display_sample": true,
+      "error": "HTTP Error 500: Internal Server Error",
+      "retained_log_file": "5888570f03e5.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://www.oznet.org.au/mdbdata/jsonMap.json",
+      "retrieved_utc": "2026-12-08T02:06:07.832410+00:00",
+      "limit_bytes": 524288,
+      "status": 200,
+      "final_url": "https://www.oznet.org.au/mdbdata/jsonMap.json",
+      "bytes": 2062,
+      "sha256": "152a06289068f22f15c70a683bfb4b7e0347a17aa983b9d76097ed8bd29ac0b9",
+      "content_type": "application/json",
+      "retained_log_file": "7d2d78f90a9d.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/Dashboard?handler=SoilMoisture&&id=adelong",
+      "retrieved_utc": "2026-12-08T02:07:49.001717+00:00",
+      "limit_bytes": 524288,
+      "timeseries_archives_requested": false,
+      "current_display_sample": true,
+      "error": "HTTP Error 500: Internal Server Error",
+      "retained_log_file": "b06415425de0.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/Dashboard?handler=SoilMoisture&&id=bookham",
+      "retrieved_utc": "2026-12-08T02:07:49.893977+00:00",
+      "limit_bytes": 524288,
+      "timeseries_archives_requested": false,
+      "current_display_sample": true,
+      "error": "HTTP Error 500: Internal Server Error",
+      "retained_log_file": "cd6c57a1eb67.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://landscapes-cosmoz-api.tern.org.au/rest/stations?count=100&offset=0",
+      "retrieved_utc": "2026-12-08T02:05:45.485161+00:00",
+      "limit_bytes": 524288,
+      "status": 200,
+      "final_url": "https://landscapes-cosmoz-api.tern.org.au/rest/stations?count=100&offset=0",
+      "bytes": 31392,
+      "sha256": "77a623957dcdde9ebfd3d9e13e0c08fa64f90c3e3cfa5c58c8a80e31adfbb829",
+      "content_type": "application/json",
+      "total_station_records": 34,
+      "retained_log_file": "cosmoz_stations.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/RegionSelector",
+      "status": 200,
+      "bytes_read": 60215,
+      "retrieved_utc": "2026-12-08T02:08:08.701463+00:00",
+      "region": "riverina",
+      "method": "GET",
+      "sha256": "66bda7d52930255d159cf71bc5f3704042e39954cce08b76f331a63d9aae033d",
+      "retained_log_file": "ff_navigation.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/RegionSelector?handler=SetRegionCookie",
+      "status": 200,
+      "bytes_read": 60215,
+      "retrieved_utc": "2026-12-08T02:08:10.493582+00:00",
+      "region": "riverina",
+      "method": "POST preference only",
+      "sha256": "449bba354f4c6a6ebc651029d45714faf67ba7b58f89ebb7b7d68cab7c27b225",
+      "retained_log_file": "ff_navigation.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/Dashboard",
+      "status": 200,
+      "bytes_read": 21952,
+      "retrieved_utc": "2026-12-08T02:08:11.520495+00:00",
+      "region": "riverina",
+      "method": "GET",
+      "sha256": "17b5b8d3aa10ef6b50fba30a657c497b8caee02551720d862237d012e4b09dba",
+      "retained_log_file": "ff_navigation.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/Dashboard?handler=SoilMoisture&&id=adelong",
+      "status": 200,
+      "bytes_read": 13226,
+      "retrieved_utc": "2026-12-08T02:08:12.459224+00:00",
+      "region": "riverina",
+      "method": "GET",
+      "sha256": "b8d9679b768c5001622073a114ca07dfe972ec33c41ff2eaa5a41d72d5181ee7",
+      "current_display_sample": true,
+      "retained_log_file": "ff_navigation.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/Dashboard?handler=SoilMoisture&&id=nthwagga",
+      "status": 200,
+      "bytes_read": 13228,
+      "retrieved_utc": "2026-12-08T02:08:13.375075+00:00",
+      "region": "riverina",
+      "method": "GET",
+      "sha256": "cec576d7fdc178923b62e1a0518e2042c099f0ec52e84d4ce0045d3f6ec8ef2d",
+      "current_display_sample": true,
+      "retained_log_file": "ff_navigation.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/Dashboard?handler=SoilMoisture&&id=kyeamba",
+      "status": 200,
+      "bytes_read": 13227,
+      "retrieved_utc": "2026-12-08T02:08:14.312126+00:00",
+      "region": "riverina",
+      "method": "GET",
+      "sha256": "965c8d794594c4f290069ef122c094b1b547a72fe42e744a5e16e0fe2883ecd4",
+      "current_display_sample": true,
+      "retained_log_file": "ff_navigation.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/RegionSelector",
+      "status": 200,
+      "bytes_read": 60215,
+      "retrieved_utc": "2026-12-08T02:08:14.556870+00:00",
+      "region": "murray",
+      "method": "GET",
+      "sha256": "37cbaa84dd36961e62c83c1e83a912e52c78b0cabf5ebf0ed4ca2cde2c91b75c",
+      "retained_log_file": "ff_navigation.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/RegionSelector?handler=SetRegionCookie",
+      "status": 200,
+      "bytes_read": 60215,
+      "retrieved_utc": "2026-12-08T02:08:18.344839+00:00",
+      "region": "murray",
+      "method": "POST preference only",
+      "sha256": "b42ac87400237a2317b71d39332eee1eb9dfb5abcd6be12d800c3ea8ed23ae88",
+      "retained_log_file": "ff_navigation.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/Dashboard",
+      "status": 200,
+      "bytes_read": 21700,
+      "retrieved_utc": "2026-12-08T02:08:20.866019+00:00",
+      "region": "murray",
+      "method": "GET",
+      "sha256": "30de824a6d0da126e9563c4cb026a9e9e10ad8290717648c93f8eb260110d6fb",
+      "retained_log_file": "ff_navigation.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/Dashboard?handler=SoilMoisture&&id=murray-kyeamba",
+      "status": 200,
+      "bytes_read": 13979,
+      "retrieved_utc": "2026-12-08T02:08:21.990661+00:00",
+      "region": "murray",
+      "method": "GET",
+      "sha256": "fcdb457208095c689126499c79d3340248756163ce207c414c539e30d448f213",
+      "current_display_sample": true,
+      "retained_log_file": "ff_navigation.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/Dashboard?handler=SoilMoisture&&id=murray-culcairn",
+      "status": 200,
+      "bytes_read": 14660,
+      "retrieved_utc": "2026-12-08T02:08:22.861838+00:00",
+      "region": "murray",
+      "method": "GET",
+      "sha256": "280b23efb11f231f05094e7d5262bd839044d19f5fa1ea3888e68bba3686bc0c",
+      "current_display_sample": true,
+      "retained_log_file": "ff_navigation.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/RegionSelector",
+      "status": 200,
+      "bytes_read": 60215,
+      "retrieved_utc": "2026-12-08T02:08:23.173753+00:00",
+      "region": "southeast",
+      "method": "GET",
+      "sha256": "765672b93113808e52f7cef42716807ed6b89f5d24548f6cfc7eb63ef3023b85",
+      "retained_log_file": "ff_navigation.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/RegionSelector?handler=SetRegionCookie",
+      "status": 200,
+      "bytes_read": 60215,
+      "retrieved_utc": "2026-12-08T02:08:27.608451+00:00",
+      "region": "southeast",
+      "method": "POST preference only",
+      "sha256": "6e8335088811c489babb0217bf46c827400cffa5d262459efd4cd403ab83b254",
+      "retained_log_file": "ff_navigation.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/Dashboard",
+      "status": 200,
+      "bytes_read": 23952,
+      "retrieved_utc": "2026-12-08T02:08:30.868358+00:00",
+      "region": "southeast",
+      "method": "GET",
+      "sha256": "40d8bae2bfc900ebc53de91b9d1e2679a3eb93370536c326b4b960ba03f0d3c8",
+      "retained_log_file": "ff_navigation.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/Dashboard?handler=SoilMoisture&&id=bookham",
+      "status": 200,
+      "bytes_read": 14458,
+      "retrieved_utc": "2026-12-08T02:08:32.018711+00:00",
+      "region": "southeast",
+      "method": "GET",
+      "sha256": "64ff3e435febb97d0c8ab4dca36368d998ac3ab553813393ef1d3fd958fb0776",
+      "current_display_sample": true,
+      "retained_log_file": "ff_navigation.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/RegionSelector",
+      "status": 200,
+      "bytes_read": 60215,
+      "retrieved_utc": "2026-12-08T02:08:32.256329+00:00",
+      "region": "victoria",
+      "method": "GET",
+      "sha256": "424c055cc81b9dec9c39ed8c0ae47edb0a2f010f61b77523658264b325b0e547",
+      "retained_log_file": "ff_navigation.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/RegionSelector?handler=SetRegionCookie",
+      "status": 200,
+      "bytes_read": 60215,
+      "retrieved_utc": "2026-12-08T02:08:35.142890+00:00",
+      "region": "victoria",
+      "method": "POST preference only",
+      "sha256": "42eec19012fa498c0bfc48bbe605d15f7aa472f04c240d2062230d2f6039e9de",
+      "retained_log_file": "ff_navigation.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/Dashboard",
+      "status": 200,
+      "bytes_read": 20923,
+      "retrieved_utc": "2026-12-08T02:08:37.118571+00:00",
+      "region": "victoria",
+      "method": "GET",
+      "sha256": "d155828950b44e289ae010b24e4548be87419982658d61a9f7086f8d8048a87e",
+      "retained_log_file": "ff_navigation.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/RegionSelector",
+      "status": 200,
+      "bytes_read": 60215,
+      "retrieved_utc": "2026-12-08T02:09:00.678194+00:00",
+      "region": "riverina",
+      "method": "GET",
+      "sha256": "af615cab3d75fc7c492f1f5f23591f337631dd908b36fd5f14c26960096b9974",
+      "retained_log_file": "ff_navigation_details.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/RegionSelector?handler=SetRegionCookie",
+      "status": 200,
+      "bytes_read": 60215,
+      "retrieved_utc": "2026-12-08T02:09:02.386927+00:00",
+      "region": "riverina",
+      "method": "POST preference only",
+      "sha256": "bbfdcd63ca2c1f5eadcb50b81a46abd6a0b365b83c344056fac4725a4e50452f",
+      "retained_log_file": "ff_navigation_details.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/Dashboard",
+      "status": 200,
+      "bytes_read": 21952,
+      "retrieved_utc": "2026-12-08T02:09:03.412484+00:00",
+      "region": "riverina",
+      "method": "GET",
+      "sha256": "17b5b8d3aa10ef6b50fba30a657c497b8caee02551720d862237d012e4b09dba",
+      "retained_log_file": "ff_navigation_details.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/Dashboard?handler=SoilMoisture&&id=adelong",
+      "status": 200,
+      "bytes_read": 13226,
+      "retrieved_utc": "2026-12-08T02:09:04.283419+00:00",
+      "region": "riverina",
+      "method": "GET",
+      "sha256": "b8d9679b768c5001622073a114ca07dfe972ec33c41ff2eaa5a41d72d5181ee7",
+      "current_display_sample": true,
+      "retained_log_file": "ff_navigation_details.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/Probe",
+      "status": 200,
+      "bytes_read": 23964,
+      "retrieved_utc": "2026-12-08T02:09:04.460918+00:00",
+      "region": "riverina",
+      "method": "GET",
+      "sha256": "6f0fe08d626e6aacc398837942e9a354bad23d54d601be7a0b5fbce1cb9b2a80",
+      "retained_log_file": "ff_navigation_details.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/Dashboard?handler=SoilMoisture&&id=nthwagga",
+      "status": 200,
+      "bytes_read": 13228,
+      "retrieved_utc": "2026-12-08T02:09:05.402495+00:00",
+      "region": "riverina",
+      "method": "GET",
+      "sha256": "cec576d7fdc178923b62e1a0518e2042c099f0ec52e84d4ce0045d3f6ec8ef2d",
+      "current_display_sample": true,
+      "retained_log_file": "ff_navigation_details.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/Probe",
+      "status": 200,
+      "bytes_read": 23964,
+      "retrieved_utc": "2026-12-08T02:09:05.596366+00:00",
+      "region": "riverina",
+      "method": "GET",
+      "sha256": "58d4d43968d04a5dff7beb5c271199666150a66e5dcefa1ba0326de80efaea19",
+      "retained_log_file": "ff_navigation_details.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/Dashboard?handler=SoilMoisture&&id=kyeamba",
+      "status": 200,
+      "bytes_read": 13227,
+      "retrieved_utc": "2026-12-08T02:09:06.520474+00:00",
+      "region": "riverina",
+      "method": "GET",
+      "sha256": "965c8d794594c4f290069ef122c094b1b547a72fe42e744a5e16e0fe2883ecd4",
+      "current_display_sample": true,
+      "retained_log_file": "ff_navigation_details.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/Probe",
+      "status": 200,
+      "bytes_read": 23964,
+      "retrieved_utc": "2026-12-08T02:09:06.732113+00:00",
+      "region": "riverina",
+      "method": "GET",
+      "sha256": "8d3f06b8306e64840a6547d32c197fc0e4a1b495df7538b8252f50d5daec8669",
+      "retained_log_file": "ff_navigation_details.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/ProbeNetwork",
+      "status": 200,
+      "bytes_read": 112408,
+      "retrieved_utc": "2026-12-08T02:09:09.733043+00:00",
+      "region": "riverina",
+      "method": "GET",
+      "sha256": "71e35a70a70b222fc9c7db60751a7b79bf833f21f3299bfdbf9f5d2fd97bcf3d",
+      "retained_log_file": "ff_navigation_details.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/RegionSelector",
+      "status": 200,
+      "bytes_read": 60215,
+      "retrieved_utc": "2026-12-08T02:09:10.024573+00:00",
+      "region": "murray",
+      "method": "GET",
+      "sha256": "d9378afc937fcfeb8787a72cd3c9088b279ee7069626fbe7a92c0d3a930e41b5",
+      "retained_log_file": "ff_navigation_details.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/RegionSelector?handler=SetRegionCookie",
+      "status": 200,
+      "bytes_read": 60215,
+      "retrieved_utc": "2026-12-08T02:09:13.964028+00:00",
+      "region": "murray",
+      "method": "POST preference only",
+      "sha256": "7bf054223bb27019c2111d0474f4c6c765b3ed363ef1a95c8474b189ac465f8a",
+      "retained_log_file": "ff_navigation_details.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/Dashboard",
+      "status": 200,
+      "bytes_read": 21700,
+      "retrieved_utc": "2026-12-08T02:09:16.570143+00:00",
+      "region": "murray",
+      "method": "GET",
+      "sha256": "30de824a6d0da126e9563c4cb026a9e9e10ad8290717648c93f8eb260110d6fb",
+      "retained_log_file": "ff_navigation_details.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/Dashboard?handler=SoilMoisture&&id=murray-kyeamba",
+      "status": 200,
+      "bytes_read": 13979,
+      "retrieved_utc": "2026-12-08T02:09:19.128335+00:00",
+      "region": "murray",
+      "method": "GET",
+      "sha256": "fcdb457208095c689126499c79d3340248756163ce207c414c539e30d448f213",
+      "current_display_sample": true,
+      "retained_log_file": "ff_navigation_details.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/Probe",
+      "status": 200,
+      "bytes_read": 23572,
+      "retrieved_utc": "2026-12-08T02:09:19.329290+00:00",
+      "region": "murray",
+      "method": "GET",
+      "sha256": "009fbbf90c409dff73d0128f0a5edb4dfb5b5cb54d7e539803d8952d005ceddd",
+      "retained_log_file": "ff_navigation_details.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/Dashboard?handler=SoilMoisture&&id=murray-culcairn",
+      "status": 200,
+      "bytes_read": 14660,
+      "retrieved_utc": "2026-12-08T02:09:21.193660+00:00",
+      "region": "murray",
+      "method": "GET",
+      "sha256": "280b23efb11f231f05094e7d5262bd839044d19f5fa1ea3888e68bba3686bc0c",
+      "current_display_sample": true,
+      "retained_log_file": "ff_navigation_details.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/Probe",
+      "status": 200,
+      "bytes_read": 23572,
+      "retrieved_utc": "2026-12-08T02:09:21.395311+00:00",
+      "region": "murray",
+      "method": "GET",
+      "sha256": "764bf493ab627a88c183f3e72b42a4430da099cab3f76596b69473cf28708147",
+      "retained_log_file": "ff_navigation_details.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/ProbeNetwork",
+      "status": 200,
+      "bytes_read": 104680,
+      "retrieved_utc": "2026-12-08T02:09:35.953499+00:00",
+      "region": "murray",
+      "method": "GET",
+      "sha256": "9a6fdd11a20f3035b2d79436f66ba0cf17eeae9db42f805bcfb0ebae6676bbea",
+      "retained_log_file": "ff_navigation_details.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/RegionSelector",
+      "status": 200,
+      "bytes_read": 60215,
+      "retrieved_utc": "2026-12-08T02:09:36.230601+00:00",
+      "region": "southeast",
+      "method": "GET",
+      "sha256": "1c279d65465631753c208432d77d3feec1ad785fe706f3303edb2ff782a7e9f7",
+      "retained_log_file": "ff_navigation_details.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/RegionSelector?handler=SetRegionCookie",
+      "status": 200,
+      "bytes_read": 60215,
+      "retrieved_utc": "2026-12-08T02:09:40.678631+00:00",
+      "region": "southeast",
+      "method": "POST preference only",
+      "sha256": "c660f706b29d3a1977aea763a6d38e6bd74b5973c633cbc47d83d2abb7baaa53",
+      "retained_log_file": "ff_navigation_details.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/Dashboard",
+      "status": 200,
+      "bytes_read": 23952,
+      "retrieved_utc": "2026-12-08T02:09:43.050548+00:00",
+      "region": "southeast",
+      "method": "GET",
+      "sha256": "40d8bae2bfc900ebc53de91b9d1e2679a3eb93370536c326b4b960ba03f0d3c8",
+      "retained_log_file": "ff_navigation_details.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/Dashboard?handler=SoilMoisture&&id=bookham",
+      "status": 200,
+      "bytes_read": 14458,
+      "retrieved_utc": "2026-12-08T02:09:48.617147+00:00",
+      "region": "southeast",
+      "method": "GET",
+      "sha256": "c2f76c434dd7589ce6366c8a8f455c0918072e6f1f488792333268c0a8a95f3f",
+      "current_display_sample": true,
+      "retained_log_file": "ff_navigation_details.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/Probe",
+      "status": 200,
+      "bytes_read": 26788,
+      "retrieved_utc": "2026-12-08T02:09:48.816109+00:00",
+      "region": "southeast",
+      "method": "GET",
+      "sha256": "5f34095a52bd3ed2fedb52fa60cd721f1bb824ce8237e6ed34f02f9a399af7f2",
+      "retained_log_file": "ff_navigation_details.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://farmingforecaster.com.au/RegionSelector",
+      "retrieved_utc": "2026-12-08T02:05:44.982467+00:00",
+      "limit_bytes": 524288,
+      "status": 200,
+      "final_url": "https://farmingforecaster.com.au/RegionSelector",
+      "bytes": 60215,
+      "sha256": "0231369ab44758e6b0e5c6255b89b047905b0b43540d21ebf20ee409cd678e83",
+      "content_type": "text/html; charset=utf-8",
+      "retained_log_file": "ff_regions.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    },
+    {
+      "url": "https://www.oznet.org.au/mdbdata/mdbdata.html",
+      "retrieved_utc": "2026-12-08T02:05:45.305577+00:00",
+      "limit_bytes": 524288,
+      "status": 200,
+      "final_url": "https://www.oznet.org.au/mdbdata/mdbdata.html",
+      "bytes": 5505,
+      "sha256": "0708ffb2159997de7e7518439cfaf3ac1b194db380e6620c13ba439df180326a",
+      "content_type": "text/html; charset=UTF-8",
+      "retained_log_file": "oznet_archive.receipt.json",
+      "scope": "public metadata or bounded current display; not historical observation archive"
+    }
+  ],
+  "additional_observed_failures": [
+    {
+      "operation": "initial sandbox Python URL reads",
+      "result": "getaddrinfo failed for3hosts; authorised bounded network rerun succeeded"
+    },
+    {
+      "operation": "OzNet jsonData.json",
+      "result": "Stopped at512289bytes (512KiB+1 sentinel); no archive read; complete catalogue not parsed"
+    },
+    {
+      "operation": "FF southeast ProbeNetwork",
+      "result": "read timeout after25s; coordinates not inferred"
+    },
+    {
+      "operation": "FF Probe details",
+      "result": "Generic region page; selected station not proven by page route, not used as station-specific evidence"
+    }
+  ]
+}
