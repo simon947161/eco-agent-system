@@ -1,0 +1,769 @@
+{
+  "attempted_worker_cases": 36,
+  "cases": [
+    {
+      "case": "S01_n4",
+      "cpu_s": 0.15625,
+      "exit_code": 0,
+      "guard": {
+        "hard_working_set": {
+          "flags": 6,
+          "hard_max_enabled": true,
+          "maximum_bytes": 536870912
+        },
+        "job_commit_limit_bytes": 536870912,
+        "job_user_cpu_s": 50,
+        "kill_on_job_close": true
+      },
+      "peak_working_set_bytes": 26898432,
+      "status": "PASS",
+      "stderr": "S01_n4.stderr.txt",
+      "stdout": "S01_n4.json",
+      "wall_s": 0.2421899000000849
+    },
+    {
+      "case": "S01_n8",
+      "cpu_s": 0.171875,
+      "exit_code": 0,
+      "guard": {
+        "hard_working_set": {
+          "flags": 6,
+          "hard_max_enabled": true,
+          "maximum_bytes": 536870912
+        },
+        "job_commit_limit_bytes": 536870912,
+        "job_user_cpu_s": 50,
+        "kill_on_job_close": true
+      },
+      "peak_working_set_bytes": 26779648,
+      "status": "PASS",
+      "stderr": "S01_n8.stderr.txt",
+      "stdout": "S01_n8.json",
+      "wall_s": 0.20056780000004437
+    },
+    {
+      "case": "S01_n16",
+      "cpu_s": 0.234375,
+      "exit_code": 0,
+      "guard": {
+        "hard_working_set": {
+          "flags": 6,
+          "hard_max_enabled": true,
+          "maximum_bytes": 536870912
+        },
+        "job_commit_limit_bytes": 536870912,
+        "job_user_cpu_s": 50,
+        "kill_on_job_close": true
+      },
+      "peak_working_set_bytes": 26722304,
+      "status": "PASS",
+      "stderr": "S01_n16.stderr.txt",
+      "stdout": "S01_n16.json",
+      "wall_s": 0.27203060000010737
+    },
+    {
+      "case": "S02_n4",
+      "cpu_s": 0.203125,
+      "exit_code": 0,
+      "guard": {
+        "hard_working_set": {
+          "flags": 6,
+          "hard_max_enabled": true,
+          "maximum_bytes": 536870912
+        },
+        "job_commit_limit_bytes": 536870912,
+        "job_user_cpu_s": 50,
+        "kill_on_job_close": true
+      },
+      "peak_working_set_bytes": 26779648,
+      "status": "PASS",
+      "stderr": "S02_n4.stderr.txt",
+      "stdout": "S02_n4.json",
+      "wall_s": 0.21161830000028203
+    },
+    {
+      "case": "S02_n8",
+      "cpu_s": 0.203125,
+      "exit_code": 0,
+      "guard": {
+        "hard_working_set": {
+          "flags": 6,
+          "hard_max_enabled": true,
+          "maximum_bytes": 536870912
+        },
+        "job_commit_limit_bytes": 536870912,
+        "job_user_cpu_s": 50,
+        "kill_on_job_close": true
+      },
+      "peak_working_set_bytes": 26726400,
+      "status": "PASS",
+      "stderr": "S02_n8.stderr.txt",
+      "stdout": "S02_n8.json",
+      "wall_s": 0.21605630000021847
+    },
+    {
+      "case": "S02_n16",
+      "cpu_s": 0.3125,
+      "exit_code": 0,
+      "guard": {
+        "hard_working_set": {
+          "flags": 6,
+          "hard_max_enabled": true,
+          "maximum_bytes": 536870912
+        },
+        "job_commit_limit_bytes": 536870912,
+        "job_user_cpu_s": 50,
+        "kill_on_job_close": true
+      },
+      "peak_working_set_bytes": 26849280,
+      "status": "PASS",
+      "stderr": "S02_n16.stderr.txt",
+      "stdout": "S02_n16.json",
+      "wall_s": 0.33957909999980984
+    },
+    {
+      "case": "S03_n4",
+      "cpu_s": 0.171875,
+      "exit_code": 0,
+      "guard": {
+        "hard_working_set": {
+          "flags": 6,
+          "hard_max_enabled": true,
+          "maximum_bytes": 536870912
+        },
+        "job_commit_limit_bytes": 536870912,
+        "job_user_cpu_s": 50,
+        "kill_on_job_close": true
+      },
+      "peak_working_set_bytes": 26923008,
+      "status": "PASS",
+      "stderr": "S03_n4.stderr.txt",
+      "stdout": "S03_n4.json",
+      "wall_s": 0.19291590000011638
+    },
+    {
+      "case": "S03_n8",
+      "cpu_s": 0.1875,
+      "exit_code": 0,
+      "guard": {
+        "hard_working_set": {
+          "flags": 6,
+          "hard_max_enabled": true,
+          "maximum_bytes": 536870912
+        },
+        "job_commit_limit_bytes": 536870912,
+        "job_user_cpu_s": 50,
+        "kill_on_job_close": true
+      },
+      "peak_working_set_bytes": 26947584,
+      "status": "PASS",
+      "stderr": "S03_n8.stderr.txt",
+      "stdout": "S03_n8.json",
+      "wall_s": 0.21187989999998535
+    },
+    {
+      "case": "S03_n16",
+      "cpu_s": 0.265625,
+      "exit_code": 0,
+      "guard": {
+        "hard_working_set": {
+          "flags": 6,
+          "hard_max_enabled": true,
+          "maximum_bytes": 536870912
+        },
+        "job_commit_limit_bytes": 536870912,
+        "job_user_cpu_s": 50,
+        "kill_on_job_close": true
+      },
+      "peak_working_set_bytes": 26877952,
+      "status": "PASS",
+      "stderr": "S03_n16.stderr.txt",
+      "stdout": "S03_n16.json",
+      "wall_s": 0.32480859999986933
+    },
+    {
+      "case": "S04_n4",
+      "cpu_s": 0.21875,
+      "exit_code": 0,
+      "guard": {
+        "hard_working_set": {
+          "flags": 6,
+          "hard_max_enabled": true,
+          "maximum_bytes": 536870912
+        },
+        "job_commit_limit_bytes": 536870912,
+        "job_user_cpu_s": 50,
+        "kill_on_job_close": true
+      },
+      "peak_working_set_bytes": 26959872,
+      "status": "PASS",
+      "stderr": "S04_n4.stderr.txt",
+      "stdout": "S04_n4.json",
+      "wall_s": 0.2020065000001523
+    },
+    {
+      "case": "S04_n8",
+      "cpu_s": 0.1875,
+      "exit_code": 0,
+      "guard": {
+        "hard_working_set": {
+          "flags": 6,
+          "hard_max_enabled": true,
+          "maximum_bytes": 536870912
+        },
+        "job_commit_limit_bytes": 536870912,
+        "job_user_cpu_s": 50,
+        "kill_on_job_close": true
+      },
+      "peak_working_set_bytes": 26800128,
+      "status": "PASS",
+      "stderr": "S04_n8.stderr.txt",
+      "stdout": "S04_n8.json",
+      "wall_s": 0.21932220000007874
+    },
+    {
+      "case": "S04_n16",
+      "cpu_s": 0.328125,
+      "exit_code": 0,
+      "guard": {
+        "hard_working_set": {
+          "flags": 6,
+          "hard_max_enabled": true,
+          "maximum_bytes": 536870912
+        },
+        "job_commit_limit_bytes": 536870912,
+        "job_user_cpu_s": 50,
+        "kill_on_job_close": true
+      },
+      "peak_working_set_bytes": 26763264,
+      "status": "PASS",
+      "stderr": "S04_n16.stderr.txt",
+      "stdout": "S04_n16.json",
+      "wall_s": 0.37565760000006776
+    },
+    {
+      "case": "S05_n4",
+      "cpu_s": 0.1875,
+      "exit_code": 0,
+      "guard": {
+        "hard_working_set": {
+          "flags": 6,
+          "hard_max_enabled": true,
+          "maximum_bytes": 536870912
+        },
+        "job_commit_limit_bytes": 536870912,
+        "job_user_cpu_s": 50,
+        "kill_on_job_close": true
+      },
+      "peak_working_set_bytes": 27119616,
+      "status": "PASS",
+      "stderr": "S05_n4.stderr.txt",
+      "stdout": "S05_n4.json",
+      "wall_s": 0.19251050000002579
+    },
+    {
+      "case": "S05_n8",
+      "cpu_s": 0.1875,
+      "exit_code": 0,
+      "guard": {
+        "hard_working_set": {
+          "flags": 6,
+          "hard_max_enabled": true,
+          "maximum_bytes": 536870912
+        },
+        "job_commit_limit_bytes": 536870912,
+        "job_user_cpu_s": 50,
+        "kill_on_job_close": true
+      },
+      "peak_working_set_bytes": 26923008,
+      "status": "PASS",
+      "stderr": "S05_n8.stderr.txt",
+      "stdout": "S05_n8.json",
+      "wall_s": 0.2139063999998143
+    },
+    {
+      "case": "S05_n16",
+      "cpu_s": 0.328125,
+      "exit_code": 0,
+      "guard": {
+        "hard_working_set": {
+          "flags": 6,
+          "hard_max_enabled": true,
+          "maximum_bytes": 536870912
+        },
+        "job_commit_limit_bytes": 536870912,
+        "job_user_cpu_s": 50,
+        "kill_on_job_close": true
+      },
+      "peak_working_set_bytes": 26918912,
+      "status": "PASS",
+      "stderr": "S05_n16.stderr.txt",
+      "stdout": "S05_n16.json",
+      "wall_s": 0.3501602000001185
+    },
+    {
+      "case": "S06_n4",
+      "cpu_s": 0.15625,
+      "exit_code": 0,
+      "guard": {
+        "hard_working_set": {
+          "flags": 6,
+          "hard_max_enabled": true,
+          "maximum_bytes": 536870912
+        },
+        "job_commit_limit_bytes": 536870912,
+        "job_user_cpu_s": 50,
+        "kill_on_job_close": true
+      },
+      "peak_working_set_bytes": 26890240,
+      "status": "PASS",
+      "stderr": "S06_n4.stderr.txt",
+      "stdout": "S06_n4.json",
+      "wall_s": 0.20260889999963183
+    },
+    {
+      "case": "S06_n8",
+      "cpu_s": 0.203125,
+      "exit_code": 0,
+      "guard": {
+        "hard_working_set": {
+          "flags": 6,
+          "hard_max_enabled": true,
+          "maximum_bytes": 536870912
+        },
+        "job_commit_limit_bytes": 536870912,
+        "job_user_cpu_s": 50,
+        "kill_on_job_close": true
+      },
+      "peak_working_set_bytes": 27058176,
+      "status": "PASS",
+      "stderr": "S06_n8.stderr.txt",
+      "stdout": "S06_n8.json",
+      "wall_s": 0.23447609999993801
+    },
+    {
+      "case": "S06_n16",
+      "cpu_s": 0.390625,
+      "exit_code": 0,
+      "guard": {
+        "hard_working_set": {
+          "flags": 6,
+          "hard_max_enabled": true,
+          "maximum_bytes": 536870912
+        },
+        "job_commit_limit_bytes": 536870912,
+        "job_user_cpu_s": 50,
+        "kill_on_job_close": true
+      },
+      "peak_working_set_bytes": 26771456,
+      "status": "PASS",
+      "stderr": "S06_n16.stderr.txt",
+      "stdout": "S06_n16.json",
+      "wall_s": 0.3972841999998309
+    },
+    {
+      "case": "S07_n4",
+      "cpu_s": 0.1875,
+      "exit_code": 0,
+      "guard": {
+        "hard_working_set": {
+          "flags": 6,
+          "hard_max_enabled": true,
+          "maximum_bytes": 536870912
+        },
+        "job_commit_limit_bytes": 536870912,
+        "job_user_cpu_s": 50,
+        "kill_on_job_close": true
+      },
+      "peak_working_set_bytes": 26816512,
+      "status": "PASS",
+      "stderr": "S07_n4.stderr.txt",
+      "stdout": "S07_n4.json",
+      "wall_s": 0.1981101999999737
+    },
+    {
+      "case": "S07_n8",
+      "cpu_s": 0.203125,
+      "exit_code": 0,
+      "guard": {
+        "hard_working_set": {
+          "flags": 6,
+          "hard_max_enabled": true,
+          "maximum_bytes": 536870912
+        },
+        "job_commit_limit_bytes": 536870912,
+        "job_user_cpu_s": 50,
+        "kill_on_job_close": true
+      },
+      "peak_working_set_bytes": 26861568,
+      "status": "PASS",
+      "stderr": "S07_n8.stderr.txt",
+      "stdout": "S07_n8.json",
+      "wall_s": 0.2383030000000872
+    },
+    {
+      "case": "S07_n16",
+      "cpu_s": 0.375,
+      "exit_code": 0,
+      "guard": {
+        "hard_working_set": {
+          "flags": 6,
+          "hard_max_enabled": true,
+          "maximum_bytes": 536870912
+        },
+        "job_commit_limit_bytes": 536870912,
+        "job_user_cpu_s": 50,
+        "kill_on_job_close": true
+      },
+      "peak_working_set_bytes": 26882048,
+      "status": "PASS",
+      "stderr": "S07_n16.stderr.txt",
+      "stdout": "S07_n16.json",
+      "wall_s": 0.40421509999987393
+    },
+    {
+      "case": "S08_n4",
+      "cpu_s": 0.171875,
+      "exit_code": 0,
+      "guard": {
+        "hard_working_set": {
+          "flags": 6,
+          "hard_max_enabled": true,
+          "maximum_bytes": 536870912
+        },
+        "job_commit_limit_bytes": 536870912,
+        "job_user_cpu_s": 50,
+        "kill_on_job_close": true
+      },
+      "peak_working_set_bytes": 26894336,
+      "status": "PASS",
+      "stderr": "S08_n4.stderr.txt",
+      "stdout": "S08_n4.json",
+      "wall_s": 0.2048770000001241
+    },
+    {
+      "case": "S08_n8",
+      "cpu_s": 0.21875,
+      "exit_code": 0,
+      "guard": {
+        "hard_working_set": {
+          "flags": 6,
+          "hard_max_enabled": true,
+          "maximum_bytes": 536870912
+        },
+        "job_commit_limit_bytes": 536870912,
+        "job_user_cpu_s": 50,
+        "kill_on_job_close": true
+      },
+      "peak_working_set_bytes": 26845184,
+      "status": "PASS",
+      "stderr": "S08_n8.stderr.txt",
+      "stdout": "S08_n8.json",
+      "wall_s": 0.25283170000011523
+    },
+    {
+      "case": "S08_n16",
+      "cpu_s": 0.390625,
+      "exit_code": 0,
+      "guard": {
+        "hard_working_set": {
+          "flags": 6,
+          "hard_max_enabled": true,
+          "maximum_bytes": 536870912
+        },
+        "job_commit_limit_bytes": 536870912,
+        "job_user_cpu_s": 50,
+        "kill_on_job_close": true
+      },
+      "peak_working_set_bytes": 26779648,
+      "status": "PASS",
+      "stderr": "S08_n16.stderr.txt",
+      "stdout": "S08_n16.json",
+      "wall_s": 0.4178280999999515
+    },
+    {
+      "case": "S09_n4",
+      "cpu_s": 0.171875,
+      "exit_code": 0,
+      "guard": {
+        "hard_working_set": {
+          "flags": 6,
+          "hard_max_enabled": true,
+          "maximum_bytes": 536870912
+        },
+        "job_commit_limit_bytes": 536870912,
+        "job_user_cpu_s": 50,
+        "kill_on_job_close": true
+      },
+      "peak_working_set_bytes": 26828800,
+      "status": "PASS",
+      "stderr": "S09_n4.stderr.txt",
+      "stdout": "S09_n4.json",
+      "wall_s": 0.20248579999997673
+    },
+    {
+      "case": "S09_n8",
+      "cpu_s": 0.1875,
+      "exit_code": 0,
+      "guard": {
+        "hard_working_set": {
+          "flags": 6,
+          "hard_max_enabled": true,
+          "maximum_bytes": 536870912
+        },
+        "job_commit_limit_bytes": 536870912,
+        "job_user_cpu_s": 50,
+        "kill_on_job_close": true
+      },
+      "peak_working_set_bytes": 26730496,
+      "status": "PASS",
+      "stderr": "S09_n8.stderr.txt",
+      "stdout": "S09_n8.json",
+      "wall_s": 0.218013400000018
+    },
+    {
+      "case": "S09_n16",
+      "cpu_s": 0.25,
+      "exit_code": 0,
+      "guard": {
+        "hard_working_set": {
+          "flags": 6,
+          "hard_max_enabled": true,
+          "maximum_bytes": 536870912
+        },
+        "job_commit_limit_bytes": 536870912,
+        "job_user_cpu_s": 50,
+        "kill_on_job_close": true
+      },
+      "peak_working_set_bytes": 27000832,
+      "status": "PASS",
+      "stderr": "S09_n16.stderr.txt",
+      "stdout": "S09_n16.json",
+      "wall_s": 0.29758429999992586
+    },
+    {
+      "case": "S10_n4",
+      "cpu_s": 0.171875,
+      "exit_code": 0,
+      "guard": {
+        "hard_working_set": {
+          "flags": 6,
+          "hard_max_enabled": true,
+          "maximum_bytes": 536870912
+        },
+        "job_commit_limit_bytes": 536870912,
+        "job_user_cpu_s": 50,
+        "kill_on_job_close": true
+      },
+      "peak_working_set_bytes": 26918912,
+      "status": "PASS",
+      "stderr": "S10_n4.stderr.txt",
+      "stdout": "S10_n4.json",
+      "wall_s": 0.20559339999999793
+    },
+    {
+      "case": "S10_n8",
+      "cpu_s": 0.203125,
+      "exit_code": 0,
+      "guard": {
+        "hard_working_set": {
+          "flags": 6,
+          "hard_max_enabled": true,
+          "maximum_bytes": 536870912
+        },
+        "job_commit_limit_bytes": 536870912,
+        "job_user_cpu_s": 50,
+        "kill_on_job_close": true
+      },
+      "peak_working_set_bytes": 26828800,
+      "status": "PASS",
+      "stderr": "S10_n8.stderr.txt",
+      "stdout": "S10_n8.json",
+      "wall_s": 0.22773199999983262
+    },
+    {
+      "case": "S10_n16",
+      "cpu_s": 0.34375,
+      "exit_code": 0,
+      "guard": {
+        "hard_working_set": {
+          "flags": 6,
+          "hard_max_enabled": true,
+          "maximum_bytes": 536870912
+        },
+        "job_commit_limit_bytes": 536870912,
+        "job_user_cpu_s": 50,
+        "kill_on_job_close": true
+      },
+      "peak_working_set_bytes": 26783744,
+      "status": "PASS",
+      "stderr": "S10_n16.stderr.txt",
+      "stdout": "S10_n16.json",
+      "wall_s": 0.36191859999962617
+    },
+    {
+      "case": "S11_n4",
+      "cpu_s": 0.203125,
+      "exit_code": 0,
+      "guard": {
+        "hard_working_set": {
+          "flags": 6,
+          "hard_max_enabled": true,
+          "maximum_bytes": 536870912
+        },
+        "job_commit_limit_bytes": 536870912,
+        "job_user_cpu_s": 50,
+        "kill_on_job_close": true
+      },
+      "peak_working_set_bytes": 26988544,
+      "status": "PASS",
+      "stderr": "S11_n4.stderr.txt",
+      "stdout": "S11_n4.json",
+      "wall_s": 0.21271639999986292
+    },
+    {
+      "case": "S11_n8",
+      "cpu_s": 0.234375,
+      "exit_code": 0,
+      "guard": {
+        "hard_working_set": {
+          "flags": 6,
+          "hard_max_enabled": true,
+          "maximum_bytes": 536870912
+        },
+        "job_commit_limit_bytes": 536870912,
+        "job_user_cpu_s": 50,
+        "kill_on_job_close": true
+      },
+      "peak_working_set_bytes": 26947584,
+      "status": "PASS",
+      "stderr": "S11_n8.stderr.txt",
+      "stdout": "S11_n8.json",
+      "wall_s": 0.21473759999980757
+    },
+    {
+      "case": "S11_n16",
+      "cpu_s": 0.203125,
+      "exit_code": 0,
+      "guard": {
+        "hard_working_set": {
+          "flags": 6,
+          "hard_max_enabled": true,
+          "maximum_bytes": 536870912
+        },
+        "job_commit_limit_bytes": 536870912,
+        "job_user_cpu_s": 50,
+        "kill_on_job_close": true
+      },
+      "peak_working_set_bytes": 26841088,
+      "status": "PASS",
+      "stderr": "S11_n16.stderr.txt",
+      "stdout": "S11_n16.json",
+      "wall_s": 0.21919329999991533
+    },
+    {
+      "case": "S12_n4",
+      "cpu_s": 0.1875,
+      "exit_code": 0,
+      "guard": {
+        "hard_working_set": {
+          "flags": 6,
+          "hard_max_enabled": true,
+          "maximum_bytes": 536870912
+        },
+        "job_commit_limit_bytes": 536870912,
+        "job_user_cpu_s": 50,
+        "kill_on_job_close": true
+      },
+      "peak_working_set_bytes": 26808320,
+      "status": "PASS",
+      "stderr": "S12_n4.stderr.txt",
+      "stdout": "S12_n4.json",
+      "wall_s": 0.21899530000018785
+    },
+    {
+      "case": "S12_n8",
+      "cpu_s": 0.1875,
+      "exit_code": 0,
+      "guard": {
+        "hard_working_set": {
+          "flags": 6,
+          "hard_max_enabled": true,
+          "maximum_bytes": 536870912
+        },
+        "job_commit_limit_bytes": 536870912,
+        "job_user_cpu_s": 50,
+        "kill_on_job_close": true
+      },
+      "peak_working_set_bytes": 26796032,
+      "status": "PASS",
+      "stderr": "S12_n8.stderr.txt",
+      "stdout": "S12_n8.json",
+      "wall_s": 0.20338589999983014
+    },
+    {
+      "case": "S12_n16",
+      "cpu_s": 0.140625,
+      "exit_code": 0,
+      "guard": {
+        "hard_working_set": {
+          "flags": 6,
+          "hard_max_enabled": true,
+          "maximum_bytes": 536870912
+        },
+        "job_commit_limit_bytes": 536870912,
+        "job_user_cpu_s": 50,
+        "kill_on_job_close": true
+      },
+      "peak_working_set_bytes": 26763264,
+      "status": "PASS",
+      "stderr": "S12_n16.stderr.txt",
+      "stdout": "S12_n16.json",
+      "wall_s": 0.20064659999979995
+    }
+  ],
+  "combined_peak_working_set_upper_bound_bytes": 51257344,
+  "delivery_bytes_at_run_end": 1602936,
+  "diffusion_convergence": {
+    "Linf_K": [
+      0.0010966127406959458,
+      0.0003010463195778357,
+      7.701247011482337e-05
+    ],
+    "ratios": [
+      3.6426711418819258,
+      3.9090593916671454
+    ],
+    "required_min_ratio": 3.2
+  },
+  "failures": [],
+  "finished_utc": "2026-12-07T20:28:27.607025+00:00",
+  "forecast_skill": null,
+  "incremental_paid_AUD": 0,
+  "parent_hard_working_set": {
+    "flags": 6,
+    "hard_max_enabled": true,
+    "maximum_bytes": 268435456
+  },
+  "platform": "win32",
+  "preregistered_file_sha256": {
+    "PREREGISTRATION.md": "990259da8eac2b937898a6b874cab10473b0ae29fdb8e01b66c9925366c22e18",
+    "experiment.py": "55ba54c07675e4f675ad9160a4af4b71fb97c759ab4889f96bbf0c7f2e176cc5",
+    "protocol.json": "94894870f08140d46a2b64be63cbfddaa3b13182357b438c26a885324ff58048",
+    "run.py": "c49ff2140ee6243f512f82cc4027ec94e51bd984af22a3218420751f95e3bfe9",
+    "runtime_sources.json": "57735f67b6ae1962fb8a9db700f5498963b3a10beb5a7b5298343322247c571c",
+    "win_resources.py": "89ebd878a24c3bd1bb67fa88cd32952d4196c82b834f1529d99d177dcce0fd66"
+  },
+  "preregistration_commit": "0a55fc1f2c13878e6338e8ee4512194931b737ed",
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "real_data_admitted": false,
+  "reruns": 0,
+  "science": "PENDING",
+  "started_utc": "2026-12-07T20:28:18.277115+00:00",
+  "status": "PASS",
+  "supervisor_cpu_s": 3.75,
+  "supervisor_peak_working_set_bytes": 24137728,
+  "total_cpu_s": 11.875,
+  "wall_s": 9.331898599999931,
+  "worker_cpu_sum_s": 8.125
+}

@@ -1,0 +1,123 @@
+{
+  "version": "DESF-P1-1",
+  "status": "PREREGISTERED_BEFORE_COMPUTATION",
+  "date": "2026-12-08 Australia/Sydney",
+  "release": "https://github.com/simon947161/eco-agent-system/issues/210#issuecomment-7494890181",
+  "ack": "https://github.com/simon947161/eco-agent-system/issues/210#issuecomment-7494940440",
+  "p0_sha": "c1e762091e46227af7a1857abaa22239dbde5e7c",
+  "runtime_sha": "a2863dbf3543f7e74f6b6a6a4725cb99f6fefe30",
+  "branch": "research/climateos-desf-001-p1-210",
+  "base_sha": "9eb7577e145e76161f9f1cd8509348b19c2904cc",
+  "resolutions": [
+    4,
+    8,
+    16
+  ],
+  "scenario_count": 12,
+  "duration_s": 100,
+  "length_m": 400,
+  "width_m": 1000,
+  "steps_rule": "n*n/4; dt=100/steps",
+  "caps": {
+    "cells": 16,
+    "scenarios": 12,
+    "resolutions": 3,
+    "total_cpu_s": 600,
+    "case_cpu_s": 60,
+    "working_set_bytes": 1073741824,
+    "new_output_bytes": 26214400,
+    "incremental_paid_AUD": 0
+  },
+  "enforcement": {
+    "parent_ws_bytes": 268435456,
+    "worker_ws_bytes": 536870912,
+    "worker_commit_bytes": 536870912,
+    "worker_user_cpu_s": 50,
+    "case_wall_stop_s": 50,
+    "total_cpu_stop_s": 550,
+    "output_stop_bytes": 20971520
+  },
+  "tolerances": {
+    "water_step_kg_m2": 1e-8,
+    "energy_step_J_m2": 0.00001,
+    "water_total_kg_m2": 1e-7,
+    "energy_total_J_m2": 0.001,
+    "analytic_water_kg_m2": 1e-9,
+    "analytic_temperature_K": 1e-9,
+    "contour_linear_m": 1e-7,
+    "flat_epsilon": 1e-10,
+    "gradient_epsilon_per_m": 1e-12,
+    "diffusion_Linf_K": {
+      "4": 0.002,
+      "8": 0.0006,
+      "16": 0.00016
+    },
+    "diffusion_error_ratio_min": 3.2,
+    "uncertainty_absolute": 1e-10
+  },
+  "scenarios": [
+    {
+      "id": "S01",
+      "name": "closed_uniform_equilibrium",
+      "purpose": "Zero exchange and forcing; exact unchanged state."
+    },
+    {
+      "id": "S02",
+      "name": "uniform_rain_radiation",
+      "purpose": "Analytic water and surface temperature balance versus persistence."
+    },
+    {
+      "id": "S03",
+      "name": "capacity_overflow",
+      "purpose": "Exact capacity/runoff partition; runoff is not inundation."
+    },
+    {
+      "id": "S04",
+      "name": "neumann_cosine_diffusion",
+      "purpose": "Area-average cosine analytic heat solution, mesh convergence and point baseline."
+    },
+    {
+      "id": "S05",
+      "name": "moving_water_contour",
+      "purpose": "Linear water ramp + uniform rain; exact moving root and bounded uncertainty."
+    },
+    {
+      "id": "S06",
+      "name": "threshold_region_split",
+      "purpose": "Cooling quadratic manufactured temperature; positive region 1 to 2 components."
+    },
+    {
+      "id": "S07",
+      "name": "threshold_region_merge",
+      "purpose": "Warming reverse of S06; positive region 2 to 1 components."
+    },
+    {
+      "id": "S08",
+      "name": "threshold_region_empty",
+      "purpose": "Uniform cooling from positive to negative; flat-on-level event and empty final region."
+    },
+    {
+      "id": "S09",
+      "name": "flat_gradient",
+      "purpose": "Entire sampled interval on threshold; unique contour speed not identifiable."
+    },
+    {
+      "id": "S10",
+      "name": "coupled_exchange",
+      "purpose": "Actual reused nonlinear atmosphere/surface ModelPorts, independent inventory checks."
+    },
+    {
+      "id": "S11",
+      "name": "transaction_and_contract_guards",
+      "purpose": "Expected unit, clock, support, provenance and convergence rejections; pre/post-commit rollback."
+    },
+    {
+      "id": "S12",
+      "name": "uncertainty_and_negative_controls",
+      "purpose": "Reused covariance remap; unknown uncertainty preserved; graph/context/missing-data controls."
+    }
+  ],
+  "scientific_status": "SYNTHETIC_NUMERICAL_VERIFICATION_ONLY_SCIENCE_PENDING",
+  "no_real_data": true,
+  "forecast_skill": null
+}
