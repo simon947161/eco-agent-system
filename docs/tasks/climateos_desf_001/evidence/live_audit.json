@@ -1,0 +1,555 @@
+{
+  "scope": "P0_METADATA_AND_ARITHMETIC_ONLY",
+  "data_commit": "be9448ab4d05e2a3eed40c0d5667e5b1dfbb7cb6",
+  "expected_blob_sha": "ff270e3f768f1c583c4b2f6e04d316f48a623829",
+  "actual_blob_sha": "ff270e3f768f1c583c4b2f6e04d316f48a623829",
+  "file_sha256": "a079f014bb8658716b0bc686e781340e1a60080f4c060628853cb151cba1fc93",
+  "input_gzip_sha256": "5bde40da889a0974d06f0aa8fa4ac142cf04a5cae36c590564f234342b5e4702",
+  "source": "Open-Meteo Historical Weather API / Copernicus ERA5 reanalysis",
+  "model": "era5",
+  "timezone": "GMT",
+  "checked_at": "2026-12-06T21:41:50.720900+00:00",
+  "retrieved_utc": "2026-12-06T21:42:05.428231+00:00",
+  "as_of": "2026-12-07",
+  "cutoff": "2026-11-30",
+  "display_start": "2026-09-08",
+  "display_end": "2026-11-30",
+  "display_days": 84,
+  "duplicate_display_dates": 0,
+  "calendar_gaps": 0,
+  "baseline": null,
+  "recent_only": true,
+  "diagnostics_hash_reference": "b35f14ee8435b171d0e781c14141bcc36bf55825100d7b5f4962ae5c2d621dec",
+  "diagnostics_hash_verification": "NOT_RECOMPUTED: diagnostics.json is not embedded",
+  "sites": {
+    "Dinner Plain": {
+      "request": "https://archive-api.open-meteo.com/v1/archive?latitude=-37.023&longitude=147.241&models=era5&start_date=2026-08-03&end_date=2026-12-06&timezone=GMT&daily=precipitation_sum%2Cet0_fao_evapotranspiration%2Csoil_moisture_0_to_100cm_mean%2Cpressure_msl_mean%2Cwind_speed_10m_mean%2Cwind_direction_10m_dominant%2Cdew_point_2m_mean%2Cvapour_pressure_deficit_max%2Cshortwave_radiation_sum%2Ctemperature_2m_max",
+      "raw_sha256": "f2986df1e13fa014f9858ee741d27e1d8e789aaf78cc1632d6dbf1abba1d7dc6",
+      "representative_coordinates": [
+        -37.023,
+        147.241
+      ],
+      "returned_grid": {
+        "latitude": -37.0,
+        "longitude": 147.25,
+        "elevation": 1588.0
+      },
+      "source_start": "2026-08-03",
+      "source_end": "2026-12-06",
+      "duplicate_source_dates": 0,
+      "fields": {
+        "precipitation_sum": {
+          "unit": "mm",
+          "source_n": 126,
+          "source_valid": 120,
+          "source_missing": 6,
+          "first_valid": "2026-08-03",
+          "last_valid": "2026-11-30",
+          "display_missing_dates": []
+        },
+        "et0_fao_evapotranspiration": {
+          "unit": "mm",
+          "source_n": 126,
+          "source_valid": 120,
+          "source_missing": 6,
+          "first_valid": "2026-08-03",
+          "last_valid": "2026-11-30",
+          "display_missing_dates": []
+        },
+        "soil_moisture_0_to_100cm_mean": {
+          "unit": "m³/m³",
+          "source_n": 126,
+          "source_valid": 120,
+          "source_missing": 6,
+          "first_valid": "2026-08-03",
+          "last_valid": "2026-11-30",
+          "display_missing_dates": []
+        },
+        "pressure_msl_mean": {
+          "unit": "hPa",
+          "source_n": 126,
+          "source_valid": 120,
+          "source_missing": 6,
+          "first_valid": "2026-08-03",
+          "last_valid": "2026-11-30",
+          "display_missing_dates": []
+        },
+        "wind_speed_10m_mean": {
+          "unit": "km/h",
+          "source_n": 126,
+          "source_valid": 120,
+          "source_missing": 6,
+          "first_valid": "2026-08-03",
+          "last_valid": "2026-11-30",
+          "display_missing_dates": []
+        },
+        "wind_direction_10m_dominant": {
+          "unit": "°",
+          "source_n": 126,
+          "source_valid": 120,
+          "source_missing": 6,
+          "first_valid": "2026-08-03",
+          "last_valid": "2026-11-30",
+          "display_missing_dates": []
+        },
+        "dew_point_2m_mean": {
+          "unit": "°C",
+          "source_n": 126,
+          "source_valid": 120,
+          "source_missing": 6,
+          "first_valid": "2026-08-03",
+          "last_valid": "2026-11-30",
+          "display_missing_dates": []
+        },
+        "vapour_pressure_deficit_max": {
+          "unit": "kPa",
+          "source_n": 126,
+          "source_valid": 120,
+          "source_missing": 6,
+          "first_valid": "2026-08-03",
+          "last_valid": "2026-11-30",
+          "display_missing_dates": []
+        },
+        "shortwave_radiation_sum": {
+          "unit": "MJ/m²",
+          "source_n": 126,
+          "source_valid": 120,
+          "source_missing": 6,
+          "first_valid": "2026-08-03",
+          "last_valid": "2026-11-30",
+          "display_missing_dates": []
+        },
+        "temperature_2m_max": {
+          "unit": "°C",
+          "source_n": 126,
+          "source_valid": 119,
+          "source_missing": 7,
+          "first_valid": "2026-08-03",
+          "last_valid": "2026-11-29",
+          "display_missing_dates": [
+            "2026-11-30"
+          ]
+        }
+      },
+      "view_input_comparisons": {
+        "rain": "PASS",
+        "et0": "PASS",
+        "soilDaily": "PASS",
+        "wind": "PASS",
+        "direction": "PASS",
+        "mslp": "PASS",
+        "vpd": "PASS",
+        "tmax": "PASS"
+      }
+    },
+    "Batlow": {
+      "request": "https://archive-api.open-meteo.com/v1/archive?latitude=-35.5199&longitude=148.1472&models=era5&start_date=2026-08-03&end_date=2026-12-06&timezone=GMT&daily=precipitation_sum%2Cet0_fao_evapotranspiration%2Csoil_moisture_0_to_100cm_mean%2Cpressure_msl_mean%2Cwind_speed_10m_mean%2Cwind_direction_10m_dominant%2Cdew_point_2m_mean%2Cvapour_pressure_deficit_max%2Cshortwave_radiation_sum%2Ctemperature_2m_max",
+      "raw_sha256": "973b0416af28f2dd9bd0b685200f81b98265f86e7240b1ce97a2eb63aa4914b6",
+      "representative_coordinates": [
+        -35.5199,
+        148.1472
+      ],
+      "returned_grid": {
+        "latitude": -35.5,
+        "longitude": 148.25,
+        "elevation": 775.0
+      },
+      "source_start": "2026-08-03",
+      "source_end": "2026-12-06",
+      "duplicate_source_dates": 0,
+      "fields": {
+        "precipitation_sum": {
+          "unit": "mm",
+          "source_n": 126,
+          "source_valid": 120,
+          "source_missing": 6,
+          "first_valid": "2026-08-03",
+          "last_valid": "2026-11-30",
+          "display_missing_dates": []
+        },
+        "et0_fao_evapotranspiration": {
+          "unit": "mm",
+          "source_n": 126,
+          "source_valid": 120,
+          "source_missing": 6,
+          "first_valid": "2026-08-03",
+          "last_valid": "2026-11-30",
+          "display_missing_dates": []
+        },
+        "soil_moisture_0_to_100cm_mean": {
+          "unit": "m³/m³",
+          "source_n": 126,
+          "source_valid": 120,
+          "source_missing": 6,
+          "first_valid": "2026-08-03",
+          "last_valid": "2026-11-30",
+          "display_missing_dates": []
+        },
+        "pressure_msl_mean": {
+          "unit": "hPa",
+          "source_n": 126,
+          "source_valid": 120,
+          "source_missing": 6,
+          "first_valid": "2026-08-03",
+          "last_valid": "2026-11-30",
+          "display_missing_dates": []
+        },
+        "wind_speed_10m_mean": {
+          "unit": "km/h",
+          "source_n": 126,
+          "source_valid": 120,
+          "source_missing": 6,
+          "first_valid": "2026-08-03",
+          "last_valid": "2026-11-30",
+          "display_missing_dates": []
+        },
+        "wind_direction_10m_dominant": {
+          "unit": "°",
+          "source_n": 126,
+          "source_valid": 120,
+          "source_missing": 6,
+          "first_valid": "2026-08-03",
+          "last_valid": "2026-11-30",
+          "display_missing_dates": []
+        },
+        "dew_point_2m_mean": {
+          "unit": "°C",
+          "source_n": 126,
+          "source_valid": 120,
+          "source_missing": 6,
+          "first_valid": "2026-08-03",
+          "last_valid": "2026-11-30",
+          "display_missing_dates": []
+        },
+        "vapour_pressure_deficit_max": {
+          "unit": "kPa",
+          "source_n": 126,
+          "source_valid": 120,
+          "source_missing": 6,
+          "first_valid": "2026-08-03",
+          "last_valid": "2026-11-30",
+          "display_missing_dates": []
+        },
+        "shortwave_radiation_sum": {
+          "unit": "MJ/m²",
+          "source_n": 126,
+          "source_valid": 120,
+          "source_missing": 6,
+          "first_valid": "2026-08-03",
+          "last_valid": "2026-11-30",
+          "display_missing_dates": []
+        },
+        "temperature_2m_max": {
+          "unit": "°C",
+          "source_n": 126,
+          "source_valid": 119,
+          "source_missing": 7,
+          "first_valid": "2026-08-03",
+          "last_valid": "2026-11-29",
+          "display_missing_dates": [
+            "2026-11-30"
+          ]
+        }
+      },
+      "view_input_comparisons": {
+        "rain": "PASS",
+        "et0": "PASS",
+        "soilDaily": "PASS",
+        "wind": "PASS",
+        "direction": "PASS",
+        "mslp": "PASS",
+        "vpd": "PASS",
+        "tmax": "PASS"
+      }
+    },
+    "Tumut": {
+      "request": "https://archive-api.open-meteo.com/v1/archive?latitude=-35.3002&longitude=148.2251&models=era5&start_date=2026-08-03&end_date=2026-12-06&timezone=GMT&daily=precipitation_sum%2Cet0_fao_evapotranspiration%2Csoil_moisture_0_to_100cm_mean%2Cpressure_msl_mean%2Cwind_speed_10m_mean%2Cwind_direction_10m_dominant%2Cdew_point_2m_mean%2Cvapour_pressure_deficit_max%2Cshortwave_radiation_sum%2Ctemperature_2m_max",
+      "raw_sha256": "7d52a75f45179eab067dbfdd945203c00b02972d2e01a63369ed397e6d8d20cb",
+      "representative_coordinates": [
+        -35.3002,
+        148.2251
+      ],
+      "returned_grid": {
+        "latitude": -35.25,
+        "longitude": 148.25,
+        "elevation": 277.0
+      },
+      "source_start": "2026-08-03",
+      "source_end": "2026-12-06",
+      "duplicate_source_dates": 0,
+      "fields": {
+        "precipitation_sum": {
+          "unit": "mm",
+          "source_n": 126,
+          "source_valid": 120,
+          "source_missing": 6,
+          "first_valid": "2026-08-03",
+          "last_valid": "2026-11-30",
+          "display_missing_dates": []
+        },
+        "et0_fao_evapotranspiration": {
+          "unit": "mm",
+          "source_n": 126,
+          "source_valid": 120,
+          "source_missing": 6,
+          "first_valid": "2026-08-03",
+          "last_valid": "2026-11-30",
+          "display_missing_dates": []
+        },
+        "soil_moisture_0_to_100cm_mean": {
+          "unit": "m³/m³",
+          "source_n": 126,
+          "source_valid": 120,
+          "source_missing": 6,
+          "first_valid": "2026-08-03",
+          "last_valid": "2026-11-30",
+          "display_missing_dates": []
+        },
+        "pressure_msl_mean": {
+          "unit": "hPa",
+          "source_n": 126,
+          "source_valid": 120,
+          "source_missing": 6,
+          "first_valid": "2026-08-03",
+          "last_valid": "2026-11-30",
+          "display_missing_dates": []
+        },
+        "wind_speed_10m_mean": {
+          "unit": "km/h",
+          "source_n": 126,
+          "source_valid": 120,
+          "source_missing": 6,
+          "first_valid": "2026-08-03",
+          "last_valid": "2026-11-30",
+          "display_missing_dates": []
+        },
+        "wind_direction_10m_dominant": {
+          "unit": "°",
+          "source_n": 126,
+          "source_valid": 120,
+          "source_missing": 6,
+          "first_valid": "2026-08-03",
+          "last_valid": "2026-11-30",
+          "display_missing_dates": []
+        },
+        "dew_point_2m_mean": {
+          "unit": "°C",
+          "source_n": 126,
+          "source_valid": 120,
+          "source_missing": 6,
+          "first_valid": "2026-08-03",
+          "last_valid": "2026-11-30",
+          "display_missing_dates": []
+        },
+        "vapour_pressure_deficit_max": {
+          "unit": "kPa",
+          "source_n": 126,
+          "source_valid": 120,
+          "source_missing": 6,
+          "first_valid": "2026-08-03",
+          "last_valid": "2026-11-30",
+          "display_missing_dates": []
+        },
+        "shortwave_radiation_sum": {
+          "unit": "MJ/m²",
+          "source_n": 126,
+          "source_valid": 120,
+          "source_missing": 6,
+          "first_valid": "2026-08-03",
+          "last_valid": "2026-11-30",
+          "display_missing_dates": []
+        },
+        "temperature_2m_max": {
+          "unit": "°C",
+          "source_n": 126,
+          "source_valid": 119,
+          "source_missing": 7,
+          "first_valid": "2026-08-03",
+          "last_valid": "2026-11-29",
+          "display_missing_dates": [
+            "2026-11-30"
+          ]
+        }
+      },
+      "view_input_comparisons": {
+        "rain": "PASS",
+        "et0": "PASS",
+        "soilDaily": "PASS",
+        "wind": "PASS",
+        "direction": "PASS",
+        "mslp": "PASS",
+        "vpd": "PASS",
+        "tmax": "PASS"
+      }
+    },
+    "Wagga Wagga": {
+      "request": "https://archive-api.open-meteo.com/v1/archive?latitude=-35.1082&longitude=147.3598&models=era5&start_date=2026-08-03&end_date=2026-12-06&timezone=GMT&daily=precipitation_sum%2Cet0_fao_evapotranspiration%2Csoil_moisture_0_to_100cm_mean%2Cpressure_msl_mean%2Cwind_speed_10m_mean%2Cwind_direction_10m_dominant%2Cdew_point_2m_mean%2Cvapour_pressure_deficit_max%2Cshortwave_radiation_sum%2Ctemperature_2m_max",
+      "raw_sha256": "4c7d2d698b49649b757f7ade66a36a9c93ad2e3911ab513bcbc7d25c162ce660",
+      "representative_coordinates": [
+        -35.1082,
+        147.3598
+      ],
+      "returned_grid": {
+        "latitude": -35.0,
+        "longitude": 147.25,
+        "elevation": 183.0
+      },
+      "source_start": "2026-08-03",
+      "source_end": "2026-12-06",
+      "duplicate_source_dates": 0,
+      "fields": {
+        "precipitation_sum": {
+          "unit": "mm",
+          "source_n": 126,
+          "source_valid": 120,
+          "source_missing": 6,
+          "first_valid": "2026-08-03",
+          "last_valid": "2026-11-30",
+          "display_missing_dates": []
+        },
+        "et0_fao_evapotranspiration": {
+          "unit": "mm",
+          "source_n": 126,
+          "source_valid": 120,
+          "source_missing": 6,
+          "first_valid": "2026-08-03",
+          "last_valid": "2026-11-30",
+          "display_missing_dates": []
+        },
+        "soil_moisture_0_to_100cm_mean": {
+          "unit": "m³/m³",
+          "source_n": 126,
+          "source_valid": 120,
+          "source_missing": 6,
+          "first_valid": "2026-08-03",
+          "last_valid": "2026-11-30",
+          "display_missing_dates": []
+        },
+        "pressure_msl_mean": {
+          "unit": "hPa",
+          "source_n": 126,
+          "source_valid": 120,
+          "source_missing": 6,
+          "first_valid": "2026-08-03",
+          "last_valid": "2026-11-30",
+          "display_missing_dates": []
+        },
+        "wind_speed_10m_mean": {
+          "unit": "km/h",
+          "source_n": 126,
+          "source_valid": 120,
+          "source_missing": 6,
+          "first_valid": "2026-08-03",
+          "last_valid": "2026-11-30",
+          "display_missing_dates": []
+        },
+        "wind_direction_10m_dominant": {
+          "unit": "°",
+          "source_n": 126,
+          "source_valid": 120,
+          "source_missing": 6,
+          "first_valid": "2026-08-03",
+          "last_valid": "2026-11-30",
+          "display_missing_dates": []
+        },
+        "dew_point_2m_mean": {
+          "unit": "°C",
+          "source_n": 126,
+          "source_valid": 120,
+          "source_missing": 6,
+          "first_valid": "2026-08-03",
+          "last_valid": "2026-11-30",
+          "display_missing_dates": []
+        },
+        "vapour_pressure_deficit_max": {
+          "unit": "kPa",
+          "source_n": 126,
+          "source_valid": 120,
+          "source_missing": 6,
+          "first_valid": "2026-08-03",
+          "last_valid": "2026-11-30",
+          "display_missing_dates": []
+        },
+        "shortwave_radiation_sum": {
+          "unit": "MJ/m²",
+          "source_n": 126,
+          "source_valid": 120,
+          "source_missing": 6,
+          "first_valid": "2026-08-03",
+          "last_valid": "2026-11-30",
+          "display_missing_dates": []
+        },
+        "temperature_2m_max": {
+          "unit": "°C",
+          "source_n": 126,
+          "source_valid": 119,
+          "source_missing": 7,
+          "first_valid": "2026-08-03",
+          "last_valid": "2026-11-29",
+          "display_missing_dates": [
+            "2026-11-30"
+          ]
+        }
+      },
+      "view_input_comparisons": {
+        "rain": "PASS",
+        "et0": "PASS",
+        "soilDaily": "PASS",
+        "wind": "PASS",
+        "direction": "PASS",
+        "mslp": "PASS",
+        "vpd": "PASS",
+        "tmax": "PASS"
+      }
+    }
+  },
+  "weather": {
+    "source": "Open-Meteo Forecast API · model current conditions",
+    "valid_at": "2026-12-06T21:30:00+00:00",
+    "site_count": 4,
+    "missing_fields": {
+      "Dinner Plain": [],
+      "Batlow": [],
+      "Tumut": [],
+      "Wagga Wagga": []
+    },
+    "observation_class": "MODEL_CURRENT_ESTIMATE_NOT_STATION_OBSERVATION",
+    "forecast_skill": "NOT_ASSESSED: no immutable issue/lead/verification pairs"
+  },
+  "checks": [
+    "embedded gzip hash",
+    "four raw response hashes",
+    "site identities",
+    "display calendar continuity",
+    "source date uniqueness",
+    "array lengths",
+    "water units",
+    "32 raw-to-view array comparisons"
+  ],
+  "warnings": [],
+  "limitations": [
+    "No model run or scientific validation",
+    "No local collector inspection",
+    "One published snapshot; not a scheduler continuity audit",
+    "Forecast API current block does not preserve a full raw response or raw-response hash",
+    "No climatological baseline in this snapshot; no official drought grade",
+    "soilDaily conversion is 0-100 cm model volumetric content times 1000 mm depth"
+  ],
+  "negative_checks": [
+    {
+      "case": "tampered compressed input receipt",
+      "result": "REJECTED_AS_EXPECTED",
+      "reason": "input hash mismatch"
+    },
+    {
+      "case": "duplicate displayed date",
+      "result": "REJECTED_AS_EXPECTED",
+      "reason": "duplicate displayed dates"
+    },
+    {
+      "case": "altered display rain",
+      "result": "REJECTED_AS_EXPECTED",
+      "reason": "view/input mismatch: rain"
+    }
+  ]
+}

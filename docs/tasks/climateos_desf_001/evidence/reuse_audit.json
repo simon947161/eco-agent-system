@@ -1,0 +1,303 @@
+{
+  "scope": "READ_ONLY_STATIC_AUDIT",
+  "pr152_baseline": "cf91e4a061341bc33d16400bcf4c6a2c2817aa65",
+  "pr155_historical": "256f950685c0eafd3771ff1c1c8fe696de6f5d1d",
+  "pr155_current": "a2863dbf3543f7e74f6b6a6a4725cb99f6fefe30",
+  "source_digest_checks": [
+    {
+      "ref": "a2863dbf3543f7e74f6b6a6a4725cb99f6fefe30",
+      "path": "cczps_lite/integration/earth_relations/__init__.py",
+      "sha256": "67b0607f01a80163785ee358c8cd62ae20a13caff9c8c108f8e5138904191f3a",
+      "status": "PASS"
+    },
+    {
+      "ref": "a2863dbf3543f7e74f6b6a6a4725cb99f6fefe30",
+      "path": "cczps_lite/integration/earth_relations/__main__.py",
+      "sha256": "7df333ada7b5a859996ae1bb6a7fba988bd9686b9c3540e0da8e09a83a06ae95",
+      "status": "PASS"
+    },
+    {
+      "ref": "a2863dbf3543f7e74f6b6a6a4725cb99f6fefe30",
+      "path": "cczps_lite/integration/earth_relations/coupling.py",
+      "sha256": "caec708c5338a9f567c4581019a84b9fccbdc51c77ada3ba13023cd716f06756",
+      "status": "PASS"
+    },
+    {
+      "ref": "a2863dbf3543f7e74f6b6a6a4725cb99f6fefe30",
+      "path": "cczps_lite/integration/earth_relations/experiments.py",
+      "sha256": "96239ee4a9fbc829a91cfa16192c159b39e074f49db13def7af7eb2c1e12f468",
+      "status": "PASS"
+    },
+    {
+      "ref": "a2863dbf3543f7e74f6b6a6a4725cb99f6fefe30",
+      "path": "cczps_lite/integration/earth_relations/graph.py",
+      "sha256": "1a124d9344057bf25ecf7b60ec75ba50dca9b0c789a6c93a3db3a25030ea6493",
+      "status": "PASS"
+    },
+    {
+      "ref": "a2863dbf3543f7e74f6b6a6a4725cb99f6fefe30",
+      "path": "cczps_lite/integration/earth_relations/runtime.py",
+      "sha256": "bd0a94a1d065f3a52d539308e29bbeee5e996b389ad1af83dbd489080ac15aa6",
+      "status": "PASS"
+    },
+    {
+      "ref": "a2863dbf3543f7e74f6b6a6a4725cb99f6fefe30",
+      "path": "cczps_lite/integration/earth_system_coupling/models.py",
+      "sha256": "2fab307faac29671b8643fa4bc3cc8b53b47cfc85d5c4267f95d8b4e8d944b40",
+      "status": "PASS"
+    },
+    {
+      "ref": "256f950685c0eafd3771ff1c1c8fe696de6f5d1d",
+      "path": "cczps_lite/integration/earth_relations/__init__.py",
+      "sha256": "67b0607f01a80163785ee358c8cd62ae20a13caff9c8c108f8e5138904191f3a",
+      "status": "PASS"
+    },
+    {
+      "ref": "256f950685c0eafd3771ff1c1c8fe696de6f5d1d",
+      "path": "cczps_lite/integration/earth_relations/__main__.py",
+      "sha256": "7df333ada7b5a859996ae1bb6a7fba988bd9686b9c3540e0da8e09a83a06ae95",
+      "status": "PASS"
+    },
+    {
+      "ref": "256f950685c0eafd3771ff1c1c8fe696de6f5d1d",
+      "path": "cczps_lite/integration/earth_relations/coupling.py",
+      "sha256": "caec708c5338a9f567c4581019a84b9fccbdc51c77ada3ba13023cd716f06756",
+      "status": "PASS"
+    },
+    {
+      "ref": "256f950685c0eafd3771ff1c1c8fe696de6f5d1d",
+      "path": "cczps_lite/integration/earth_relations/experiments.py",
+      "sha256": "1b068f6ec92b2583cec4764a2d9adf868410ec37efbb52770c4f110173ab8df1",
+      "status": "PASS"
+    },
+    {
+      "ref": "256f950685c0eafd3771ff1c1c8fe696de6f5d1d",
+      "path": "cczps_lite/integration/earth_relations/graph.py",
+      "sha256": "1a124d9344057bf25ecf7b60ec75ba50dca9b0c789a6c93a3db3a25030ea6493",
+      "status": "PASS"
+    },
+    {
+      "ref": "256f950685c0eafd3771ff1c1c8fe696de6f5d1d",
+      "path": "cczps_lite/integration/earth_relations/runtime.py",
+      "sha256": "d58ff5bfa825870f9aa30ceb05f5e4b15e4477da85e84d365d20c8e07c837af5",
+      "status": "PASS"
+    },
+    {
+      "ref": "256f950685c0eafd3771ff1c1c8fe696de6f5d1d",
+      "path": "cczps_lite/integration/earth_system_coupling/models.py",
+      "sha256": "2fab307faac29671b8643fa4bc3cc8b53b47cfc85d5c4267f95d8b4e8d944b40",
+      "status": "PASS"
+    }
+  ],
+  "shared_inheritance": {
+    "cczps_lite/integration/earth_system_coupling/state.py": {
+      "matches_pr152_baseline": true,
+      "sha256": "45e5ead46e52f40d7bea4c69588a45e283938ce78f55474efb6b09b9dc95bf47"
+    },
+    "cczps_lite/integration/earth_system_coupling/ports.py": {
+      "matches_pr152_baseline": true,
+      "sha256": "85257124bf322131046caf63df1de0f17693401a34bd6f18556af020dc4d1087"
+    },
+    "cczps_lite/integration/earth_system_coupling/models.py": {
+      "matches_pr152_baseline": false,
+      "sha256": "2fab307faac29671b8643fa4bc3cc8b53b47cfc85d5c4267f95d8b4e8d944b40"
+    }
+  },
+  "interfaces": {
+    "cczps_lite/integration/earth_system_coupling/state.py": {
+      "Rejection": [
+        "__init__"
+      ],
+      "Grid": [
+        "validate",
+        "areas",
+        "strip"
+      ],
+      "TimeSupport": [
+        "seconds"
+      ],
+      "Field": [
+        "validate",
+        "metadata"
+      ],
+      "State": [
+        "__init__",
+        "put",
+        "checkpoint",
+        "reset",
+        "inspect",
+        "hash",
+        "require"
+      ]
+    },
+    "cczps_lite/integration/earth_system_coupling/ports.py": {
+      "ModelPort": [
+        "__init__",
+        "initialize",
+        "required_fields",
+        "provided_fields",
+        "units",
+        "grid",
+        "current_time",
+        "evidence",
+        "inspect",
+        "checkpoint",
+        "reset",
+        "step"
+      ]
+    },
+    "cczps_lite/integration/earth_system_coupling/models.py": {
+      "Component": [
+        "initialize",
+        "units",
+        "inspect",
+        "checkpoint",
+        "reset",
+        "evidence"
+      ],
+      "Atmosphere": [
+        "fluxes",
+        "step"
+      ],
+      "Surface": [
+        "step"
+      ],
+      "ENSOContext": [
+        "step",
+        "evidence"
+      ],
+      "MethaneERF": [
+        "step",
+        "evidence"
+      ]
+    }
+  },
+  "test_source_inventory": {
+    "test_earth_relations.py": {
+      "sha256": "ad74444d6f41d24b081ba4f17377d0078d0f438e2084e74d8fcc7bc48331161b",
+      "test_methods": [
+        "test_archive_integrity_and_source_versions",
+        "test_A_fork_join_shared_source",
+        "test_B_actual_ports_equal_original_kernel",
+        "test_B_conservation_independent_inventory",
+        "test_B_no_convergence_rollback",
+        "test_B_unexpected_port_exception_rollback",
+        "test_review_pulse_nonconvergence_restores_whole_state",
+        "test_review_late_pulse_exception_restores_then_retry",
+        "test_review_differences_are_calculated_not_assumed",
+        "test_B_other_factor_cannot_borrow_ledger",
+        "test_J_context_support_cannot_be_relabelled",
+        "test_B_never_skip_half_ledger",
+        "test_B_zero_exchange_hand_limit",
+        "test_C_actual_previous_water",
+        "test_C_wrong_lag_and_clock",
+        "test_D_unit_space_semantics",
+        "test_E_association_cannot_be_promoted",
+        "test_F_missing_and_nonfinite",
+        "test_F_no_unique_cause_inference",
+        "test_G_full_safe_equivalence",
+        "test_G_all_requested_no_compute_gain",
+        "test_H_shared_diamonds_no_enumeration",
+        "test_H_cycle_rejected",
+        "test_D_updated_edge_cannot_leave_stale_adjacency",
+        "test_H_graph_budget",
+        "test_I_joint_threshold_and_pulse",
+        "test_I_condition_suppressed",
+        "test_J_context_retains_original_support",
+        "test_J_initial_source_faults"
+      ]
+    },
+    "test_earth_system_coupling.py": {
+      "sha256": "1a36576aed98ea8f098065326507c0f4cde91ad9e07a7829e6cd6f003418408f",
+      "test_methods": [
+        "test_unit",
+        "test_nonfinite",
+        "test_missing_preserved",
+        "test_covariance_psd",
+        "test_covariance_symmetric",
+        "test_covariance_diagonal",
+        "test_covariance_propagation",
+        "test_area_integral",
+        "test_extensive_weights",
+        "test_point_area",
+        "test_crs_area_refusal",
+        "test_truncated_domain",
+        "test_overlapping",
+        "test_transform_roundtrip",
+        "test_transform_domain",
+        "test_naive_time",
+        "test_dst_explicit_offset",
+        "test_unknown_calendar",
+        "test_accumulate_missing",
+        "test_temporal_gap",
+        "test_no_disaggregation",
+        "test_future_leakage",
+        "test_observation_immutable",
+        "test_synthetic_masquerade",
+        "test_hash_required",
+        "test_sparse_independence",
+        "test_snapshot",
+        "test_reversible_difference",
+        "test_wrong_patch_base",
+        "test_four_components",
+        "test_saturation_official_example",
+        "test_water_conservation",
+        "test_energy_conservation",
+        "test_independent_analytic_inventory",
+        "test_no_rain_multiplication_by_iterations",
+        "test_zero_wind_equal_strategies",
+        "test_air_feedback_suppresses_evaporation_in_fixed_case",
+        "test_joint_threshold",
+        "test_rain_overflow",
+        "test_iteration_failure_atomic",
+        "test_clock_failure_no_partial_step",
+        "test_initialization_failure_distinguished",
+        "test_missing_local_keeps_global",
+        "test_global_to_local_rejected",
+        "test_slow_support_not_advanced",
+        "test_context_cannot_be_hourly",
+        "test_component_reset_clock",
+        "test_four_grid_gradient",
+        "test_gradient_linear",
+        "test_divergence_global_zero",
+        "test_tendency",
+        "test_space_order_two",
+        "test_time_order_one",
+        "test_coupled_dt_convergence",
+        "test_cfl_rejection",
+        "test_parameter_nonidentifiability",
+        "test_covariance_changes_output_spread",
+        "test_no_prediction_or_admission",
+        "test_uniform_ports_all_four_execute",
+        "test_uniform_port_missing_exchange_rolls_back",
+        "test_families_not_confounded_with_grids_clocks",
+        "test_seed_replay_and_different_seed",
+        "test_budget_early_stop",
+        "test_run_count_guard",
+        "test_all_seven_cli_commands"
+      ]
+    }
+  },
+  "archived_test_receipt": {
+    "affected": {
+      "tests": 29,
+      "status": "PASS"
+    },
+    "repository": {
+      "tests": 768,
+      "status": "PASS",
+      "skipped": 1,
+      "skip_reason": "existing Windows symlink privilege test",
+      "seconds": 17.327
+    },
+    "browser": {
+      "status": "PASS",
+      "viewports": 2,
+      "pages": 20
+    },
+    "science": "PENDING"
+  },
+  "archived_comparison_rows": 120,
+  "models_or_tests_executed_this_audit": 0,
+  "science": "PENDING"
+}

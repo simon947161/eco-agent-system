@@ -1,0 +1,293 @@
+{
+  "assessment_date": "2026-12-08",
+  "timezone": "Australia/Sydney",
+  "scope": "P0 source and access audit; no new environmental data acquisition beyond existing small public GitHub artifact",
+  "entries": [
+    {
+      "id": "S01",
+      "title": "FeedWatch public method",
+      "url": "https://feedwatch.com.au/about",
+      "read_status": "CURRENT_ACCESS_FAILED",
+      "rights": "Public webpage rights / product redistribution unverified",
+      "finding": "30/12-month rainfall rules inherited from PR206; current primary page and host DNS unavailable",
+      "spatial_temporal_units_quality": "National gridded method candidate; exact implementation/QA/ties unknown",
+      "access_cost_and_limit": "No subscriber access or contact; no product download; cost not established",
+      "inherited_evidence": "https://github.com/simon947161/eco-agent-system/blob/c710f0ac1fef9d71a9eeb1d8373a1ca313bc41e8/docs/research/four-site-drought/p1/SOURCES_ZH.md"
+    },
+    {
+      "id": "S02",
+      "title": "WMO 2012 Standardized Precipitation Index User Guide, WMO-No.1090",
+      "url": "https://www.droughtmanagement.info/literature/WMO_standardized_precipitation_index_user_guide_en_2012.pdf",
+      "read_status": "PRIMARY_TEXT_READ",
+      "rights": "WMO copyright; cite short extracts, do not republish document",
+      "finding": "Printed pp.3–9 methods/support; PDF 24 pages",
+      "spatial_temporal_units_quality": "Precipitation (mm), monthly accumulation and climatological standardization",
+      "access_cost_and_limit": "Free public reading; no dataset downloaded",
+      "inherited_evidence": null
+    },
+    {
+      "id": "S03",
+      "title": "SPEI developer guidance / NCAR Climate Data Guide",
+      "url": "https://climatedataguide.ucar.edu/climate-data/standardized-precipitation-evapotranspiration-index-spei",
+      "read_status": "PRIMARY_GUIDANCE_READ",
+      "rights": "Dataset-specific rights; page says usage restrictions None; no blanket software licence inferred",
+      "finding": "P−PET, PET-method sensitivity and long calibration record",
+      "spatial_temporal_units_quality": "Monthly multi-scale index; not actual ET or root-zone stress",
+      "access_cost_and_limit": "Public reading A$0; no files acquired",
+      "inherited_evidence": null
+    },
+    {
+      "id": "S04",
+      "title": "GB/T 20481–2026 official current standard record",
+      "url": "https://std.samr.gov.cn/gb/search/gbDetailedCNF?id=4E64ADE730B48554E06397BE0A0AB633",
+      "read_status": "OFFICIAL_VERSION_VERIFIED_COEFFICIENTS_UNVERIFIED",
+      "rights": "Official standard copyright; no full-text redistribution",
+      "finding": "Published 2026-03-31, effective 2026-07-01; replaces 2017; coefficient tables not extracted",
+      "spatial_temporal_units_quality": "China regional/seasonal MCI; no Australian coefficients",
+      "access_cost_and_limit": "Official full-text entry https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=048611F6E775EAB17EE4EE05212FA197 exposes preview buttons but no coefficient text to this reader",
+      "inherited_evidence": null
+    },
+    {
+      "id": "S05",
+      "title": "GB/T 20481–2017 historical standard text",
+      "url": "https://www.eia543.com/documents/01%E6%B0%94/%E6%B0%94%E8%B1%A1%E5%B9%B2%E6%97%B1%E7%AD%89%E7%BA%A7%EF%BC%88GB%20T%2020481-2017%EF%BC%89.pdf",
+      "read_status": "HISTORICAL_TEXT_INDEX_READ",
+      "rights": "Standard copyright; third-party hosting, primary version status checked independently",
+      "finding": "Historical §9.3 formula/weights only; superseded 2026-07-01",
+      "spatial_temporal_units_quality": "60-day weighted precipitation, 30-day moisture, 90/150-day SPI; historical regional coefficients",
+      "access_cost_and_limit": "No implementation or data transfer; not a current normative source",
+      "inherited_evidence": null
+    },
+    {
+      "id": "S06",
+      "title": "Queensland Government SILO",
+      "url": "https://www.longpaddock.qld.gov.au/silo/about/",
+      "read_status": "PRIMARY_TEXT_READ",
+      "rights": "CC BY 4.0; Queensland Government/BOM attribution",
+      "finding": "National daily climate from 1889; gridded and patched products",
+      "spatial_temporal_units_quality": "0.05 degree grid or station support; rain/ET mm, temperature C, radiation MJ/m2/day; variable coverage differs",
+      "access_cost_and_limit": "Free public data; no new SILO request in DESF",
+      "inherited_evidence": null
+    },
+    {
+      "id": "S07",
+      "title": "SILO interpolation and source codes",
+      "url": "https://www.longpaddock.qld.gov.au/silo/about/about-data/",
+      "read_status": "PRIMARY_TEXT_READ",
+      "rights": "CC BY 4.0 product terms, attribution",
+      "finding": "Observation/interpolation/deaccumulation codes; station density varies",
+      "spatial_temporal_units_quality": "Daily spatial estimates; grid estimates are not a station observation; no missing=zero rule",
+      "access_cost_and_limit": "Public metadata; point API and raw raster routes have distinct access conditions",
+      "inherited_evidence": null
+    },
+    {
+      "id": "S08",
+      "title": "von Schuckmann et al. 2023, Heat stored in Earth system 1960–2020",
+      "url": "https://essd.copernicus.org/articles/15/1675/2023/",
+      "read_status": "PRIMARY_TEXT_READ",
+      "rights": "CC BY 4.0 publication",
+      "finding": "DOI 10.5194/essd-15-1675-2023; abstract and §6",
+      "spatial_temporal_units_quality": "1971–2020 heat inventory fractions; J/ZJ and global W/m2; no parcel attribution",
+      "access_cost_and_limit": "Open article, no inventory data download",
+      "inherited_evidence": null
+    },
+    {
+      "id": "S09",
+      "title": "Forster et al. 2026, Indicators of Global Climate Change 2025",
+      "url": "https://essd.copernicus.org/articles/18/3889/2026/",
+      "read_status": "PRIMARY_TEXT_READ",
+      "rights": "CC BY 4.0 publication",
+      "finding": "DOI 10.5194/essd-18-3889-2026; §6 Table4; 2021–25 ocean proxy scaling explicit",
+      "spatial_temporal_units_quality": "2006–25 EEI 1.04 [0.82,1.25] W/m2; overlapping periods not independent",
+      "access_cost_and_limit": "Open article, no data download",
+      "inherited_evidence": null
+    },
+    {
+      "id": "S10",
+      "title": "BOM climate mechanisms and indices",
+      "url": "https://www.bom.gov.au/climate/about/",
+      "read_status": "PRIMARY_GUIDANCE_READ",
+      "rights": "BOM website copyright / series-specific terms",
+      "finding": "ENSO/IOD/SAM context; supporting index page https://www.bom.gov.au/climate/enso/about/",
+      "spatial_temporal_units_quality": "Monthly/seasonal indices; SST anomalies C/K, SOI dimensionless; seasonal regional effects",
+      "access_cost_and_limit": "Free public metadata; not a local rain forcing function",
+      "inherited_evidence": null
+    },
+    {
+      "id": "S11",
+      "title": "Copernicus ERA5 single-level hourly catalogue",
+      "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=overview",
+      "read_status": "PRIMARY_METADATA_READ",
+      "rights": "Catalogue displays CC-BY licence; upstream Open-Meteo access terms are separate",
+      "finding": "DOI 10.24381/cds.adbb2d47; 1940 onward, about five-day early-release latency, possible revision",
+      "spatial_temporal_units_quality": "Global 0.25 degree atmospheric grid, hourly; native variable-specific SI units; reanalysis estimate",
+      "access_cost_and_limit": "CDS login/terms for data; none used; existing small GitHub snapshot audited only",
+      "inherited_evidence": null
+    },
+    {
+      "id": "S12",
+      "title": "Farming Forecaster",
+      "url": "https://farmingforecaster.com.au/",
+      "read_status": "PRIMARY_PUBLIC_OVERVIEW_READ",
+      "rights": "No machine-readable data redistribution licence verified",
+      "finding": "Paddock sensor data plus modelling; seasonal pasture forecasts described by provider",
+      "spatial_temporal_units_quality": "Site-specific soil moisture/weather/pasture; depths, units, record coverage and API unknown",
+      "access_cost_and_limit": "Public overview A$0; no account, export, subscription or contact",
+      "inherited_evidence": null
+    },
+    {
+      "id": "S13",
+      "title": "DEA Water Observations Landsat v2.0.0",
+      "url": "https://knowledge.dea.ga.gov.au/data/product/dea-water-observations-landsat/",
+      "read_status": "PRIMARY_METADATA_READ",
+      "rights": "CC BY 4.0 product; preserve GA/DEA attribution",
+      "finding": "Wet/dry/invalid classification; 1986-08-16 onward",
+      "spatial_temporal_units_quality": "30 m, satellite acquisition support; daily product updates are not daily clear views; cloud/shadow masking",
+      "access_cost_and_limit": "Free metadata; no raster download or cloud compute",
+      "inherited_evidence": null
+    },
+    {
+      "id": "S14",
+      "title": "DEA Water Observations Sentinel-2 NRT",
+      "url": "https://knowledge.dea.ga.gov.au/data/product/dea-water-observations-sentinel-2-nrt/?tab=description",
+      "read_status": "PRIMARY_INDEX_READ",
+      "rights": "CC BY 4.0 stated by product page",
+      "finding": "Explicitly provisional, not validated, unknown accuracy",
+      "spatial_temporal_units_quality": "Acquisition-dependent water classification; selected tile/resolution/time availability to confirm",
+      "access_cost_and_limit": "Candidate metadata only; no emergency inference or raster ingestion",
+      "inherited_evidence": null
+    },
+    {
+      "id": "S15",
+      "title": "Copernicus GLO-30 DEM/DSM",
+      "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+      "read_status": "UPSTREAM_SOURCE_REGISTER_READ",
+      "rights": "Copernicus DEM specific licence and DLR/Airbus attribution; recheck selected asset",
+      "finding": "PR206 used small DSM neighborhood; DSM is not survey bare-earth terrain",
+      "spatial_temporal_units_quality": "About 30 m surface elevation m; vertical datum, acquisition era, slope uncertainty required",
+      "access_cost_and_limit": "No new DEM acquisition; costs/terms for selected access path must be checked",
+      "inherited_evidence": "https://github.com/simon947161/eco-agent-system/blob/c710f0ac1fef9d71a9eeb1d8373a1ca313bc41e8/docs/research/four-site-drought/p1/SOURCES_ZH.md"
+    },
+    {
+      "id": "S16",
+      "title": "BOM Geofabric v3.3",
+      "url": "https://www.bom.gov.au/water/geofabric/download.shtml",
+      "read_status": "UPSTREAM_SOURCE_REGISTER_READ",
+      "rights": "CC BY 4.0 in fixed upstream register; asset terms recheck before intake",
+      "finding": "Directed nextdownid/catchment/station topology; not active flow or pollutant attribution",
+      "spatial_temporal_units_quality": "Vector catchments/reaches, source CRS/version retained; topology gaps explicit",
+      "access_cost_and_limit": "Reuse PR206/PR129 evidence; no new service request",
+      "inherited_evidence": "https://github.com/simon947161/eco-agent-system/blob/c710f0ac1fef9d71a9eeb1d8373a1ca313bc41e8/docs/research/four-site-drought/p1/SOURCES_ZH.md"
+    },
+    {
+      "id": "S17",
+      "title": "ISRIC SoilGrids",
+      "url": "https://isric.org/explore/soilgrids/",
+      "read_status": "PRIMARY_METADATA_READ",
+      "rights": "CC BY 4.0",
+      "finding": "250 m soil-property predictions, six depth intervals, pixel uncertainty; REST service temporarily paused per current page",
+      "spatial_temporal_units_quality": "SOC, texture and other properties; units/depth/scale per layer; not temporal salinity observations",
+      "access_cost_and_limit": "Free metadata; no downloads or alternative API probing",
+      "inherited_evidence": null
+    },
+    {
+      "id": "S18",
+      "title": "BOM Australian Groundwater Explorer",
+      "url": "https://www.bom.gov.au/water/groundwater/explorer/",
+      "read_status": "PRIMARY_METADATA_READ",
+      "rights": "Provider-specific copyright: https://www.bom.gov.au/water/groundwater/explorer/copyright.shtml ; series rights not yet admitted",
+      "finding": "Bores/levels/salinity/hydrochemistry; NGIS geometry alone lacks all time series",
+      "spatial_temporal_units_quality": "Bore-specific dates, frequency, datum, screened depth, EC/chemistry units and QC to confirm",
+      "access_cost_and_limit": "Public catalogue; no bore records acquired; no private credentials",
+      "inherited_evidence": null
+    },
+    {
+      "id": "S19",
+      "title": "Argo GDAC data",
+      "url": "https://argo.ucsd.edu/data/data-from-gdacs/",
+      "read_status": "PRIMARY_METADATA_READ",
+      "rights": "Argo acknowledgement required; exact selected product terms to verify",
+      "finding": "Official profiles/trajectories/metadata with QC; real-time versus delayed mode, monthly DOI snapshots",
+      "spatial_temporal_units_quality": "Global sparse moving profiles, temperature/salinity/pressure by depth; coverage and cadence per float",
+      "access_cost_and_limit": "Free public data route; metadata only, no global download",
+      "inherited_evidence": null
+    },
+    {
+      "id": "S20",
+      "title": "HEAT Radar PNAS candidate DOI",
+      "url": "https://doi.org/10.1073/pnas.2619288123",
+      "read_status": "BIBLIOGRAPHIC_DISCOVERY_ONLY",
+      "rights": "Primary article licence not verified",
+      "finding": "Institutional search result links DOI: https://www.rcees.cas.cn/jz/202611/t20261124_8313391.html ; full text unavailable here",
+      "spatial_temporal_units_quality": "Shenzhen study; 1.27 C / 0.29 C / 1.5 billion kWh claims not verified in this audit",
+      "access_cost_and_limit": "No third-party mirror used to bypass access; no transferable benefit claim",
+      "inherited_evidence": null
+    },
+    {
+      "id": "S21",
+      "title": "Jodeiri, Romanov, Lygnerud 2026 waste heat/GSHP review",
+      "url": "https://www.iea-dhc.org/the-research/annexes/annex-xiv/annex-xiv-project-01",
+      "read_status": "PRIMARY_BIBLIOGRAPHY_AND_PROJECT_CONTEXT_READ",
+      "rights": "IEA project page public; article reuse licence not verified",
+      "finding": "DOI 10.1016/j.rser.2026.116917, RSER235:116917; seasonal/temperature constraints in project text",
+      "spatial_temporal_units_quality": "Literature/project context, not measured benefit at our sites",
+      "access_cost_and_limit": "No login or report download; no heat solver run",
+      "inherited_evidence": null
+    },
+    {
+      "id": "S22",
+      "title": "Sorknaes et al. 2026 excess heat methods review",
+      "url": "https://doi.org/10.1016/j.rser.2026.117000",
+      "read_status": "PUBLISHER_TEXT_AND_INSTITUTIONAL_METADATA_READ",
+      "rights": "CC BY 4.0 per Aalborg record https://vbn.aau.dk/en/publications/review-of-tools-and-methods-to-identify-excess-heat-potentials-in/",
+      "finding": "GIS/energy-system methods and spatial/time/temperature limits; exact claimed 253-study count not relied on",
+      "spatial_temporal_units_quality": "Literature synthesis, not local potential or causal benefit",
+      "access_cost_and_limit": "No supplemental spreadsheet acquisition; data described as available on request, no request sent",
+      "inherited_evidence": null
+    },
+    {
+      "id": "S23",
+      "title": "BOM Climate Data Online",
+      "url": "https://www.bom.gov.au/climate/data/",
+      "read_status": "CANDIDATE_NOT_FETCHED",
+      "rights": "Dataset/service-specific BOM terms not yet verified",
+      "finding": "Independent station precipitation/temperature candidate",
+      "spatial_temporal_units_quality": "Station history, relocation, units, 09:00 day and QC/missingness must be checked",
+      "access_cost_and_limit": "No request/download or paid service; candidate only",
+      "inherited_evidence": null
+    },
+    {
+      "id": "S24",
+      "title": "BOM Water Data Online gauge quality and provider terms",
+      "url": "https://www.bom.gov.au/waterdata/wiski-web-public/faq.htm",
+      "read_status": "UPSTREAM_SOURCE_REGISTER_READ",
+      "rights": "Provider attribution/CC conditions https://www.bom.gov.au/waterdata/wiski-web-public/copyright.htm ; do not generalise HRS licence",
+      "finding": "PR206 six gauges 224213/410001/410006/410059/410073/410106; rating/qualifier sensitivity",
+      "spatial_temporal_units_quality": "Daily mean cumec in frozen study; subdaily peak/ratings/releases absent",
+      "access_cost_and_limit": "No new gauge acquisition; selected future series must pass rights and QC",
+      "inherited_evidence": "https://github.com/simon947161/eco-agent-system/blob/c710f0ac1fef9d71a9eeb1d8373a1ca313bc41e8/docs/research/four-site-drought/p1/SOURCES_ZH.md"
+    },
+    {
+      "id": "S25",
+      "title": "SLGA soil catalogue",
+      "url": "https://esoil.io/TERNLandscapes/Public/Pages/SLGA/GetData-COGSDataStore_SLGA.html",
+      "read_status": "UPSTREAM_ACCESS_FAILURE_RETAINED",
+      "rights": "Asset-specific licence unverified in this audit",
+      "finding": "PR206 recorded HTTP401 for attempted COG read; no retry or access bypass",
+      "spatial_temporal_units_quality": "Soil layers/depths/units/uncertainty must be checked from permitted assets",
+      "access_cost_and_limit": "No request/download; metadata candidate only",
+      "inherited_evidence": "https://github.com/simon947161/eco-agent-system/blob/c710f0ac1fef9d71a9eeb1d8373a1ca313bc41e8/docs/research/four-site-drought/p1/SOURCES_ZH.md"
+    },
+    {
+      "id": "S26",
+      "title": "NOAA VIIRS/AVHRR NDVI CDR",
+      "url": "https://www.ncei.noaa.gov/products/climate-data-records/normalized-difference-vegetation-index",
+      "read_status": "UPSTREAM_SOURCE_REGISTER_READ",
+      "rights": "NOAA citation/reuse conditions from fixed upstream; selected granule terms/QC needed",
+      "finding": "PR206 NOAA-20 VIIRS v1, 0.05 degree daily QA; only 3/8 site-weeks accepted",
+      "spatial_temporal_units_quality": "NDVI dimensionless; clouds/snow/aerosol, sensor transition and land-cover representation critical",
+      "access_cost_and_limit": "No new data; not pasture mass or biodiversity",
+      "inherited_evidence": "https://github.com/simon947161/eco-agent-system/blob/c710f0ac1fef9d71a9eeb1d8373a1ca313bc41e8/docs/research/four-site-drought/p1/SOURCES_ZH.md"
+    }
+  ]
+}
