@@ -1,0 +1,300 @@
+{
+  "status": "PASS",
+  "checks_passed": 73,
+  "checks_failed": 0,
+  "scope": "Offline evidence integrity and bounded sample parsing; not empirical validation, not full historical quality assessment",
+  "checks": [
+    {
+      "name": "original_endpoint_remains_not_ready",
+      "passed": true
+    },
+    {
+      "name": "no_p2b_or_endpoint_change_authorized",
+      "passed": true
+    },
+    {
+      "name": "no_selected_p2b_files_or_admitted_targets",
+      "passed": true
+    },
+    {
+      "name": "frozen_protocol_minimums",
+      "passed": true
+    },
+    {
+      "name": "unique_source_ids",
+      "passed": true
+    },
+    {
+      "name": "all_four_routes_present",
+      "passed": true
+    },
+    {
+      "name": "all_requested_networks_screened",
+      "passed": true
+    },
+    {
+      "name": "no_candidate_silently_admitted",
+      "passed": true
+    },
+    {
+      "name": "rights_and_calibration_and_independence_recorded",
+      "passed": true
+    },
+    {
+      "name": "source_to_http_evidence_integrity",
+      "passed": true
+    },
+    {
+      "name": "sample_byte_hash_matches",
+      "passed": true
+    },
+    {
+      "name": "exactly_eight_rows_per_requested_channel",
+      "passed": true
+    },
+    {
+      "name": "raw_sample_equals_reported_rows",
+      "passed": true
+    },
+    {
+      "name": "sample_values_finite_and_in_file_range",
+      "passed": true
+    },
+    {
+      "name": "sample_qc_codes_zero",
+      "passed": true
+    },
+    {
+      "name": "sample_statistics_recomputed",
+      "passed": true
+    },
+    {
+      "name": "sample_half_hour_intervals",
+      "passed": true
+    },
+    {
+      "name": "sample_is_inspection_not_validation",
+      "passed": true
+    },
+    {
+      "name": "sample_attribution_and_license_present",
+      "passed": true
+    },
+    {
+      "name": "read_only_unauthenticated_requests",
+      "passed": true
+    },
+    {
+      "name": "per_request_caps_respected",
+      "passed": true
+    },
+    {
+      "name": "metadata_and_sample_bytes_recomputed",
+      "passed": true
+    },
+    {
+      "name": "only_one_small_observation_response",
+      "passed": true
+    },
+    {
+      "name": "HEAD_hash_not_misreported_as_file_hash",
+      "passed": true
+    },
+    {
+      "name": "login_redirect_query_redacted",
+      "passed": true
+    },
+    {
+      "name": "ACK_before_first_inspection",
+      "passed": true
+    },
+    {
+      "name": "A_within_quarter_and_local_cap",
+      "passed": true
+    },
+    {
+      "name": "half_day_and_zero_incremental_spend",
+      "passed": true
+    },
+    {
+      "name": "ten_existing_OzNet_candidates_parsed",
+      "passed": true
+    },
+    {
+      "name": "archive_labels_not_observation_coverage",
+      "passed": true
+    },
+    {
+      "name": "K14_gap_not_hidden",
+      "passed": true
+    },
+    {
+      "name": "relative_link:DECISION_MATRIX.md:sources.json",
+      "passed": true
+    },
+    {
+      "name": "relative_link:DECISION_MATRIX.md:LINEAGE.md",
+      "passed": true
+    },
+    {
+      "name": "relative_link:EVIDENCE_REPORT.md:evidence/inspection_results.json",
+      "passed": true
+    },
+    {
+      "name": "relative_link:EXECUTION_RECEIPT.md:VALIDATION.md",
+      "passed": true
+    },
+    {
+      "name": "relative_link:README.md:FOUNDER_BRIEF_ZH.md",
+      "passed": true
+    },
+    {
+      "name": "relative_link:README.md:DECISION_MATRIX.md",
+      "passed": true
+    },
+    {
+      "name": "relative_link:README.md:EVIDENCE_REPORT.md",
+      "passed": true
+    },
+    {
+      "name": "relative_link:README.md:sources.json",
+      "passed": true
+    },
+    {
+      "name": "relative_link:README.md:NEXT_EXPERIMENT.md",
+      "passed": true
+    },
+    {
+      "name": "relative_link:README.md:LINEAGE.md",
+      "passed": true
+    },
+    {
+      "name": "relative_link:README.md:evidence/inspection_results.json",
+      "passed": true
+    },
+    {
+      "name": "relative_link:README.md:evidence/http_inspection.json",
+      "passed": true
+    },
+    {
+      "name": "relative_link:README.md:VALIDATION.md",
+      "passed": true
+    },
+    {
+      "name": "relative_link:README.md:EXECUTION_RECEIPT.md",
+      "passed": true
+    },
+    {
+      "name": "relative_link:README.md:CONVERSATION_RADAR.md",
+      "passed": true
+    },
+    {
+      "name": "relative_link:README.md:scope_gate.json",
+      "passed": true
+    },
+    {
+      "name": "relative_link:VALIDATION.md:DATA_ATTRIBUTION.md",
+      "passed": true
+    },
+    {
+      "name": "manifest_exact_inventory",
+      "passed": true
+    },
+    {
+      "name": "no_bulk_or_unlicensed_source_files",
+      "passed": true
+    },
+    {
+      "name": "artifact_hash:CONVERSATION_RADAR.md",
+      "passed": true
+    },
+    {
+      "name": "artifact_hash:DATA_ATTRIBUTION.md",
+      "passed": true
+    },
+    {
+      "name": "artifact_hash:DECISION_MATRIX.md",
+      "passed": true
+    },
+    {
+      "name": "artifact_hash:evidence/authority.json",
+      "passed": true
+    },
+    {
+      "name": "artifact_hash:evidence/gingin_8row_sample.txt",
+      "passed": true
+    },
+    {
+      "name": "artifact_hash:evidence/http_inspection.json",
+      "passed": true
+    },
+    {
+      "name": "artifact_hash:evidence/inspection_results.json",
+      "passed": true
+    },
+    {
+      "name": "artifact_hash:evidence/offline_a_parse_time.json",
+      "passed": true
+    },
+    {
+      "name": "artifact_hash:evidence/ozflux_variables.json",
+      "passed": true
+    },
+    {
+      "name": "artifact_hash:evidence/oznet_all10_index.json",
+      "passed": true
+    },
+    {
+      "name": "artifact_hash:evidence/oznet_archive_metadata.json",
+      "passed": true
+    },
+    {
+      "name": "artifact_hash:evidence/oznet_timebox.json",
+      "passed": true
+    },
+    {
+      "name": "artifact_hash:evidence/resource_receipt.json",
+      "passed": true
+    },
+    {
+      "name": "artifact_hash:EVIDENCE_REPORT.md",
+      "passed": true
+    },
+    {
+      "name": "artifact_hash:EXECUTION_RECEIPT.md",
+      "passed": true
+    },
+    {
+      "name": "artifact_hash:FOUNDER_BRIEF_ZH.md",
+      "passed": true
+    },
+    {
+      "name": "artifact_hash:LINEAGE.md",
+      "passed": true
+    },
+    {
+      "name": "artifact_hash:NEXT_EXPERIMENT.md",
+      "passed": true
+    },
+    {
+      "name": "artifact_hash:README.md",
+      "passed": true
+    },
+    {
+      "name": "artifact_hash:scope_gate.json",
+      "passed": true
+    },
+    {
+      "name": "artifact_hash:sources.json",
+      "passed": true
+    },
+    {
+      "name": "artifact_hash:validate_package.py",
+      "passed": true
+    },
+    {
+      "name": "artifact_hash:VALIDATION.md",
+      "passed": true
+    }
+  ]
+}
