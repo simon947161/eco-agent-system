@@ -1,0 +1,25 @@
+# Product Design handoff · held for review
+
+**Planning only.** No design, site, publication or contact is authorised here. Independent ChatGPT review of the fixed head and Founder review come first. Only approved passages of [the English source](PORTFOLIO_CONTENT_EN.md) may go forward. The [register](EVIDENCE_REGISTER.md) is for verification. The Founder separately approves any external sharing.
+
+## Reading sequence
+
+Aim for a short January discussion with a science and regional development mentor. Start with a choice someone might actually make on the ground. Give the reader one decision per page. Keep each caveat next to the claim it qualifies.
+
+| Page | Proposed treatment | Caption or prompt | Source and boundary |
+|---|---|---|---|
+| 1 · Opening | Title and a single question in text. | “What if the grassland is the habitat worth protecting?” | Original wording. No institutional marks or portrait. |
+| 2 · Land | Original two-column table pairing evidence with what it cannot resolve. Use the plan and the aerial-photo index entry as separate rows. | “Native grassland and past grazing can occur in the same place.” | [Case note](https://github.com/simon947161/civilization-dryland/blob/ec8dae06581eef44486d6b589ceaccf77722c923/docs/case_notes/Cooma-Kuma-research-2026-12-20/README.md) and [NPWS plan, PDF pp. 6, 17](https://www.environment.nsw.gov.au/sites/default/files/kuma-nature-reserve-plan-of-management-070611.pdf). Credit NSW National Parks and Wildlife Service, 2007. No image reproduction. |
+| 3 · Climate | A new horizontal range graphic for regional annual rainfall, high emissions only. Mark −32.9%, the −11.6% ensemble mean, zero and +10.5%. Place Cooma temperatures in separate text. | “The models include wetter and drier futures for the region. The range gives no local probability.” | [NSW snapshot, pp. 3, 7, 17](https://www.climatechange.environment.nsw.gov.au/sites/default/files/2024-08/NARCliM2-Snapshot-SouthEastTablelands.pdf). Use SSP3-7.0 for the rainfall range, 2080–2099 against 1990–2009. Label the mean directly. No probability shading. |
+| 4 · River | Two rows of labelled checks. Matched = station and units. Unresolved = measurement, time window, reporting day, time zone, quality flags and provenance. | “Six questions stayed open. The team withheld a ranking.” | [Comparison record](https://github.com/simon947161/eco-agent-system/blob/5b595995bd49403b403b420ef7e26fa664353e89/docs/tasks/task2111_2120_near_current_comparability/TASK2111_2120_FORMAL_BRIEF.md) and [release limits](https://github.com/simon947161/eco-agent-system/blob/5b595995bd49403b403b420ef7e26fa664353e89/docs/tasks/task2101_2110_mittagang_historical_characterisation/REAL_RUN_EVIDENCE_AND_VALIDATION.md). Method only. No gauge readings, copied charts, threshold colours or warning symbols. |
+| 5 · Communication | Set a short original equation in type. Seven emitting sectors less the net land sink gives the national balance. Show the 2024 year and unit in full. | “An annual net total can conceal changes in its components.” | [Climate Scorecard, 17 September 2026](https://www.climatescorecard.org/2026/09/australia-current-emission-levels/). Keep the closing credit and header spelling together. No publisher layout, text extracts or brand. |
+| 6 · Discussion | A proposed study in three steps, then room for a mentor’s questions. | “Choose comparable sites. Record management history. Repeat observations across seasons.” | Original proposal. Label as untested. No implication of field access or agreement. |
+| 7 · References | Short source titles, dates, live links and distinct human, AI and source credits. | “What was checked, and what remains open?” | Follow the English notes. Keep public articles distinct from research notes and software. No internal review documents in audience copy. |
+
+## Production limits for any later approved version
+
+- Page 3 must carry “© State of New South Wales and Department of Climate Change, Energy, the Environment and Water 2024”, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and a note that selected values were redrawn for educational discussion. Preserve the original meaning. No source photographs, maps, symbols or page captures.
+- A map might eventually help distinguish the town, reserve and region. Hold it until boundary alignment, scale, data rights and habitat sensitivity are checked. Do not trace satellite imagery or mark sensitive locations. Use the page 2 table in the meantime.
+- Use direct labels, high contrast, meaningful link text and text equivalents for every graphic. In greyscale the zero line, range endpoints and mean should remain distinct. Never rely on colour alone.
+- Keep first-person claims on hold unless the Founder confirms the exact contribution. Do not convert an image observation into a visit, a model range into odds, a withheld comparison into a water assessment or a submission credit into sole authorship.
+- No employer, university, government or mentor branding, endorsements, fundraising language, personal contact details or unpublished evidence. Stop if use, rights or attribution changes.
