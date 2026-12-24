@@ -43,16 +43,19 @@ async function main(){
   await check("document.readyState==='complete' && $('choices').children.length===3")
   await key('Tab',9);await check("document.activeElement.id==='lang'")
   await key('Enter',13);await check('en===1')
-  if(width===1280)await shot('desktop.png')
+  await check("($('size').click(),document.body.classList.contains('large'))")
   for(let l=1;l>=0;l--){
    for(let j=0;j<3;j++){
     await check("($('tabs').children["+j+"].click(),m==="+j+")")
     for(let i=0;i<3;i++){
      await check("($('choices').children["+i+"].click(), $('feedback').textContent.includes(missions[m][5]["+i+"].split('|')["+l+"]) && document.documentElement.scrollWidth<=innerWidth && !$('next').hidden)")
     }
+    await check("document.querySelectorAll('#feedback .compare').length===2 && first[m]===0 && picks[m]===2")
+    if(width===1280&&l===1&&j===0)await shot('desktop.png')
     if(width===390&&l===0&&j===1)await shot('mobile.png')
    }
    await check("($('reset').click(),m===0 && picks.every(x=>x===-1) && $('next').hidden)")
+   await check("first.every(x=>x===-1)")
    if(l) await check("($('lang').click(),en===0)")
   }
   await check("[0,1,2].every(j=>{if(m!==j)return false;$('choices').children[0].click();$('next').click();return true}) && m===0")
@@ -65,7 +68,8 @@ async function main(){
    await check('picks[0]===0')
    console.log(width,'touch OK')
   }
-  console.log(width,'18 choices, overflow, language, Tab/Enter, reset and next OK')
+  await check("($('size').click(),!document.body.classList.contains('large'))")
+  console.log(width,'large text, comparisons, 18 choices, overflow, language, Tab/Enter, reset and next OK')
  }
  console.log('external requests',external.length,'errors',errors.length)
  if(external.length||errors.length)throw Error('unexpected browser activity')

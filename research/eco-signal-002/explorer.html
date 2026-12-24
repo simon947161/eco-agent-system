@@ -21,9 +21,16 @@ button[aria-pressed=true]{background:#ffdc83;border-color:#163d3d}
 #feedback:empty{display:none}.dots{letter-spacing:4px;font:bold 24px monospace}
 #care{padding:14px 0;border-top:1px dashed #6c928a;margin-top:14px}
 @media(max-width:760px){article{grid-template-columns:1fr}header{padding:12px 0}header strong{width:100%}aside svg{max-height:225px}nav{gap:5px}nav button{font-size:16px}.caption{padding:12px 18px}section{padding:18px}}
+body.large{font-size:23px}body.large h1{font-size:1.65em}
+body.large nav button{font-size:19px}
+button{touch-action:manipulation;min-height:52px;overflow-wrap:anywhere}
+section,aside{min-width:0;overflow-wrap:anywhere}
+#feedback p:first-child{font-weight:800}
+#feedback p.compare{border-left:4px solid #176258;padding-left:12px;background:#fff9e8}
+@media(max-width:420px){header{gap:6px}header button{padding:8px}nav button{min-width:0}}
 </style>
 <main>
-<header><strong id="brand"></strong><button id="lang"></button><button id="reset"></button></header>
+<header><strong id="brand"></strong><button id="lang"></button><button id="size"></button><button id="reset"></button></header>
 <nav id="tabs"></nav>
 <article>
 <aside><div id="scene" aria-hidden="true"></div><div class="caption"><small id="tag"></small><p id="observe"></p><p id="care"></p></div></aside>
@@ -82,7 +89,12 @@ const missions=[
 '在想象实验里，两面镜子每转一圈也会闪两次。|In our thought experiment, two mirrors flash twice with every turn.',
 ['规律也可能自然产生，不能证明意图。|Regularity can arise without intention.','这是一种解释。换个角度还能看到吗？|One possible cause. Would a different angle change it?','可以请另一位观察者独立核对。|Ask another observer to check independently.'],
 '纯属虚构，没有外星接触或意识证据。只想象观察，不发送信号。|Fiction only. No alien contact or proof of consciousness. Imagine observing, never transmit.']]
-let en=0,m=0,picks=[-1,-1,-1]
+let en=0,m=0,picks=[-1,-1,-1],first=[-1,-1,-1]
+const prompts=[
+ '哪一次观察让你改变了想法？不要让狗再叫来试验。|Which observation changed your mind? Never make a dog bark to test an idea.',
+ '如果把每个间隔都缩短一半，哪些特征会保留？|If every gap were halved, what would stay the same?',
+ '怎样区分镜子反光和故意发信？可以先画出另一种解释。|How could you tell a reflection from a message? Sketch another explanation.'
+]
 const t=s=>s.split('|')[en]
 function button(parent,label,action){
  const b=document.createElement('button')
@@ -93,6 +105,12 @@ function draw(){
  const [,question,obs,opts,evidence,tips,care]=missions[m],i=picks[m]
  $('brand').textContent='✳ '+t('自然信号探险|Nature Dialogue Explorer')
  $('lang').textContent=en?'中文':'English'
+ $('lang').lang=en?'zh-CN':'en'
+ $('size').textContent=t('大字|Large text')
+ $('size').setAttribute('aria-pressed',document.body.classList.contains('large'))
+ $('tabs').setAttribute('aria-label',t('选择任务|Choose a mission'))
+ $('choices').setAttribute('role','group')
+ $('choices').setAttribute('aria-labelledby','title')
  $('reset').textContent=t('重新开始|Reset')
  $('tabs').replaceChildren()
  missions.forEach((a,j)=>button('tabs',(picks[j]>=0?'✓ ':j+1+' ')+t(a[0]),()=>go(j)).setAttribute('aria-current',j===m))
@@ -103,13 +121,20 @@ function draw(){
  $('title').textContent=t(question)
  $('choices').replaceChildren()
  opts.forEach((o,j)=>button('choices','ABC'[j]+'　'+t(o),()=>{
+   if(first[m]<0)first[m]=j
    picks[m]=j;draw();$('choices').children[j].focus();$('feedback').scrollIntoView({block:'nearest'})
  }).setAttribute('aria-pressed',j===i))
  $('feedback').replaceChildren()
  if(i<0)$('feedback').textContent=t('✦ 选一种解释，翻开证据卡。你随时可以改变想法。|✦ Choose an explanation to reveal the evidence. You can always change your mind.')
  if(i>=0){
-  for(const s of ['✦ '+t('证据卡|Evidence'),t(evidence),t(tips[i]),t('试试另一种解释。|Try another explanation.')]){
-   const p=document.createElement('p');p.textContent=s;$('feedback').append(p)
+  const lines=['✦ '+t('证据卡|Evidence'),t(evidence)]
+  if(first[m]!==i)lines.push(t('最初想法 · |First idea · ')+t(opts[first[m]])+' — '+t(tips[first[m]]))
+  lines.push(t('现在的想法 · |Current idea · ')+t(opts[i])+' — '+t(tips[i]))
+  lines.push(first[m]===i?t('试试另一种解释。|Try another explanation.'):t(prompts[m]))
+  for(const [k,s] of lines.entries()){
+   const p=document.createElement('p');p.textContent=s
+   if(k>=2 && k<lines.length-1)p.className='compare'
+   $('feedback').append(p)
   }
  }
  $('next').hidden=i<0
@@ -117,7 +142,8 @@ function draw(){
 }
 function go(j){m=j;draw();$('title').focus();$('tabs').scrollIntoView({block:'start'})}
 $('lang').onclick=()=>{en=1-en;draw()}
-$('reset').onclick=()=>{picks.fill(-1);go(0)}
+$('size').onclick=()=>{document.body.classList.toggle('large');draw()}
+$('reset').onclick=()=>{picks.fill(-1);first.fill(-1);go(0)}
 $('next').onclick=()=>{const j=picks.indexOf(-1);if(j<0)$('reset').click();else go(j)}
 draw()
 </script></html>
