@@ -1,0 +1,2 @@
+# CLIMATEOS-WEEKLY-INTAKE-20261224
+[Founder scope and stop gates](https://github.com/simon947161/eco-agent-system/issues/249) · L3, AREP 01–14. Reconcile before new work, review CLIMATEOS-COMPOUND-001 and test only synthetic logic. Read-only adjacent leads. Separate #248 under shared 4h/A$0. No operational edits, downloads of datasets, training, paid services, deployment or merge. Independent ChatGPT assessment then Founder gate.
