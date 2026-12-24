@@ -31,8 +31,8 @@ def verified(window, annotations):
             raise ValueError("overlap requires adjudication")
         spans.append((a,b))
         entries.append(dict(id=row["id"], start=row["onset"], end=row["offset"], label="bark"))
-    result = dog.report({"source":"reviewed intervals", "from":window["from"],
-                         "until":window["until"], "events":entries})
+    result = dog._aggregate({"source":"reviewed intervals", "from":window["from"],
+                             "until":window["until"], "events":entries}, gap=5)
     result.update(window=window, ledger=annotations, status="reviewed intervals only")
     return result
 

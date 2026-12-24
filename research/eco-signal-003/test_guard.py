@@ -20,6 +20,8 @@ class Guard(unittest.TestCase):
             self.assertRaises(ValueError, dog.report, doc)
             del doc["scope"]
             self.assertRaises(ValueError, dog.report, doc)
+            doc["source"] = "other recorder"
+            self.assertRaises(ValueError, dog.report, doc)
 
     def test_midnight(self):
         r = verified(self.w, self.a)
