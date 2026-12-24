@@ -114,4 +114,3 @@ def sweep(check):
                         min_nonreturn=min(missed,default=None),resolution=2/n,
                         sign_crossings=roots['roots_m']))
     return rows,metrics
-

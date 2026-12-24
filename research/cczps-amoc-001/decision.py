@@ -66,4 +66,3 @@ def benchmark():
                          median=median(loss),regret=mean(regret),miss=missed,false=false,
                          refused=refused,coverage=1-refused/len(group),feasible=1))
     return rows,summary
-

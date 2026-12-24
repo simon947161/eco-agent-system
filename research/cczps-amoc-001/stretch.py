@@ -36,4 +36,3 @@ with open('results/refinement.json','w') as f:
         end=datetime.now(timezone.utc).isoformat(),
         revision=subprocess.check_output(['git','log','-1','--format=%H','--','stretch.py'],text=True).strip()),f,indent=2)
     f.write('\n')
-

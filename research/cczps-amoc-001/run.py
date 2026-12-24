@@ -49,4 +49,3 @@ save('sensitivity.csv',[dict(model=name,h=h,x=x,y=y,hit=t)
 meta.update(wall_s=time.perf_counter()-start,cpu_s=time.process_time()-cpu)
 (out/'summary.json').write_text(json.dumps(meta,indent=2)+'\n')
 print(meta['unique_paths'],meta['completed'],meta['censored'],meta['wall_s'])
-

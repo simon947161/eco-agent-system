@@ -25,4 +25,3 @@ def bind(ref, names):
 bind(STATE, ['Rejection','need','canonical','digest','covariance_check'])
 bind(DESF, ['require','contours'])
 strength = derive_evidence_strength({'source':'concept study','strength':'low'})
-

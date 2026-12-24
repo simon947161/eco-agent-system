@@ -1,0 +1,43 @@
+{
+  "start": "2026-12-24T07:24:58.849708+00:00",
+  "python": "3.14.4",
+  "revision": "4c30580ea252fa71cdfe3722a6835261aaa4b465",
+  "sources": [
+    "cf91e4a061341bc33d16400bcf4c6a2c2817aa65:cczps_lite/integration/earth_system_coupling/state.py",
+    "10e08fa842e00b73baaeafb5090da5ddae505caf:docs/tasks/climateos_desf_001/p1/experiment.py"
+  ],
+  "dt": 0.01,
+  "files": {
+    "physics.csv": {
+      "rows": 7084,
+      "digest": "54d3e34a25477de302f2dd6da6a8d7d5d7b3b5bd47d80b036682cca5955927d5"
+    },
+    "metrics.csv": {
+      "rows": 132,
+      "digest": "7b63cf88dc142dac90ea4362b1357260d27ad237f5c6dfdd5cff4881d144cdfa"
+    },
+    "possibilities.csv": {
+      "rows": 3840,
+      "digest": "7c61fa1f6ba3152f63e498db66ea4c7ba017f05adf91a4fc6397ae024311c081"
+    },
+    "policies.csv": {
+      "rows": 28,
+      "digest": "a8bf63175e77e0e629a2d46aa34425e650751c11ce528ada4d3049022b5fc498"
+    },
+    "equilibria.csv": {
+      "rows": 9,
+      "digest": "1be2d339c82763da22d700c2d2614bb800cec40e8b2a0cc72a501048a051002e"
+    },
+    "sensitivity.csv": {
+      "rows": 25,
+      "digest": "27cb3df544b16f5a66518895600f06f4b38a6b899c34cdab8da72568b034bc12"
+    }
+  },
+  "unique_paths": 3542,
+  "completed": 7084,
+  "failed": 0,
+  "censored": 3025,
+  "max_salt_step_residual": 1.0658141036401503e-14,
+  "wall_s": 8.14153709996026,
+  "cpu_s": 8.03125
+}
