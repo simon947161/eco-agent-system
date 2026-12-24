@@ -1,0 +1,6 @@
+# Independent acceptance requested • #253
+
+1. Read the ACK and final receipt in #253. Pin the full remote SHA recorded there, compare its parent to 5b595995bd49403b403b420ef7e26fa664353e89 and verify only additions inside research/eco-signal-001. Check Draft/unmerged status independently.
+2. Review dog.py, eco.py, test_signal.py, events.json. Run README commands from this directory. Compare JSON structurally and check all nine tests. Change gap to 4 for two bouts with unchanged minutes. Verify late releases raise and test station never supplies train controls.
+3. Review SOURCE_REGISTER.md and EXECUTION_RECEIPT.md before independently retrieving only the linked 3949-byte CC BY file if permitted. Run python -B replicate.py with its path. Compare reproduction.txt, especially the reversed field order in I and negative K delta. Independently check offsets and denominators. Do not execute MATLAB.
+4. Read BRIEF_ZH.md, DEPENDENCY_REUSE_MAP.md, SCHEMA.md, VALIDATION.md, CHILD_EXPLORER_CONCEPT.md, GENERAL_RESEARCH_NOTE.md, CRP.md and NEXT_SESSION.md. Record evidence, unresolved items and scope decision separately. No authority to merge, deploy, trial, capture, continue building or make public claims.

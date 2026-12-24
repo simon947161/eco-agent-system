@@ -1,0 +1,100 @@
+{
+  "source": "SYNTHETIC",
+  "gap_seconds": 5.0,
+  "window": [
+    "2026-01-01T12:00:00Z",
+    "2026-01-01T12:01:00Z"
+  ],
+  "days": [
+    {
+      "day": "2026-01-01",
+      "minutes": 0.25,
+      "events": 2,
+      "events_per_hour": 120.0,
+      "bout_count": 1,
+      "bouts": [
+        [
+          "2026-01-01T12:00:05+00:00",
+          "2026-01-01T12:00:25+00:00"
+        ]
+      ],
+      "no_accepted_bark": [
+        [
+          "2026-01-01T12:00:00+00:00",
+          "2026-01-01T12:00:05+00:00"
+        ],
+        [
+          "2026-01-01T12:00:15+00:00",
+          "2026-01-01T12:00:20+00:00"
+        ],
+        [
+          "2026-01-01T12:00:25+00:00",
+          "2026-01-01T12:01:00+00:00"
+        ]
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "b",
+      "start": "2026-01-01T12:00:20Z",
+      "end": "2026-01-01T12:00:25Z",
+      "label": "bark",
+      "context": "unknown",
+      "confidence": null
+    },
+    {
+      "id": "a",
+      "start": "2026-01-01T12:00:05Z",
+      "end": "2026-01-01T12:00:15Z",
+      "label": "bark",
+      "confidence": 0.8,
+      "context": "door moved",
+      "note": "observed together, cause unknown"
+    },
+    {
+      "id": "c",
+      "start": "2026-01-01T12:00:40Z",
+      "end": "2026-01-01T12:00:44Z",
+      "label": "other",
+      "confidence": 0.99,
+      "note": "false candidate",
+      "context": "unknown"
+    },
+    {
+      "id": "d",
+      "start": "2026-01-01T12:00:48Z",
+      "end": "2026-01-01T12:00:49Z",
+      "label": "unknown",
+      "context": "unknown",
+      "confidence": null
+    }
+  ],
+  "corrections": [
+    {
+      "id": "a",
+      "before": {
+        "label": "candidate",
+        "context": null,
+        "note": null
+      },
+      "after": {
+        "label": "bark",
+        "context": "door moved",
+        "note": "observed together, cause unknown"
+      }
+    },
+    {
+      "id": "c",
+      "before": {
+        "label": "candidate",
+        "note": null
+      },
+      "after": {
+        "label": "other",
+        "note": "false candidate"
+      }
+    }
+  ],
+  "abstained": 1
+}
