@@ -1,0 +1,86 @@
+{
+  "source": "SYNTHETIC_ONLY",
+  "gap_seconds": 5,
+  "window": {
+    "status": "observed",
+    "record": "SYNTHETIC-01",
+    "from": "2026-01-01T23:59:58Z",
+    "until": "2026-01-02T00:00:03Z"
+  },
+  "days": [
+    {
+      "day": "2026-01-01",
+      "minutes": 0.005,
+      "events": 1,
+      "events_per_hour": null,
+      "bout_count": 1,
+      "bouts": [
+        [
+          "2026-01-01 23:59:59.700000+00:00",
+          "2026-01-02 00:00:00+00:00"
+        ]
+      ],
+      "no_accepted_bark": null,
+      "interval_fragments": 1
+    },
+    {
+      "day": "2026-01-02",
+      "minutes": 0.005,
+      "events": 0,
+      "events_per_hour": null,
+      "bout_count": 1,
+      "bouts": [
+        [
+          "2026-01-02 00:00:00+00:00",
+          "2026-01-02 00:00:00.300000+00:00"
+        ]
+      ],
+      "no_accepted_bark": null,
+      "interval_fragments": 1
+    }
+  ],
+  "events": [
+    {
+      "id": "e1",
+      "start": "2026-01-01T23:59:59.700Z",
+      "end": "2026-01-02T00:00:00.300Z",
+      "label": "bark",
+      "context": "unknown",
+      "confidence": null
+    }
+  ],
+  "corrections": [],
+  "abstained": 0,
+  "ledger": [
+    {
+      "record": "SYNTHETIC-01",
+      "id": "e1",
+      "verified": true,
+      "evidence": "SYNTHETIC-independent-1",
+      "onset": "2026-01-01T23:59:59.700Z",
+      "offset": "2026-01-02T00:00:00.300Z"
+    }
+  ],
+  "status": "SYNTHETIC_ONLY",
+  "official": false,
+  "approval": {
+    "scope": "SYNTHETIC_ONLY",
+    "approval": "FIXTURE_REPLAY_ONLY",
+    "reviewer": "SIMULATED-REVIEWER",
+    "annotation_version": "fixture-v1",
+    "record": "SYNTHETIC-01",
+    "source_sha256": "a71589754e70c4bca04c63c8ab2b3669962f4fb8f0867ec902955d0c4088efe4",
+    "annotation_sha256": "269acb593c1652e5e200a8b3d68bff2742589b346fb676efa00f8b9ad0a622ab",
+    "window": {
+      "status": "observed",
+      "record": "SYNTHETIC-01",
+      "from": "2026-01-01T23:59:58Z",
+      "until": "2026-01-02T00:00:03Z"
+    },
+    "effort_s": 5,
+    "event_ids": [
+      "e1"
+    ]
+  },
+  "unique_events": 1
+}

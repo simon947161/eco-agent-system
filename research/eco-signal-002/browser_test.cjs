@@ -51,11 +51,18 @@ async function main(){
      await check("($('choices').children["+i+"].click(), $('feedback').textContent.includes(missions[m][5]["+i+"].split('|')["+l+"]) && document.documentElement.scrollWidth<=innerWidth && !$('next').hidden)")
     }
     await check("document.querySelectorAll('#feedback .compare').length===2 && first[m]===0 && picks[m]===2")
+    if(j===0){
+     await check("!$('puzzle').hidden && [0,1,2].every(i=>{ $('guesses').children[i].click();return guess===i && $('reveal').textContent.includes(en?'false alarm':'误报') && document.documentElement.scrollWidth<=innerWidth })")
+     const ax=await send('Accessibility.getFullAXTree')
+     if(!ax.nodes.some(n=>n.role.value==='button'&&n.name.value===(l?'Not enough clues':'线索不够')))throw Error('accessible name missing')
+     await check("($('lang').click(),$('lang').click(),guess===2&&$('reveal').textContent.includes(en?'false alarm':'误报'))")
+     if(l===0&&width===390)await shot('../eco-signal-004/lesson.png')
+    }
     if(width===1280&&l===1&&j===0)await shot('desktop.png')
     if(width===390&&l===0&&j===1)await shot('mobile.png')
    }
    await check("($('reset').click(),m===0 && picks.every(x=>x===-1) && $('next').hidden)")
-   await check("first.every(x=>x===-1)")
+   await check("first.every(x=>x===-1)&&guess===-1&&$('puzzle').hidden")
    if(l) await check("($('lang').click(),en===0)")
   }
   await check("[0,1,2].every(j=>{if(m!==j)return false;$('choices').children[0].click();$('next').click();return true}) && m===0")
@@ -69,7 +76,7 @@ async function main(){
    console.log(width,'touch OK')
   }
   await check("($('size').click(),!document.body.classList.contains('large'))")
-  console.log(width,'large text, comparisons, 18 choices, overflow, language, Tab/Enter, reset and next OK')
+  console.log(width,'large text, comparisons, 18 choices + 6 puzzle choices, AX button name, overflow, language, Tab/Enter, reset and next OK')
  }
  console.log('external requests',external.length,'errors',errors.length)
  if(external.length||errors.length)throw Error('unexpected browser activity')

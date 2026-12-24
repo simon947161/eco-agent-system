@@ -1,0 +1,9 @@
+# P0 disposition
+
+[Prior review](https://github.com/simon947161/eco-agent-system/issues/267#issuecomment-8031404969) demonstrated that any nonempty evidence string passed a caller assertion. That path is now closed. No authorized real approval issuer, trusted reviewer directory or independently signed ledger was supplied. **Real approvals BLOCKED.** Never change a source label to manufacture verification.
+
+The 003 boundaries CLI admits only the exact archived synthetic fixture. A code-pinned digest fixes the canonical approval record independently of caller input. It binds window source SHA256 (synthetic metadata only, no WAV), UTC boundaries, 5 seconds effort, ordered annotation digest including record, ID, evidence, onset and offset, simulated reviewer, version and replay-only disposition. Canonical JSON uses sorted keys, compact separators, ASCII escaping and no nonfinite values. Unknown or missing windows return no daily series. No caller-provided approval fields. The digest establishes fixture identity, not reviewer authentication. Anyone able to replace code can change the trust policy.
+
+The midnight event contributes 0.3 seconds to each day, one distinct onset on day one, zero on day two. Interval fragments are separate. Daily rates and no-bark windows are suppressed. All returned summaries are explicitly synthetic or unobserved. Historical 003 outputs describe the prior version only. The legacy dog.py synthetic demo remains a simulator, never an approval endpoint.
+
+Prediction JSON is intentionally not accepted. Future real approval would require separately governed reviewer identity and authorization, immutable raw content digest, verified observation clock and effective effort, source-specific annotation revision and boundaries, revocation and independent review. No identity or signing material is in this project.
