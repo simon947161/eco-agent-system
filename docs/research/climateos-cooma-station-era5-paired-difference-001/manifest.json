@@ -1,0 +1,66 @@
+{
+  "source": "NOAA Global Historical Climatology Network Daily (GHCN-D), NODD AWS csv.gz/by_station, accessed 2026-12-24",
+  "license": "CC0-1.0 per https://registry.opendata.aws/noaa-ghcn/ ; attribution requested; no endorsement. Derived coverage only.",
+  "schema": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt",
+  "metadata": {
+    "url": "https://noaa-ghcn-pds.s3.amazonaws.com/ghcnd-stations.txt",
+    "utc": "2026-12-24T11:01:01.3219167Z",
+    "bytes": 11441526,
+    "sha256": "c0269123866a93632092b211a78aa8263a48ebcf8636e361b80351d1b6822056"
+  },
+  "era_product": "Open-Meteo Historical API ERA5 hourly GMT, nearest 0.25 degree, no elevation correction, CC BY 4.0, free API non-commercial, modified Copernicus Climate Change Service information",
+  "units": "hourly instantaneous degC, preceding hour mm incl snow water equivalent",
+  "sites": {
+    "ASN00070217": {
+      "station": {
+        "url": "https://noaa-ghcn-pds.s3.amazonaws.com/csv.gz/by_station/ASN00070217.csv.gz",
+        "utc": "2026-12-24T11:01:11.2574748Z",
+        "bytes": 172963,
+        "sha256": "2a31004459a8f398f8c4a75f32647db1aa7f604272e7fe8857bf81eac2a2de3b"
+      },
+      "position": [
+        -36.2939,
+        148.9725,
+        930
+      ],
+      "era": {
+        "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-36.2939&longitude=148.9725&start_date=2014-12-30&end_date=2025-01-01&hourly=temperature_2m,precipitation&models=era5&timezone=GMT&cell_selection=nearest&elevation=nan",
+        "sha256": "2f19a9ec87c98d28c1c9c8e908e79e73255a68fd8ad92728589bb56e339631ed",
+        "bytes": 2508906,
+        "utc": "2026-12-24T11:23:41.1324634Z"
+      },
+      "cell": [
+        -36.25,
+        149.0,
+        936.0
+      ],
+      "grid_file": "217.json"
+    },
+    "ASN00070278": {
+      "station": {
+        "url": "https://noaa-ghcn-pds.s3.amazonaws.com/csv.gz/by_station/ASN00070278.csv.gz",
+        "utc": "2026-12-24T11:01:12.7426348Z",
+        "bytes": 239556,
+        "sha256": "52ebc383a241bab6198639613f1fb966403a361535c22f244b1d2a04d95e4d0f"
+      },
+      "position": [
+        -36.2318,
+        149.1243,
+        778
+      ],
+      "era": {
+        "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-36.2939&longitude=148.9725&start_date=2014-12-30&end_date=2025-01-01&hourly=temperature_2m,precipitation&models=era5&timezone=GMT&cell_selection=nearest&elevation=nan",
+        "sha256": "2f19a9ec87c98d28c1c9c8e908e79e73255a68fd8ad92728589bb56e339631ed",
+        "bytes": 2508906,
+        "utc": "2026-12-24T11:23:41.1324634Z"
+      },
+      "cell": [
+        -36.25,
+        149.0,
+        936.0
+      ],
+      "grid_file": "217.json"
+    }
+  },
+  "grid_note": "One native cell shared by both nearest points. No second retrieval. Visitors is 0.0007 degrees west of the longitude midpoint."
+}
