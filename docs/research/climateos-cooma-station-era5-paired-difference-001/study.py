@@ -97,7 +97,7 @@ def write(name, rows):
 
 def build(sid, meta, src, grid):
     raw=checked(Path(src)/(sid+'.csv.gz'),meta['station'])
-    t,p=hourly(json.loads(checked(Path(grid)/(sid[-3:]+'.json'),meta['era'])),meta['cell'])
+    t,p=hourly(json.loads(checked(Path(grid)/meta['grid_file'],meta['era'])),meta['cell'])
     stream=csv.reader(gzip.decompress(raw).decode('ascii').splitlines())
     out=[row+windows(t,p,48+24*i) for i,row in enumerate(station(stream,sid))]
     write(sid+'_daily.csv',[FIELDS]+out)
