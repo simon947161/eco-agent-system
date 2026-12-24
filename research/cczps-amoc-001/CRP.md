@@ -1,0 +1,3 @@
+# CRP • CCZPS 2.0 / AMOC / EcoEngine / DESF / ClimateOS Monitor
+
+Core question: can retaining disagreement across local recovery, basin geometry and transition mechanisms improve bounded decisions under deep uncertainty? Synthetic stress test found selection effects and adverse refusal cost. Added value over minimax regret NOT_SUPPORTED. DMDU, RDM and DAPP remain methodological references. Evidence index: VERIFICATION, DECISION_BENCHMARK, SOURCE_REGISTER, EXECUTION_RECEIPT and results/. Open questions include structural diversity, SI, independent observations, rate dependence and site-specific mechanisms. Independent review precedes any continuation.
