@@ -1,0 +1,36 @@
+{
+  "dataset": "NOAA Global Historical Climatology Network Daily (GHCN-D), NODD AWS csv.gz/by_station, accessed 2026-12-24",
+  "license": "CC0-1.0 per https://registry.opendata.aws/noaa-ghcn/ ; attribution requested; no endorsement. Derived coverage only.",
+  "schema": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt",
+  "period": [
+    "19790101",
+    "20241231"
+  ],
+  "elements": [
+    "TMAX (0.1 C)",
+    "TMIN (0.1 C)",
+    "PRCP (0.1 mm)"
+  ],
+  "policy": "source a, blank MFLAG/QFLAG, valid daily triplets only; see DATA_ADMISSION.md",
+  "coverage": "coverage.json",
+  "files": [
+    {
+      "url": "https://noaa-ghcn-pds.s3.amazonaws.com/ghcnd-stations.txt",
+      "utc": "2026-12-24T11:01:01.3219167Z",
+      "bytes": 11441526,
+      "sha256": "c0269123866a93632092b211a78aa8263a48ebcf8636e361b80351d1b6822056"
+    },
+    {
+      "url": "https://noaa-ghcn-pds.s3.amazonaws.com/csv.gz/by_station/ASN00070217.csv.gz",
+      "utc": "2026-12-24T11:01:11.2574748Z",
+      "bytes": 172963,
+      "sha256": "2a31004459a8f398f8c4a75f32647db1aa7f604272e7fe8857bf81eac2a2de3b"
+    },
+    {
+      "url": "https://noaa-ghcn-pds.s3.amazonaws.com/csv.gz/by_station/ASN00070278.csv.gz",
+      "utc": "2026-12-24T11:01:12.7426348Z",
+      "bytes": 239556,
+      "sha256": "52ebc383a241bab6198639613f1fb966403a361535c22f244b1d2a04d95e4d0f"
+    }
+  ]
+}
