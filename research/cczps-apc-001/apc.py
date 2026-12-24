@@ -34,7 +34,7 @@ def csv_text(rows):
 def cases(config):
     axes = ('truth','shock','rate','noise','price')
     for seed in range(config['seed_start'],config['seed_start']+config['seeds']):
-        for v in itertools.product(*(config[k] for k in axes)):
+        for v in itertools.product(*(config[k] for k in ('truth','shocks','rates','noise','price'))):
             yield dict(seed=seed,**dict(zip(axes,v)),**{k:config[k] for k in ('budget','damage','risk')})
 
 
