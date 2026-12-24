@@ -1,0 +1,84 @@
+{
+  "start": "2026-12-24T07:55:53.783988+00:00",
+  "python": "3.14.4",
+  "revision": "77298f0698c07683d9bb8afc9e705ca867d5879d",
+  "inputs": {
+    "seed_start": 620731,
+    "seeds": 32,
+    "truth": [
+      "fold",
+      "store",
+      "lag",
+      "pulse"
+    ],
+    "shocks": [
+      0.16,
+      0.31,
+      0.46,
+      0.61
+    ],
+    "rates": [
+      0.07,
+      0.22,
+      0.38
+    ],
+    "noise": [
+      0.045,
+      0.16
+    ],
+    "price": [
+      0.2,
+      1.4
+    ],
+    "budget": 6,
+    "damage": 12,
+    "risk": 0.4
+  },
+  "dependencies": [
+    "cf91e4a061341bc33d16400bcf4c6a2c2817aa65:cczps_lite/integration/earth_system_coupling/",
+    "10e08fa842e00b73baaeafb5090da5ddae505caf:docs/tasks/climateos_desf_001/p1/experiment.py",
+    "f6d8ae7cf3ca6ed165355d3689d446b4925e6509:research/cczps-amoc-001/physics.py"
+  ],
+  "background": {
+    "state_hash": "3a6d100f4c0a2a0557c0a8b5725764c10e67854c9e92bcca7172b2ab8c729f7e",
+    "proposed": [
+      49.97573082251699,
+      49.980528914923745
+    ],
+    "water": [
+      49.97636918026046,
+      49.9810411305
+    ],
+    "closure": {
+      "iterations": 24,
+      "fixed_point_error": 9.061409400601406e-09,
+      "water_residual_kg_m2": 2.6957602816679582e-15,
+      "energy_residual_j_m2": 3.620516508817673e-08,
+      "evap_kg_m2": 0.03929484461976457,
+      "runoff_kg_m2": 0.0,
+      "closure": "surface_plus_atmosphere_enthalpy_and_water",
+      "boundary_heat_j_m2": [
+        -254.71379403618667,
+        -124.61207438541669
+      ],
+      "vented_water_kg_m2": [
+        0.000650481558430231,
+        0.0005774823359374126
+      ]
+    },
+    "diagnostic": [
+      -0.5011815409869769,
+      -0.5009479434749998
+    ],
+    "offset": 0.020042589689239537,
+    "quality": "Low"
+  },
+  "expected": 6144,
+  "status": "COMPLETE",
+  "failed": 0,
+  "raw_sha256": "19bae6423b920498ff53b2fccc7f16ce23412cc0db433958987653746f687a5e",
+  "completed": 6144,
+  "wall_s": 9.87612390005961,
+  "cpu_s": 9.78125,
+  "end": "2026-12-24T07:56:03.653939+00:00"
+}
