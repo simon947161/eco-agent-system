@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "period": [
+    "2015-01-01",
+    "2025-01-01"
+  ],
+  "frozen": "5eb144ef09f29dd0ed40e9e291b588d393e5d5f9",
+  "path": "docs/research/climateos-cooma-station-era5-paired-difference-001/",
+  "grid": [
+    -36.25,
+    149.0,
+    936.0
+  ],
+  "point": [
+    -36.2939,
+    148.9725,
+    930
+  ],
+  "sources": {
+    "station": {
+      "url": "https://noaa-ghcn-pds.s3.amazonaws.com/csv.gz/by_station/ASN00070217.csv.gz",
+      "utc": "2026-12-24T11:01:11.2574748Z",
+      "bytes": 172963,
+      "sha256": "2a31004459a8f398f8c4a75f32647db1aa7f604272e7fe8857bf81eac2a2de3b"
+    },
+    "stations": {
+      "url": "https://noaa-ghcn-pds.s3.amazonaws.com/ghcnd-stations.txt",
+      "utc": "2026-12-24T11:01:01.3219167Z",
+      "bytes": 11441526,
+      "sha256": "c0269123866a93632092b211a78aa8263a48ebcf8636e361b80351d1b6822056"
+    },
+    "grid": {
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-36.2939&longitude=148.9725&start_date=2014-12-30&end_date=2025-01-01&hourly=temperature_2m,precipitation&models=era5&timezone=GMT&cell_selection=nearest&elevation=nan",
+      "sha256": "2f19a9ec87c98d28c1c9c8e908e79e73255a68fd8ad92728589bb56e339631ed",
+      "bytes": 2508906,
+      "utc": "2026-12-24T11:23:41.1324634Z"
+    },
+    "extra": {
+      "bytes": 6165350,
+      "sha256": "b50511f5726bea0d71f88d86112732713524fe4fd435e6623444f149a22b0592",
+      "utc": "2026-12-24T11:53:10.3383479Z",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-36.2939&longitude=148.9725&start_date=2015-01-01&end_date=2025-01-01&hourly=relative_humidity_2m,dew_point_2m,wind_speed_10m,surface_pressure,shortwave_radiation,et0_fao_evapotranspiration,snowfall,soil_moisture_0_to_7cm,soil_moisture_7_to_28cm,soil_moisture_28_to_100cm&models=era5&timezone=GMT&cell_selection=nearest&elevation=nan&wind_speed_unit=ms"
+    }
+  },
+  "station_license": "CC0-1.0 per https://registry.opendata.aws/noaa-ghcn/ ; attribution requested; no endorsement. QC-filtered station aggregates, modified for research.",
+  "grid_license": "Open-Meteo Historical API ERA5 hourly GMT, nearest 0.25 degree, no elevation correction, CC BY 4.0, free API non-commercial, modified Copernicus Climate Change Service information",
+  "derived": {
+    "ASN00070217_daily.csv": "95e73ad2fc3b9202f956a4d7a57c278276b74efc6c0fe4d26504c94ec146c0af",
+    "ASN00070217_monthly.csv": "0bb9a138d6bfbc4f9bc874f0165f14e50a96e35d837be488f6ae48f0a320eaee",
+    "ASN00070217_results.json": "378d41b59afdf74d9350d55d92de4f806e0de1dfb1e0778c5f79f51f2f400e61",
+    "manifest.json": "5226c8ea7508b7f0790975713105eb3e6c39f66f4399af5413ee116489c01c4a"
+  }
+}

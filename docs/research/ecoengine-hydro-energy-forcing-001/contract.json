@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "scope": "Cooma Airport 2015–24 label context only",
+  "key": [
+    "version",
+    "source",
+    "variable",
+    "start"
+  ],
+  "interval": "start inclusive, end_exclusive; UTC or nominal station_label only",
+  "provenance": "manifest.json sources by source; inventory.csv by variable/source",
+  "missing": "empty value + UNKNOWN; never zero",
+  "gates": {
+    "FORCING_ADMISSION": {
+      "status": "PARTIAL",
+      "requires": "full station support, documented variable clocks, footprint and missing radiation components for expanded use"
+    },
+    "WATER_CLOSURE_READY": {
+      "status": "BLOCKED",
+      "requires": "surveyed volume, synchronized stock endpoints and all water exchanges with uncertainty"
+    },
+    "ENERGY_CLOSURE_READY": {
+      "status": "BLOCKED",
+      "requires": "qualified footprint and net radiation, H, LE, G, storage and transport"
+    },
+    "CAUSAL_INTERVENTION_READY": {
+      "status": "BLOCKED",
+      "requires": "authorized intervention logs, assignment, overlap, measured outcome, physical and identification review"
+    }
+  },
+  "causal_candidate": {
+    "status": "DESIGN_ONLY",
+    "unit": "independent plot or interference cluster",
+    "required": [
+      "protocol_id",
+      "boundary_id",
+      "time_origin",
+      "dose_mm",
+      "timing",
+      "assignment",
+      "controls",
+      "pre_state",
+      "weather_vintage",
+      "confounders",
+      "mediators",
+      "outcome_and_horizon",
+      "overlap",
+      "spillover",
+      "negative_controls",
+      "uncertainty",
+      "physical_bounds",
+      "security_review"
+    ],
+    "refuse": [
+      "unsupported_geometry",
+      "post_treatment_leakage",
+      "unknown_assignment",
+      "extrapolation",
+      "unresolved_confounding",
+      "implausible_effect",
+      "no_independent_review"
+    ]
+  }
+}
