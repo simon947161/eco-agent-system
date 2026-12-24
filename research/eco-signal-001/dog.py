@@ -13,6 +13,9 @@ def utc(value):
 
 
 def report(doc, gap=5):
+    clip = doc.get("scope") == "clip" or doc["source"].startswith("ESC10 clip-relative")
+    if clip and any(r.get("label") == "bark" for r in doc["events"] + doc.get("reviews", [])):
+        raise ValueError("clip-level promotion forbidden")
     lo, hi = utc(doc["from"]), utc(doc["until"])
     if not lo < hi <= lo + timedelta(days=31) or not 0 <= gap <= 86400:
         raise ValueError("window/gap")
@@ -68,6 +71,9 @@ def report(doc, gap=5):
         days.append(dict(day=str(lo.date()), minutes=seconds/60, events=count,
                          events_per_hour=count*3600/(stop-lo).total_seconds(),
                          bout_count=len(bouts), bouts=bouts, no_accepted_bark=quiet))
+        if clip:
+            days[-1].update(minutes=None, events_per_hour=None, no_accepted_bark=None,
+                            bouts=None, bout_count=None, timing="UNVERIFIED")
         lo = stop
     return dict(source=doc["source"], gap_seconds=gap, window=[doc["from"], doc["until"]],
                 days=days, events=list(rows.values()), corrections=log,

@@ -21,9 +21,12 @@ def classify(path):
 
 
 def review(key, positive, reviews):
+    if any(edit.get("label", "unknown") not in ("candidate", "unknown", "other")
+           for edit in reviews):
+        raise ValueError("clip review cannot certify event boundaries")
     # Independent relative clock per file. Never concatenate clips.
     start, end = "1970-01-01T00:00:00Z", "1970-01-01T00:00:05Z"
-    return {"source": "ESC10 clip-relative epoch, not recording UTC",
+    return {"source": "ESC10 clip-relative epoch, not recording UTC", "scope": "clip",
             "from": start, "until": end, "events": [
                 dict(id=key, start=start, end=end, confidence=None,
                      label="candidate" if positive else "unknown")], "reviews": reviews}
@@ -32,8 +35,10 @@ def review(key, positive, reviews):
 def metrics(pairs):
     tp, fp, fn, tn = [pairs.count(x) for x in [(1,1), (0,1), (1,0), (0,0)]]
     return dict(TP=tp, FP=fp, FN=fn, TN=tn,
-                precision=tp/(tp+fp) if tp+fp else None, recall=tp/(tp+fn),
-                macro_F1=tp/(2*tp+fp+fn)+tn/(2*tn+fp+fn))
+                precision=tp/(tp+fp) if tp+fp else None,
+                recall=tp/(tp+fn) if tp+fn else None,
+                macro_F1=(tp/(2*tp+fp+fn)+tn/(2*tn+fp+fn)
+                          if tp+fn and tn+fp else None))
 
 
 def run(folder, edits):

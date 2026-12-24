@@ -1,0 +1,73 @@
+{
+  "source": "reviewed intervals",
+  "gap_seconds": 5,
+  "window": {
+    "status": "observed",
+    "record": "SYNTHETIC-01",
+    "from": "2026-01-01T23:59:58Z",
+    "until": "2026-01-02T00:00:03Z"
+  },
+  "days": [
+    {
+      "day": "2026-01-01",
+      "minutes": 0.005,
+      "events": 1,
+      "events_per_hour": 1800.0,
+      "bout_count": 1,
+      "bouts": [
+        [
+          "2026-01-01 23:59:59.700000+00:00",
+          "2026-01-02 00:00:00+00:00"
+        ]
+      ],
+      "no_accepted_bark": [
+        [
+          "2026-01-01 23:59:58+00:00",
+          "2026-01-01 23:59:59.700000+00:00"
+        ]
+      ]
+    },
+    {
+      "day": "2026-01-02",
+      "minutes": 0.005,
+      "events": 1,
+      "events_per_hour": 1200.0,
+      "bout_count": 1,
+      "bouts": [
+        [
+          "2026-01-02 00:00:00+00:00",
+          "2026-01-02 00:00:00.300000+00:00"
+        ]
+      ],
+      "no_accepted_bark": [
+        [
+          "2026-01-02 00:00:00.300000+00:00",
+          "2026-01-02 00:00:03+00:00"
+        ]
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "e1",
+      "start": "2026-01-01T23:59:59.700Z",
+      "end": "2026-01-02T00:00:00.300Z",
+      "label": "bark",
+      "context": "unknown",
+      "confidence": null
+    }
+  ],
+  "corrections": [],
+  "abstained": 0,
+  "ledger": [
+    {
+      "record": "SYNTHETIC-01",
+      "id": "e1",
+      "verified": true,
+      "evidence": "SYNTHETIC-independent-1",
+      "onset": "2026-01-01T23:59:59.700Z",
+      "offset": "2026-01-02T00:00:00.300Z"
+    }
+  ],
+  "status": "reviewed intervals only"
+}
