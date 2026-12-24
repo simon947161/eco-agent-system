@@ -151,7 +151,7 @@ if __name__=='__main__':
         serve(args.port)
     else:
         path=args.config or HERE/('benchmark.json' if args.mode=='run' else 'dev.json')
-        config=json.loads(path.read_text(encoding='utf8-sig'))
+        config=json.loads(path.read_text(encoding='utf-8-sig'))
         args.out.mkdir(exist_ok=False,parents=True)
         if args.mode=='run':
             batch(config,args.out)
