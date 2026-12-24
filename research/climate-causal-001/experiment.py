@@ -85,4 +85,3 @@ def run(case, seed):
 if __name__ == '__main__':
     cases = {'P1': P1, 'P2': ('water',)}[sys.argv[1]]
     print(json.dumps([run(c,s) for c in cases for s in (11,29,47)], indent=2))
-

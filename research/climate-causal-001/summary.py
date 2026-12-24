@@ -13,4 +13,3 @@ for path in ('P1.json', 'P2.json'):
               'max residual', max(r['max_residual'] or 0 for r in group))
         for key in ('raw','ols','aipw'):
             print(key, *(round(fmean(r[key][k] for r in group),4) for k in group[0][key]))
-

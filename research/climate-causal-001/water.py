@@ -10,4 +10,3 @@ def simulate(x, z, w, a):
     end = wet-et-drainage
     residual = end-initial-rain-irrigation+et+runoff+drainage
     return end, residual, et, runoff, drainage
-
