@@ -1,0 +1,2 @@
+# CLIMATEOS-ALP-TAIJI-001
+[Authorized v1.0](https://github.com/simon947161/eco-agent-system/issues/248) under shared [#249](https://github.com/simon947161/eco-agent-system/issues/249) ceiling. CLIMATEOS-ALP-DOWNSCALE-001 and CLIMATEOS-TAIJI-ENS-001 literature and rights review, isolated synthetic arithmetic and CLIMATEOS-POSSIBILITY-FUSION-001 design only. No external scripts, data downloads, training, paid services, production changes, merge or deployment.
