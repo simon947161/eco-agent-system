@@ -1,0 +1,17 @@
+# Archival evidence packet · no execution mandate
+[Issue #258](https://github.com/simon947161/eco-agent-system/issues/258) · [Draft #259](https://github.com/simon947161/eco-agent-system/pull/259) · prereg a767ce028d5e7a8b0c16c357d0c3093ab54c2afb · [immutable code, manifest, inputs and results](https://github.com/simon947161/eco-agent-system/tree/71d0b568131d65df8b5bad9e6ff8b0dd58ecf642/docs/research/observation-validation/CLIMATEOS-OBSERVATION-VALIDATION-001). Final documentation HEAD in #258 receipt. Source lineage #203 86fc57dba0d6da357888932c2f7f2bbaa7ef6bb3, #206 c710f0ac1fef9d71a9eeb1d8373a1ca313bc41e8 and #251 38fbbe3a663771fa95ffd60d37c03ddff4a22043. See manifest.json for raw SHA256, exact URLs and attribution.
+
+## What can constrain a local hypothesis?
+Do hot and low-rain monthly tails always coincide across four southeastern Australian cells? No. ERA5 UTC 0.25° reanalysis, strict local calendar P90/P10 from 1979–2014, tested 2015–24. Ten of 480 site-months, five distinct months. In December 2019 all four were hot, yet Tumut received 18.6 mm versus P10 18.15 and fails the dry test. Wagga Wagga passed by only 0.8 mm. No consecutive joint months or JJA joint detections. Dinner Plain joint rate below its marginal product cautions against assuming uniform positive dependence. Sparse counts and year resampling ranges including zero preclude strong association claims. SILO 0.05° rain-only check disagrees on 37 dry labels. No independent station truth, observed adaptive behaviour, loss or vulnerability measure.
+
+## Refusal boundaries
+[#252](https://github.com/simon947161/eco-agent-system/issues/252) P1 #254 f6d8ae7cf3ca6ed165355d3689d446b4925e6509 and P2 #257 fa591fb7ad09f31f47f2471225a96dc88c3fb7d4 frozen. Preserve [formal #256 decision](https://github.com/simon947161/eco-agent-system/issues/256#issuecomment-8027010496) and [four-layer supplement](https://github.com/simon947161/eco-agent-system/issues/256#issuecomment-8027499540). P2 NEGATIVE_EVIDENCE, gate NON_IDENTIFIABLE, partial mechanism support only. No P3. #233 54849da9952d12d58d69a92208cecb1e2bff8205 and #234 b1ff6cf1733f672f85128194f917f5484e2aa8bc supersede earlier lag analysis. Corrected .3556 and GPCP .8605 concern regional teleconnections only. No AMOC signal, warning, mirror-circulation attribution, CCZPS proof or governance recommendation.
+
+Layer | Future question only
+---|---
+L1 | Can another reviewer replay the registered detector and reject unsupported input?
+L2 | Would source disagreement alter an independently scored possibility range versus a simple comparator? No algorithm superiority established.
+L3 | Could future observed exposure and outcomes test adaptation under conflicting incentives, incomplete cooperation and free riding? Weather alone cannot.
+L4 | What multi-generational ecological and livelihood records would challenge stewardship hypotheses? Values cannot be inferred from tail counts.
+
+A future macro scenario would need independently tested links through regional pressure, moisture transport, rain, soil storage and energy partition with prespecified lags. Control ENSO/IOD/SAM, synoptic variability, warming, terrain, land use, wind and snow. Test sensitivity against held-out stations and years. Local contradictions could reject a proposed downscaling relationship, never identify global forcing by extrapolation. Local adaptation could change exposure or vulnerability without changing circulation hazard. No claim of AMOC reversal. ChatGPT alone returns reviewed evidence or refusal to #256. No dispatch.

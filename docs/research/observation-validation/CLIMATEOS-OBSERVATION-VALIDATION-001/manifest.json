@@ -1,0 +1,82 @@
+{
+  "silo-history.json.gz": {
+    "url": "https://raw.githubusercontent.com/simon947161/eco-agent-system/c710f0ac1fef9d71a9eeb1d8373a1ca313bc41e8/docs/research/four-site-drought/p1/sample/silo-history.json.gz",
+    "bytes": 26074,
+    "sha256": "3a91cd58b1382cba426004b15c3058d139312ed7386c75107498537bd425f152",
+    "utc": "2026-12-24T09:13:51.055699+00:00",
+    "stored": "silo-history.json.gz",
+    "license": "CC BY 4.0 Queensland Government SILO"
+  },
+  "silo-seasonal.json.gz": {
+    "url": "https://raw.githubusercontent.com/simon947161/eco-agent-system/c710f0ac1fef9d71a9eeb1d8373a1ca313bc41e8/docs/research/four-site-drought/p1/sample/silo-seasonal.json.gz",
+    "bytes": 15204,
+    "sha256": "e61deafef6112f6adec46f52618a6d6c273e08cc01f5d57e60083ff1844f44b9",
+    "utc": "2026-12-24T09:13:51.768248+00:00",
+    "stored": "silo-seasonal.json.gz",
+    "license": "CC BY 4.0 Queensland Government SILO"
+  },
+  "silo.json.gz": {
+    "url": "https://raw.githubusercontent.com/simon947161/eco-agent-system/c710f0ac1fef9d71a9eeb1d8373a1ca313bc41e8/docs/research/four-site-drought/p1/sample/silo.json.gz",
+    "bytes": 20682,
+    "sha256": "3c41cd72607ba1f9909249f2a6a1fc45cae89b295a0cc57d1cb010091d61f686",
+    "utc": "2026-12-24T09:13:52.451151+00:00",
+    "stored": "silo.json.gz",
+    "license": "CC BY 4.0 Queensland Government SILO"
+  },
+  "era1.json": {
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-37.023&longitude=147.241&start_date=1979-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum&models=era5&timezone=GMT&cell_selection=nearest&elevation=nan",
+    "utc": "2026-12-24T09:15:05.1279657Z",
+    "http": "200",
+    "bytes": 378989,
+    "sha256": "9aa1fb6540bc1c9a0ee7f0e6c8cf42b3d344ef932e44b0050e1c1001eb75805d",
+    "stored": "era1.json.gz",
+    "license": "CC BY 4.0 Open-Meteo / Copernicus ERA5",
+    "cell": [
+      -37.0,
+      147.25
+    ],
+    "days": 16802
+  },
+  "era2.json": {
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-35.5199&longitude=148.1472&start_date=1979-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum&models=era5&timezone=GMT&cell_selection=nearest&elevation=nan",
+    "utc": "2026-12-24T09:16:22.2506802Z",
+    "http": "200",
+    "bytes": 381004,
+    "sha256": "c60d38c2235808b97c2b71b2c21d1a60651e02440b5520a8b706f32da7816104",
+    "stored": "era2.json.gz",
+    "license": "CC BY 4.0 Open-Meteo / Copernicus ERA5",
+    "cell": [
+      -35.5,
+      148.25
+    ],
+    "days": 16802
+  },
+  "era3.json": {
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-35.3002&longitude=148.2251&start_date=1979-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum&models=era5&timezone=GMT&cell_selection=nearest&elevation=nan",
+    "utc": "2026-12-24T09:17:33.4468425Z",
+    "http": "200",
+    "bytes": 381916,
+    "sha256": "6abc0975177b52fa5cda116c147506d638d8c288190248f42778669718deeea1",
+    "stored": "era3.json.gz",
+    "license": "CC BY 4.0 Open-Meteo / Copernicus ERA5",
+    "cell": [
+      -35.25,
+      148.25
+    ],
+    "days": 16802
+  },
+  "era4.json": {
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-35.1082&longitude=147.3598&start_date=1979-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum&models=era5&timezone=GMT&cell_selection=nearest&elevation=nan",
+    "utc": "2026-12-24T09:18:50.3213275Z",
+    "http": "200",
+    "bytes": 383477,
+    "sha256": "c46fc923ab99d130c3fda037e72e28cfea0473cf15ac6386225ba110759b5c88",
+    "stored": "era4.json.gz",
+    "license": "CC BY 4.0 Open-Meteo / Copernicus ERA5",
+    "cell": [
+      -35.0,
+      147.25
+    ],
+    "days": 16802
+  }
+}
