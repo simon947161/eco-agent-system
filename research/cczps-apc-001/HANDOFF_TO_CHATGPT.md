@@ -1,0 +1,8 @@
+# Independent acceptance requested
+
+Read [#256](https://github.com/simon947161/eco-agent-system/issues/256) and the [previous independent ruling](https://github.com/simon947161/eco-agent-system/issues/252#issuecomment-8025506123). Use the full remote HEAD in the #256 completion comment, not a moving branch. Keep #254 frozen. Do not infer validation from the executor's summary.
+
+1. Diff base 5b595995bd49403b403b420ef7e26fa664353e89 to the stated HEAD. Verify remote protocol notice, compare benchmark.json and HYPOTHESIS_AND_FALSIFICATION_PLAN.md against 8e2d7eec87b295c0a7f604dd521ffa082372c595. Inspect the two CLI corrections and compare core files against 77298f0698c07683d9bb8afc9e705ca867d5879d.
+2. Inspect bridge.py and upstream frozen blobs before executing code. In an isolated worktree run README commands. Replay in a fresh output folder. Verify action data and raw CSV hash against receipt, inspect case 14 and 194, recompute losses and paired seed intervals independently. Distinguish verification by a second script written by Codex from external replication.
+3. Check equal rights, separation of Public from hidden scoring, clipping, two-stage contingent regret vs global precommitment, credibility pruning, budget slack, model omission and assumed review precision. Check the gate trigger frequency against zero action differences. Check whether removing feedback also removes the incentive to buy data. Do not infer a causal marginal effect from an interacting ablation.
+4. Assess engineering, experimental validity, comparative advantage and each mechanism separately. Report any inability to run as UNVERIFIED. No changes to main, frozen PRs, production systems, or holdout thresholds. Further work requires a separate decision.

@@ -1,0 +1,45 @@
+{
+  "n": 6144,
+  "best": "single",
+  "verdict": "NEGATIVE_EVIDENCE",
+  "paired_intervals": {
+    "single": [
+      0.023690697096002168,
+      0.06798794112446427
+    ],
+    "equal": [
+      -0.16258831923047878,
+      -0.06269887339120915
+    ],
+    "minimax": [
+      -0.18046314868225116,
+      -0.09378581001779049
+    ],
+    "robust": [
+      -0.18691981394674514,
+      -0.005781613828394101
+    ],
+    "voi": [
+      -0.23476839449093928,
+      -0.11672729937799566
+    ]
+  },
+  "changed": {
+    "equal vs minimax": 592,
+    "apc vs equal": 388,
+    "apc vs minimax": 632,
+    "apc vs no_split": 797,
+    "apc vs no_gate": 0,
+    "apc vs no_acquisition": 224,
+    "apc vs no_feedback": 322
+  },
+  "identified": {
+    "equal vs minimax": true,
+    "apc vs equal": true,
+    "apc vs minimax": true,
+    "apc vs no_split": true,
+    "apc vs no_gate": false,
+    "apc vs no_acquisition": true,
+    "apc vs no_feedback": true
+  }
+}

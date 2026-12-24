@@ -1,0 +1,19 @@
+# Architecture and reuse
+
+All fast kernels are isolated in bridge.py. No dependency install. Git show reads commit-qualified sources. The local module receives only selected definitions for model, port, DESF and scalar code. Full state.py and package version load from the same immutable tree. These are repository objects, not user-supplied programs.
+
+| Source | Invoked code and boundary |
+|---|---|
+| #150 / #152 cf91e4a061341bc33d16400bcf4c6a2c2817aa65 | cczps_lite/integration/earth_system_coupling/{state,models,ports}.py. Construct validated State, grid and fields, pass atmosphere flux through Surface ModelPort.step(900), check proposal against two-way advance and use committed water. Snapshot hash, residuals and proposal in receipt. Exclude the disconnected seasonal/global context via an empty State adapter. No simulated field marked observed. |
+| #210 / #212 10e08fa842e00b73baaeafb5090da5ddae505caf | docs/tasks/climateos_desf_001/p1/experiment.py values, require, diagnostic S05. Map (water−60)/20 into a common dimensionless stress offset −.04 × cell mean, about .02004. Coefficient chosen for small synthetic background before holdout. No claim of local calibration. |
+| #252 / #254 f6d8ae7cf3ca6ed165355d3689d446b4925e6509 | research/cczps-amoc-001/physics.py scalar RK4 over .5 units. No P1 holdout or policy code imported. |
+| main 5b595995bd49403b403b420ef7e26fa664353e89 | cczps_lite/engine/evidence_layer.py derives Low concept-study evidence. This provenance classification is distinct from signal precision. |
+
+## Data flow
+
+1. EcoEngine-side response layer: frozen coupling proposal → committed state → DESF field diagnostic once per process. Constant shared background, not a live water feedback loop. P1 scalar, reservoir and lag evolve stress under alternative actions. Terminal threshold .62 is a scoring boundary. The scalar unstable equilibrium .56 is distinct. Pulse is omitted from the planning set.
+2. CCZPS-side planning: Public contains forecast, rate, uncertainty and common economic controls. space expands three offsets per family. paths simulates all feasible paths. plan uses both possible observations, without seeing the realized bit. replan applies the received likelihoods to those nine states and recomputes the second choice. A commitment stays locked. Review is a simulated measurement channel, no human contacted.
+3. Scorer alone uses hidden mechanism, initial shock, shared innovation, oracle and untreated path. Identical seed/shock/rate/noise keys share forecast and standardized noise across mechanisms, prices and policies. All actions get a passive or improved signal. Only ablations deliberately remove powers. The #152 sweep hardcodes coupled strategies and climate context. Reuse its physical advance and port instead of forcing two decision epochs into a weather trajectory schema. apc.py provides isolated paired iteration, resource cutoff and evidence writing.
+4. Audit: case is the zero-based grid index. actions.csv.gz stores public inputs and hidden scoring fields, first/second, low/high contingent choices, signal and SD, stage scores, direct (including info), delay, losses, oracle and errors. sample_value/review_value are differences in method-specific scores, blank when unavailable. inspect_case.py reconstructs model-specific states, likelihoods, normalized support factors and all available action scores. Support factors are not universal posterior probabilities. See scoring for method-specific pooling. CLI and localhost both call evaluate.
+
+The forecast offset grid clips at zero. Coincident clipped offsets retain their original mass. Gaussian likelihoods have a numerical floor of 1e−100. The nominal cost cap is nonbinding over the formal grid (maximum 5.64). Lower budgets can be explored in the console. No coordination with production publishers or new ClimateOS runtime.
