@@ -1,0 +1,46 @@
+ClimateOS　/　MONITOR　
+历史科研原型
+四地热旱观察　1979–2024
+2026-12-24 冻结资料 · 离线回放 · 非预报
+RESEARCH_ONLY / PRODUCTION_HOLD · 独立站点验证 PARTIAL
+Tumut · 2019-12 / 验证期
+验证期 2015–2024
+基准期 1979–2014
+ERA5 · 温度与降水
+SILO · 仅降水
+←
+2019-12
+→
+2015-01 — 2024-12 · ERA5
+━ 月值　┄ 同月临界值　│ 所选月　● 合资格热旱
+气温 °C 22.0355　T90 20.3323　Δ +1.7032
+0
+13
+26
+2015
+2016
+2017
+2018
+2019
+2020
+2021
+2022
+2023
+
+PASS document.documentElement.scrollWidth<=innerWidth && [...document.querySelectorAll('svg text')].every(t=>t.getBoundingClientRect().right<=t.ownerSVGElement.getBoundingClientRect().right+1)
+PASS !$('app').hidden && $('cards').children.length===4 && $('charts').children.length===2 && $('cards').children[2].innerText.includes('+0.45')
+PASS document.documentElement.scrollWidth<=innerWidth && [...document.querySelectorAll('svg text')].every(t=>t.getBoundingClientRect().right<=t.ownerSVGElement.getBoundingClientRect().right+1)
+PASS !$('app').hidden && $('cards').children.length===4 && $('charts').children.length===2 && $('cards').children[2].innerText.includes('+0.45')
+PASS $('date').value==='2020-01' && $('proof').textContent.includes('2020-01') && $('compare').textContent.includes('2020-01')
+PASS $('rain').textContent.includes('Dinner Plain') && $('cards').children[0].innerText.includes('热旱')
+PASS $('title').textContent.includes('Wagga Wagga · 2018-04') && $('charts').querySelectorAll('circle').length===10
+PASS $('records').children.length===480
+PASS $('records').children.length===37
+PASS $('coverage').textContent.includes('分类不同')
+PASS $('inspect').open && $('proof').textContent.includes('cf7a7a840')
+PASS $('charts').children.length===1 && !$('cards').innerText.includes('热') && $('overview').hidden && !$('proof').innerText.includes('joint')
+PASS $('date').value==='2014-12' && $('next').disabled && $('coverage').innerText.includes('无验证资格')
+PASS $('date').value==='2014-11'
+PASS $('date').value==='1979-01' && $('prev').disabled && $('charts').querySelectorAll('circle').length===2 && $('proof').textContent.includes('silo-history')
+PASS $('title').innerText.includes('Tumut · 2019-12') && document.body.innerText.includes('Cooma · NOT_ASSESSED')
+PASS no page network or JS/console errors

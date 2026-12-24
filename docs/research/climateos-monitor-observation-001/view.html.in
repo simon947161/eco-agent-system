@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'">
+<title>ClimateOS Monitor · 四地历史观察</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f1f4f3;color:#153639;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,header div{max-width:1200px;margin:auto;padding:18px 3%}header{background:#113637;color:white}header div,.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header small{color:#abe5d9}h1,h2,p{margin:5px 0}h1{font-size:23px}h2{font-size:18px}small,.muted{color:#486665;font-size:13px}
+section,article,details,button,select{background:white;border:1px solid #d3dfdc;border-radius:10px;padding:15px;margin:12px 0}
+button,select{font:inherit;color:inherit;cursor:pointer;margin:0;padding:7px 12px}button:hover,select:hover{border-color:#008274}button:disabled{opacity:.45}
+[aria-pressed=true]{background:#104d49;color:white;border-color:#104d49}
+input{accent-color:#06796d}input[type=range]{flex:1;min-width:100px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}.grid button{text-align:left;line-height:1.8;padding:12px;font-size:14px}.grid strong{display:block;font-size:17px}.grid span{display:block;font-size:12px}
+#date{font-size:23px;font-weight:700}svg{width:100%;display:block}summary{cursor:pointer;font-weight:bold}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+aside{background:#fff2dc;border-left:4px solid #cf7419;padding:12px 16px}b{color:#a34020}
+table{width:100%;border-collapse:collapse;text-align:right}td,th{padding:8px 4px;border-bottom:1px solid #e0e8e6}td:first-child,th:first-child{text-align:left}
+#events,#records{display:flex;gap:7px;flex-wrap:wrap}#records{max-height:255px;overflow:auto}#records button{flex:1 1 310px;text-align:left;font-size:14px}
+#charts{min-height:280px}.warn{color:#a23523}
+@media(max-width:780px){.grid{grid-template-columns:repeat(2,1fr)}.grid button{font-size:13px;padding:8px}.grid strong{font-size:15px}section,details{padding:10px}table{font-size:12px}td,th{padding:6px 2px}h1{font-size:19px}.bar{gap:6px}}
+@media(max-width:355px){.grid{grid-template-columns:1fr}}
+</style>
+<header><div><div>ClimateOS　/　MONITOR　 <small>历史科研原型</small><h1>四地热旱观察　1979–2024</h1></div>
+<small>2026-12-24 冻结资料 · 离线回放 · 非预报<br>RESEARCH_ONLY / PRODUCTION_HOLD · 独立站点验证 PARTIAL</small></div></header>
+<main><p id="error">正在验证冻结数据…</p><div hidden id="app">
+<div class="bar"><h2 id="title" aria-live="polite"></h2>
+<select id="phase" aria-label="时期"><option>验证期 2015–2024</option><option>基准期 1979–2014</option></select>
+<select id="source" aria-label="产品"><option>ERA5 · 温度与降水</option><option>SILO · 仅降水</option></select></div>
+<section>
+<div class="bar"><button id="prev" aria-label="上月">←</button><output id="date"></output><input id="slider" type="range" aria-label="月份"><button id="next" aria-label="下月">→</button></div>
+<div class="bar muted"><span id="window"></span><span>━ 月值　┄ 同月临界值　│ 所选月　<span id="legend" class="warn">● 合资格热旱</span></span></div>
+<div id="charts"></div>
+<small>固定基准 1979–2014 · 每地、产品及日历月 n=36 · Type 7 分位数 · 严格 T &gt; T90、P &lt; P10，等于不触发。Δ = 月值 − 临界值。滑块可用方向键。</small>
+</section>
+<h2 id="compare"></h2><div id="cards" class="grid"></div>
+<aside id="example"><button id="jump">定位 Tumut · 2019-12</button>　ERA5 四地都热，Tumut 降水 18.6 mm，高于 P10 18.15 mm，<b>Δ +0.45 mm，未达热旱条件</b>。产品与舍入会影响临界附近的分类，差值位数不代表物理精度。</aside>
+<section><h2 id="rain"></h2>
+<table><thead><tr><th>降水 mm</th><th>月值</th><th>P10</th><th>Δ</th><th>干</th><th>n</th></tr></thead><tbody id="pair"></tbody></table>
+<p id="coverage"></p><details id="inspect"><summary>所选记录 · 原值、资格、来源与 SHA-256</summary><pre id="proof"></pre></details>
+<small>ERA5 0.25° 再分析，UTC 月初至下月初（不含），2 m 日均温取月平均、日降水含雪水当量求和。SILO 0.05° 插值月雨量，按标签月，日雨量通常于当地标签日 09:00 截止。网格、地形平滑、日界及可能重叠的观测输入限制比较。两者均非独立站点实测。</small>
+</section>
+<section id="overview"><h2>ERA5 验证期 · 5 个月份 / 10 个站点月</h2><p class="muted">点击跳转至该地该月。只计合资格记录，基准期排除。</p><div id="events"></div>
+<table><thead><tr><th>地点</th><th>热/干/联合</th><th>联合率</th><th>年块 95%</th></tr></thead><tbody id="counts"></tbody></table>
+<small>各地分母 120。固定阈值，按整年有放回重抽 2,000 次的描述区间。全部包含零，未覆盖基准估计误差。站点月相互关联，不能据此排名或推断趋势。</small></section>
+<section><h2>验证期雨量分类差异　37 / 480 · 7.71%</h2>
+<p>同干 24　仅 ERA5 干 17　仅 SILO 干 20　均不干 419</p>
+<p id="differences"></p><p>ERA5 的 10 个联合站点月中有 3 个在 SILO 下不干。例如 Batlow 2019-12 的 SILO 雨量恰等于自身 P10（19.7 mm）。仅检验降水标签敏感性，不跨源配对，不判断产品优劣。</p>
+<label><input type="checkbox" id="only" checked> 仅列分类不同的站点月</label>　<output id="total"></output><div id="records"></div></section>
+<section><h2>数据边界与署名</h2>
+<p>Cooma · NOT_ASSESSED，仅为独立验证候选点。缺测 MISSING 为未知；P10=0 时保留字面判断，STRUCTURAL_ZERO / NOT_ASSESSABLE 不计入统计。本版无此类样本。土壤水分与蒸散机制 HYPOTHESIS_ONLY。</p>
+<small>Contains modified Copernicus Climate Change Service information (2026), ERA5 via Open-Meteo · CC BY 4.0 · 免费 API 仅限非商业用途。European Commission 与 ECMWF 不承担本用途责任，无背书。Queensland Government SILO · CC BY 4.0。改编自 #259 月表，重新计算差值并可视化。https://creativecommons.org/licenses/by/4.0/</small></section>
+</div></main>
+<script type="application/json" id="payload">@DATA@</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let D, site=2, month=491;
+const at=(i,m)=>D.rows[i*552+m], yes=x=>x==null?'未知':x?'是':'否';
+const fmt=x=>Number(x.toFixed(4)).toString(), sign=x=>(x>0?'+':'')+fmt(x);
+const percent=x=>Number((100*x).toFixed(2))+'%';
+function chart(rows,key,limit,label,color,mark){
+ const w=$('charts').clientWidth,h=143,L=40,R=w-15;
+ const values=rows.flatMap(r=>[r[key],r[limit]]);
+ const lo=Math.floor(Math.min(0,...values)),hi=Math.ceil(Math.max(...values));
+ const X=i=>L+(R-L)*i/(rows.length-1), Y=v=>h-22-(v-lo)/(hi-lo)*(h-51);
+ const pos=rows.indexOf(at(site,month)), r=rows[pos];
+ const line=(k,c,d)=>'<polyline fill="none" stroke="'+c+'" stroke-width="1.7" stroke-dasharray="'+d+'" points="'+rows.map((a,i)=>X(i)+','+Y(a[k])).join(' ')+'"/>';
+ let svg='<svg role="img" aria-label="'+label+'" viewBox="0 0 '+w+' '+h+'" font-size="11" fill="#426061"><text x="0" y="16" font-size="13" font-weight="bold" fill="'+color+'">'+label+' '+fmt(r[key])+'　'+limit.replace('SILO_','')+' '+fmt(r[limit])+'　Δ '+sign(r[key]-r[limit])+'</text>';
+ for(const v of [lo,(lo+hi)/2,hi])svg+='<text y="'+(Y(v)+4)+'">'+v+'</text><path stroke="#dfe8e6" d="M'+L+' '+Y(v)+'H'+R+'"/>';
+ for(let i=0;i<rows.length;i+=12*Math.ceil(rows.length/12/(w/70)))svg+='<text x="'+(X(i)-12)+'" y="139">'+rows[i].month.slice(0,4)+'</text>';
+ svg+=line(key,color,'none')+line(limit,'#705a89','5 3')+'<path stroke="#142e32" d="M'+X(pos)+' 23V125"/>';
+ if(mark)rows.forEach((a,i)=>{if(a.eligible&&a.joint)svg+='<circle fill="#ca4126" r="4" cx="'+X(i)+'" cy="'+Y(a[key])+'"/>'});
+ return svg+'<circle fill="'+(mark&&r.eligible&&r.joint?'#ca4126':'white')+'" stroke="'+color+'" stroke-width="2.5" r="4" cx="'+X(pos)+'" cy="'+Y(r[key])+'"/></svg>';
+}
+function draw(){
+ const silo=$('source').selectedIndex===1, ref=month<432;
+ const begin=ref?0:432,end=ref?431:551,r=at(site,month);
+ const a=D.rows.slice(site*552+begin,site*552+end+1);
+ $('phase').selectedIndex=+ref;
+ Object.assign($('slider'),{min:begin,max:end,value:month});
+ $('prev').disabled=month===begin;$('next').disabled=month===end;
+ $('date').textContent=r.month;
+ $('title').textContent=r.site+' · '+r.month+' / '+(ref?'基准期 · 不计事件':'验证期');
+ $('window').textContent=a[0].month+' — '+a.at(-1).month+' · '+(silo?'SILO':'ERA5');
+ $('legend').hidden=silo||ref;
+ $('overview').hidden=$('example').hidden=silo;
+ $('charts').style.minHeight=silo?'0':'280px';
+ $('charts').innerHTML=silo?chart(a,'SILO_mm','SILO_P10','雨量 mm','#126d98',false):
+ chart(a,'T_C','T90','气温 °C','#bd5521',true)+chart(a,'P_mm','P10','降水 mm','#126d98',true);
+ $('compare').textContent=r.month+'　同步对比 · '+(silo?'SILO':'ERA5')+'　月值 / 临界值';
+ $('cards').innerHTML=D.sites.map((name,i)=>{
+ const q=at(i,month),p=silo?q.SILO_mm:q.P_mm,b=silo?q.SILO_P10:q.P10;
+ return '<button aria-pressed="'+(site===i)+'"><strong>'+name+'</strong>'+
+ (silo?'':'°C '+fmt(q.T_C)+' / '+fmt(q.T90)+'<span>Δ '+sign(q.T_C-q.T90)+'　热 '+yes(q.hot)+'</span>')+
+ 'mm '+p+' / '+b+'<span>Δ '+sign(p-b)+'　干 '+yes(p<b)+'</span>'+
+ (ref?'基准 · 排除':silo?'SILO · 月值完整':(q.joint?'● 热旱':'无联合事件')+' · '+q.valid_days+' 天')+'</button>';
+ }).join('');
+ $('rain').textContent=r.site+' · '+r.month+'　双源降水';
+ $('pair').innerHTML=[['ERA5',r.P_mm,r.P10],['SILO',r.SILO_mm,r.SILO_P10]].map(([n,p,b])=>'<tr><td>'+n+'</td><td>'+p+'</td><td>'+b+'</td><td>'+sign(p-b)+'</td><td>'+yes(p<b)+'</td><td>36</td></tr>').join('');
+ const vintage=month<108?'silo-history.json.gz':'silo.json.gz';
+ $('coverage').textContent=(ref?'基准样本 · 无验证资格':'验证样本 · 合资格')+' / OK · ERA5 '+r.valid_days+' 天 · SILO 月量完整 · '+(r.dry_literal===r.SILO_dry_literal?'同类':'分类不同');
+ const row=silo?{site:r.site,month:r.month,phase:r.phase,vintage,SILO_mm:r.SILO_mm,SILO_n:r.SILO_n,SILO_P10:r.SILO_P10,SILO_status:r.SILO_status,SILO_dry_literal:r.SILO_dry_literal}:r;
+ $('proof').textContent='v1 · #259 '+D.pin+'\n'+JSON.stringify({row,eligibility:ref?'REFERENCE_EXCLUDED':'ELIGIBLE',ERA5_receipt:D.sources[r.vintage],SILO_receipt:D.sources[vintage],SILO_cell:D.cells[site],SHA256:D.hashes},null,2);
+}
+function go(i,m){
+ site=i;month=m;draw();window.scrollTo(0,0);
+}
+function list(){
+ const rows=D.rows.filter(r=>r.eligible&&(!$('only').checked||r.dry_literal!==r.SILO_dry_literal));
+ $('total').textContent=rows.length+' 条';
+ $('records').replaceChildren(...rows.map(r=>button(r,' · ERA5干 '+yes(r.dry_literal)+' / SILO干 '+yes(r.SILO_dry_literal))));
+}
+function button(r,note){
+ const b=document.createElement('button');b.textContent=r.month+' '+r.site+note;
+ b.onclick=()=>go(D.sites.indexOf(r.site),D.rows.indexOf(r)%552);return b;
+}
+async function init(){
+ const raw=$('payload').textContent;
+ const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw));
+ if(Array.from(new Uint8Array(bytes),v=>v.toString(16).padStart(2,'0')).join('')!=='@HASH@')throw Error('SHA-256 不符');
+ D=JSON.parse(raw);
+ $('app').hidden=false;
+ $('cards').onclick=e=>{const b=e.target.closest('button');if(b){site=[...$('cards').children].indexOf(b);draw();$('cards').children[site].focus()}};
+ $('prev').onclick=()=>{month--;draw()};$('next').onclick=()=>{month++;draw()};
+ $('slider').oninput=e=>{month=+e.target.value;draw()};
+ $('phase').onchange=e=>{month=e.target.selectedIndex?431:432;draw()};
+ $('source').onchange=draw;$('only').onchange=list;$('jump').onclick=()=>go(2,491);
+ $('events').append(...D.rows.filter(r=>r.eligible&&r.joint).sort((a,b)=>a.month.localeCompare(b.month)).map(r=>button(r,'')));
+ $('counts').innerHTML=D.stats.map((s,i)=>'<tr><td>'+D.sites[i]+'</td><td>'+[s.hot,s.dry,s.joint].join('/')+'</td><td>'+percent(s.joint_rate)+'</td><td>'+s.interval.map(percent).join('–')+'</td></tr>').join('');
+ $('differences').textContent=D.stats.map((s,i)=>D.sites[i]+' '+s.disagree+'/120').join('　');
+ list();draw();window.onresize=draw;$('error').hidden=true;
+}
+init().catch(e=>{$('app').hidden=true;$('error').textContent='无法验证或显示数据，请检查文件与浏览器。'+e.message});
+</script></html>
