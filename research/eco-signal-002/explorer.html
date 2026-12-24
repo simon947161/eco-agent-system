@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Nature Dialogue Explorer · 自然信号探险</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f5e9;color:#163d3d;font:18px/1.55 system-ui,sans-serif}
+main{width:min(1080px,94%);margin:auto;padding-bottom:40px}
+header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{padding:24px 0}header strong{margin-right:auto;font-size:1.24em;letter-spacing:-.03em}
+button{font:inherit;color:inherit;background:#fffdf6;border:2px solid #adc8b9;padding:10px 16px;border-radius:18px;min-height:48px;cursor:pointer;font-weight:650}
+button:hover{border-color:#146958}button:focus-visible{outline:4px solid #a34119;outline-offset:3px}
+nav button{flex:1;padding:12px 4px}button[aria-current=true],#next{background:#104c44;color:white;border-color:#104c44}
+article{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;background:#fffef8;border:2px solid #163d3d;border-radius:28px;overflow:hidden;box-shadow:0 6px #163d3d}
+aside{background:#c4ecdc}aside svg{width:100%;display:block}
+section,.caption{padding:clamp(18px,3vw,36px)}.caption{padding-top:16px}
+h1{font-size:clamp(26px,3vw,38px);line-height:1.2;margin:10px 0 18px}p{margin:8px 0}
+small{font-size:.88em;font-weight:bold}#choices button{display:block;width:100%;text-align:left;margin:10px 0}
+button[aria-pressed=true]{background:#ffdc83;border-color:#163d3d}
+#feedback{background:#fff0c8;padding:16px;border-radius:16px;margin:16px 0}
+#feedback:empty{display:none}.dots{letter-spacing:4px;font:bold 24px monospace}
+#care{padding:14px 0;border-top:1px dashed #6c928a;margin-top:14px}
+@media(max-width:760px){article{grid-template-columns:1fr}header{padding:12px 0}header strong{width:100%}aside svg{max-height:225px}nav{gap:5px}nav button{font-size:16px}.caption{padding:12px 18px}section{padding:18px}}
+</style>
+<main>
+<header><strong id="brand"></strong><button id="lang"></button><button id="reset"></button></header>
+<nav id="tabs"></nav>
+<article>
+<aside><div id="scene" aria-hidden="true"></div><div class="caption"><small id="tag"></small><p id="observe"></p><p id="care"></p></div></aside>
+<section><small id="progress"></small><h1 id="title" tabindex="-1"></h1><div id="choices"></div>
+<div id="feedback" role="status"></div><button id="next" hidden></button></section>
+</article></main>
+<script>
+const $=id=>document.getElementById(id)
+const art=[
+`<rect width="500" height="340" fill="#ffdf9e"/><circle cx="82" cy="76" r="43" fill="#fff7d9"/>
+<path fill="#84c5a6" d="M0 170Q120 60 270 180T500 126V340H0Z"/>
+<path fill="#c4ecdc" d="M0 250Q140 192 500 240V340H0Z"/>
+<path d="M338 243V42H466V243" stroke="#214542" stroke-width="9" fill="#21564f"/>
+<path d="M342 44L429 70V274L342 241Z" fill="#ee7852" stroke="#214542" stroke-width="5"/>
+<circle cx="410" cy="162" r="8" fill="#ffdb70"/><path d="M441 98l23 -14m-20 28h33m-36 13 24 15" stroke="#fff" stroke-width="5"/>
+<ellipse cx="160" cy="286" rx="116" ry="12" fill="#8fcab5"/>
+<g stroke="#183d3c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M97 240Q35 246 49 183Q65 227 110 209" fill="#bb612b"/>
+<path fill="#dc883a" d="M155 169Q101 175 92 239L91 280H121L130 243H187L192 282H223L216 175Z"/>
+<path fill="#fff5d9" d="M188 181L220 196L222 249Q183 241 188 181"/>
+<path fill="#e69046" d="M155 166Q126 99 190 95L221 68L227 113L248 142L286 144Q284 192 228 199L194 193Z"/>
+<path fill="#98532d" d="M178 102Q142 84 129 137T158 174Q180 154 178 102"/>
+<path d="M242 169q17 9 31-1" fill="none"/></g>
+<circle cx="225" cy="133" r="6"/><ellipse cx="278" cy="148" rx="11" ry="8"/>
+<g fill="#183d3c"><circle cx="243" cy="40" r="9"/><circle cx="268" cy="40" r="9"/><circle cx="310" cy="40" r="9"/></g>`,
+`<rect width="500" height="340" fill="#82cbdc"/><path d="M0 80Q130 10 300 70T500 44V340H0" fill="#3e93b1"/>
+<path d="M0 276Q180 229 500 285V340H0" fill="#c4ecdc"/>
+<path d="M57 146Q57 112 112 110L243 108Q297 109 320 148Q376 181 413 133Q391 85 361 90Q411 65 432 103Q456 69 486 82Q455 104 450 136Q403 245 221 246Q50 249 57 146Z" fill="#183954"/>
+<path d="M68 191Q191 239 374 201Q241 281 108 223Z" fill="#a2d8df"/>
+<circle cx="203" cy="174" r="6" fill="white"/><path d="M222 188Q250 256 313 236L271 189" fill="#284f73"/>
+<g fill="#fff6c9">${[63,92,121,188,207,226,299,328,357,371].map(x=>'<circle cx="'+x+'" cy="46" r="6"/>').join('')}</g>`,
+`<rect width="500" height="340" fill="#282f59"/>
+<circle cx="380" cy="120" r="77" fill="#ffab79"/><ellipse cx="380" cy="120" rx="114" ry="21" transform="rotate(-20 380 120)" stroke="#ffe2a1" stroke-width="9" fill="none"/>
+<path d="M0 240L103 168L221 246L319 202L500 272V340H0" fill="#636599"/>
+<path d="M0 268Q210 225 500 290V340H0" fill="#c4ecdc"/>
+<g fill="#ffe397">${[44,72,130,158,216,244].map(x=>'<circle cx="'+x+'" cy="93" r="9"/>').join('')}</g>
+<path d="M36 47h15m-7-7v15m168 98h19m-10-9v18m-98-140h14m-7-7v14" stroke="white" stroke-width="3"/>`]
+const missions=[
+['门边|Door','谁在门边？|What set off the barks?',
+'门动 → ● ● → 停顿 → ●。每个点代表一次犬吠，共三次。|The door moves → ● ● → pause → ●. Each dot is one bark. Three in all.',
+['门动了|The door moved','外面有声音|A noise outside','还不知道|Still unknown'],
+'第二次门动，狗安静。第三次门没动，外面响了一声，狗叫了。|The door moved again. The dog stayed quiet. Later the door stayed still, a noise sounded outside and the dog barked.',
+['门动不一定伴随犬吠。还有别的线索吗？|Movement alone misses a case. What else changed?',
+'声音值得留意，但一次巧合还不够。|Noise is worth watching. One coincidence is weak evidence.',
+'保留未知有依据。没有声音时又会怎样？|Unknown is reasonable. What happens without noise?'],
+'给狗安静空间，请大人帮忙。别靠近或诱它叫。|Give space and ask an adult. Never approach or provoke a bark.'],
+['鲸声|Whale','多一点，意思就变了吗？|Does one extra click change the meaning?',
+'抹香鲸点击示意。● ● ●  /  ●●●  /  ● ● ●·。第二组更快，第三组末尾多一点。|Sperm whale click sketch. ● ● ● / ●●● / ● ● ●·. The second is faster. The third adds a final click.',
+['一定是在打招呼|It must be a greeting','节奏相似，速度可变|Similar rhythm, different tempo','意思还未知|Meaning is unknown'],
+'假想观察：同样的三下出现在独游和结伴时。末尾小点可能是装饰音。|Imagine the same triple while alone and in a group. The extra click could be an ornament.',
+['独游也出现，问候只是猜想。|It happens alone too. A greeting is just a guess.','间隔比例相似，整体却变快了。形状能比较，意思还要证据。|Spacing ratios match at a faster pace. Meaning needs more evidence.','好观察！还要比较听者在不同情境的反应。|Good caution! Compare how listeners respond in different settings.'],
+'真实研究描述过节奏和速度。图案是模拟的。保护海洋，远观，不播放。|Scientists study rhythm and tempo. These dots are invented. Protect the ocean. Watch from afar, never play calls.'],
+['星光|Stars','成对闪烁，谁在发信？|Twin flashes. A message?',
+'虚构星球上出现 ●●　●●　●●。每一对都隔相同时间出现。|On an imaginary planet, ●●　●●　●● repeats at regular intervals.',
+['一定有智慧生命|It proves intelligence','也许是转动的镜子|Maybe a spinning mirror','先记录，暂不判断|Observe and wait'],
+'在想象实验里，两面镜子每转一圈也会闪两次。|In our thought experiment, two mirrors flash twice with every turn.',
+['规律也可能自然产生，不能证明意图。|Regularity can arise without intention.','这是一种解释。换个角度还能看到吗？|One possible cause. Would a different angle change it?','可以请另一位观察者独立核对。|Ask another observer to check independently.'],
+'纯属虚构，没有外星接触或意识证据。只想象观察，不发送信号。|Fiction only. No alien contact or proof of consciousness. Imagine observing, never transmit.']]
+let en=0,m=0,picks=[-1,-1,-1]
+const t=s=>s.split('|')[en]
+function button(parent,label,action){
+ const b=document.createElement('button')
+ b.textContent=label;b.onclick=action;$(parent).append(b);return b
+}
+function draw(){
+ document.documentElement.lang=en?'en':'zh-CN'
+ const [,question,obs,opts,evidence,tips,care]=missions[m],i=picks[m]
+ $('brand').textContent='✳ '+t('自然信号探险|Nature Dialogue Explorer')
+ $('lang').textContent=en?'中文':'English'
+ $('reset').textContent=t('重新开始|Reset')
+ $('tabs').replaceChildren()
+ missions.forEach((a,j)=>button('tabs',(picks[j]>=0?'✓ ':j+1+' ')+t(a[0]),()=>go(j)).setAttribute('aria-current',j===m))
+ $('scene').innerHTML='<svg viewBox="0 0 500 340">'+art[m]+'</svg>'
+ $('tag').textContent=t('模拟观察 · 无声|SIMULATION · SILENT')
+ $('observe').textContent=t(obs);$('care').textContent=t(care)
+ $('progress').textContent=t('已观察 |Explored ')+picks.filter(v=>v>=0).length+' / 3'
+ $('title').textContent=t(question)
+ $('choices').replaceChildren()
+ opts.forEach((o,j)=>button('choices','ABC'[j]+'　'+t(o),()=>{
+   picks[m]=j;draw();$('choices').children[j].focus();$('feedback').scrollIntoView({block:'nearest'})
+ }).setAttribute('aria-pressed',j===i))
+ $('feedback').replaceChildren()
+ if(i<0)$('feedback').textContent=t('✦ 选一种解释，翻开证据卡。你随时可以改变想法。|✦ Choose an explanation to reveal the evidence. You can always change your mind.')
+ if(i>=0){
+  for(const s of ['✦ '+t('证据卡|Evidence'),t(evidence),t(tips[i]),t('试试另一种解释。|Try another explanation.')]){
+   const p=document.createElement('p');p.textContent=s;$('feedback').append(p)
+  }
+ }
+ $('next').hidden=i<0
+ $('next').textContent=picks.every(v=>v>=0)?t('观察完成 · 再探一次|All explored · Start again'):t('下一站 →|Next stop →')
+}
+function go(j){m=j;draw();$('title').focus();$('tabs').scrollIntoView({block:'start'})}
+$('lang').onclick=()=>{en=1-en;draw()}
+$('reset').onclick=()=>{picks.fill(-1);go(0)}
+$('next').onclick=()=>{const j=picks.indexOf(-1);if(j<0)$('reset').click();else go(j)}
+draw()
+</script></html>
