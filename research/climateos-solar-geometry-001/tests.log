@@ -1,0 +1,29 @@
+Sat Dec 26 10:02:13 UTC 2026
+python verify.py --refresh (PyEphem 4.2)
+alt_deg 26 max_abs 0.007564113577871012 limit 0.5
+az_deg 26 max_abs 0.012450372329254833 limit 0.5
+rise_s 26 max_abs 2.2842120000022987 limit 300
+set_s 26 max_abs 3.321919000001799 limit 300
+max_abs_MJ_300_minus_60 0.0008443430200593127
+104 comparisons, 0 failures
+Python 3.12.14
+# version 2026c
+test_bad_inputs (test_solar.Geometry.test_bad_inputs) ... ok
+test_clock (test_solar.Geometry.test_clock) ... ok
+test_frame (test_solar.Geometry.test_frame) ... ok
+test_high_latitude (test_solar.Geometry.test_high_latitude) ... ok
+test_reference (test_solar.Geometry.test_reference) ... ok
+test_twilight_and_bearing (test_solar.Geometry.test_twilight_and_bearing) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.501s
+
+OK
+alt_deg 26 max_abs 0.007564113577871012 limit 0.5
+az_deg 26 max_abs 0.012450372329254833 limit 0.5
+rise_s 26 max_abs 2.2842120000022987 limit 300
+set_s 26 max_abs 3.321919000001799 limit 300
+max_abs_MJ_300_minus_60 0.0008443430200593127
+104 comparisons, 0 failures
+CLI example PASS
+schema PASS 4.26.0
