@@ -1,0 +1,5 @@
+# Independent review requested · GPU01-283-24-20261226T2024Z
+
+Check TASKS, evidence and RUNBOOK at the pinned Draft HEAD. Review stage and output path rejection, lock contention and retry exhaustion. Repeat unit tests. Kill test terminates only a disposable fixture after its parent commits, compares complete parent record after recovery and checks attempt two. Corruption test expects only b and c to change. Initial Windows read/rename race corrected with bounded retries and commit-before-memory publication. Six tests passed after repair.
+
+Pilot mean around 1.44 s per frame predicted roughly 3 minutes for 120 including browser startup. Final 120-frame sequence took 176.27 s. Both 60-interval headless samples measure requestAnimationFrame cadence, not physical display throughput. Orbit, zoom and UTC synthetic input checks passed. No independent console capture, real-time desktop rate, per-process peak memory, wall energy or Cycles comparison. Chrome decoded a five second 1920×1080 silent AVC file and reported 120 total video frames. Raw device inventory, manifest, telemetry and media stay local. No acceptance, protected science integration, deployment or merge.

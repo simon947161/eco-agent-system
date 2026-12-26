@@ -1,0 +1,100 @@
+<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width"><title>Living Earth · Twilight</title>
+<style>body{margin:0;background:#030711;color:#eefaff;font:15px system-ui}canvas{width:100%;height:100dvh;object-fit:contain;touch-action:none}header,footer{position:fixed;left:5%;right:5%;display:flex;align-items:center;gap:1em;flex-wrap:wrap}header{top:5%}footer{bottom:5%}b{letter-spacing:.2em}small,output{color:#87dacf}input{accent-color:#85e1c8}</style>
+<canvas id=c width=1920 height=1080></canvas>
+<header><b>LIVING EARTH</b><small>01 / TWILIGHT · 原创示意 · SYNTHETIC</small></header>
+<footer>UTC <input id=t type=range min=0 max=24 step=.1 value=16><output id=o></output>
+<label><input type=checkbox checked id=cloud>云 Cloud</label><label><input type=checkbox checked id=air>大气 Air</label>
+<label><input type=checkbox id=water>海洋 Water</label><small>拖动旋转 · 滚轮缩放</small><output id=lat></output></footer>
+<script>
+const params=new URLSearchParams(location.search), test=params.has('job')
+if(test)c.height=+params.get('h'),c.width=c.height*16/9
+const g=c.getContext('webgl2',{preserveDrawingBuffer:true}),p=g.createProgram()
+function shader(type,source){
+ const s=g.createShader(type);g.shaderSource(s,'#version 300 es\n'+source);g.compileShader(s)
+ if(!g.getShaderParameter(s,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(s))
+ g.attachShader(p,s)
+}
+shader(g.VERTEX_SHADER,`out vec2 uv;
+void main(){uv=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(uv,0,1);}`)
+shader(g.FRAGMENT_SHADER,`precision highp float;
+in vec2 uv;out vec4 col;uniform vec4 u;uniform vec3 layers;
+float hash(vec3 p){p=fract(p*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
+float noise(vec3 p){
+ vec3 a=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+ vec3 x=vec3(1,0,0),y=x.zxy,z=x.yzx;
+ return mix(mix(mix(hash(a),hash(a+x),f.x),mix(hash(a+y),hash(a+x+y),f.x),f.y),
+ mix(mix(hash(a+z),hash(a+x+z),f.x),mix(hash(a+y+z),hash(a+x+y+z),f.x),f.y),f.z);
+}
+float fb(vec3 v){float s=0.,a=.5;for(int i=0;i<8;i++){s+=a*noise(v);v=v.yzx*2.09+3.7;a*=.5;}return s;}
+mat2 rot(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}
+void main(){
+ vec2 q=uv*vec2(1.777778,1.)/u.z;
+ float r=length(q);
+ vec3 blue=vec3(.12,.55,1.);
+ vec3 bg=vec3(.009,.021,.052)+blue*.09*exp(-r*r)+.6*pow(hash(vec3(floor(gl_FragCoord.xy),1.)),470.);
+ if(r>=1.){col=vec4(bg+layers.y*blue*.37*exp(-47.*(r-1.)),1);return;}
+ vec3 n=vec3(q,sqrt(1.-r*r)),v=n;
+ v.yz=rot(u.y)*v.yz;v.xz=rot(u.x)*v.xz;
+ vec3 sun=normalize(vec3(-sin(u.w),.24,cos(u.w)));
+ float d=dot(n,sun),day=smoothstep(-.1,.15,d);
+ float h=fb(v*3.2+1.7)+.09*fb(v*52.);
+ float land=smoothstep(.546,.551,h);
+ vec3 sea=mix(vec3(.012,.105,.245),vec3(.055,.64,.72),smoothstep(.45,.55,h));
+ vec3 soil=mix(vec3(.08,.29,.19),vec3(.82,.64,.38),smoothstep(.54,.72,h));
+ soil*=clamp(.83+60.*(h-fb(v*3.2+1.706)-.09*fb(v*52.)),.45,1.3);
+ vec3 base=mix(sea+layers.z*vec3(0,.38,.42),soil,land);
+ base=mix(base,vec3(.94,.98,1.),smoothstep(.93,1.06,abs(v.y)+h*.21));
+ float clouds=smoothstep(.49,.74,fb(v*vec3(6,14,6)+fb(v*4.)*2.))*layers.x;
+ base=mix(base,vec3(.97),clouds);
+ float gloss=pow(max(0.,dot(reflect(-sun,n),vec3(0,0,1))),55.);
+ vec3 rgb=base*(.07+.99*sqrt(max(0.,d)))+vec3(.9,.86,.72)*gloss*(1.-land)*.6;
+ rgb+=vec3(1.,.43,.11)*exp(-abs(d)*13.)*(.04+clouds*.4);
+ rgb+=layers.y*blue*pow(1.-n.z,3.)*(.44+day)+vec3(.012,.026,.058);
+ col=vec4(rgb,1);
+}`)
+g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))throw Error(g.getProgramInfoLog(p))
+g.useProgram(p)
+let x=.3,y=.12,z=.81
+function draw(){
+ o.value=(+t.value).toFixed(1)+' h'
+ g.uniform4f(g.getUniformLocation(p,'u'),x,y,z,(t.value-12)*Math.PI/12-x+.3)
+ g.uniform3f(g.getUniformLocation(p,'layers'),+cloud.checked,+air.checked,+water.checked)
+ g.drawArrays(g.TRIANGLES,0,3)
+}
+oninput=draw
+c.onpointermove=e=>{
+ if(e.buttons){x+=e.movementX*.005;y=Math.max(-1.5,Math.min(1.5,y+e.movementY*.005));draw()}
+ let a=Math.min(c.clientHeight,c.clientWidth*9/16)*z/2,b=(c.clientHeight/2-e.offsetY)/a,l=1-b*b-((e.offsetX-c.clientWidth/2)/a)**2
+ lat.value=l<0?'':(Math.asin(b*Math.cos(y)-Math.sqrt(l)*Math.sin(y))*180/Math.PI).toFixed(1)+'° lat'
+}
+c.onwheel=e=>{e.preventDefault();z=Math.min(2,Math.max(.4,z-e.deltaY*.001));draw()}
+draw()
+async function measure(){
+ const ext=g.getExtension('WEBGL_debug_renderer_info'),device=ext?g.getParameter(ext.UNMASKED_RENDERER_WEBGL):'unknown'
+ let times=[],last=0,bench=params.get('job').startsWith('bench')
+ if(bench){
+ const before=x
+ c.dispatchEvent(new PointerEvent("pointermove",{buttons:1,movementX:10}))
+ if(x===before)throw Error("orbit")
+ x=before
+ c.dispatchEvent(new WheelEvent("wheel",{deltaY:5}))
+ if(z>=.81)throw Error("zoom")
+ z=.81;t.value=12;t.dispatchEvent(new Event("input",{bubbles:true}))
+ if(!o.value.startsWith("12."))throw Error("UTC")
+ t.value=16;draw()
+ for(let i=0;i<66;i++){
+ let now=await new Promise(requestAnimationFrame)
+ if(i>=6)times.push(now-last)
+ last=now;x+=.004;draw()
+ }}
+ times.sort((a,b)=>a-b)
+ x=.3+Number(params.get('frame'))*.012;draw()
+ const out=document.createElement('canvas');out.width=c.width;out.height=c.height
+ const ctx=out.getContext('2d');ctx.drawImage(c,0,0);ctx.fillStyle='#b9e3ed';ctx.font='18px monospace'
+ ctx.fillText('LIVING EARTH   /   ILLUSTRATIVE    +    16 UTC',48,c.height-42)
+ const meta={device,p50:times[30],p95:times[56],samples:times.length,error:g.getError()}
+ await fetch(location.pathname,{method:'POST',body:JSON.stringify([meta,out.toDataURL()])})
+}
+if(test&&location.hostname==='127.0.0.1')measure()
+</script>
+
