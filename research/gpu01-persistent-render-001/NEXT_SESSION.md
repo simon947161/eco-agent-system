@@ -1,3 +1,3 @@
-# Stop at review
+# GPU01-283-24-R2-20261226T2050Z
 
-Use the same GPU01-283-24-20261226T2024Z for lookup only. Do not redispatch. Verify local hashes against evidence.json. Obtain separate authorization for new runs, original assets, Cycles availability or scientific admission. Keep #280/#282 separate. Check both independent Drafts before deciding next steps.
+本轮到独立验收为止。仅查看记录和局部离线测试，等待 Founder 新指示。不要删除封存记录、重用旧请求或延长时限。继续保留 #280/#282 分离、#278/#279 PARTIAL、P3 冻结和旧 Draft。尚待实机桌面交互验收、完整 Kitty 前置条件与可选 Cycles 工具授权。

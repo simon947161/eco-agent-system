@@ -7,6 +7,7 @@ class Recovery(unittest.TestCase):
         temp=tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root=Path(temp.name)
+        (self.root/".disposable-fixture").touch()
         self.d=self.root/"local"
         base=json.loads(Path("jobs.json").read_bytes())[0]
         self.rows=[dict(base,id=i,output=i+".json",deps=d) for i,d in zip("abcd",[[],["a"],["b"],[]])]
@@ -16,11 +17,18 @@ class Recovery(unittest.TestCase):
         (self.root/"jobs.json").write_bytes(e.encode(self.rows))
 
     def call(self,cmd="run",wait=True):
-        p=subprocess.Popen([sys.executable,e.__file__,cmd],cwd=self.root,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        script=e.ROOT/"test_fixture.py" if time.time()>=e.deadline else e.ROOT/"engine.py"
+        p=subprocess.Popen([sys.executable,str(script),cmd],cwd=self.root,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
         return p.wait(timeout=12) if wait else p
 
     def state(self):
-        return json.loads((self.d/"manifest.json").read_bytes())
+        for n in range(10):
+            try:
+                return json.loads((self.d/"manifest.json").read_bytes())
+            except (PermissionError,FileNotFoundError):
+                if n==9:
+                    raise
+                time.sleep(.01)
 
     def test_bad_graph(self):
         for change in [dict(deps=["c"]),dict(deps=["x"]),dict(id="b",output="b.json"),dict(output="../x"),dict(cost=1)]:
@@ -38,9 +46,10 @@ class Recovery(unittest.TestCase):
         self.rows[1]["delay"]=2
         self.write()
         p=self.call(wait=False)
+        self.addCleanup(lambda: (p.kill(),p.wait()) if p.poll() is None else None)
         for _ in range(100):
             time.sleep(.02)
-            if (self.d/"a.json").exists() and "b" in self.state(): break
+            if (self.d/"a.json").exists() and self.state().get("b",{}).get("state")=="RUNNING": break
         a=self.state()["a"]
         self.assertNotEqual(self.call(),0)
         p.kill()

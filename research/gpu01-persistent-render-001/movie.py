@@ -1,20 +1,20 @@
-"""Explicit local assembly only, after sequence verification."""
-import secrets, subprocess, tempfile, time, re
+"""Verified, dependent movie node. No independent dispatch."""
+import secrets, tempfile, time, re
 from http.server import HTTPServer, BaseHTTPRequestHandler
 import engine as e
 from pathlib import Path
-import json, msvcrt
-import subprocess as sp
 
-def assemble():
-    if e.main("verify"):
-        raise ValueError("sequence invalid")
-    lease=(e.D/"lease").open("r+b")
-    msvcrt.locking(lease.fileno(),msvcrt.LK_NBLCK,1)
-    manifest=json.loads(e.STATE.read_bytes())
+from limits import sample
+from browser_job import browser
+
+def assemble(manifest,beat,guard):
+    from mission import require_review
+    require_review()
+    sample("twilight",guard)
     token="/"+secrets.token_hex(16)+"/"
     result=[]
     class Page(BaseHTTPRequestHandler):
+        timeout=3
         def log_message(self,*args): pass
         def do_GET(self):
             if self.path==token:
@@ -41,26 +41,13 @@ def assemble():
     with HTTPServer(("127.0.0.1",0),Page) as server,tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         server.timeout=.25
         url=f"http://127.0.0.1:{server.server_port}{token}"
-        start=last=time.monotonic()
-        e.guard()
-        with sp.Popen([r"C:\Program Files\Google\Chrome\Application\chrome.exe","--headless","--enable-gpu","--disable-background-networking","--no-first-run","--user-data-dir="+tmp,url],creationflags=sp.CREATE_NO_WINDOW,stderr=sp.DEVNULL) as proc:
-            try:
-                while not result:
-                    if time.monotonic()-start>50:
-                        raise TimeoutError()
-                    if time.monotonic()-last>.5:
-                        e.guard(float(sp.check_output(["nvidia-smi","--query-gpu=temperature.gpu","--format=csv,noheader,nounits"],timeout=3)))
-                        last=time.monotonic()
-                    e.guard()
-                    server.handle_request()
-            finally:
-                if proc.poll() is None:
-                    proc.terminate()
-    data=result[0]
-    if data[4:8]!=b"ftyp":
-        raise ValueError(data[:150])
-    e.save(e.D/"twilight.mp4",data)
-    print("120 frames / 24 fps / 5s",len(data),e.digest(data))
-
-if __name__=="__main__":
-    assemble()
+        last=time.monotonic()
+        with browser(tmp,url):
+            while not result:
+                beat()
+                if time.monotonic()-last>.5:
+                    sample("twilight",guard)
+                    last=time.monotonic()
+                server.handle_request()
+    sample("twilight",guard)
+    return result[0],dict(frame_count=120,fps=24,seconds=5)

@@ -1,5 +1,15 @@
-# Independent review requested · GPU01-283-24-20261226T2024Z
+# 第二轮独立验收请求 · GPU01-283-24-R2-20261226T2050Z
 
-Check TASKS, evidence and RUNBOOK at the pinned Draft HEAD. Review stage and output path rejection, lock contention and retry exhaustion. Repeat unit tests. Kill test terminates only a disposable fixture after its parent commits, compares complete parent record after recovery and checks attempt two. Corruption test expects only b and c to change. Initial Windows read/rename race corrected with bounded retries and commit-before-memory publication. Six tests passed after repair.
+请在固定 HEAD 对照 #283 和 [首轮验收](https://github.com/simon947161/eco-agent-system/issues/283#issuecomment-8102850872) 逐项重审。旧 Draft #284 的 HEAD 为 23d0332307bc795c7910680bbfcb05ea467728ef，原版本未解封。配套工作由 Simon #24 的第二轮独立 Draft 提供。请分别裁决，不自动验收。
 
-Pilot mean around 1.44 s per frame predicted roughly 3 minutes for 120 including browser startup. Final 120-frame sequence took 176.27 s. Both 60-interval headless samples measure requestAnimationFrame cadence, not physical display throughput. Orbit, zoom and UTC synthetic input checks passed. No independent console capture, real-time desktop rate, per-process peak memory, wall energy or Cycles comparison. Chrome decoded a five second 1920×1080 silent AVC file and reported 120 total video frames. Raw device inventory, manifest, telemetry and media stay local. No acceptance, protected science integration, deployment or merge.
+1. 用 python audit.py 复算公开字节。调查未执行清单、缺失父项、损坏与不相关节点不变、伪造事件、重复请求、SEALED 后 stop/resume 边界及锁释放。Windows 原生测试命令见 RUNBOOK。
+2. soak.py 仅测一小时重复任务生命周期、读写锁与资源观察。它不是一小时 GPU 压力测试，也不能替代长期服务可靠性证明。原生强制终止及第二执行器拒绝另由单元测试覆盖。
+3. 核对影片节点是否依赖 120 个实际帧，校验每帧摘要、尺寸、PNG 内容、播放总帧数和时长。WebGL 数字为无头回调间隔，不代表实际显示刷新率。未获得 Blender/Cycles CPU 与 GPU 对照、整机电量或精确进程峰值。
+4. 离线原始导出、视觉材料和真实二进制留在本机。请标记无法独立读取的证据。原始样本和脚本保持不变，地图可视化不能升级为已验证科学结果。内置浏览器未获本机文件页面访问权限，未做完整桌面交互或移动端目视复核。
+5. 复核既有 Simon Brain 输出、Kitty 审批层和人工启动边界。Kitty 数字人互动组件仍 BLOCKED。未启用自动派单、服务、声音、记忆或网络写入。A1 记录为本轮指示的本地转记，不是身份签名。固定清单和本地文件锁不抵御恶意本地管理员。
+
+只读复核。不得重启、合并、部署或更改权限。不得把独立验收请求当作新的运行许可。
+
+## 交付观测
+
+Windows 12 项测试通过。稳定性测试历时 3600.052 秒，120 轮和 601 次心跳，最长间隔 9.579 秒。正式清单 124 节点，120 张不同的 1080p 帧均一次通过，节点平均 1.2918 秒。无头浏览器 720p 的 p50 / p95 为 10.5 / 10.8 毫秒，1080p 为 10.5 / 10.6 毫秒，均为 60 个回调间隔。影片节点播放校验报告 120 帧、24 fps、5 秒，无音轨。123 个媒体节点共有 968 条资源采样，没有观察到硬件热降频。预览、轨道视角与固定地图已完成字节比对。运行后由本机执行 python audit.py --local，公开复验请使用 python audit.py。
