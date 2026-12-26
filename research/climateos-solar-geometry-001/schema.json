@@ -1,0 +1,280 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": "earth-sun/1.0"
+    },
+    "frames": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "utc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "declination_deg": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "equation_min": {
+            "type": "number"
+          },
+          "subsolar_deg": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number",
+                "minimum": -90,
+                "maximum": 90
+              },
+              {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "sun_ecef": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "distance_au": {
+            "type": "number",
+            "minimum": 0
+          },
+          "normal_toa_w_m2": {
+            "type": "number",
+            "minimum": 0
+          },
+          "point": {
+            "type": "object",
+            "properties": {
+              "lat_deg": {
+                "type": "number",
+                "minimum": -90,
+                "maximum": 90
+              },
+              "lon_deg": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              },
+              "mu": {
+                "type": "number",
+                "minimum": -1,
+                "maximum": 1
+              },
+              "altitude_deg": {
+                "type": "number",
+                "minimum": -90,
+                "maximum": 90
+              },
+              "zenith_deg": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 180
+              },
+              "azimuth_deg": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 360
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "azimuth_status": {
+                "enum": [
+                  "ok",
+                  "undefined"
+                ]
+              },
+              "solar_hours": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 24
+              },
+              "phase": {
+                "enum": [
+                  "day",
+                  "boundary",
+                  "civil",
+                  "nautical",
+                  "astronomical",
+                  "night"
+                ]
+              },
+              "toa_w_m2": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "lat_deg",
+              "lon_deg",
+              "mu",
+              "altitude_deg",
+              "zenith_deg",
+              "azimuth_deg",
+              "azimuth_status",
+              "solar_hours",
+              "phase",
+              "toa_w_m2"
+            ],
+            "additionalProperties": false
+          },
+          "terminator": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ecef": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": -1,
+                    "maximum": 1
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "edge": {
+                  "enum": [
+                    "dawn",
+                    "dusk",
+                    "tangent"
+                  ]
+                }
+              },
+              "required": [
+                "ecef",
+                "edge"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 36,
+            "maxItems": 36
+          }
+        },
+        "required": [
+          "utc",
+          "declination_deg",
+          "equation_min",
+          "subsolar_deg",
+          "sun_ecef",
+          "distance_au",
+          "normal_toa_w_m2",
+          "point",
+          "terminator"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "daily": {
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "zone": {
+          "type": "string"
+        },
+        "start_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "status": {
+          "enum": [
+            "normal",
+            "polar_day",
+            "polar_night",
+            "cross_boundary"
+          ]
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "rise",
+                  "set"
+                ]
+              },
+              "utc": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "local": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "utc_day_shift": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "kind",
+              "utc",
+              "local",
+              "utc_day_shift"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        },
+        "daylight_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "step_s": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 300
+        },
+        "toa_mj_m2": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "date",
+        "zone",
+        "start_utc",
+        "seconds",
+        "status",
+        "events",
+        "daylight_s",
+        "step_s",
+        "toa_mj_m2"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "version",
+    "frames"
+  ],
+  "additionalProperties": false
+}
