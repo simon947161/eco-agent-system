@@ -1,0 +1,41 @@
+<style>
+#orbitView{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;padding:0;border:none;background:#030c17;margin:0}
+#orbitView iframe{border:none;width:100%;height:100%;display:block}
+#orbitOpen{color:#9ce8d7;background:#092c33;white-space:nowrap;font:600 13px system-ui;letter-spacing:.02em;border:1px solid #82ddce59;border-radius:30px;padding:6px 12px;display:inline-flex;align-items:center;gap:5px}
+@media(max-width:1200px){#orbitOpen span{display:none}#orbitOpen{padding:5px 8px}}
+@media(max-width:480px){.sb-tools{gap:3px!important}#orbitOpen{width:30px;justify-content:center}}
+</style><dialog id="orbitView"><iframe title="Living Earth · Orbit"></iframe></dialog>
+<script>(()=>{
+const panel=document.getElementById('orbitView'),frame=panel.firstChild
+let context
+function open(){
+  if(panel.open||!window.orbitContext)return
+  context=window.orbitContext
+  const s=context.opts
+  window.orbitInput={...s,minute:Math.floor(s.utc/60000)%1440}
+  s.r3Play?.(false)
+  panel.showModal()
+  frame.srcdoc=new TextDecoder().decode(Uint8Array.from(atob('ORBIT_SOURCE'),s=>s.charCodeAt(0)))
+}
+panel.onclose=()=>{
+ const camera=frame.contentWindow.camera?.(),s=window.orbitInput
+ if(camera){
+  const {lon,lat,zoom,grid,t}=camera
+  context.move({lon,lat,zoom})
+  s.r3Grid(grid)
+  if(!s.snapshotLight&&t!==s.minute)s.r3Time(s.utc+(t-s.minute)*60000)
+ }
+ s.r3Play?.(s.playing)
+ frame.removeAttribute('srcdoc')
+ document.getElementById('orbitOpen')?.focus()
+}
+function attach(){
+ const slot=document.querySelector('.sb-tools,main header .actions')
+ if(!slot||slot.querySelector('#orbitOpen'))return
+ const b=document.createElement('button')
+ b.id='orbitOpen';b.title='轨道视角 / Orbit';b.setAttribute('aria-label',b.title)
+ b.innerHTML='◉ <span>Orbit</span>';b.onclick=open;slot.prepend(b)
+}
+new MutationObserver(attach).observe(document.getElementById('root'),{childList:true,subtree:true})
+attach()
+})()</script>

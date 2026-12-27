@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><title>AVC sample audit</title><script>
+const meta=/*CONFIG*/
+async function verify(){
+ const bytes=new Uint8Array(await (await fetch('./film')).arrayBuffer())
+ const hex=b=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('')
+ const sha=hex(await crypto.subtle.digest('SHA-256',bytes))
+ if(sha!==meta.sha)throw Error('movie digest')
+ const canvas=new OffscreenCanvas(320,180),ctx=canvas.getContext('2d',{willReadFrequently:true})
+ let decoded=0,dimensions=0,timestamps=0,offset=meta.offset,err
+ const hashes=[]
+ const decoder=new VideoDecoder({error:e=>err=e,output:f=>{
+  if(f.timestamp===Math.round(decoded*1e6/24))timestamps++
+  if(f.displayWidth===1920&&f.displayHeight===1080)dimensions++
+  ctx.drawImage(f,0,0,320,180);f.close();decoded++
+  hashes.push(crypto.subtle.digest('SHA-256',ctx.getImageData(0,0,320,180).data).then(hex))
+ }})
+ decoder.configure({codec:'avc1.'+hex(meta.config.slice(1,4)),description:new Uint8Array(meta.config)})
+ for(const [i,size] of meta.sizes.entries()){
+  decoder.decode(new EncodedVideoChunk({type:meta.keys.includes(i+1)?'key':'delta',timestamp:Math.round(i*1e6/24),data:bytes.slice(offset,offset+size)}))
+  offset+=size
+  if(decoder.decodeQueueSize>8)await new Promise(ok=>decoder.ondequeue=ok)
+ }
+ await decoder.flush()
+ decoder.close()
+ if(err)throw err
+ const samples=await Promise.all(hashes)
+ const distinct=new Set(samples).size
+ const audit=hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(samples.join(''))))
+ await fetch('./verify',{method:'POST',body:JSON.stringify({sha,decoded,dimensions,timestamps,distinct,audit})})
+}
+verify().catch(e=>fetch('./fault',{method:'POST',body:e.message}))
+</script>
