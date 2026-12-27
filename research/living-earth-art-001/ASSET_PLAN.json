@@ -1,0 +1,191 @@
+{
+  "package": "LIVING-EARTH-ART-001",
+  "version": "1.0",
+  "scope": "design archive only; no duplicate execution",
+  "default_language": "en",
+  "canonical_buddy": "concepts/07_buddy_model_sheet.png",
+  "shared_asset_sets": [
+    "terrain_rock_snow_grass",
+    "timber_kit",
+    "water_foam_falls",
+    "vegetation_modular",
+    "player_rig",
+    "buddy_rig",
+    "interaction_markers",
+    "local_save",
+    "environment_lighting",
+    "camera_and_collision"
+  ],
+  "world_edges": [
+    [
+      "home_valley",
+      "snowy_peaks"
+    ],
+    [
+      "home_valley",
+      "creature_forest"
+    ],
+    [
+      "home_valley",
+      "inventors_lab"
+    ],
+    [
+      "creature_forest",
+      "mystery_ruins"
+    ],
+    [
+      "inventors_lab",
+      "family_camp"
+    ],
+    [
+      "mystery_ruins",
+      "family_camp"
+    ]
+  ],
+  "regions": [
+    {
+      "id": "home_valley",
+      "display_name": "Home Valley",
+      "reference": "concepts/01_home_valley.png",
+      "hero_asset_ids": [
+        "hero_cabin",
+        "treehouse",
+        "river",
+        "buildable_bridge",
+        "waterfall"
+      ],
+      "interactive_landmarks": [
+        "spawn_trail",
+        "wood_collection",
+        "bridge_pad",
+        "buddy_discovery",
+        "return_base"
+      ],
+      "priority": "P0",
+      "runtime_status": "UNVERIFIED"
+    },
+    {
+      "id": "snowy_peaks",
+      "display_name": "Snowy Peaks",
+      "reference": "concepts/02_snowy_peaks.png",
+      "hero_asset_ids": [
+        "snow_terrain",
+        "crystal_cave",
+        "lookout_shelter",
+        "snow_bridge",
+        "peak_silhouette"
+      ],
+      "interactive_landmarks": [
+        "mountain_trail",
+        "cave_entry",
+        "lookout_marker",
+        "return_trail"
+      ],
+      "priority": "P2",
+      "runtime_status": "UNVERIFIED"
+    },
+    {
+      "id": "creature_forest",
+      "display_name": "Creature Forest",
+      "reference": "concepts/03_creature_forest.png",
+      "hero_asset_ids": [
+        "canopy",
+        "hollow_log",
+        "creature_moss_rabbit",
+        "creature_seedling",
+        "stream_crossing"
+      ],
+      "interactive_landmarks": [
+        "quiet_habitat",
+        "observation_point",
+        "care_station",
+        "forest_bridge"
+      ],
+      "priority": "P2",
+      "runtime_status": "UNVERIFIED"
+    },
+    {
+      "id": "inventors_lab",
+      "display_name": "Inventor's Lab",
+      "reference": "concepts/04_inventors_lab.png",
+      "hero_asset_ids": [
+        "workshop",
+        "repair_bench",
+        "planter_pod",
+        "drone_dock",
+        "modular_robot_part"
+      ],
+      "interactive_landmarks": [
+        "repair_station",
+        "build_station",
+        "command_station",
+        "planter"
+      ],
+      "priority": "P2",
+      "runtime_status": "UNVERIFIED"
+    },
+    {
+      "id": "mystery_ruins",
+      "display_name": "Mystery Ruins",
+      "reference": "concepts/05_mystery_ruins.png",
+      "hero_asset_ids": [
+        "stone_arch",
+        "geometry_mechanism",
+        "puzzle_pedestal",
+        "pool",
+        "walkway"
+      ],
+      "interactive_landmarks": [
+        "puzzle_entry",
+        "shape_control",
+        "gate",
+        "reset_point"
+      ],
+      "priority": "P2",
+      "runtime_status": "UNVERIFIED"
+    },
+    {
+      "id": "family_camp",
+      "display_name": "Family Camp",
+      "reference": "concepts/06_family_camp.png",
+      "hero_asset_ids": [
+        "cabin",
+        "map_table",
+        "campfire",
+        "dock",
+        "garden"
+      ],
+      "interactive_landmarks": [
+        "solo_practice",
+        "group_activity",
+        "safe_return",
+        "family_room_future"
+      ],
+      "priority": "P2",
+      "runtime_status": "UNVERIFIED"
+    }
+  ],
+  "buddy": {
+    "reference": "concepts/07_buddy_model_sheet.png",
+    "priority": "P0",
+    "asset_ids": [
+      "buddy_shell",
+      "visor",
+      "eyes",
+      "antenna",
+      "arm_left",
+      "arm_right",
+      "legs",
+      "rig",
+      "animation_clips"
+    ],
+    "expected_behaviours": [
+      "idle",
+      "follow",
+      "reach",
+      "wave",
+      "blocked_recovery"
+    ],
+    "status": "DESIGN_ONLY"
+  }
+}
