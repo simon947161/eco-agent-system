@@ -1,0 +1,52 @@
+<!doctype html><meta charset=utf-8><title>Local AVC proof</title><script>
+const u32=(...xs)=>xs.flatMap(x=>[x>>>24,x>>>16&255,x>>>8&255,x&255])
+const u16=(...xs)=>xs.flatMap(x=>[x>>>8,x&255])
+const zero=n=>Array(n).fill(0),str=s=>Array.from(s,x=>x.charCodeAt(0))
+function box(name,...parts){
+ const body=parts.flat()
+ return [...u32(body.length+8),...str(name),...body]
+}
+const full=(name,...parts)=>box(name,u32(0),...parts)
+function movie(chunks,sizes,keys,avcc){
+ const brand=box('ftyp',str('isom'),u32(512),str('isomiso2avc1mp41'))
+ const matrix=u32(65536,0,0,0,65536,0,0,0,1073741824)
+ const clock=u32(0,0,24,120)
+ const mvhd=full('mvhd',clock,u32(65536),u16(256),zero(10),matrix,zero(24),u32(2))
+ const tkhd=box('tkhd',u32(7,0,0,1,0,120),zero(16),matrix,u32(1920<<16,1080<<16))
+ const mdhd=full('mdhd',clock,u16(21956,0))
+ const hdlr=full('hdlr',zero(4),str('vide'),zero(13))
+ const avc=box('avc1',zero(6),u16(1),zero(16),u16(1920,1080),u32(4718592,4718592,0),u16(1),zero(32),u16(24,65535),box('avcC',avcc))
+ const stbl=box('stbl',full('stsd',u32(1),avc),full('stts',u32(1,120,1)),full('stsc',u32(1,1,120,1)),
+ full('stsz',u32(0,120,...sizes)),full('stco',u32(1,brand.length+8)),full('stss',u32(keys.length,...keys)))
+ const dinf=box('dinf',full('dref',u32(1),box('url ',u32(1))))
+ const minf=box('minf',box('vmhd',u32(1,0,0)),dinf,stbl)
+ const moov=box('moov',mvhd,box('trak',tkhd,box('mdia',mdhd,hdlr,minf)))
+ return new Blob([new Uint8Array(brand),new Uint8Array([...u32(8+sizes.reduce((a,b)=>a+b)),...str('mdat')]),...chunks,new Uint8Array(moov)],{type:'video/mp4'})
+}
+async function run(){
+ let chunks=[],keys=[],sizes=[],avcc,failure
+ const encoder=new VideoEncoder({error:e=>failure=e,output(chunk,meta){
+ if(meta.decoderConfig?.description)avcc=[...new Uint8Array(meta.decoderConfig.description)]
+ if(chunk.type==='key')keys.push(chunks.length+1)
+ let bytes=new Uint8Array(chunk.byteLength)
+ chunk.copyTo(bytes);chunks.push(bytes);sizes.push(bytes.length)
+ }})
+ encoder.configure({codec:'avc1.420028',width:1920,height:1080,framerate:24,bitrate:10000000,latencyMode:'realtime',avc:{format:'avc'}})
+ for(let i=0;i<120;i++){
+ const img=await createImageBitmap(await (await fetch('./frame'+String(i).padStart(3,'0')+'.png')).blob())
+ const frame=new VideoFrame(img,{timestamp:Math.round(i*1e6/24)})
+ encoder.encode(frame,{keyFrame:i%24===0})
+ frame.close();img.close()
+ if(encoder.encodeQueueSize>3)await encoder.flush()
+ }
+ await encoder.flush();encoder.close()
+ if(failure||chunks.length!==120||!avcc)throw Error(failure||'incomplete')
+ const file=movie(chunks,sizes,keys,avcc)
+ const v=document.createElement('video');v.muted=true;v.src=URL.createObjectURL(file)
+ await new Promise((ok,no)=>{v.onended=ok;v.onerror=()=>no(Error('decode'));v.play().catch(no)})
+ const count=v.getVideoPlaybackQuality().totalVideoFrames
+ if(v.duration!==5||v.videoWidth!==1920||v.videoHeight!==1080||count!==120)throw Error([v.duration,v.videoWidth,count])
+ await fetch(location.pathname,{method:'POST',body:file})
+}
+run().catch(e=>fetch(location.pathname,{method:'POST',body:String(e)}))
+</script>

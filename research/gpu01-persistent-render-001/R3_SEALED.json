@@ -1,0 +1,1613 @@
+{
+  "ack": {
+    "mission": "M3-74b167b4b745758f9028",
+    "revision": 6,
+    "run": "GPU01-283-24-R3-20261226T2330Z",
+    "sha256": "13123db33169fdc7b0f572c90af7131339deff9a33223fbe0110db2e3c31a200"
+  },
+  "clips_rechecked": 144,
+  "distinct_png_rechecked": 240,
+  "events": [
+    [
+      "2026-12-26T23:38:36.867101+00:00",
+      "REVIEW",
+      "M3-74b167b4b745758f9028"
+    ],
+    [
+      "2026-12-26T23:38:36.985596+00:00",
+      "KITTY_ACCEPTED",
+      "M3-74b167b4b745758f9028"
+    ],
+    [
+      "2026-12-26T23:38:36.991643+00:00",
+      "KITTY_INTERACTIVE",
+      "BLOCKED"
+    ],
+    [
+      "2026-12-26T23:38:37.115879+00:00",
+      "CLAIMED",
+      "M3-74b167b4b745758f9028"
+    ],
+    [
+      "2026-12-26T23:38:39.703706+00:00",
+      "CONTROL",
+      "pause"
+    ],
+    [
+      "2026-12-26T23:38:39.721082+00:00",
+      "WORKER_PAUSED",
+      "f0004"
+    ],
+    [
+      "2026-12-26T23:38:41.510439+00:00",
+      "CONTROL",
+      "resume"
+    ],
+    [
+      "2026-12-26T23:38:45.335556+00:00",
+      "RENDER_JOB_CLOSED",
+      "30 validated"
+    ],
+    [
+      "2026-12-26T23:38:46.403122+00:00",
+      "RETRY",
+      "f0030"
+    ],
+    [
+      "2026-12-26T23:39:16.928175+00:00",
+      "HALTED",
+      "RuntimeError"
+    ],
+    [
+      "2026-12-26T23:40:05.856962+00:00",
+      "INTERRUPTION_ACK",
+      "client fetch failure at f0238"
+    ],
+    [
+      "2026-12-26T23:40:09.766937+00:00",
+      "OWNER_REACQUIRED",
+      ""
+    ],
+    [
+      "2026-12-26T23:40:26.451930+00:00",
+      "VERIFIED_PREFIX",
+      "238"
+    ],
+    [
+      "2026-12-26T23:40:26.459685+00:00",
+      "RETRY",
+      "f0238"
+    ],
+    [
+      "2026-12-26T23:40:56.064560+00:00",
+      "VALIDATED",
+      "13123db33169fdc7b0f572c90af7131339deff9a33223fbe0110db2e3c31a200"
+    ],
+    [
+      "2026-12-26T23:40:56.269458+00:00",
+      "BRAIN_BYTES_CONFIRMED",
+      "13123db33169fdc7b0f572c90af7131339deff9a33223fbe0110db2e3c31a200"
+    ],
+    [
+      "2026-12-27T03:40:09.861360+00:00",
+      "SEALED",
+      "evidence ready"
+    ]
+  ],
+  "gpu": {
+    "batches": 884,
+    "draws": 8840,
+    "max_gap": 2.087934099981794,
+    "seconds": 1801.114115000004
+  },
+  "headless_ms": {
+    "n": 60,
+    "p50": 10,
+    "p95": 10.100000000000136
+  },
+  "nodes": {
+    "benchmark": {
+      "attempts": 1,
+      "digest": "5d1b6a0f6847270d3e5960ba413dc8588a2a8cfaaae9613fd236bcb04756ebf5",
+      "status": "VALIDATED"
+    },
+    "decode": {
+      "attempts": 1,
+      "digest": "d66580d93a7cef53586ada296270492e60dc22eb0a1cc6141a4be020aa2f2d9a",
+      "status": "VALIDATED"
+    },
+    "encode": {
+      "attempts": 1,
+      "digest": "13123db33169fdc7b0f572c90af7131339deff9a33223fbe0110db2e3c31a200",
+      "status": "VALIDATED"
+    },
+    "f0000": {
+      "attempts": 1,
+      "digest": "0bb62c47b119f7db8b4e7aed3381258dd99b1fd17fd907f5dad2fd02653cbc99",
+      "status": "VALIDATED"
+    },
+    "f0001": {
+      "attempts": 1,
+      "digest": "3461fd656d97d123bf42a8292c5a192cccfbba9e5ddd2056973e5a90910062ee",
+      "status": "VALIDATED"
+    },
+    "f0002": {
+      "attempts": 1,
+      "digest": "caf38872deacf33d520629980e225f94f1cadcaa1ad713e0a5b81a664d04bd28",
+      "status": "VALIDATED"
+    },
+    "f0003": {
+      "attempts": 1,
+      "digest": "4b48f13e165293baf238dae14a9e8817cb65d8821e61133b391452123a422c5d",
+      "status": "VALIDATED"
+    },
+    "f0004": {
+      "attempts": 1,
+      "digest": "7c6163eea941c5c9e5949f2ac8f18117ccc6a6699865968b4fc98712202f2aa6",
+      "status": "VALIDATED"
+    },
+    "f0005": {
+      "attempts": 1,
+      "digest": "b464d280a5b0f056bf5d5de17779f601ede04815c495e68b3cea782d261ac89c",
+      "status": "VALIDATED"
+    },
+    "f0006": {
+      "attempts": 1,
+      "digest": "8e2ff3a31ad17d3d6e6ac506a0b819899b1e8adfa2821b8c264a99d009086e86",
+      "status": "VALIDATED"
+    },
+    "f0007": {
+      "attempts": 1,
+      "digest": "276ac049c921da5c5fd583a531a8b7c0fef0a65a6b2740cfa0ad0ab7857685ad",
+      "status": "VALIDATED"
+    },
+    "f0008": {
+      "attempts": 1,
+      "digest": "8851bcd9f353d7f3a05a735fcc1fa4507ed589519e9c66666c1a39818e889b77",
+      "status": "VALIDATED"
+    },
+    "f0009": {
+      "attempts": 1,
+      "digest": "76e6789e7fbe5bf8cc5f05ba4ee0e50321cb13c4395aedc47968e67ca61c6ad3",
+      "status": "VALIDATED"
+    },
+    "f0010": {
+      "attempts": 1,
+      "digest": "638ed88c0b2ce05d381fe2b36b8222f13d261ee15bb69839550fb6cd9a8025ad",
+      "status": "VALIDATED"
+    },
+    "f0011": {
+      "attempts": 1,
+      "digest": "f7f9ee59f1d7e44e7722404f65194fec248745bc09b320343ca4e279a3c9a203",
+      "status": "VALIDATED"
+    },
+    "f0012": {
+      "attempts": 1,
+      "digest": "3078287207ac99eef99060bd424cd2f507742012c6ce32db3a14eba9ba7c3ff0",
+      "status": "VALIDATED"
+    },
+    "f0013": {
+      "attempts": 1,
+      "digest": "35d6a1fb47e23843364d36be879628efc52436cbd37f085a0e852f607859ea81",
+      "status": "VALIDATED"
+    },
+    "f0014": {
+      "attempts": 1,
+      "digest": "400b95bc2ef95baa2ed1c3e133f6a9cee6cb08bcc035f86c54628c853c76030c",
+      "status": "VALIDATED"
+    },
+    "f0015": {
+      "attempts": 1,
+      "digest": "b5ec3067dc0e391fa95ba586080501c6a667f9b22bc64efdd33d39b8697fde55",
+      "status": "VALIDATED"
+    },
+    "f0016": {
+      "attempts": 1,
+      "digest": "1fe6adddb3805110a43de239430b6c58e1b6d1a6dd7e40978dc385073fd6309f",
+      "status": "VALIDATED"
+    },
+    "f0017": {
+      "attempts": 1,
+      "digest": "fea5d7890a4c332abde35da80329a2319ebdf826bb4e6c25c726be7f2029f47a",
+      "status": "VALIDATED"
+    },
+    "f0018": {
+      "attempts": 1,
+      "digest": "d0c4991bd8e776065687e26ce7000019200ea75b64d444262f1bba67b7f48955",
+      "status": "VALIDATED"
+    },
+    "f0019": {
+      "attempts": 1,
+      "digest": "033b30c9bc79429f5707c90ab97fcd372d44332cef17d22141199502561582c8",
+      "status": "VALIDATED"
+    },
+    "f0020": {
+      "attempts": 1,
+      "digest": "48c4272d81a8a67f84837a5293ac0980b236a26d91b47739f303cf8dbbd2fe70",
+      "status": "VALIDATED"
+    },
+    "f0021": {
+      "attempts": 1,
+      "digest": "5119b86a1172425f726630496682274c323f7fd7a4b03c188b233a07d1d474a6",
+      "status": "VALIDATED"
+    },
+    "f0022": {
+      "attempts": 1,
+      "digest": "5d22107ab30fe6ba17226a5a7408fc4c3741896176a03913a91441b7c9c6ed87",
+      "status": "VALIDATED"
+    },
+    "f0023": {
+      "attempts": 1,
+      "digest": "5c76a66a658959350b78c685deb6ab5108a2e21e014f4d4c0bcd69006946051f",
+      "status": "VALIDATED"
+    },
+    "f0024": {
+      "attempts": 1,
+      "digest": "991fef7ea3b00dabe5cafb0dda630948e412dc210001809e9a1186ea4fdd1544",
+      "status": "VALIDATED"
+    },
+    "f0025": {
+      "attempts": 1,
+      "digest": "4d51f4871ca2e754f7e06960f70c03fcae231666e4d50bda28e25f3b33068713",
+      "status": "VALIDATED"
+    },
+    "f0026": {
+      "attempts": 1,
+      "digest": "5f32c0d021382302021121c8f3907a725afffcb592e72c764b2297ded9524c56",
+      "status": "VALIDATED"
+    },
+    "f0027": {
+      "attempts": 1,
+      "digest": "78c34bac3bad2405536b13b333bf134d4974c6e620aad8e049e14abb780d0f02",
+      "status": "VALIDATED"
+    },
+    "f0028": {
+      "attempts": 1,
+      "digest": "505cb79625068c4001ffcc3ad26d08b1b4e661cd1efdf00378afdd34a0b864cd",
+      "status": "VALIDATED"
+    },
+    "f0029": {
+      "attempts": 1,
+      "digest": "ce8f39d1a3604fa02afc97ea06f6da615fc2c28ffe3393f159925f95b529992e",
+      "status": "VALIDATED"
+    },
+    "f0030": {
+      "attempts": 2,
+      "digest": "f4d986f0500b20cc6a47a5be12f07c1ab63a3eb3e7e3c3ab1478881a3b55df21",
+      "status": "VALIDATED"
+    },
+    "f0031": {
+      "attempts": 1,
+      "digest": "034da78d762887bfbcbdcadf5b259ef6ab37710186f354d8a318af654e2d1748",
+      "status": "VALIDATED"
+    },
+    "f0032": {
+      "attempts": 1,
+      "digest": "30b0df3beff57e127bea3ca9f4f13af3e8cf454f1478a29495fb0894e6796490",
+      "status": "VALIDATED"
+    },
+    "f0033": {
+      "attempts": 1,
+      "digest": "8343476f56397a72b885f082eac462484e053a124f9ebc1af00b2b9957f1f669",
+      "status": "VALIDATED"
+    },
+    "f0034": {
+      "attempts": 1,
+      "digest": "74f309ae6bd2180546c0e9b35590fd036488e53ea4f64b2b912f7a66131c5deb",
+      "status": "VALIDATED"
+    },
+    "f0035": {
+      "attempts": 1,
+      "digest": "ed73d02b63839efe0baabd6d982942e75fa6607ccf9c2dd87a26f7ad452b999f",
+      "status": "VALIDATED"
+    },
+    "f0036": {
+      "attempts": 1,
+      "digest": "8f507156fd6e3a0f2f4b1dcdc00369d73acf892c7190a5f86636a71e1179504a",
+      "status": "VALIDATED"
+    },
+    "f0037": {
+      "attempts": 1,
+      "digest": "a7aa2345fbec0e9e9886ee98855ba75c39c92f504eaeb908fc8a309d3ac44573",
+      "status": "VALIDATED"
+    },
+    "f0038": {
+      "attempts": 1,
+      "digest": "f98994db3fe78a3979a87c915b0b1f631a21a3e40ea53570653f1d536acdb480",
+      "status": "VALIDATED"
+    },
+    "f0039": {
+      "attempts": 1,
+      "digest": "d1f68b2b193e6ef084f8d9a236817e10e7602d61abb274fc591f2437bf174235",
+      "status": "VALIDATED"
+    },
+    "f0040": {
+      "attempts": 1,
+      "digest": "2e6826144f22081ed4c642983311219e9644b430d43ff52cfb2eb59d6e2ad2c0",
+      "status": "VALIDATED"
+    },
+    "f0041": {
+      "attempts": 1,
+      "digest": "0a9398fc2f680523fee1728d5d7fe2ee12586d64f4121bc4e914ad77b1d0962d",
+      "status": "VALIDATED"
+    },
+    "f0042": {
+      "attempts": 1,
+      "digest": "5b72058ad46165b975a6523d595a16528838474b4b3cbc2b5926c658699ebcfc",
+      "status": "VALIDATED"
+    },
+    "f0043": {
+      "attempts": 1,
+      "digest": "8fe69944d719698f43ce9ec8bd80aaaefca4eab6f77588bad630273a7a949c0a",
+      "status": "VALIDATED"
+    },
+    "f0044": {
+      "attempts": 1,
+      "digest": "253cd6ab854e090aa809c576ef5f18468d3ba5fb2deb1ba9a8c6ff41f2e203f7",
+      "status": "VALIDATED"
+    },
+    "f0045": {
+      "attempts": 1,
+      "digest": "8568a1d7c62cd8df4393a12d5b4cb166b20f4fb1a9825e1252c6b4a0bcc14865",
+      "status": "VALIDATED"
+    },
+    "f0046": {
+      "attempts": 1,
+      "digest": "22a3da67baa5de5ded7aaa0a1617cdb77b0ec04ee7fb5d05c7382f9373e7c954",
+      "status": "VALIDATED"
+    },
+    "f0047": {
+      "attempts": 1,
+      "digest": "767670970bf283531532d7eb050968d011ad6af8f15caa50ed4f198dbd238690",
+      "status": "VALIDATED"
+    },
+    "f0048": {
+      "attempts": 1,
+      "digest": "73b6f3e639b372d5e7e9a666420ae7e2484db8fb6d1e16718eef83f8815090b2",
+      "status": "VALIDATED"
+    },
+    "f0049": {
+      "attempts": 1,
+      "digest": "7758f0f0b88d593f7f27b904d428746fe860e49eff2c0541d3f550abe7ae0e08",
+      "status": "VALIDATED"
+    },
+    "f0050": {
+      "attempts": 1,
+      "digest": "b271e28c0218124702ec265532eb4385ae183c66e0edb9ac8b845d46a3b82584",
+      "status": "VALIDATED"
+    },
+    "f0051": {
+      "attempts": 1,
+      "digest": "11bf6b495210c20df545cd3f184443ba742f786d5abffb5f84b9eb9ce687099f",
+      "status": "VALIDATED"
+    },
+    "f0052": {
+      "attempts": 1,
+      "digest": "d2d6f609d544123ed34fef8e07ae5dbb1367e3e3094d07037797fb8df9e99280",
+      "status": "VALIDATED"
+    },
+    "f0053": {
+      "attempts": 1,
+      "digest": "febbb56375fa9a51e4cda2989e17447ddc8f05997ad558cf358ba20f91d935d5",
+      "status": "VALIDATED"
+    },
+    "f0054": {
+      "attempts": 1,
+      "digest": "08a789fd698fe0bcda0230b010b1807670d429c41f2da63b95101e6c47e9d6af",
+      "status": "VALIDATED"
+    },
+    "f0055": {
+      "attempts": 1,
+      "digest": "5c2ca1ad9196b1d2a07c23a902865fe352ff6611d3f458e8acf8667510d7393f",
+      "status": "VALIDATED"
+    },
+    "f0056": {
+      "attempts": 1,
+      "digest": "a40b7d81278794a62543f52951c02dce7df40098cf4b9bad1013a341454de4a1",
+      "status": "VALIDATED"
+    },
+    "f0057": {
+      "attempts": 1,
+      "digest": "cab7425e04e212d79055a3d9e6e70f67304dc3bbaddcf834e96b57e8132fbd20",
+      "status": "VALIDATED"
+    },
+    "f0058": {
+      "attempts": 1,
+      "digest": "d109022d5ed3cf0eaa22e043e1059c65b7f82c0bcfa9f79bd5418b54c3051b02",
+      "status": "VALIDATED"
+    },
+    "f0059": {
+      "attempts": 1,
+      "digest": "e587de0cd8216292033376fb0b07e8f8daaa6c31a2a5366e5d60da668ac92afc",
+      "status": "VALIDATED"
+    },
+    "f0060": {
+      "attempts": 1,
+      "digest": "25b6e3a74ad88baa078a601704ad2e794e6aaa2ef48c02c4e59809281adfeb05",
+      "status": "VALIDATED"
+    },
+    "f0061": {
+      "attempts": 1,
+      "digest": "9eb0d33649e72256e51443ed8024239cf8e579dda42b60279a0b67231ea91cea",
+      "status": "VALIDATED"
+    },
+    "f0062": {
+      "attempts": 1,
+      "digest": "5ffc4720b2dd9d9d75cb68c7cd6a24e6679d874b4ff0350c6c864dbe61d2341a",
+      "status": "VALIDATED"
+    },
+    "f0063": {
+      "attempts": 1,
+      "digest": "b8b314cdcefaa2d4fb9605af7988f60246fc60d381e41c4efd0ed9bf8f51edba",
+      "status": "VALIDATED"
+    },
+    "f0064": {
+      "attempts": 1,
+      "digest": "8bb1a4e1dcc540ded86093d30c3d0ca73272b3ac7b8d736ec0206b6816ad6788",
+      "status": "VALIDATED"
+    },
+    "f0065": {
+      "attempts": 1,
+      "digest": "dfa3a48adf704b909f230a88acac20979ce66573d1820336e326dd47ffeacf45",
+      "status": "VALIDATED"
+    },
+    "f0066": {
+      "attempts": 1,
+      "digest": "5e1dba60145138450b1dd1b6eb84b625fd33d10afa86d4cf7ed684f06d3f3846",
+      "status": "VALIDATED"
+    },
+    "f0067": {
+      "attempts": 1,
+      "digest": "b0486ce21957077f0198fd97ce324b296249d7bb52b3f7730cbdb34d05b1aec0",
+      "status": "VALIDATED"
+    },
+    "f0068": {
+      "attempts": 1,
+      "digest": "d9d676900014a13f8d0b6fab95060636ceeba1dacc5d25418d4cf716a89aece7",
+      "status": "VALIDATED"
+    },
+    "f0069": {
+      "attempts": 1,
+      "digest": "dc9ab267d889a212df22b904f537b49b34805e1ba8dc36d837fc2b06db032c76",
+      "status": "VALIDATED"
+    },
+    "f0070": {
+      "attempts": 1,
+      "digest": "a05d42909b58797b40bded4d93e34f3552d25e24741d5a01d06f14674af7d71c",
+      "status": "VALIDATED"
+    },
+    "f0071": {
+      "attempts": 1,
+      "digest": "06aac2199b9253b18edbc06d4e8324677523a63d730aa352039982c1e09f2c13",
+      "status": "VALIDATED"
+    },
+    "f0072": {
+      "attempts": 1,
+      "digest": "8321012e4b2f90ac4de4551849a3179cc5209a5f0825898774834eaea8fd81e6",
+      "status": "VALIDATED"
+    },
+    "f0073": {
+      "attempts": 1,
+      "digest": "2fa2889fc706a8bab8d8e432dca16e61b8703831a4e15ca14b0b6539a076b98a",
+      "status": "VALIDATED"
+    },
+    "f0074": {
+      "attempts": 1,
+      "digest": "33cb5b71d48ae1aa023bebf39e8b77f78572ded87d5fe0fb47668adeff4ea7db",
+      "status": "VALIDATED"
+    },
+    "f0075": {
+      "attempts": 1,
+      "digest": "ef39ff50ec13096ffb6e298525f4b8183dd487733f435c27331745d35eca0ca3",
+      "status": "VALIDATED"
+    },
+    "f0076": {
+      "attempts": 1,
+      "digest": "1105da5c58b470dec1ddc1285d80b41371a6078e20e3ad11ee37dd2799a3fa97",
+      "status": "VALIDATED"
+    },
+    "f0077": {
+      "attempts": 1,
+      "digest": "4dc493ddf9093a8dbbdf3a98149a6cf4654c07ee51e7e4d455ef4d462944a2e3",
+      "status": "VALIDATED"
+    },
+    "f0078": {
+      "attempts": 1,
+      "digest": "f70fa7a8c6b02cf7ff30893b130544802a9efa75fde5d848170cd28975f84ea7",
+      "status": "VALIDATED"
+    },
+    "f0079": {
+      "attempts": 1,
+      "digest": "de88cdbdc5ed8d22e1d77ed183f9d5453f78d9eb21ab213ef2de4dd70389d36e",
+      "status": "VALIDATED"
+    },
+    "f0080": {
+      "attempts": 1,
+      "digest": "1b6a14a5be977a376cad49cd6bd2547788517411ed7c3db6f31f506d14c09343",
+      "status": "VALIDATED"
+    },
+    "f0081": {
+      "attempts": 1,
+      "digest": "ecf3cb5e5fb2abc69df26c5e54f382f7636bb40dbce3b3d7fa4a5e872c34165a",
+      "status": "VALIDATED"
+    },
+    "f0082": {
+      "attempts": 1,
+      "digest": "a97610664b505e4032bf3da1267bb8faf87f659ce5f7e6cbc69b0ff2055f76b1",
+      "status": "VALIDATED"
+    },
+    "f0083": {
+      "attempts": 1,
+      "digest": "4279ec358724c093a8305bc7b50145f8c3d9268634da29c00d349033265e4e80",
+      "status": "VALIDATED"
+    },
+    "f0084": {
+      "attempts": 1,
+      "digest": "69743829bf3f56bdf68c21018862ada70062eafb36a4f028f8b7c1376b0ae1f1",
+      "status": "VALIDATED"
+    },
+    "f0085": {
+      "attempts": 1,
+      "digest": "ca13c5c06009b7c98f247cdd12aadda25673dabe685d6b47f5a0f749430ef57e",
+      "status": "VALIDATED"
+    },
+    "f0086": {
+      "attempts": 1,
+      "digest": "129a94fbc5991b65a097fc7bb94e3ff497f9dca7a2f2cb42eea0cda364bfb31e",
+      "status": "VALIDATED"
+    },
+    "f0087": {
+      "attempts": 1,
+      "digest": "c592d6a2ff68614a857be33690715b90dbb0bddfc51ec515f315e6ed3eb48e60",
+      "status": "VALIDATED"
+    },
+    "f0088": {
+      "attempts": 1,
+      "digest": "190908e6454b3c10654d8063ac146317be276ccd690c4d94bf410f8e7769d792",
+      "status": "VALIDATED"
+    },
+    "f0089": {
+      "attempts": 1,
+      "digest": "569655a09e80f90312fc81c264bcd4826dbf05d556aba4c5a3f2b2f831874a74",
+      "status": "VALIDATED"
+    },
+    "f0090": {
+      "attempts": 1,
+      "digest": "d1403f108ee0e28f16852eecc908f044569df988c9a123f039497eaf2a28ecf0",
+      "status": "VALIDATED"
+    },
+    "f0091": {
+      "attempts": 1,
+      "digest": "16804368b913398ec01f3aa6d8554321310f3744017130b0fd42cd0c41ea1801",
+      "status": "VALIDATED"
+    },
+    "f0092": {
+      "attempts": 1,
+      "digest": "3d5f4eb1139cebb794c32ce8254a144afd80ad4c891718c744ec4b58eaf8c504",
+      "status": "VALIDATED"
+    },
+    "f0093": {
+      "attempts": 1,
+      "digest": "b3bee8e2320d9546485694962fe40faee2ac3e0de09f069ef5de8d2dde806af5",
+      "status": "VALIDATED"
+    },
+    "f0094": {
+      "attempts": 1,
+      "digest": "fee21dca5f4ee6ff80c8aa5fd898d543d1f803c5dc43ad00db972fbc6bed10a4",
+      "status": "VALIDATED"
+    },
+    "f0095": {
+      "attempts": 1,
+      "digest": "b28622794a27504c3ff5687faa88a2a7494f36ad833a8e2d8a3b1204c070df82",
+      "status": "VALIDATED"
+    },
+    "f0096": {
+      "attempts": 1,
+      "digest": "0e48529edb4b8a5ad4288025a6df50fb18f4b59c333a1c0ccc169bf463a29bea",
+      "status": "VALIDATED"
+    },
+    "f0097": {
+      "attempts": 1,
+      "digest": "da4fa451170301a815db6ea504545c9cbea15a9a3a2843e8672f220781e5fe65",
+      "status": "VALIDATED"
+    },
+    "f0098": {
+      "attempts": 1,
+      "digest": "1fa0d00771694160266c41d9a571709a4fda65540ea190ace17c076f039712bb",
+      "status": "VALIDATED"
+    },
+    "f0099": {
+      "attempts": 1,
+      "digest": "9d52235e55a02265c64cf98d05591228adcd095bd4cb2a035629029ede469b57",
+      "status": "VALIDATED"
+    },
+    "f0100": {
+      "attempts": 1,
+      "digest": "8f1f0fef0ecfa0eeda93ef6e3f430ecc0fe21f379cafc17ff05a6710b5a501c8",
+      "status": "VALIDATED"
+    },
+    "f0101": {
+      "attempts": 1,
+      "digest": "2e6169d355fb159960e12ca57c324b5e9740c7a879e861955af87205c1561a99",
+      "status": "VALIDATED"
+    },
+    "f0102": {
+      "attempts": 1,
+      "digest": "2786e5b2227bc9614cb53ce335e1983c195497d6651c309a7733d88d1c700244",
+      "status": "VALIDATED"
+    },
+    "f0103": {
+      "attempts": 1,
+      "digest": "b227db4171c7865071ada1092e2642b495118f6ac4b1b3187b0791f440e2b2fd",
+      "status": "VALIDATED"
+    },
+    "f0104": {
+      "attempts": 1,
+      "digest": "9c8efeab298d93badb134baee621d871c3769f1af643871009456ce9ad353e0e",
+      "status": "VALIDATED"
+    },
+    "f0105": {
+      "attempts": 1,
+      "digest": "3d6e5aa4fb2d91ae62e6ad7bd3ab8a5656f74cb5cdce0495b0309a2e6b8c1965",
+      "status": "VALIDATED"
+    },
+    "f0106": {
+      "attempts": 1,
+      "digest": "8c168d4416c0effd557811cc462fe9ccf88175a04eccca4612fed2fb7714cec0",
+      "status": "VALIDATED"
+    },
+    "f0107": {
+      "attempts": 1,
+      "digest": "be5d0e7c244f7e10b9f5bcfc2bd534500f56ea7f77f511ed49386661c2dc1f7c",
+      "status": "VALIDATED"
+    },
+    "f0108": {
+      "attempts": 1,
+      "digest": "33891a975ec53a0fca4871dd23b8db03d92b99712ab5abc97cbb062156ff6445",
+      "status": "VALIDATED"
+    },
+    "f0109": {
+      "attempts": 1,
+      "digest": "6bd79947546eda0ce68260e2bebdb319816c8762631f728e4ec521ac379ddacb",
+      "status": "VALIDATED"
+    },
+    "f0110": {
+      "attempts": 1,
+      "digest": "d745f58ddd3d051d74e8b0a52a224ee99e00f2388b9d260f40b6c3e5c6f19cb3",
+      "status": "VALIDATED"
+    },
+    "f0111": {
+      "attempts": 1,
+      "digest": "472d180fa983c28248ece0ab8eb07d6809046100ee913ac2aac48eb614b8a7b8",
+      "status": "VALIDATED"
+    },
+    "f0112": {
+      "attempts": 1,
+      "digest": "e9cac3c94ff5282e11cdfac1008847720b304401f672e9a9acc14977738f19c4",
+      "status": "VALIDATED"
+    },
+    "f0113": {
+      "attempts": 1,
+      "digest": "cd5609bd39b32293c73548210d6901ccc7c519860aebfa0d83989c876fe7c3be",
+      "status": "VALIDATED"
+    },
+    "f0114": {
+      "attempts": 1,
+      "digest": "2706e797e2c3a4facd1296208f01ef19ec524d6457ed326afeeba178fcef225e",
+      "status": "VALIDATED"
+    },
+    "f0115": {
+      "attempts": 1,
+      "digest": "48b1c1b0c677d4304780adb53a5b50e30ba0962e88f054a3eb8af7bf373b92cc",
+      "status": "VALIDATED"
+    },
+    "f0116": {
+      "attempts": 1,
+      "digest": "6e9452c2c440c9eeab6e2b36ebddeac74f2468679cd0ab93118f9a0cf365f79e",
+      "status": "VALIDATED"
+    },
+    "f0117": {
+      "attempts": 1,
+      "digest": "984eafed33d068b699e41059b6265396d74ee9e9ca683ba303d03fa395e77735",
+      "status": "VALIDATED"
+    },
+    "f0118": {
+      "attempts": 1,
+      "digest": "5a6c57390aa2235bb0ff5bb988d436d670cc6b50da76541ce60ebb6ac097eaa9",
+      "status": "VALIDATED"
+    },
+    "f0119": {
+      "attempts": 1,
+      "digest": "95454ded9ad5253016cb6db5d4c9204eb947930f0f3ec281c95e3d4b6d238521",
+      "status": "VALIDATED"
+    },
+    "f0120": {
+      "attempts": 1,
+      "digest": "d4000f30e8f70ef94a37b50c9d942d5890588aca8783a348ad0d59e8b4bc7b20",
+      "status": "VALIDATED"
+    },
+    "f0121": {
+      "attempts": 1,
+      "digest": "f200d9f7f284e08e0142c09bc76f9143e4ec9d8d7655bb5902236c580dce5485",
+      "status": "VALIDATED"
+    },
+    "f0122": {
+      "attempts": 1,
+      "digest": "b9e37c9ee9bddf02a61630e549657b0f612a88801b8c08f4fd1fa7ee776780cb",
+      "status": "VALIDATED"
+    },
+    "f0123": {
+      "attempts": 1,
+      "digest": "1e312bcd480ceba996a924613435f9fe1c2f54ff3ac9dd4e60b3961f53b1f1a5",
+      "status": "VALIDATED"
+    },
+    "f0124": {
+      "attempts": 1,
+      "digest": "6479333bfc488973f5aaf0a43ea6acfdf82cbd4e8574716154759fcbbc0c3bf7",
+      "status": "VALIDATED"
+    },
+    "f0125": {
+      "attempts": 1,
+      "digest": "fe6c5cc28b6245e6d2bbe94505e744cde679b324a063e5ff9fdefa66572d1d05",
+      "status": "VALIDATED"
+    },
+    "f0126": {
+      "attempts": 1,
+      "digest": "3de9633f87d2ffa503a1baa29dea52df26d64cb09af63e7d2b52e08e6ddbf65e",
+      "status": "VALIDATED"
+    },
+    "f0127": {
+      "attempts": 1,
+      "digest": "f9cbe086b67b57f569665eb239378f01d2d629c164b746cdfa710bb73da2b2f4",
+      "status": "VALIDATED"
+    },
+    "f0128": {
+      "attempts": 1,
+      "digest": "4f44042084cb6034d9b5b4968c3b75bc16aed50919b167c86cf46a47b9d5e050",
+      "status": "VALIDATED"
+    },
+    "f0129": {
+      "attempts": 1,
+      "digest": "3379cdcb67fc045492d8bd6c2a253f084c50b94d89ff385de6068e16b2dd54f1",
+      "status": "VALIDATED"
+    },
+    "f0130": {
+      "attempts": 1,
+      "digest": "e6afb72a3cb2b11baba8d9ee00c8d1f2ab6cfe503a15a51818ac2ba3d29fcb99",
+      "status": "VALIDATED"
+    },
+    "f0131": {
+      "attempts": 1,
+      "digest": "ddfffbd6f69287672b653b3311a2913ec8ce12de5fcb70334485baf573e3ec48",
+      "status": "VALIDATED"
+    },
+    "f0132": {
+      "attempts": 1,
+      "digest": "9107f28c2df9d1ca8ba00ad8d3982401578a5261a12ae01fce0ce4a338a65b06",
+      "status": "VALIDATED"
+    },
+    "f0133": {
+      "attempts": 1,
+      "digest": "14a3befb96e8a28213a1f09211a416e60088331818dcdab8430cbe1995603150",
+      "status": "VALIDATED"
+    },
+    "f0134": {
+      "attempts": 1,
+      "digest": "24e434e15b2a63aeebc69162adcac2c5ce6e1751518919e9af9d88aeb2e4273c",
+      "status": "VALIDATED"
+    },
+    "f0135": {
+      "attempts": 1,
+      "digest": "6fc2f934c76fe3075f34285dc0181aec2cf5635f5297ef2891c6baa12ccbc86c",
+      "status": "VALIDATED"
+    },
+    "f0136": {
+      "attempts": 1,
+      "digest": "1b33434e1655a5954128fc8ec8d89f62d58f138b17bc607d18c2c62ff683bcd1",
+      "status": "VALIDATED"
+    },
+    "f0137": {
+      "attempts": 1,
+      "digest": "d2c75dbf5690245a64878ed7fd0afcbca4c7109cf314b36fed6c8e9aa3166f48",
+      "status": "VALIDATED"
+    },
+    "f0138": {
+      "attempts": 1,
+      "digest": "e4eb1485c3f4adaa04f19f25639789f7e9e4ebb949fed47f371b492d4bbf2643",
+      "status": "VALIDATED"
+    },
+    "f0139": {
+      "attempts": 1,
+      "digest": "91e0cfbe91aca41500ac1ba89a1f078b720a56e0080f573ae3bc99a30ad8fddf",
+      "status": "VALIDATED"
+    },
+    "f0140": {
+      "attempts": 1,
+      "digest": "a3c77a699a6da8f35daf5421cccb0b47240e860db794fa2957604df82cb51bca",
+      "status": "VALIDATED"
+    },
+    "f0141": {
+      "attempts": 1,
+      "digest": "b946da43df512edef2b4d55db092a79797819bbc4a5ae95e4da73b6561273378",
+      "status": "VALIDATED"
+    },
+    "f0142": {
+      "attempts": 1,
+      "digest": "ee1078a1a1d21754032f38bec4588b87bfca64d188519d669cbaeaf1a0cbe751",
+      "status": "VALIDATED"
+    },
+    "f0143": {
+      "attempts": 1,
+      "digest": "906c4d392d94e6ebbf9b4524a413be7d3d98d27e3a8a36bded7d5e12551b2c2a",
+      "status": "VALIDATED"
+    },
+    "f0144": {
+      "attempts": 1,
+      "digest": "f3ff2c013603429a71942112f29b928af9c3f8bb6209281e88a6647f262d7240",
+      "status": "VALIDATED"
+    },
+    "f0145": {
+      "attempts": 1,
+      "digest": "1d088083e93ea8c3f1537c17ffdbb4d349e72146d6a7de1fcc67b86d208d7275",
+      "status": "VALIDATED"
+    },
+    "f0146": {
+      "attempts": 1,
+      "digest": "3a1433ddd76e2db4f69e7e7ee236d33df19976120f70255057155856a4f1550c",
+      "status": "VALIDATED"
+    },
+    "f0147": {
+      "attempts": 1,
+      "digest": "629757f041dfa0d5d21180762e715a2a587d33ebfab4e0051a00d6e0120516de",
+      "status": "VALIDATED"
+    },
+    "f0148": {
+      "attempts": 1,
+      "digest": "d3f869a1e669dec9f53b0c29afacb4c3ad925a871119871e88963df00ead9f82",
+      "status": "VALIDATED"
+    },
+    "f0149": {
+      "attempts": 1,
+      "digest": "274abac1a50d24fe749a7e74a77fe8c1eef2a3615a4d5ab84112a2ecbef102c4",
+      "status": "VALIDATED"
+    },
+    "f0150": {
+      "attempts": 1,
+      "digest": "a45fedf27535865201caaea8b52579626944d194d33d86b088f8ecfbeec3395e",
+      "status": "VALIDATED"
+    },
+    "f0151": {
+      "attempts": 1,
+      "digest": "d890f32c126e5098b5993bd7aac00d27380953ba02fc877e7c8dc71a6de549c1",
+      "status": "VALIDATED"
+    },
+    "f0152": {
+      "attempts": 1,
+      "digest": "6b06d01911815a07a231f9403dc08f0faf931508f60631f9569565f643fd8619",
+      "status": "VALIDATED"
+    },
+    "f0153": {
+      "attempts": 1,
+      "digest": "0af7655a394c67ebd2b6ea5c9aa418ff1176403fa0383d2262e1f510c10537ec",
+      "status": "VALIDATED"
+    },
+    "f0154": {
+      "attempts": 1,
+      "digest": "acc0a3d3e04a4b019b76e278cf22318b22ca23c715fe648681592d40880198df",
+      "status": "VALIDATED"
+    },
+    "f0155": {
+      "attempts": 1,
+      "digest": "28160eb6f5ae9347d5e30bf48808a53184253da6c42d17cf3f8cd10d3e663ee9",
+      "status": "VALIDATED"
+    },
+    "f0156": {
+      "attempts": 1,
+      "digest": "8d97fccb3432c9b38a355f8a1c721d6687116002284caaee5c281163d6ba0613",
+      "status": "VALIDATED"
+    },
+    "f0157": {
+      "attempts": 1,
+      "digest": "e23c8e5c47dad920ee59adad5b34b715b6349393ffb2b17a6999a3f08ce5bcd3",
+      "status": "VALIDATED"
+    },
+    "f0158": {
+      "attempts": 1,
+      "digest": "a1314f839ecdc4c9f04ab53d3ece2e4b6c34ceed9a7a454ab3ee1a9d21ed8009",
+      "status": "VALIDATED"
+    },
+    "f0159": {
+      "attempts": 1,
+      "digest": "ce099a05fa86a55f05ce353948842f643ae63d1cf9f09c52827755536eb0a60c",
+      "status": "VALIDATED"
+    },
+    "f0160": {
+      "attempts": 1,
+      "digest": "9d2728a97ee498beaad7283f882d503c28ee8195d7f82075de275a6e16bcbd41",
+      "status": "VALIDATED"
+    },
+    "f0161": {
+      "attempts": 1,
+      "digest": "75f40b20ff5cb23743f842760d19b303464e63949ecc51f88e7cd2a087a9e938",
+      "status": "VALIDATED"
+    },
+    "f0162": {
+      "attempts": 1,
+      "digest": "9701105340c93a311690ef33330796e44f0818df80a19717d2551c2bf2b39d28",
+      "status": "VALIDATED"
+    },
+    "f0163": {
+      "attempts": 1,
+      "digest": "316e8e80285ff141fb4b1442d5e041af6f5a08624a2732a6058666f0a2f5819e",
+      "status": "VALIDATED"
+    },
+    "f0164": {
+      "attempts": 1,
+      "digest": "214ca93846b4f9352507cdebc1fd6c269bd9d72132252b53d252efc7bd90583a",
+      "status": "VALIDATED"
+    },
+    "f0165": {
+      "attempts": 1,
+      "digest": "e7d072c5115d2087c6e5c26629c6ac0316df93f48dcb9571746de8b9bf888bd2",
+      "status": "VALIDATED"
+    },
+    "f0166": {
+      "attempts": 1,
+      "digest": "8bd7fb5172aadb5cfe50c3a961783aace1151398ad43d8497ca2aaaea9c1d4b2",
+      "status": "VALIDATED"
+    },
+    "f0167": {
+      "attempts": 1,
+      "digest": "b56c6b851d3f2ed1d25d8a99a96370630a073919a94961896498b8fd9c316ed6",
+      "status": "VALIDATED"
+    },
+    "f0168": {
+      "attempts": 1,
+      "digest": "be503f895a73c35c3d354482442dcb785d5586a66811774bb6c8497d36013f32",
+      "status": "VALIDATED"
+    },
+    "f0169": {
+      "attempts": 1,
+      "digest": "9ce325e483b70b1b1c7d82c860e88593869a7a9481b8545b36ff75e73bfab454",
+      "status": "VALIDATED"
+    },
+    "f0170": {
+      "attempts": 1,
+      "digest": "bfe3ec05b10a77463da13efc0a2404833246c8d6a62a2b304ef31cb5a584ab90",
+      "status": "VALIDATED"
+    },
+    "f0171": {
+      "attempts": 1,
+      "digest": "6d345dee27e5e1226d923df0487e434b8a085b6d44e6b512ad6b5940bca57e92",
+      "status": "VALIDATED"
+    },
+    "f0172": {
+      "attempts": 1,
+      "digest": "cc243094454f9e4e4daa7801455ba7b9ab45f71331eada748c575146de6dc04a",
+      "status": "VALIDATED"
+    },
+    "f0173": {
+      "attempts": 1,
+      "digest": "5d626a3b2954df512d894eba84517ab5af8e6bf375aa5d0f87a8dbce3f7d910a",
+      "status": "VALIDATED"
+    },
+    "f0174": {
+      "attempts": 1,
+      "digest": "a53d721394d7a54885e1dd6677f53ab4ccbce932d279645637994cc36e8fc03c",
+      "status": "VALIDATED"
+    },
+    "f0175": {
+      "attempts": 1,
+      "digest": "a08e428c56bdf42beda7c1c66b0f25fddaa3a195b70b4e1797fc09d955155ca2",
+      "status": "VALIDATED"
+    },
+    "f0176": {
+      "attempts": 1,
+      "digest": "2f7a8d310a4eb8919e516fc0abbb4d693a65dba18940bf32de40dfcac1fd3fc9",
+      "status": "VALIDATED"
+    },
+    "f0177": {
+      "attempts": 1,
+      "digest": "cd6ac85b8e7d6912071013a17eeb44616341e821a831254561e9cf397a19a6af",
+      "status": "VALIDATED"
+    },
+    "f0178": {
+      "attempts": 1,
+      "digest": "5592788491f02e8e69e8ba08ed5bf1017ee151d0ce90074c629f548518c57b53",
+      "status": "VALIDATED"
+    },
+    "f0179": {
+      "attempts": 1,
+      "digest": "212dead4d6627716426d3623641dd7de48d99a5366da2cf1bc2a2ad1fa3feb9b",
+      "status": "VALIDATED"
+    },
+    "f0180": {
+      "attempts": 1,
+      "digest": "f66543eb8967aa61c88c9192f047fd999c9978a3f7fd2c9c214e38424ec1b806",
+      "status": "VALIDATED"
+    },
+    "f0181": {
+      "attempts": 1,
+      "digest": "010a849c11d3e62dda1c81a21e24869d29b6547992129fa4829fd12e1f417352",
+      "status": "VALIDATED"
+    },
+    "f0182": {
+      "attempts": 1,
+      "digest": "a25107c51ca135c41354502afaa1a111d4790f9c8400152c4d1cfaa017717289",
+      "status": "VALIDATED"
+    },
+    "f0183": {
+      "attempts": 1,
+      "digest": "f784f470633672ef052e5e0b166796dcc8d82d09baf6393a65a3312f9e686687",
+      "status": "VALIDATED"
+    },
+    "f0184": {
+      "attempts": 1,
+      "digest": "3e40cc0b7dfd0e3f7e138f301d9a77170276740f045514f7b7d54e2c7a88e71e",
+      "status": "VALIDATED"
+    },
+    "f0185": {
+      "attempts": 1,
+      "digest": "0da668622e88da63f6dcddbbf3db902ad996569b330f23a85390d6a79c2e9b1e",
+      "status": "VALIDATED"
+    },
+    "f0186": {
+      "attempts": 1,
+      "digest": "66ddeae0575287895f8228858b2f9c5f5b4103f239fe4f73308b30fa18187c28",
+      "status": "VALIDATED"
+    },
+    "f0187": {
+      "attempts": 1,
+      "digest": "f9b172b1d0eb8ef7b4f0d2a0cbcbc57aa6bcc8959786d4549c7187350692ebec",
+      "status": "VALIDATED"
+    },
+    "f0188": {
+      "attempts": 1,
+      "digest": "4557842dc99fc0f892d7eeede9c007acfd2eb315df486293a920db7834ecd237",
+      "status": "VALIDATED"
+    },
+    "f0189": {
+      "attempts": 1,
+      "digest": "232266464cad97b8396dd69a74cb5d072f31e01b5cc13a7abd2d3c135d44841b",
+      "status": "VALIDATED"
+    },
+    "f0190": {
+      "attempts": 1,
+      "digest": "e12e1d126cdd202e9b85da3c1fecfbac3b3fbb05a7cd4f40d0484b2d170d69e7",
+      "status": "VALIDATED"
+    },
+    "f0191": {
+      "attempts": 1,
+      "digest": "771cf090c85ebbbc5c9fe681c8a938387601151f3c7d14be7c3c109609195bc1",
+      "status": "VALIDATED"
+    },
+    "f0192": {
+      "attempts": 1,
+      "digest": "ddd7faaa00bd1381c0bca254ac5d412de15b807112d5e1edeea15e2b65b71b10",
+      "status": "VALIDATED"
+    },
+    "f0193": {
+      "attempts": 1,
+      "digest": "55ac26dcc33a075c8b32a127acb266a1332b785551cb3f329a481d0598d2e606",
+      "status": "VALIDATED"
+    },
+    "f0194": {
+      "attempts": 1,
+      "digest": "a599e00f1f79d1247d08997983a0ee003113ec73fd10a4d04fabcdb27cd72b43",
+      "status": "VALIDATED"
+    },
+    "f0195": {
+      "attempts": 1,
+      "digest": "e207bd196cbb75fb1c2dd1630215c60d3dfac4cbf6afccfcf7b3422d8c8f3038",
+      "status": "VALIDATED"
+    },
+    "f0196": {
+      "attempts": 1,
+      "digest": "46184e111467874fd8215d98833d35624fb698ec2224462d3aab2ea961317a5a",
+      "status": "VALIDATED"
+    },
+    "f0197": {
+      "attempts": 1,
+      "digest": "32bdae7e79136a225c4936e376a6bebe28accb4395854e9d217d3c7bcac14af5",
+      "status": "VALIDATED"
+    },
+    "f0198": {
+      "attempts": 1,
+      "digest": "13f179bd3ca1503e9d25a4d2f0d0a8ecb0ee950c56fd799dc1689453014a8623",
+      "status": "VALIDATED"
+    },
+    "f0199": {
+      "attempts": 1,
+      "digest": "bf9c822a720026f46e8ed13c9053e9e340af4dbb8e69c27f6cac2fbce5145457",
+      "status": "VALIDATED"
+    },
+    "f0200": {
+      "attempts": 1,
+      "digest": "250246e985bd93e781ace0267c0f0acfe03aa26bd14575e682d1caaa657a816e",
+      "status": "VALIDATED"
+    },
+    "f0201": {
+      "attempts": 1,
+      "digest": "c80c9ca474bc2d61e781c38735b842ff32fedd98979dd0114e7b425147a9fde3",
+      "status": "VALIDATED"
+    },
+    "f0202": {
+      "attempts": 1,
+      "digest": "9fc793510736192d4e9ebf4d158193db662d488eedbb3a205ee948518646d38d",
+      "status": "VALIDATED"
+    },
+    "f0203": {
+      "attempts": 1,
+      "digest": "0d0cc92c3c139e6fac4157435657f13afbeeb682ba6a8c0729133bbbc1d882f3",
+      "status": "VALIDATED"
+    },
+    "f0204": {
+      "attempts": 1,
+      "digest": "b962d339dc89d684ed89663f6e76793caee19778a2e758223d6ffbad5f160f46",
+      "status": "VALIDATED"
+    },
+    "f0205": {
+      "attempts": 1,
+      "digest": "249daaa1d2e9cd20c3c5f37ac11f6931fa048eb4aaa41432c8afc3816b0d619c",
+      "status": "VALIDATED"
+    },
+    "f0206": {
+      "attempts": 1,
+      "digest": "8fdff1b79979fae761d73d026e151dc17d7d9254df7bbd36630ba516371b2a04",
+      "status": "VALIDATED"
+    },
+    "f0207": {
+      "attempts": 1,
+      "digest": "0523b61e2c106488a368ce21b1b6190da75123c6154a207afa7996803b07478f",
+      "status": "VALIDATED"
+    },
+    "f0208": {
+      "attempts": 1,
+      "digest": "418a025379a6e91eadd222f7f4752f8e17e909288b26f59338dd3ed8843c1740",
+      "status": "VALIDATED"
+    },
+    "f0209": {
+      "attempts": 1,
+      "digest": "ef5fed35eb82b53c62796b3d82ed80edcf7b40c70c48676998ad15a9385a8507",
+      "status": "VALIDATED"
+    },
+    "f0210": {
+      "attempts": 1,
+      "digest": "1492bebff3db9e7e72d8aa9261ec3a63faf173ae37134326efbc17f967a1a54b",
+      "status": "VALIDATED"
+    },
+    "f0211": {
+      "attempts": 1,
+      "digest": "6d399a6782e7789e70731d818879875b818362eaff0f8d8889a1b640724f5754",
+      "status": "VALIDATED"
+    },
+    "f0212": {
+      "attempts": 1,
+      "digest": "32e6436f3b4d9bbd484948685349c606bcf17b232c90c46a5ba1b44ca907f68a",
+      "status": "VALIDATED"
+    },
+    "f0213": {
+      "attempts": 1,
+      "digest": "cbdb1d816d9cfd416eaa2b46f7e2a1a51884f58962341d47fbbce06b0d41645e",
+      "status": "VALIDATED"
+    },
+    "f0214": {
+      "attempts": 1,
+      "digest": "5cc0634fd9f81f531c4b67a0b01dfa0ca84b89fe712858c8160d0f619f039080",
+      "status": "VALIDATED"
+    },
+    "f0215": {
+      "attempts": 1,
+      "digest": "8661466f882687ee1c5fbf616eb43dc0a14e5d429104532a9860413b31a1db50",
+      "status": "VALIDATED"
+    },
+    "f0216": {
+      "attempts": 1,
+      "digest": "d04b04e7fdf02e0f63b499f59de3112592fa4428e4455975b92f1e60abd6eb2d",
+      "status": "VALIDATED"
+    },
+    "f0217": {
+      "attempts": 1,
+      "digest": "703dcb75e3125f15f4071fbef7e4bb56df0f51db4db5b50d495333333cde6e96",
+      "status": "VALIDATED"
+    },
+    "f0218": {
+      "attempts": 1,
+      "digest": "ee5ab9c4f7729ab68cd88cc80e6cb309f85bf172816f4257440a133103c2603a",
+      "status": "VALIDATED"
+    },
+    "f0219": {
+      "attempts": 1,
+      "digest": "a1b8bef200413773460608795c43a5523f2f3c25a4d053008c1a1dea41faba56",
+      "status": "VALIDATED"
+    },
+    "f0220": {
+      "attempts": 1,
+      "digest": "8fe8bbc8b646744246873822c005c5b638bcab54f475d939854d6c30b632b194",
+      "status": "VALIDATED"
+    },
+    "f0221": {
+      "attempts": 1,
+      "digest": "9c888bb958797dcc2c8badd689956b212cc16907640b027a010efb0f6c825521",
+      "status": "VALIDATED"
+    },
+    "f0222": {
+      "attempts": 1,
+      "digest": "8bcc2c68a18453f7ab4b8aa4f19bcd659da09f2fb60060b5431e9cc19d9aaf1a",
+      "status": "VALIDATED"
+    },
+    "f0223": {
+      "attempts": 1,
+      "digest": "c3ab2ea0b2aafe31c30dfdb603b6efef7577b82d293d1c7d7cadb915f1c5e30a",
+      "status": "VALIDATED"
+    },
+    "f0224": {
+      "attempts": 1,
+      "digest": "d24b62a5c136eb59706317aa32dcc2ba14b219835bb3b80c5e11dd425c236f5d",
+      "status": "VALIDATED"
+    },
+    "f0225": {
+      "attempts": 1,
+      "digest": "307a9b5d3bc42b0d89aea22abb0f8f6bead8a91bae566cd1aab7bcb05c410007",
+      "status": "VALIDATED"
+    },
+    "f0226": {
+      "attempts": 1,
+      "digest": "7ed83ec35031020c2f3a8e6f44ae8914cd402211b4740625977023398c519dd7",
+      "status": "VALIDATED"
+    },
+    "f0227": {
+      "attempts": 1,
+      "digest": "13116f885f5cfc3b2189af2519c03bb07e071e094c046d26da22817b42b7e472",
+      "status": "VALIDATED"
+    },
+    "f0228": {
+      "attempts": 1,
+      "digest": "5264bffefd67ef00cd5e24bf4d0771c6f6838be44f8f44bbb2bd8dfe04fad33f",
+      "status": "VALIDATED"
+    },
+    "f0229": {
+      "attempts": 1,
+      "digest": "38bd0d5e14ed3f5e316f7d5c72512778bb56d02842d22b0d89c6d57d76d25583",
+      "status": "VALIDATED"
+    },
+    "f0230": {
+      "attempts": 1,
+      "digest": "2baa003f668cbca9e7729185807a4d4698c29c68dc1cea46a2165119dcc3b9c3",
+      "status": "VALIDATED"
+    },
+    "f0231": {
+      "attempts": 1,
+      "digest": "7d8399fe430ab49eace348557251404a41a69869372837831cdc20411cff47c6",
+      "status": "VALIDATED"
+    },
+    "f0232": {
+      "attempts": 1,
+      "digest": "7f457183521a4d33f9dd86ed40b04a8cc306f12b8634f51b6f713d2103f56bf5",
+      "status": "VALIDATED"
+    },
+    "f0233": {
+      "attempts": 1,
+      "digest": "21c7048fc458b8de15eb066dc74a14e74950edb888574749060e46ebeacb498b",
+      "status": "VALIDATED"
+    },
+    "f0234": {
+      "attempts": 1,
+      "digest": "3e8abb027a26e944b08561e8d3a3a7cc149f572c52413a44dc442bee17285f71",
+      "status": "VALIDATED"
+    },
+    "f0235": {
+      "attempts": 1,
+      "digest": "3dd63aeb65dded66826b892a859de83886459efe46f63bbad9e1c7d1330988c8",
+      "status": "VALIDATED"
+    },
+    "f0236": {
+      "attempts": 1,
+      "digest": "6ffd1673e4a13ec65f0b1aba318a2638c162a8e8c5e4d46c796239059b8bc3ca",
+      "status": "VALIDATED"
+    },
+    "f0237": {
+      "attempts": 1,
+      "digest": "091504fb18a6c3952dbe80d13a6b0ecdc3e132bdcc1ed66e5d682f70dfa999ba",
+      "status": "VALIDATED"
+    },
+    "f0238": {
+      "attempts": 2,
+      "digest": "5917dc5de63aaa49e64edb7e2c7e7c341c5304a55cab5bc9f17a38a99b73d821",
+      "status": "VALIDATED"
+    },
+    "f0239": {
+      "attempts": 1,
+      "digest": "ee2c3f05344e40cfefcbf3ee1eb47b83251c6c4b4ab481b0f7cfdb91dea8338b",
+      "status": "VALIDATED"
+    },
+    "preflight": {
+      "attempts": 1,
+      "digest": "2408a03f7db2fc81e61c2f0ece76e48e8f52c5886e91a1fa04156fe2d75f9a53",
+      "status": "VALIDATED"
+    },
+    "receipt": {
+      "attempts": 1,
+      "digest": "7ac1c34d338c80feee2b9fdc001a323eeb41395c230b27bd537f72bc0c49a616",
+      "status": "VALIDATED"
+    },
+    "scene": {
+      "attempts": 1,
+      "digest": "9e2d8db110bd820e34c3fed667ed2b6769ea67e4814b71e437d1816a894ed781",
+      "status": "VALIDATED"
+    }
+  },
+  "prior_interrupted": {
+    "checks": 5,
+    "max_gap": 10.21507889998611,
+    "run": "GPU01-283-24-R3-20261226T2330Z",
+    "seconds": 40.24009920001845,
+    "started": "2026-12-26T23:38:36.178032+00:00",
+    "state": "RUNNING",
+    "utc": "2026-12-26T23:39:16.423423+00:00"
+  },
+  "probe_records_sha256": "d77ae6810884d3c81aa559ff4ff4fadbe70cf69b8cef2e91af4c42a19db7c030",
+  "readback_count": 884,
+  "receipt": {
+    "cost": 0,
+    "fps": 24,
+    "frames": 240,
+    "mission": "M3-74b167b4b745758f9028",
+    "playback": {
+      "dropped": 2,
+      "frames": 240,
+      "height": 1080,
+      "seconds": 10,
+      "sha": "13123db33169fdc7b0f572c90af7131339deff9a33223fbe0110db2e3c31a200",
+      "unique": 237,
+      "width": 1920
+    },
+    "render_seconds": 41.3527832289692,
+    "revision": 6,
+    "run": "GPU01-283-24-R3-20261226T2330Z",
+    "scene": "9e2d8db110bd820e34c3fed667ed2b6769ea67e4814b71e437d1816a894ed781",
+    "seconds": 10,
+    "sha256": "13123db33169fdc7b0f572c90af7131339deff9a33223fbe0110db2e3c31a200",
+    "size": [
+      1920,
+      1080
+    ],
+    "state": "VALIDATED"
+  },
+  "run": "GPU01-283-24-R3-20261226T2330Z",
+  "source_lf_sha256": {
+    "audit_r3.py": "1a96b3dd2096d138e2be729546abaa5b4b66f6ecf22d008993f6bb558e7901b4",
+    "browser_job.py": "cf0e7b7aa0846394cb8ab981c64036a73eb62394464acc053af9780f40481c1d",
+    "daylight.py": "0c276ee0b3ea47c67ec36ec007bfffad3bb9af4bc0cb90f21417ac882e8b4308",
+    "decode_r3.py": "aa53800d7a40a3bca2b66e38fddecae4c543b9bd39f9426d83525c0995029c21",
+    "earth-v3.html": "774a02c73755394488d4b85bc91147118bfbc72ef4012c5edb1f949721d3c2fc",
+    "encode-r3.html": "c0bdbdd8a79ce30d0b80137cbdb2c3d1430162d6252ac3704b8b6d1ec438fe73",
+    "engine.py": "f563adad753c0cf54ec613288d3af3c8863ed37d4f9aa1e8e6039f306738ec6d",
+    "export_r3.py": "92e8dd00963dee6a44575203a6b155390113bd2ecb99db938cdc89f0696d381e",
+    "flight.js": "5d7032195ca37f94338be359dbbd52cb3541002953ef6031caaf7bd6450dc2f3",
+    "limits.py": "e1fe1bbe7cef3eb2095aecff790ec839677ae8e602e42671607c26147f055783",
+    "orbit-r3.html": "c7a6a165f0f1876385eaaf56950c17c3a197dc9e76469b41f088be3ae89fbbfa",
+    "qa_orbit.js": "31c7bf015751061347f6eb503f229ca7aed67586d5416262ae7a1e2d0e64aa6d",
+    "r3state.py": "7edcab6186e53028a8f3ef6586ff85f1a4c2b01f9a618bff1d9218399f22a5bd",
+    "r3worker.py": "c22ce6a05f0414c3a452eb1f6c3140e2c8c714ccc53ea61b79b8835248c444fa",
+    "render.py": "4907f776ac2e30f9d061a512df0528fdcdd78bf5512e08899df155ffb3d5bb16",
+    "replay.html": "d32d29df83067b2dbbea03a77d25704b93fb011468347bda62266d62e493b4c4",
+    "sample-check.html": "1a22093913ece383e3c4a79927c93841cfcbbb13a4fbcd2fdf1cca73b5736384",
+    "soak_r3.py": "1d937882610e6230608837c21744d4273a667a3d77bdec01b19bfe2960dc594c",
+    "station.py": "f11747cce6ca3ae27adbd8c4ab47084097e96cf5f45815d5324946db6e46f4ca",
+    "test_r3.py": "91ec04cc67ead0288b575b0ae932386cff945fc32a02d59e1084e55048366fd6",
+    "ui_proof.py": "ec7a5b5b970ebaac30a6ae2c96167eef22ee3c492edc6231d42687a16bb72e05",
+    "upgrade_r3.py": "2a53a41253bd0a9659240d4111906b794393789aea4a492ce41a49634ddd0ae0"
+  },
+  "stability": {
+    "checks": 1441,
+    "max_gap": 10.177576700021746,
+    "offset": 5,
+    "run": "GPU01-283-24-R3-20261226T2330Z",
+    "seconds": 14400.119935499999,
+    "started": "2026-12-26T23:40:09.772220+00:00",
+    "state": "VALIDATED",
+    "utc": "2026-12-27T03:40:09.600207+00:00"
+  },
+  "status": "SEALED",
+  "telemetry_samples": 1908,
+  "ui": {
+    "baseline1440": {
+      "checks": [
+        "CSS viewport",
+        "daylight default"
+      ],
+      "screenshot": "ccc095f59444fb3296f89460494dad40fcc329ca2a0c3f1b52d16b9c4cdaeefa",
+      "view": [
+        1440,
+        960
+      ]
+    },
+    "baseline390": {
+      "checks": [
+        "CSS viewport",
+        "daylight default"
+      ],
+      "screenshot": "9bb616bad2dc15319031a187f79a5f41f98015fbf28f3b7889864867387359a4",
+      "view": [
+        390,
+        844
+      ]
+    },
+    "daylight1440": {
+      "checks": [
+        "CSS viewport",
+        "daylight default",
+        "orbit entry"
+      ],
+      "screenshot": "f028ffe1d4ae188abaa2d4b12f2635ba72eef69a28d30c953fd07bcd68bddf22",
+      "view": [
+        1440,
+        960
+      ]
+    },
+    "daylight390": {
+      "checks": [
+        "CSS viewport",
+        "daylight default",
+        "orbit entry"
+      ],
+      "screenshot": "827b11f4d4ceb476a12f1ef1c0a2b6314e1894f31b0254a9d7755ce2b0f57f06",
+      "view": [
+        390,
+        844
+      ]
+    },
+    "orbit1440": {
+      "checks": [
+        "CSS viewport",
+        "daylight default",
+        "orbit entry",
+        "question 1",
+        "explanation 1",
+        "question 2",
+        "explanation 2",
+        "question 3",
+        "explanation 3",
+        "quiz complete",
+        "fixed time",
+        "camera transfer",
+        "WebGL canvas",
+        "timeline"
+      ],
+      "screenshot": "b07f210273002326bc2ecd2b41511b9e25c8dc1f1a90ff381ff1df360897033c",
+      "view": [
+        1440,
+        960
+      ]
+    },
+    "orbit390": {
+      "checks": [
+        "CSS viewport",
+        "daylight default",
+        "orbit entry",
+        "question 1",
+        "explanation 1",
+        "question 2",
+        "explanation 2",
+        "question 3",
+        "explanation 3",
+        "quiz complete",
+        "fixed time",
+        "camera transfer",
+        "WebGL canvas",
+        "timeline"
+      ],
+      "screenshot": "2b2c46e42b22fe3464b4d6efba94ecb7b91f447322028b370cc630ff654356df",
+      "view": [
+        390,
+        844
+      ]
+    },
+    "quiz1440": {
+      "checks": [
+        "CSS viewport",
+        "daylight default",
+        "orbit entry",
+        "question 1",
+        "explanation 1",
+        "question 2",
+        "explanation 2",
+        "question 3",
+        "explanation 3",
+        "quiz complete"
+      ],
+      "screenshot": "1967bb1a0202b2db254a5c00b54ef0658cf71da250f15ef36b88cd9c40f5d89f",
+      "view": [
+        1440,
+        960
+      ]
+    },
+    "quiz390": {
+      "checks": [
+        "CSS viewport",
+        "daylight default",
+        "orbit entry",
+        "question 1",
+        "explanation 1",
+        "question 2",
+        "explanation 2",
+        "question 3",
+        "explanation 3",
+        "quiz complete"
+      ],
+      "screenshot": "58ef0599e557416a6b1b22463bfee5ad2b6022190e306ea499b4c2d2ecc3fc80",
+      "view": [
+        390,
+        844
+      ]
+    },
+    "roundtrip1440": {
+      "checks": [
+        "CSS viewport",
+        "daylight default",
+        "orbit entry",
+        "question 1",
+        "explanation 1",
+        "question 2",
+        "explanation 2",
+        "question 3",
+        "explanation 3",
+        "quiz complete",
+        "fixed time",
+        "camera transfer",
+        "WebGL canvas",
+        "orbit controls",
+        "focus",
+        "quiz state",
+        "camera return",
+        "original navigation",
+        "scrub enabled",
+        "scrub return"
+      ],
+      "screenshot": "e5a69f3466f1d6f7d292fb108418ad72affa283a85b9c933b0e13f582dd99f1f",
+      "view": [
+        1440,
+        960
+      ]
+    },
+    "roundtrip390": {
+      "checks": [
+        "CSS viewport",
+        "daylight default",
+        "orbit entry",
+        "question 1",
+        "explanation 1",
+        "question 2",
+        "explanation 2",
+        "question 3",
+        "explanation 3",
+        "quiz complete",
+        "fixed time",
+        "camera transfer",
+        "WebGL canvas",
+        "orbit controls",
+        "focus",
+        "quiz state",
+        "camera return",
+        "original navigation",
+        "scrub enabled",
+        "scrub return"
+      ],
+      "screenshot": "6c466aa9b2b16fee1cb57fa147d0376a5ffa692b15709c00d62d18c33596d8eb",
+      "view": [
+        390,
+        844
+      ]
+    }
+  },
+  "unpaced": {
+    "audit": "cb6d5c6c11c85dfe3adaa0b24994bd0becf45349d289b860481965085b167665",
+    "decoded": 240,
+    "dimensions": 240,
+    "distinct": 240,
+    "sha": "13123db33169fdc7b0f572c90af7131339deff9a33223fbe0110db2e3c31a200",
+    "timestamps": 240
+  },
+  "utc": "2026-12-27T03:40:09.865782+00:00"
+}

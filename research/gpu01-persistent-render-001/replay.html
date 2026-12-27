@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><title>Replay verification</title><video muted playsinline></video>
+<script>
+async function verify(){
+ const v=document.querySelector('video')
+ const data=await (await fetch('./clip')).arrayBuffer()
+ const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),x=>x.toString(16).padStart(2,'0')).join('')
+ v.src=URL.createObjectURL(new Blob([data],{type:'video/mp4'}))
+ const c=document.createElement('canvas');c.width=64;c.height=36
+ const ctx=c.getContext('2d',{willReadFrequently:true}),samples=[]
+ function check(_,meta){
+  ctx.drawImage(v,0,0,64,36)
+  samples.push(ctx.getImageData(0,0,64,36).data.reduce((s,x)=>(s*31+x)>>>0,0))
+  v.requestVideoFrameCallback(check)
+ }
+ v.requestVideoFrameCallback(check)
+ await new Promise((ok,no)=>{v.onended=ok;v.onerror=()=>no(Error('video'));v.play().catch(no)})
+ let q=v.getVideoPlaybackQuality()
+ await fetch(location.pathname,{method:'POST',body:JSON.stringify({sha,frames:q.totalVideoFrames,dropped:q.droppedVideoFrames,
+   seconds:v.duration,width:v.videoWidth,height:v.videoHeight,unique:new Set(samples).size})})
+}
+verify().catch(e=>fetch('./fault',{method:'POST',body:String(e)}))
+</script>

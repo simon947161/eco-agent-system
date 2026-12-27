@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Living Earth · 轨道视角</title>
+<style>
+*{box-sizing:border-box}
+body{background:#020914;color:#edf7fb;margin:0;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;overflow:hidden}
+#sky{position:fixed;inset:0;height:100%;width:100%;cursor:grab;touch-action:none}#sky:active{cursor:grabbing}
+header,footer,section{position:absolute;left:4.6vw;right:4.6vw;pointer-events:none}
+header,footer,nav,.row{display:flex;align-items:center;gap:12px}
+header,footer{justify-content:space-between}
+header{top:4.5vh}footer{bottom:4.5vh;align-items:flex-end}
+b{font-size:19px;letter-spacing:-.04em}header b:before{content:'◉';color:#86ebd6;margin-right:10px}
+header span{color:#95acbb;padding-left:15px;margin-left:14px;border-left:1px solid #68869766}
+button,input,a{pointer-events:auto;cursor:pointer}
+button,a{color:#d6e6ee;font:inherit;line-height:1.4;background:#061927bf;border:1px solid #9fcbd633;padding:9px 15px;border-radius:25px;text-decoration:none}
+button:focus-visible,input:focus-visible{outline:2px solid #f6c582}
+button:hover,button[aria-pressed=true]{color:#99f2d9;background:#144343bd;border-color:#6cdec765}
+#back{background:#a2efda;color:#092621;font-weight:650}
+section{top:29%;right:auto;width:29vw}
+small,output,.label{font:12px/1.5 'Cascadia Mono',Consolas,monospace;letter-spacing:.09em;color:#a4bdcb}
+.label{color:#9debd5;letter-spacing:.14em}
+h1{font-size:clamp(32px,4.3vw,80px);line-height:1.19;font-weight:500;letter-spacing:.05em;margin:14px 0}
+#pos{display:block;color:#ffd799;font-size:15px}
+nav{margin:25px 0;gap:6px;flex-wrap:wrap}nav button{font-size:13px;padding:8px 13px}
+p{max-width:28em;color:#aec4ce;font-size:13px;line-height:1.8}
+#timeline{display:flex;flex-direction:column;gap:9px;width:36vw}
+#time{width:100%;height:4px;accent-color:#91e4d1}
+#clock{font-size:18px;color:#edf7fb;flex:1;white-space:nowrap}
+#layers{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+#layers button{font-size:13px}
+#err{color:#f8ce90}
+@media(max-width:820px),(max-aspect-ratio:11/10){
+ header,footer{left:5vw;right:5vw}header{top:2.4%}header b{font-size:15px}header span{display:none}
+ section{top:11%;left:5vw;width:90vw}h1{font-size:27px;margin:4px 0}
+ section p,.label{display:none}#pos{font-size:12px}nav{margin:4px 0;gap:4px}
+ footer{bottom:3%;align-items:stretch;flex-direction:column-reverse;gap:10px}#timeline{width:100%}
+ button,nav button,#layers button,a{font-size:12px;padding:6px 10px}
+ #layers{justify-content:flex-start}small{font-size:10px}
+}
+@media(max-height:540px){section{top:22%}section p,.label,small{display:none}h1{font-size:24px}nav{margin:7px 0}button{font-size:12px}}
+</style></head>
+<body>
+<canvas id="sky" tabindex="0" aria-label="拖动旋转 · 滚轮缩放 · 方向键漫游"></canvas>
+<header><div><b>ClimateOS</b><span>Living Earth　/　Orbit 02</span></div>
+<div class="row"><button id="lang">EN</button><button id="back">返回日照样本 ↗</button></div></header>
+<section><div class="label">01　/　ORBITAL ATLAS</div>
+<h1 id="title">澳洲东岸</h1><output id="pos"></output>
+<nav><button data-i="0">澳洲</button><button data-i="1">东亚</button><button data-i="2">印度洋</button></nav>
+<p id="help">拖动地球旋转，滚轮缩放。点击任意地点查看经纬度。<br>地形取自原版地图，云层与光照仅作示意。</p>
+<div id="err" role="status"></div></section>
+<footer><div id="timeline">
+<div class="row"><output id="clock"></output><button id="play">▷　绕行</button></div>
+<input aria-label="UTC" id="time" type="range" min="0" max="1439" step="1" value="360">
+<small>2027 · 01 · 01　 /　 ILLUSTRATIVE LIGHT</small>
+</div>
+<div id="layers"><button id="cloud">云层</button><button id="air">大气</button><button id="grid">经纬网</button><button id="home">复位 ↺</button><a id="credits" download="map-credits.txt">地图来源</a></div>
+</footer>
+<script>
+/*MAPS*/
+const $=id=>document.getElementById(id),canvas=$('sky')
+const params=new URLSearchParams(location.search)
+const test=location.hostname==='127.0.0.1'&&params.has('job')
+const errors=[]
+addEventListener('error',e=>errors.push(e.message))
+const maps=window.leAssets||parent.leAssets
+$('back').onclick=()=>parent.document.getElementById('orbitView')?.close()
+const pi=Math.PI,degree=pi/180
+const places=[[142,-25,360,'澳洲东岸','East Australia'],[118,32,20,'东亚晨光','East Asia'],[73,-9,545,'印度洋','Indian Ocean']]
+let lon=142,lat=-25,zoom=1,t=360,cloud=true,air=true,grid=false,active=0,en=false
+let g,p,dx=0,dy=0,r,playing=false,oldTime=0
+const fragment=`#version 300 es
+precision highp float;
+in vec2 v;
+out vec4 color;
+uniform bool gridOn; uniform vec4 eye;
+uniform vec3 view,flags;
+uniform sampler2D atlas,relief,topo;
+const float PI=3.14159265359;
+float rand(vec3 a){
+ a=fract(a*.1031);
+ a+=dot(a,a.yzx+33.33);
+ return fract((a.x+a.y)*a.z);
+}
+float noise(vec3 p){
+ vec3 k=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+ vec3 x=vec3(1.,0.,0.),y=x.zxy,z=x.yzx;
+ return mix(mix(mix(rand(k),rand(k+x),f.x),mix(rand(k+y),rand(k+x+y),f.x),f.y),
+ mix(mix(rand(k+z),rand(k+z+x),f.x),mix(rand(k+z+y),rand(k+z+x+y),f.x),f.y),f.z);
+}
+float fb(vec3 x){
+ float a=.53,n=0.;
+ for(int i=0;i<7;i++){n+=a*noise(x);x=x.yzx*2.04+3.9;a*=.49;}
+ return n;
+}
+void main(){
+ vec2 q=(v*eye.xy-eye.zw)/view.z;
+ float rho=length(q);
+ vec3 bg=mix(vec3(.006,.021,.048),vec3(.023,.076,.115),.7*exp(-rho*rho*.4)+.2*(1.-v.x));
+ bg+=.68*pow(rand(vec3(floor(gl_FragCoord.xy),2.)),760.);
+ float slon=PI-view.x; // noon at Greenwich
+ float az=slon-flags.z;
+ float dec=-.40;
+ vec3 sun=vec3(sin(az)*cos(dec),cos(view.y)*sin(dec)-sin(view.y)*cos(az)*cos(dec),sin(view.y)*sin(dec)+cos(view.y)*cos(az)*cos(dec));
+ vec3 sky=vec3(.17,.58,1.);
+ float edge=smoothstep(-.12,.53,dot(q,sun.xy));
+ if(rho>=1.){
+  color=vec4(bg+flags.y*sky*(.12+.88*edge)*(.64*exp((1.-rho)*74.)+.12*exp((1.-rho)*14.)),1.);return;
+ }
+ vec3 n=vec3(q,sqrt(1.-rho*rho));
+ float B=asin(clamp(n.y*cos(view.y)+n.z*sin(view.y),-1.,1.));
+ float L=view.x+atan(n.x,n.z*cos(view.y)-n.y*sin(view.y));
+ vec2 uv=vec2(.5+L/(2.*PI),.5-B/PI);
+ vec3 w=vec3(sin(L)*cos(B),sin(B),cos(L)*cos(B));
+ vec3 geo=texture(atlas,uv).rgb,rock=texture(topo,uv).rgb;
+ float slope=texture(relief,uv).r-.5;
+ float elev=clamp(.44+.94*(rock.r-rock.g)+.34*(rock.b-.392),0.,1.);
+ float land=smoothstep(.38,.63,geo.r);
+ float coast=textureLod(atlas,uv,3.6).r;
+ float d=dot(n,sun),day=smoothstep(-.09,.13,d);
+ float rim=pow(1.-n.z,2.9);
+ float shine=pow(max(0.,dot(reflect(-sun,n),vec3(0,0,1))),85.);
+ float terrain=fb(w*21.);
+ float desert=smoothstep(.18,.65,terrain+.4*exp(-pow(abs(abs(B)-.43)*5.,2.))-.2);
+ vec3 soil=mix(vec3(.103,.31,.203),vec3(.75,.49,.29),desert);
+ soil=mix(soil,vec3(.96,.9,.79),smoothstep(.53,.77,elev));
+ soil*=clamp(1.+slope*3.2,.35,1.55);
+ soil=mix(soil,vec3(.92,.95,.96),smoothstep(1.06,1.33,abs(B)+terrain*.15));
+ vec3 sea=mix(vec3(.015,.102,.197),vec3(.035,.364,.45),clamp(.85*coast+.44*rock.b+.24*slope,0.,1.));
+ sea+=vec3(.9,.73,.48)*shine;
+ vec3 surface=mix(sea,soil,land);
+ float wind=fb(w*4.3);
+ float cloud=flags.x*smoothstep(.49,.79,fb(w*vec3(10.,21.,10.)+1.45*wind+2.6*B));
+ vec3 lit=mix(surface,vec3(.93,.97,.99),cloud);
+ lit*=.042+.99*sqrt(max(d,0.));
+ lit+=vec3(.009,.019,.045)+vec3(.96,.36,.084)*exp(-abs(d)*15.)*(.08+.56*cloud);
+ lit+=flags.y*sky*(.035*day+rim*(.15+.87*edge));
+ if(gridOn){
+   vec2 ang=vec2(L,B)*12./PI;
+   vec2 z=abs(fract(ang+.5)-.5)/max(fwidth(ang),vec2(.0001));
+   lit=mix(lit,vec3(.77,.95,1.),.36*(1.-smoothstep(.2,1.,min(z.x,z.y))));
+ }
+ color=vec4(lit,1.);
+}`
+function shader(type,source){
+ const s=g.createShader(type);g.shaderSource(s,source);g.compileShader(s)
+ if(!g.getShaderParameter(s,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(s))
+ g.attachShader(p,s)
+}
+const uniform=id=>g.getUniformLocation(p,id)
+function resize(){
+ const width=test?+params.get('h')*16/9:innerWidth,height=test?+params.get('h'):innerHeight
+ const scale=test?1:Math.min(devicePixelRatio,1.6,2560/width)
+ canvas.width=width*scale;canvas.height=height*scale
+ g.viewport(0,0,canvas.width,canvas.height)
+ const slim=width<821||width/height<1.1
+ dx=test||slim?0:width*.157;dy=slim&&!test?-height*.012:0
+ r=test?height*.425:slim?Math.min(width*.445,height*.255):Math.min(height*.356,width*.303)
+ draw()
+}
+const format=(a,b)=>Math.abs(a).toFixed(1)+'°'+(a<0?b[0]:b[1])
+const coords=(l,b)=>format(b,'SN')+'　'+format(((l+540)%360)-180,'WE')
+function draw(){
+ g.uniform4f(uniform('eye'),canvas.clientWidth/2,canvas.clientHeight/2,dx,dy)
+ if(test)g.uniform4f(uniform('eye'),canvas.width/2,canvas.height/2,0,0)
+ g.uniform3f(uniform('view'),lon*degree,lat*degree,r*zoom)
+ g.uniform3f(uniform('flags'),+cloud,+air,2*pi*t/1440)
+ g.uniform1i(uniform('gridOn'),grid)
+ g.drawArrays(g.TRIANGLES,0,3)
+ $('pos').textContent=coords(lon,lat)
+ $('clock').textContent='UTC　'+String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')
+ $('time').value=t
+}
+function labels(){
+ $('title').textContent=active<0?(en?'Free orbit':'自由轨道'):places[active][en?4:3]
+ $('lang').textContent=en?'中':'EN'
+ $('back').textContent=en?'Daylight study ↗':'返回日照样本 ↗'
+ $('help').textContent=en?'Drag to orbit, scroll to zoom and tap for coordinates. Original cartography with illustrative clouds and light.':'拖动旋转，滚轮缩放，点击读出经纬度。地形取自原版地图，云层与光照仅作示意。'
+ for(const [key,cn,eng,on] of [['cloud','云层','Clouds',cloud],['air','大气','Air',air],['grid','经纬网','Grid',grid],['home','复位 ↺','Reset ↺'],['credits','地图来源','Credits'],['play',playing?'Ⅱ　暂停':'▷　绕行',playing?'Ⅱ Pause':'▷ Orbit',playing]]){
+  $(key).textContent=en?eng:cn
+  if(on!==undefined)$(key).setAttribute('aria-pressed',on)
+ }
+ document.querySelectorAll('nav button').forEach((b,i)=>{b.textContent=(en?['Australia','Asia','Indian Ocean']:['澳洲','东亚','印度洋'])[i];b.setAttribute('aria-pressed',i===active)})
+}
+function choose(i){
+ playing=false;active=i;[lon,lat,t]=places[i];zoom=1;labels();draw()
+}
+function orbit(a,b){
+ active=-1;lon=(lon+a+540)%360-180;lat=Math.min(87,Math.max(-87,lat+b));draw()
+}
+function animate(ms){
+ if(!playing)return
+ orbit(Math.min(ms-oldTime,50)*.004,0);oldTime=ms;requestAnimationFrame(animate)
+}
+function controls(){
+ $('credits').href=maps['map-credits.txt']
+ $('back').onclick=()=>parent.document.getElementById('orbitView').close()
+ $('lang').onclick=()=>{en=!en;labels()}
+ $('time').oninput=e=>{t=+e.target.value;draw()}
+ $('home').onclick=()=>{cloud=air=true;grid=false;choose(0)}
+ $('play').onclick=()=>{playing=!playing;active=-1;labels();if(playing){oldTime=performance.now();requestAnimationFrame(animate)}}
+ $('cloud').onclick=()=>{cloud=!cloud;labels();draw()}
+ $('air').onclick=()=>{air=!air;labels();draw()}
+ $('grid').onclick=()=>{grid=!grid;labels();draw()}
+ document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>choose(i))
+ let drag
+ canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,false];playing=false;labels()}
+ canvas.onpointermove=e=>{
+  if(!drag)return
+  const a=e.clientX-drag[0],b=e.clientY-drag[1]
+  if(!a&&!b)return
+  orbit(-a*63/(r*zoom),b*63/(r*zoom));drag=[e.clientX,e.clientY,true];labels()
+ }
+ canvas.onpointerup=e=>{
+  if(drag&&!drag[2]){
+   const x=(e.clientX-innerWidth/2-dx)/(r*zoom),y=(innerHeight/2-e.clientY-dy)/(r*zoom),z=Math.sqrt(1-x*x-y*y),a=lat*degree
+   if(z>=0)$('pos').textContent='◎ '+coords(lon+Math.atan2(x,z*Math.cos(a)-y*Math.sin(a))/degree,Math.asin(y*Math.cos(a)+z*Math.sin(a))/degree)
+  }
+  drag=null
+ }
+ canvas.onpointercancel=()=>drag=null
+ canvas.onwheel=e=>{e.preventDefault();zoom=Math.min(3.2,Math.max(.65,zoom*Math.exp(-e.deltaY*.001)));draw()}
+ canvas.onkeydown=e=>{const move={ArrowRight:[8,0],ArrowLeft:[-8,0],ArrowUp:[0,6],ArrowDown:[0,-6]}[e.key];if(move){orbit(...move);labels()}}
+ addEventListener('resize',resize)
+}
+async function measure(){
+ const ext=g.getExtension('WEBGL_debug_renderer_info'),device=ext?g.getParameter(ext.UNMASKED_RENDERER_WEBGL):'unknown'
+ let times=[],last=0,bench=params.get('job').startsWith('bench')
+ if(bench){
+  canvas.dispatchEvent(new KeyboardEvent("keydown",{key:'ArrowRight'}))
+  canvas.dispatchEvent(new WheelEvent("wheel",{deltaY:10}))
+  $('time').value=720;$('time').dispatchEvent(new Event('input'))
+  if(lon!==150||zoom>=1||t!==720)throw Error('input')
+  choose(0)
+  for(let i=0;i<66;i++){
+   const now=await new Promise(requestAnimationFrame)
+   if(i>=6)times.push(now-last)
+   last=now;lon+=.2;draw()
+  }
+ }
+ times.sort((a,b)=>a-b)
+ const a=(Number(params.get('frame'))-1)/119
+ lon=bench?142:112+52*(.5-.5*Math.cos(a*pi));lat=bench?-25:-18-12*a
+ zoom=bench?1:1+.12*Math.sin(a*pi)
+ draw()
+ const out=document.createElement('canvas');out.width=canvas.width;out.height=canvas.height
+ const ctx=out.getContext('2d');ctx.drawImage(canvas,0,0);ctx.fillStyle='#c7e9e7';ctx.font='18px monospace'
+ ctx.fillText('LIVING EARTH   /   ORBIT 02      +      06:00 UTC    ·    ILLUSTRATIVE LIGHT',48,out.height-42)
+ const meta={device,p50:times[30],p95:times[56],samples:times.length,error:g.getError(),errors:errors.length}
+ await fetch(location.pathname,{method:'POST',body:JSON.stringify([meta,out.toDataURL()])})
+}
+async function init(){
+ if(!maps)throw Error('Use the local Daylight upgrade / 请打开升级版')
+ g=canvas.getContext('webgl2',{preserveDrawingBuffer:true})
+ if(!g)throw Error('WebGL2 unavailable')
+ p=g.createProgram()
+ shader(g.VERTEX_SHADER,`#version 300 es
+ out vec2 v;void main(){v=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(v,0,1);}`)
+ shader(g.FRAGMENT_SHADER,fragment);g.linkProgram(p)
+ if(!g.getProgramParameter(p,g.LINK_STATUS))throw Error(g.getProgramInfoLog(p))
+ g.useProgram(p)
+ for(const [i,name] of ['atlas.png','relief.jpg','etopo1.jpg'].entries()){
+   const im=new Image();im.src=maps[name];await im.decode()
+   g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,g.createTexture())
+   g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE)
+   g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR)
+   g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,im)
+   g.generateMipmap(g.TEXTURE_2D)
+   g.uniform1i(uniform(['atlas','relief','topo'][i]),i)
+ }
+ controls();resize();labels();document.body.dataset.ready='yes'
+ if(test)await measure()
+}
+init().catch(e=>{$('err').textContent=e.message;if(test)fetch(location.pathname,{method:'POST',body:JSON.stringify([{error:1,reason:e.message.slice(0,120)},''])})})
+</script></body></html>
