@@ -4,10 +4,10 @@ function selfTest(m,fixture){
  const near=(v,a)=>ok(Math.abs(v-a)<1e-7,'expected '+a+', got '+v)
  const fail=f=>{let err=false;try{f()}catch{err=true}ok(err,'reject invalid input')}
  const calc=o=>m.compute({...m.defaults,...o})
- for(const address of ['Tumut','TUMUT NSW 2720','Tumut 2720','5 Adelong Rd, Tumut NSW 2720, Australia','169 Wynyard Street, Tumut 2720']){
+ for(const address of ['Tumut','TUMUT NSW 2720','2 South Tumut Rd, Tumut NSW 2720','Tumut 2720','5 Adelong Rd, Tumut NSW 2720, Australia','169 Wynyard Street, Tumut 2720']){
    ok(m.identify(address,'mid',true).community[2].includes('Themeda triandra'),address)
  }
- for(const address of ['2720','Cooma NSW','Tumut Plains','South Tumut','Tumut, VIC','Tumut NSW 2000','Tumut Rd, Gundagai NSW 2722','Not Tumut','Tumut Street','']){
+ for(const address of ['Tumut Tumut','2720','Cooma NSW','Tumut Plains','South Tumut','Tumut, VIC','Tumut NSW 2000','Tumut Rd, Gundagai NSW 2722','Not Tumut','Tumut Street','']){
    ok(m.identify(address,'plain',true)===null,address)
  }
  ok(m.identify('Tumut','mid',false).community[2].length===0,'no vegetation by postcode')
@@ -21,7 +21,7 @@ function selfTest(m,fixture){
  near(d.hours,12.8);near(d.time,11.2);near(d.sameTime,14);near(d.cover,52)
  near(calc({care:15}).time,20.4)
  near(calc({share:100}).time,7);near(calc({share:0}).time,12.8)
- near(calc({share:100}).playGap,100)
+ near(calc({share:100}).playGap,120)
  near(calc({build:8}).firstTime,19.2);near(calc({initial:2}).firstWater,d.design+2)
  const month=m.compute(m.defaults,Array(12).fill({rain:50,et:150})).months[0]
  near(month.design,13.5);near(month.base,18.75)
@@ -52,6 +52,20 @@ function selfTest(m,fixture){
  }
  fail(()=>m.check(input,{...output,computed_at:123}))
  fail(()=>m.check(input,{...output,result:{...output.result,b:{...output.result.b,rows:{...output.result.b.rows,length:7}}}}))
+ const caps=m.limits(m.defaults)
+ near(caps.water[0],54);near(caps.play.at(-1),40);near(caps.choices.length,0)
+ near(caps.maxVisits,21);near(caps.nearest.peak,17.16526138996969)
+ const keep=m.limits({...m.defaults,cap:18})
+ near(keep.choices.at(-1),40);ok(keep.choices.includes(40),'looser budget')
+ const effort=m.limits({...m.defaults,care:20})
+ ok(effort.maxVisits===null,'care alone exceeds time')
+ near(m.limits({...m.defaults,play:210}).play.length,0)
+ near(m.limits({...m.defaults,cap:0,k2:1}).water.length,0)
+ const a=m.access(m.defaults)
+ near(a.length,20);near(a.width,6);near(a.strip,4);near(a.gap,.4)
+ ok(m.access({...m.defaults,gate:1}).gap<0,'gate too narrow')
+ ok(!m.access({...m.defaults,share:100}).needed,'no mower needed')
+ fail(()=>m.check(input,{...output,result:{...output.result,error:1}}))
  return count
 }
 require('./tumut.js')

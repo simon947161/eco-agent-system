@@ -15,11 +15,12 @@ const communities={
 }
 function match(address){
  const txt=String(address||'').normalize('NFKC').toLowerCase().replace(/[.,]/g,' ').replace(/\s+/g,' ').trim()
- const before=txt.split(/\btumut\b/).slice(0,-1).join(' ').trim()
+ const tail=txt.match(/(?:^| )tumut(?: (?:nsw|new south wales))?(?: 2720)?(?: australia)?$/)
+ if(!tail)return false
+ const before=txt.slice(0,tail.index).trim()
  if(before && !/(?:^| )(st|street|rd|road|drive|dr|lane|ln|ave|avenue|cres|crescent|close|cl|ct|court|way|hwy|highway|pl|place|parade|pde|terrace|tce|circuit|cct|grove|gr|square|sq|boulevard|blvd|walk|view|heights|rise|row|trail|track|esplanade|esp|gardens|loop|mews|parkway|pkwy|commons|cove)$/.test(before))return false
  // Match an Australian locality at the end, never "Tumut Street, Cooma" or postcode alone.
- return /(?:^| )tumut(?: (?:nsw|new south wales))?(?: 2720)?(?: australia)?$/.test(txt) &&
-  !/(?:^| )(?:north|south|east|west|little|upper|lower|not|near|outside) tumut\b/.test(txt)
+ return true
 }
 function identify(address,zone,verified){
  if(!match(address))return null
@@ -45,7 +46,8 @@ const climate=rain.map((p,m)=>({month:m+1,rain:p,high:hi[m],low:lo[m],et:et0(m)}
 // Parameter name: [default,min,max,unit,label]. No contact or free text in exports.
 const specification={
  area:[200,1,10000,'m²','可改造种植面积'], share:[40,0,100,'%','改作混植带比例'], 
- play:[100,0,10000,'m²','须保留的活动草坪'],cover:[65,0,100,'%','混植带乡土覆盖假设'],
+ play:[120,0,10000,'m²','须保留的活动草坪'],cover:[65,0,100,'%','混植带乡土覆盖假设'],
+ frontage:[10,0.1,1000,'m','矩形示例的总宽度'],gate:[1.5,0,50,'m','进场最窄净宽'],machine:[1.1,0.01,20,'m','设备实际外宽'],
  k1:[0.7,0,2,'K','草坪系数'],k2:[0.35,0,2,'K','混植系数'],
  effective:[60,0,100,'%','有效雨量比例'],efficiency:[80,1,100,'%','灌溉效率'],
  rainScale:[100,0,250,'%','降雨相对常值'],etScale:[100,0,250,'%','蒸散相对估算'],
@@ -96,6 +98,37 @@ function quadrats(n,b,a){
  return 100*(a-b)/n
 }
 
+// Enumerate the same whole-percentage points available on the slider.
+// Resource constraints only. Do not translate a feasible area to a plant list.
+function limits(raw){
+ const p=clean(raw),choices=[],water=[],play=[]
+ let nearest=null
+ for(let share=0;share<=100;share++){
+   const r=compute({...p,share})
+   if(!r.over.length)water.push(share)
+   if(r.playGap<=1e-8){
+    play.push(share)
+    if(!r.over.length)choices.push(share)
+    if(!nearest||r.peak.design<nearest.peak-1e-8)nearest={share,peak:r.peak.design}
+   }
+ }
+ const r=compute(p)
+ let maxVisits=null
+ if(r.lawn>0&&r.bed>0){
+   const hours=(p.setup+p.speed*r.lawn/100+p.edge)/60
+   for(let n=0;n<=366;n++)if(n*hours+r.garden<r.hours-1e-8)maxVisits=n
+ }
+ return {water,play,choices,nearest,maxVisits}
+}
+// Rectangular sketch with one continuous lawn and an adjacent planting strip.
+// Width comparisons are a screen for obvious conflicts only.
+function access(raw){
+ const p=clean(raw),r=compute(p)
+ const length=p.area/p.frontage
+ const width=r.lawn/length,strip=r.bed/length
+ const bottleneck=Math.min(width,p.gate)
+ return {length,width,strip,bottleneck,gap:bottleneck-p.machine,needed:r.lawn>0}
+}
 const model='ecoengine.water_7d'
 const revision='0.1.0'
 const digest='861c246bb8c97da502875c9922e924cdde062ec2ab4d2be3f75944ea55cf97e7'
@@ -140,11 +173,13 @@ function check(w,answer){
    if(!Number.isFinite(y)||Math.abs(x-y)>1e-7)throw Error('七日收支与输入不符')
    max=Math.max(max,Math.abs(x-y))
  }
+ compare(0,result.error)
  for(const k of ['a','b']){
    const got=result[k],want=ref[k]
    if(!Array.isArray(got?.rows)||got.rows.length!==7)throw Error('缺少七日明细')
    for(const f of ['start','end','q','et','d'])compare(want[f],got[f])
-   want.rows.forEach((row,i)=>{for(const f of ['end','q','et','d'])compare(row[f],got.rows[i][f])})
+   compare(0,got.maxErr);compare(0,got.cumErr)
+   want.rows.forEach((row,i)=>{compare(0,got.rows[i].err);for(const f of ['end','q','et','d'])compare(row[f],got.rows[i][f])})
    compare(w.stock_mm+w.rain_mm.reduce((a,b)=>a+b,0)+(k==='b'?w.dose_mm:0),got.end+got.et+got.q+got.d)
  }
  if(!Array.isArray(result.extra)||result.extra.length!==4)throw Error('缺少情景差值')
@@ -166,5 +201,5 @@ function gardenWeek(raw,month,cover,week){
  const demand=study.months[month-1].et*(cover==='grass'?raw.k1:raw.k2)/days[month-1]
  return request({...week,demand_mm:Array(7).fill(Math.round(demand*1000)/1000)}).input
 }
-root.Tumut={specification,defaults,identify,climate,compute,quadrats,request,check,localPair,connect,gardenWeek}
+root.Tumut={specification,defaults,identify,climate,compute,quadrats,limits,access,request,check,localPair,connect,gardenWeek}
 })(globalThis)
