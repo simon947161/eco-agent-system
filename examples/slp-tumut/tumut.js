@@ -69,7 +69,7 @@ function clean(p){
  return safe
 }
 function compute(raw,custom=null){
- const p=clean(raw),bed=p.area*p.share/100,lawn=p.area-bed
+ const p=clean(raw),bed=p.share===100?p.area:p.area*p.share/100,lawn=p.area-bed
  if(custom!==null&&(!Array.isArray(custom)||custom.length!==12))throw Error('需十二个月的气候输入')
  const months=climate.map((c,i)=>{
    const et=bound(custom?custom[i]?.et:c.et,0,1500,'ET₀')*p.etScale/100
@@ -131,7 +131,7 @@ function localPair(w){
 function check(w,answer){
  const {schema_version,model_id,model_revision,source_sha256,computed_at,evidence_status,action_authorized,valid_time_semantics,result}=answer||{}
  if(schema_version!==revision||model_id!==model||model_revision!==revision||source_sha256!==digest||
-  !Number.isFinite(Date.parse(computed_at))||action_authorized!==false||evidence_status!=='SCENARIO_ONLY'||
+  typeof computed_at!=='string'||!/^\d{4}-\d\d-\d\dT[\d:.]+Z$/.test(computed_at)||!Number.isFinite(Date.parse(computed_at))||action_authorized!==false||evidence_status!=='SCENARIO_ONLY'||
   valid_time_semantics!=='7 relative days'||result?.unit!=='mm'||result.status!=='SCENARIO_ONLY')
     throw Error('接口版本、单位或证据标记不符')
  const ref=localPair(w)
@@ -142,7 +142,7 @@ function check(w,answer){
  }
  for(const k of ['a','b']){
    const got=result[k],want=ref[k]
-   if(got?.rows?.length!==7)throw Error('缺少七日明细')
+   if(!Array.isArray(got?.rows)||got.rows.length!==7)throw Error('缺少七日明细')
    for(const f of ['start','end','q','et','d'])compare(want[f],got[f])
    want.rows.forEach((row,i)=>{for(const f of ['end','q','et','d'])compare(row[f],got.rows[i][f])})
    compare(w.stock_mm+w.rain_mm.reduce((a,b)=>a+b,0)+(k==='b'?w.dose_mm:0),got.end+got.et+got.q+got.d)

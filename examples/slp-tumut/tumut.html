@@ -1,0 +1,546 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';img-src data: blob:;connect-src 'none';object-src 'none';form-action 'none';base-uri 'none'">
+<title>Tumut 庭院工作台 · Smart Landscape Practice</title>
+<style>
+:root{font:16px/1.6 system-ui,'Microsoft YaHei',sans-serif;color:#173f34;background:#f3f6f2;--g:#154a3a;--line:#c9d9cd;--rust:#97421f;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body,h1,h2,h3,p,figure{margin:0}a{color:#176047;text-underline-offset:4px}nav,footer{background:#0f392f;color:#fff}nav a,footer a{color:#d9efbd}.wrap{width:min(1200px,94%);margin:auto}
+.row,nav div,.actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+nav div,footer .wrap{padding:17px 0}nav b{font-weight:500}
+h1{font-size:clamp(1.8rem,4vw,3rem);font-family:Georgia,'Songti SC',serif;letter-spacing:-.04em;line-height:1.35;margin:12px 0}
+h2{font-size:1.32rem;margin-bottom:.65rem}h3{font-size:1.05rem;margin:.6rem 0}p,figcaption{color:#465f56;margin:.45em 0 .9em}
+main{padding:18px 0 46px}.tag{font-size:.88rem;letter-spacing:.05em;font-weight:650;color:var(--rust)}
+section,details,.paper{background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(15px,2.1vw,27px);margin-top:18px;min-width:0}details summary{font-weight:650;cursor:pointer}
+.grid,.view,.fields,.triplet,.metrics{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.view{grid-template-columns:minmax(0,1.8fr) minmax(300px,1fr);gap:18px;align-items:start}
+.triplet{grid-template-columns:repeat(3,minmax(0,1fr))}.fields{grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr));margin-top:13px}
+.metrics{grid-template-columns:repeat(4,minmax(0,1fr));background:#103f33;color:#fff;padding:22px;border-radius:14px;margin:20px 0}
+.metrics b{font-size:clamp(1.4rem,2.5vw,2rem);font-weight:550;color:#d5efaa;display:block;line-height:1.3}.metrics span{display:block;font-size:.9rem}
+input,button,select,textarea{color:inherit;font:inherit;border:1px solid #afc7b7;border-radius:7px;background:white;padding:9px 11px;max-width:100%;min-width:0}
+select,input,textarea{display:block;width:100%;margin-top:5px}textarea{resize:vertical}label{font-weight:550;font-size:.94rem}label small{font-weight:400;font-size:.84rem;color:#4a6955}
+input,select,button{min-height:44px}input[type=range]{accent-color:var(--g);padding:0}input[type=checkbox]{width:19px;height:19px;min-height:0;display:inline;vertical-align:top;accent-color:var(--g)}
+button{cursor:pointer;font-weight:600}button:hover{background:#e3ecdf}button.primary{background:var(--g);color:white}button.primary:hover{background:#0c3229}button:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid #bf891d;outline-offset:3px}
+.address{display:flex;align-items:end;gap:9px;flex-wrap:wrap}.address label{flex:1 1 230px}
+.notice{border-left:3px solid #779d60;padding:.55rem .9rem;background:#edf4e7;margin:15px 0}
+.alert,.bad{color:var(--rust);font-weight:600}.alert:not(:empty){background:#fff1de;padding:10px 15px;border-radius:8px;margin-top:15px}
+#scene svg{width:100%;height:auto;display:block;border-radius:10px}#scene{margin:14px 0}#plants i{display:inline-block;font-family:Georgia,serif;font-size:1.08rem;padding:4px 9px;margin:4px 5px 2px 0;background:#edf2e8;border-radius:5px}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{text-align:right;border-bottom:1px solid var(--line);padding:8px 9px}td:first-child,th:first-child{text-align:left}th{font-size:.9rem;background:#f1f5ef}
+.bar{display:block;background:#42885d;height:5px;border-radius:3px;margin-top:4px}.bad .bar{background:#b64b23}.actions{justify-content:flex-start}
+aside{font-size:.93rem}.lead{max-width:65em}#out[hidden],[hidden]{display:none!important}.sidenote{border-top:1px solid var(--line);padding-top:1rem}
+@media(max-width:830px){.view,.triplet{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.view{gap:0}.actions button{flex-grow:1}nav b{font-size:.9rem}}
+@media(max-width:490px){.grid{grid-template-columns:1fr}.metrics{padding:16px;gap:18px 9px}h1{font-size:1.86rem}.metrics span{font-size:.83rem}.wrap{width:93%}}
+@media print{nav,button,footer,#locate,.actions,textarea,.private,.address,#restore{display:none!important}section,details,.paper{border:0;padding:4px;margin:0}.wrap{width:100%}.metrics,.metrics b{background:white;color:#173f34}.view{display:block}body{background:white;font-size:10pt}#scene{max-width:70%}table{font-size:9pt}.scroll{overflow:visible}table,figure,.metrics{break-inside:avoid}}
+</style></head>
+<body><nav><div class="wrap"><b>GEGG　/　Smart Landscape Practice</b><a href="https://smart-landscape-practice.minshu.chatgpt.site/planting/" rel="noreferrer noopener" target="_blank">原工具 · 单排种植与根区复核</a></div></nav>
+<main class="wrap">
+<div class="row"><h1>花园里，留多少草坪？</h1><span class="tag">TUMUT NSW　/　庭院设计研究版</span></div>
+<p class="lead">请住户指出最想留下的一景，再请园丁指出最费力的一件事。先用同一套工具、同一块地，比较两种设计。</p>
+<section id="locate">
+<div class="address"><label for="address">庭院地址或所在地<input id="address" value="Tumut, NSW 2720" maxlength="130" placeholder="街道、Tumut NSW 2720" autocomplete="off"></label><button class="primary" id="match">匹配区域气候</button><button id="example">载入示例</button></div>
+<p>地址只在此页用来认读城镇后缀，不联网、不进报告。街道与地籍未核验。只填 Tumut 也可以，单独邮编不能确定位置。</p>
+<div id="matchResult" role="status" class="notice"></div>
+<div class="triplet">
+<label>现场地形<select id="zone"><option value="pending">未确认 / 填土改造</option><option value="plain">河流冲积平原</option><option value="mid">低坡至中坡</option><option value="high">上坡</option></select></label>
+<label>雨后地表<select id="soil"><option value="unknown">未记录</option><option value="pond">仍有明显积水</option><option value="free">无明显积水</option><option value="rapid">干得很快</option></select></label>
+<label>现场光照<select id="light"><option>待记录</option><option>开阔向阳</option><option>局部树荫</option><option>林下浓荫</option></select></label>
+</div>
+<label><input id="extent" type="checkbox"> 我核对过 <a href="https://revegetation.org.au/?project=lower-tumut" target="_blank" rel="noreferrer">Lower Tumut 指南图幅</a>，地块在 Bombowlee Creek 至 Kangaroo Mountain 参照范围内</label>
+</section>
+<div id="workspace">
+<div class="view">
+<section><div class="row"><h2>一段可以转过弯的林缘</h2><span class="tag">构图研究　/　SVG</span></div>
+<div class="grid"><label>景观季相<select id="season"><option value="bloom">花季 · 亮绿与黄花</option><option value="dry">夏末 · 草穗与暖褐</option><option value="winter">冬日 · 灰绿与枝影</option></select></label>
+<label for="share">改作混植带 <output id="pct"></output><input type="range" id="share" min="0" max="100" step="1" value="40"></label></div>
+<figure><div id="scene"></div><figcaption>根据面积比例、已确认地形、季相与构图绘制的示意。树为远景，花草为符号。图中透视和株数不用于施工放样。</figcaption></figure>
+<div class="actions"><button id="roll">换一幅构图</button><button id="svg">保存意境图</button></div></section>
+<section><h2>地形与群落</h2><div id="plants"></div><p id="risk"></p>
+<aside class="sidenote">先看根域、压实、盐分、成树冠幅、霜冻和林下光照。物种用于寻找相似生境，可向 <a href="https://www.riverinahighlandslandcare.com.au/landcare-nursery/">Tumut Landcare 苗圃</a> 核实种源。大树不自动进入庭院清单。</aside>
+<h3>先定使用边界</h3><div id="sizes" class="grid"></div>
+</section></div>
+<details open><summary>水、施工与养护假设 · 可逐项修改</summary>
+<p>用全草坪作现状。混植带按独立灌溉区计算；树冠、灌丛和草本不能按同一投影面积重复相加。首年额外投入未知时暂取 0，首年结果仅为下界。</p>
+<div id="parameters" class="fields"></div>
+</details>
+<div id="problem" role="alert" class="alert"></div>
+<div id="out">
+<div class="metrics" id="metrics" aria-live="polite"></div>
+<div id="trade" class="notice"></div>
+<div class="actions"><button id="same">按原频次复算</button><button id="baseline">恢复默认参数</button></div>
+<section>
+<h2>把水账摊到十二个月</h2>
+<p>1991–2020 年 Tumut 网格月常值。年雨量 861 mm。日照与风口可能导致同一街区内需求不同。表内雨量、蒸散随上方比例变化，气温为原常值。橙色标出成景期超限月份。</p>
+<div class="scroll"><table><thead><tr><th>月</th><th>均高 / 低 °C</th><th>雨 mm</th><th>ET₀ mm</th><th>全草坪 kL</th><th>改后 kL</th><th>超限 kL</th></tr></thead><tbody id="months"></tbody></table></div>
+<p id="math"></p>
+<details><summary>公式、假设与资料来源</summary><p>各区补灌 L = 面积 m² × max(0, ET₀ × K − 雨量 × 有效比例) ÷ 灌溉效率。各月各区分别截零，再累加成年。未模拟土壤跨月蓄水和水箱。当地系数仍需水表和种植配置校准。</p><p>按非闰年、南纬 35.3° 和逐月平均日高低温进行 Hargreaves 估算，逐日累加地外辐射。ET₀ 未经当地 Penman–Monteith 校准，结果供设计比较，不能用作自动浇灌指令。</p>
+<p>改编自 C3S ERA5 via Open-Meteo / <a href="https://weather-au.com/en/towns/tumut.html">Weather-AU 月常值</a> · <a href="https://weather-au.com/en/methodologie.html">方法</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://www.fao.org/4/X0490e/x0490e07.htm">FAO 56 式 52</a> · <a href="https://www.sawater.com.au/__data/assets/pdf_file/0008/535184/Irrigated-Public-Open-Space-Code-of-Practice-.pdf#page=63">SA Water 景观灌溉方法</a></p></details>
+</section>
+<section><div class="row"><h2>GEGG Science API　/　七日根区复核</h2><span class="tag">SCENARIO_ONLY · v0.1.0</span></div>
+<p>选一个月份和分区，把月度目标蒸散换成平均日需求。下面七天为独立的相对日，雨量与初存是可编辑示例。A 不补水，B 仅首日增加净水深，均不改变上方月度计算。</p>
+<div class="fields">
+<label>月份<select id="month"></select></label>
+<label>水分区<select id="part"><option value="bed">混植带</option><option value="grass">草坪</option></select></label>
+<label>可用容量 mm<input type="number" id="capacity" min=".001" max="1000" step="any" value="60"></label>
+<label>初存 mm<input type="number" id="stock" min="0" max="1000" step="any" value="41"></label>
+<label>首日净灌 mm<input type="number" id="dose" min="0" max="1000" step="any" value="18"></label>
+<label>七日入水 mm<input id="days" value="4,0,3,0,0,2,0" maxlength="120"></label>
+</div><p id="pair" role="status"></p>
+<div class="actions"><button id="trace">核验随附实调样本</button><button id="payload">导出接口请求</button><button id="reply">导入 GEGG 回包</button><input hidden id="response" type="file" accept=".json"></div>
+<p id="verified" class="notice" role="status"></p>
+<details><summary>接口使用与证据状态</summary><p>本地浏览器默认独立复算，未建立登录授权时不向私有服务器发请求。随附样本是默认 1 月混植带的一次历史接口实调。原始输入变化后须获取对应的新结果。</p><p>导出的是六个数值或布尔字段组成的输入与模型名。可在授权环境用 GEGG Science API 的 ecoengine_water_7d 工具运行 input，导入原始 JSON 回包。核验逐日数字和版本，不验证文件作者。只有在授权宿主提供调用器时才显示在线按钮。</p></details></section>
+<section><h2>带回现场 · 同季样方与工时</h2><p>选定一个目标物种，固定样方大小和位置，复查时仍记录相同物种。出现频率不代表实测盖度或物种丰富度。</p>
+<div class="fields"><label>样方总数<input type="number" min="1" id="count"></label><label>基期出现数<input type="number" min="0" id="then"></label><label>复查出现数<input type="number" min="0" id="now"></label></div>
+<p id="survey"></p>
+<div class="grid private"><label>想留下的一景 · 仅本页<textarea maxlength="500" placeholder="例如，夏日露台望出去的树影"></textarea></label><label>最想省掉的劳动 · 仅本页<textarea maxlength="500" placeholder="例如，每次剪完还要推车回中央收草"></textarea></label></div>
+<div class="actions"><button class="primary" id="save">保存无地址方案 JSON</button><button id="restore">导入庭院方案</button><input hidden type="file" id="project" accept=".json"><button id="print">打印对比</button></div><p id="feedback" role="status"></p>
+<aside>导出不含门牌、自由文字或照片。七日参数有效时可保存。个人笔记仅供当次阅读。旧版单排方案请在原试算室打开。</aside></section>
+</div></div></main>
+<footer><div class="wrap">Smart Landscape Practice　/　Tumut 研究案例　·　情景参考，不作生态认证或审批</div></footer>
+<script>
+/* Smart Landscape Practice, Tumut demonstrator. No location data leaves this module.
+   Climate data (adapted): C3S ERA5, via Open-Meteo / weather-au.com, CC BY 4.0.
+   Inputs are scenario parameters, not calibration or approvals. */
+(function(root){
+'use strict'
+const rain = [53,53,47,44,60,93,84,92,97,80,87,71]
+const hi = [29,28.1,25,20.5,15.7,12.3,11.2,12.4,15.6,19.5,23,26.1]
+const lo = [16.6,16.2,13.3,9.3,5.8,3.9,2.7,3,5.4,8.2,11.6,14.2]
+const days = [31,28,31,30,31,30,31,31,30,31,30,31]
+const communities={
+ pending:['地形待核 · No assignment','先核对地形、填土和雨后退水。低洼花坛不能直接认作河流漫滩。',[]],
+ plain:['河岸红桉疏林 · River Red Gum Woodland','参照河流冲积平原。先查洪水痕迹和退水时长。大树为识别标志。',['Eucalyptus camaldulensis','Casuarina cunninghamiana','Carex spp.','Juncus spp.']],
+ mid:['红弦皮桉疏林 · Red Stringybark Woodland','低坡至中坡。土壤变化大，分别核对背阴林下与向阳林缘的光、水和根域。',['Microlaena stipoides','Themeda triandra','Dodonaea viscosa subsp. angustissima']],
+ high:['山地林 · Montane woodland / forest','上坡。分开观察风口与背风面，确认霜冻暴露、土层厚度和根系范围。',['Eucalyptus pauciflora','Bursaria spinosa','Poa sieberiana']]
+}
+function match(address){
+ const txt=String(address||'').normalize('NFKC').toLowerCase().replace(/[.,]/g,' ').replace(/\s+/g,' ').trim()
+ const before=txt.split(/\btumut\b/).slice(0,-1).join(' ').trim()
+ if(before && !/(?:^| )(st|street|rd|road|drive|dr|lane|ln|ave|avenue|cres|crescent|close|cl|ct|court|way|hwy|highway|pl|place|parade|pde|terrace|tce|circuit|cct|grove|gr|square|sq|boulevard|blvd|walk|view|heights|rise|row|trail|track|esplanade|esp|gardens|loop|mews|parkway|pkwy|commons|cove)$/.test(before))return false
+ // Match an Australian locality at the end, never "Tumut Street, Cooma" or postcode alone.
+ return /(?:^| )tumut(?: (?:nsw|new south wales))?(?: 2720)?(?: australia)?$/.test(txt) &&
+  !/(?:^| )(?:north|south|east|west|little|upper|lower|not|near|outside) tumut\b/.test(txt)
+}
+function identify(address,zone,verified){
+ if(!match(address))return null
+ if(!Object.hasOwn(communities,zone))throw Error('地形不在表内')
+ return {locality:'Tumut NSW',period:'1991–2020',scale:'regional grid',community:communities[verified===true?zone:'pending']}
+}
+// FAO 56 (21–25,52). Daily extraterrestrial radiation, MJ/m²/day to mm.
+// Approximate mean using mean daily extrema for each month of a 365-day year.
+function et0(m){
+ const phi=-35.3*Math.PI/180
+ let sum=0
+ for(let i=1;i<=days[m];i++){
+   const day=i+days.slice(0,m).reduce((a,b)=>a+b,0)
+   const angle=2*Math.PI*day/365
+   const d=0.409*Math.sin(angle-1.39)
+   const w=Math.acos(-Math.tan(phi)*Math.tan(d))
+   sum+=1440/Math.PI*0.0820*(1+0.033*Math.cos(angle))*
+     (w*Math.sin(phi)*Math.sin(d)+Math.cos(phi)*Math.cos(d)*Math.sin(w))
+ }
+ return 0.0023*((hi[m]+lo[m])/2+17.8)*Math.sqrt(hi[m]-lo[m])*0.408*sum
+}
+const climate=rain.map((p,m)=>({month:m+1,rain:p,high:hi[m],low:lo[m],et:et0(m)}))
+// Parameter name: [default,min,max,unit,label]. No contact or free text in exports.
+const specification={
+ area:[200,1,10000,'m²','可改造种植面积'], share:[40,0,100,'%','改作混植带比例'], 
+ play:[100,0,10000,'m²','须保留的活动草坪'],cover:[65,0,100,'%','混植带乡土覆盖假设'],
+ k1:[0.7,0,2,'K','草坪系数'],k2:[0.35,0,2,'K','混植系数'],
+ effective:[60,0,100,'%','有效雨量比例'],efficiency:[80,1,100,'%','灌溉效率'],
+ rainScale:[100,0,250,'%','降雨相对常值'],etScale:[100,0,250,'%','蒸散相对估算'],
+ cap:[15,0,1e6,'kL','每月可用补灌上限'],
+ visits:[24,0,366,'次/年','原剪草次数'],next:[18,0,366,'次/年','改后剪草次数'],
+ setup:[12,0,720,'分/次','准备和清理'],speed:[10,0,720,'分/100 m²','机剪时间'],
+ edge:[4,0,720,'分/次','新增补边和搬运'],care:[3.5,0,1000,'时/100 m²·年','混植区年养护'],
+ initial:[0,0,1e6,'kL','首年额外定植水'],build:[0,0,1e6,'人时','首年施工及额外照料']
+}
+const defaults=Object.fromEntries(Object.entries(specification).map(([k,v])=>[k,v[0]]))
+function bound(x,min,max,label){
+ if(!Number.isFinite(x)||x<min||x>max)throw Error(label+'需在 '+min+' 至 '+max+' 之间')
+ return x
+}
+function clean(p){
+ const safe={}
+ for(const [k,[,min,max,,label]] of Object.entries(specification)){
+  safe[k]=bound(p[k],min,max,label)
+  if((k==='visits'||k==='next')&&!Number.isInteger(p[k]))throw Error(label+'须为整数')
+ }
+ return safe
+}
+function compute(raw,custom=null){
+ const p=clean(raw),bed=p.share===100?p.area:p.area*p.share/100,lawn=p.area-bed
+ if(custom!==null&&(!Array.isArray(custom)||custom.length!==12))throw Error('需十二个月的气候输入')
+ const months=climate.map((c,i)=>{
+   const et=bound(custom?custom[i]?.et:c.et,0,1500,'ET₀')*p.etScale/100
+   const rain=bound(custom?custom[i]?.rain:c.rain,0,5000,'降雨')*p.rainScale/100
+   const effective=rain*p.effective/100
+   const gross=(area,k)=>area*Math.max(0,et*k-effective)/(p.efficiency/100)/1000
+   const base=gross(p.area,p.k1),grass=gross(lawn,p.k1),plants=gross(bed,p.k2)
+   const design=grass+plants
+   return {month:i+1,et,rain,effective,base,grass,plants,design,shortfall:Math.max(0,design-p.cap)}
+ })
+ const sum=k=>months.reduce((acc,m)=>acc+m[k],0)
+ const hours=p.visits*(p.setup+p.speed*p.area/100)/60
+ const n=lawn===0?0:bed===0?p.visits:p.next
+ const each=lawn===0?0:(p.setup+p.speed*lawn/100+(bed>0?p.edge:0))/60
+ const garden=bed*p.care/100
+ const time=n*each+garden
+ return {inputs:p,months,bed,lawn,cover:bed*p.cover/100,playGap:Math.max(0,p.play-lawn),
+  base:sum('base'),design:sum('design'),shortfall:sum('shortfall'),firstWater:sum('design')+p.initial,
+  hours,time,sameTime:each*p.visits+garden,mowHours:n*each,garden,firstTime:time+p.build,
+  peak:months.reduce((a,b)=>b.design>a.design?b:a),over:months.filter(m=>m.shortfall>1e-8).map(m=>m.month)}
+}
+function quadrats(n,b,a){
+ if(![n,b,a].every(Number.isInteger)||n<=0||b<0||a<0||b>n||a>n)throw Error('请核对样方总数与两次出现数')
+ return 100*(a-b)/n
+}
+
+const model='ecoengine.water_7d'
+const revision='0.1.0'
+const digest='861c246bb8c97da502875c9922e924cdde062ec2ab4d2be3f75944ea55cf97e7'
+function request(w){
+ const keys=['capacity_mm','demand_mm','dose_mm','rain_mm','shift','stock_mm']
+ if(!w||Object.keys(w).sort().join()!==keys.join()||typeof w.shift!=='boolean')throw Error('水量参数不完整或含多余字段')
+ function week(a){
+  if(!Array.isArray(a)||a.length!==7)throw Error('雨量和需求各填七日')
+  return Array.from(a,n=>bound(n,0,1000,'每日水量'))
+ }
+ const capacity_mm=bound(w.capacity_mm,.001,1000,'容量')
+ return {model_id:model,input:{capacity_mm,stock_mm:bound(w.stock_mm,0,capacity_mm,'初存'),
+ rain_mm:week(w.rain_mm),demand_mm:week(w.demand_mm),dose_mm:bound(w.dose_mm,0,1000,'首日净灌水'),shift:w.shift}}
+}
+// Independent numerical check of GEGG v0.1.0. A/B differ only by day-one application.
+function localPair(w){
+ const p=request(w).input,c=p.capacity_mm
+ function bucket(dose){
+  let s=p.stock_mm
+  const rows=p.rain_mm.map((r,i)=>{
+   const inflow=s+r+(i===0?dose:0)
+   const q=Math.max(0,inflow-c),wet=Math.min(c,inflow)
+   const et=Math.min(wet,p.demand_mm[i]*(wet/c))
+   const d=(p.shift ? .85 : .5)*Math.max(0,wet-et-c*(p.shift ? .60 : .75))
+   s=wet-et-d
+   return {end:s,q,et,d}
+  })
+  const total=k=>rows.reduce((n,r)=>n+r[k],0)
+  return {start:p.stock_mm,end:s,d:total('d'),q:total('q'),et:total('et'),rows}
+ }
+ return {a:bucket(0),b:bucket(p.dose_mm)}
+}
+function check(w,answer){
+ const {schema_version,model_id,model_revision,source_sha256,computed_at,evidence_status,action_authorized,valid_time_semantics,result}=answer||{}
+ if(schema_version!==revision||model_id!==model||model_revision!==revision||source_sha256!==digest||
+  typeof computed_at!=='string'||!/^\d{4}-\d\d-\d\dT[\d:.]+Z$/.test(computed_at)||!Number.isFinite(Date.parse(computed_at))||action_authorized!==false||evidence_status!=='SCENARIO_ONLY'||
+  valid_time_semantics!=='7 relative days'||result?.unit!=='mm'||result.status!=='SCENARIO_ONLY')
+    throw Error('接口版本、单位或证据标记不符')
+ const ref=localPair(w)
+ let max=0
+ function compare(x,y){
+   if(!Number.isFinite(y)||Math.abs(x-y)>1e-7)throw Error('七日收支与输入不符')
+   max=Math.max(max,Math.abs(x-y))
+ }
+ for(const k of ['a','b']){
+   const got=result[k],want=ref[k]
+   if(!Array.isArray(got?.rows)||got.rows.length!==7)throw Error('缺少七日明细')
+   for(const f of ['start','end','q','et','d'])compare(want[f],got[f])
+   want.rows.forEach((row,i)=>{for(const f of ['end','q','et','d'])compare(row[f],got.rows[i][f])})
+   compare(w.stock_mm+w.rain_mm.reduce((a,b)=>a+b,0)+(k==='b'?w.dose_mm:0),got.end+got.et+got.q+got.d)
+ }
+ if(!Array.isArray(result.extra)||result.extra.length!==4)throw Error('缺少情景差值')
+ ;['end','q','et','d'].forEach((k,i)=>compare(ref.b[k]-ref.a[k],result.extra[i]))
+ return {computed_at,model_id,model_revision,evidence_status,source_sha256,unit:'mm',maxError:max,...ref}
+}
+// inject an already authorised GEGG MCP caller. Do not pass raw app state to the connector.
+async function connect(w,invoke){
+ const snapshot=request(w).input
+ const r=await invoke(request(snapshot).input)
+ const raw=r?.structuredContent??(r?.content?.[0]?.text?JSON.parse(r.content[0].text):r)
+ return check(snapshot,raw)
+}
+function gardenWeek(raw,month,cover,week){
+ bound(month,1,12,'月份')
+ if(!Number.isInteger(month)||!['grass','bed'].includes(cover))throw Error('请选择分区和月份')
+ const study=compute(raw)
+ if(!(cover==='grass'?study.lawn:study.bed))throw Error('所选分区没有面积')
+ const demand=study.months[month-1].et*(cover==='grass'?raw.k1:raw.k2)/days[month-1]
+ return request({...week,demand_mm:Array(7).fill(Math.round(demand*1000)/1000)}).input
+}
+root.Tumut={specification,defaults,identify,climate,compute,quadrats,request,check,localPair,connect,gardenWeek}
+})(globalThis)
+
+const fixture={"input":{"capacity_mm":60,"stock_mm":41,"rain_mm":[4,0,3,0,0,2,0],"demand_mm":[2.025,2.025,2.025,2.025,2.025,2.025,2.025],"dose_mm":18,"shift":false},"output":{"schema_version":"0.1.0","model_id":"ecoengine.water_7d","model_revision":"0.1.0","source_sha256":"861c246bb8c97da502875c9922e924cdde062ec2ab4d2be3f75944ea55cf97e7","computed_at":"2027-01-01T05:58:36.314Z","valid_time_semantics":"7 relative days","evidence_status":"SCENARIO_ONLY","source":"https://github.com/simon947161/eco-agent-system/pull/273","result":{"a":{"start":41,"end":39.780684388426174,"q":0,"et":10.21931561157383,"d":0,"rows":[{"end":43.48125,"q":0,"et":1.5187499999999998,"d":0,"err":2.6645352591003757e-15},{"end":42.0137578125,"q":0,"et":1.4674921875,"d":0,"err":4.440892098500626e-16},{"end":43.494543486328126,"q":0,"et":1.5192143261718751,"d":0,"err":1.7763568394002505e-15},{"end":42.02660264366455,"q":0,"et":1.4679408426635743,"d":0,"err":1.1102230246251565e-15},{"end":40.608204804440874,"q":0,"et":1.4183978392236787,"d":0,"err":8.881784197001252e-16},{"end":41.170177892290994,"q":0,"et":1.4380269121498794,"d":0,"err":4.440892098500626e-16},{"end":39.780684388426174,"q":0,"et":1.389493503864821,"d":0,"err":1.1102230246251565e-15}],"maxErr":2.6645352591003757e-15,"cumErr":3.552713678800501e-15},"b":{"start":41,"end":42.57881990532747,"q":3,"et":11.59310311187529,"d":10.828076982797235,"rows":[{"end":51.4875,"q":3,"et":2.025,"d":6.487500000000001,"err":1.7763568394002505e-15},{"end":47.37489843749999,"q":0,"et":1.7377031249999997,"d":2.374898437499997,"err":7.105427357601002e-15},{"end":46.837372807617186,"q":0,"et":1.7001528222656246,"d":1.8373728076171858,"err":2.6645352591003757e-15},{"end":45.12830573768005,"q":0,"et":1.58076133225708,"d":0.12830573768005138,"err":3.1086244689504383e-15},{"end":43.60522541903335,"q":0,"et":1.5230803186467017,"d":0,"err":3.1086244689504383e-15},{"end":44.06604906114098,"q":0,"et":1.5391763578923756,"d":0,"err":2.6645352591003757e-15},{"end":42.57881990532747,"q":0,"et":1.487229155813508,"d":0,"err":8.881784197001252e-16}],"maxErr":7.105427357601002e-15,"cumErr":3.552713678800501e-15},"extra":[2.798135516901297,3,1.3737875003014608,10.828076982797235],"error":7.105427357601002e-15,"unit":"mm","status":"SCENARIO_ONLY"},"action_authorized":false,"model_api_calls":0}};
+// Reproducible field drawing. Only model numbers and enumerated styles enter the SVG.
+function landscape(p,zone,season,variant){
+ const {lawn,bed,inputs}=Tumut.compute(p)
+ const label={plain:'冲积平原',mid:'低中坡',high:'上坡',pending:'待踏勘'}[zone]
+ if(!label||!Number.isInteger(variant)||!['bloom','dry','winter'].includes(season))throw Error('未知构图')
+ const dry=season==='dry',winter=season==='winter',bloom=season==='bloom'
+ let seed=2381+variant*101+Math.floor(p.area)
+ const random=()=>((seed=seed*16807%2147483647)/2147483647)
+ const pick=a=>a[Math.floor(random()*a.length)]
+ const ink='#193d34', foliage=zone==='plain'?['#245847','#486841','#698558','#8a9f6e']:
+  zone==='high'?['#294e4b','#456a5d','#6b8272','#91a28a']:['#344e36','#536c44','#65774b','#889460']
+ const stems=dry?['#b78c46','#e8cd8a','#9e7132']:winter?['#7d8661','#8d9672','#a1aa73']:['#b7b850','#8aab62','#8f9c43']
+ const extent=inputs.share/100,lawnColor=dry?'#c2b775':winter?'#a4b2a2':'#94b46f'
+ const edge=950-extent*900
+ const parts=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="Tumut garden concept">']
+ const add=s=>parts.push(s)
+ function path(d,c,b='none',w=1){add('<path d="'+d+'" fill="'+c+'" stroke="'+b+'" stroke-width="'+w+'" stroke-linecap="round"/>')}
+ function el(x,y,r,h,c,o=1){add('<ellipse cx="'+x+'" cy="'+y+'" rx="'+r+'" ry="'+h+'" fill="'+c+'" opacity="'+o+'"/>')}
+ function group(x,y,s=1,rot=0){add('<g transform="translate('+x+' '+y+') rotate('+rot+') scale('+s+')">')}
+ function close(){add('</g>')}
+ function note(x,y,s,size=17){add('<text x="'+x+'" y="'+y+'" fill="'+ink+'" font-size="'+size+'" font-family="serif">'+s+'</text>')}
+ add('<defs><linearGradient id="sky" x2="0%" y2="100%"><stop stop-color="'+(winter?'#a7c1cf':'#c4dce0')+'"/><stop offset="100%" stop-color="'+(dry?'#ffdfad':'#fff8e3')+'"/></linearGradient><clipPath id="frame"><rect width="960" height="448"/></clipPath></defs><g clip-path="url(#frame)">')
+ path('M0 0H960V252H0Z','url(#sky)')
+ el(282,119,46,46,'#fff9dd',.82)
+ path('M0 144L84 132L143 150L217 122L280 154L432 89L539 139L672 99L736 140L870 85L960 119V285H0Z','#9ab0b2')
+ path('M0 160Q154 113 313 176Q527 106 663 171Q790 125 960 140V263H0Z','#728e87')
+ path('M0 219Q139 144 331 199T632 199Q860 143 960 199V308H0Z',dry?'#c8a46c':'#a5af82')
+ for(let i=0;i<120;i++)el(random()*960,210+random()*29,8+random()*21,7+random()*13,pick(foliage),.45)
+ if(zone==='plain')path('M0 223Q315 250 598 228L960 230Q670 252 0 241Z','#a9c8c5')
+ path('M0 242H960V448H0Z',lawnColor)
+ for(let i=0;i<12;i++)path('M'+(432+(i-6)*48)+' 242l'+(i-6)*68+' 206','none',dry?'#b7aa66':'#889f6e',1.5)
+ for(let i=0;i<18;i++)path('M'+(60*i)+' 260v-46','none','#746d56',4)
+ path('M0 221H960M0 245H960','none','#88806b',2.2)
+ function tree(x,y,s,lean){
+  group(x,y,s,lean)
+  path('M-13 0Q9 -90 -26 -157L-74 -230L-11 -167L13 -222L-2 -140Q27 -80 14 0Z','#e1d4b7','#706c50',1.7)
+  path('M4 -5Q15 -63 -3 -108L-9 -143L-4 -90L-9 -2Z','#938568')
+  for(let j=0;j<8;j++){
+   const dx=-104+random()*216,dy=-152-random()*104
+   path('M4 -89Q'+dx/2+' '+(dy+22)+' '+dx+' '+dy,'none','#736f54',4)
+   for(let i=0;i<12;i++){
+    group(dx+random()*65-33,dy+random()*45-22,1,random()*50-25)
+    el(0,0,20+random()*28,8+random()*17,pick(foliage),.66)
+    if(i%2===0)path('M-21 0Q-13 18 -17 32M17 4Q21 16 14 23','none',pick(foliage),1.5)
+    close()
+   }
+  }
+  close()
+ }
+ // Background trees give context and are not included in the planting quantities.
+ tree(917,254,1.26,-5)
+ tree(54,255,.86,8)
+ if(zone==='high')tree(788,254,.81,8)
+ if(zone==='plain')tree(170,238,.75,-7)
+ if(zone==='mid')tree(726,243,.67,3)
+ if(extent>0){
+  const boundary=t=>extent===1?0:Math.max(0,Math.min(959,edge+Math.sin(5*t+.3*variant)*Math.min(extent,1-extent)*180))
+  const left=Array.from({length:31},(_,i)=>boundary(i/30)+' '+(244+204*i/30))
+  path('M'+left.join('L')+'H960V244Z',dry?'#a58954':'#637e55')
+  for(let i=0;i<28*extent;i++){
+   const x=boundary(0)+random()*(960-boundary(0))
+   el(x,263,15+random()*34,15+random()*(zone==='high'?41:23),pick(foliage),.90)
+  }
+  add('<defs>')
+  for(let j=0;j<5;j++){
+    add('<g id="tuft'+j+'">')
+    for(let i=0;i<11;i++){
+     const tx=~~(random()*76-38),ty=-~~((16+random()*27)*(zone==='plain'?1.42:1))
+     path('M0 0Q'+tx*.25+' '+(ty-10)+' '+tx+' '+ty,'none',pick(stems),1+random()*2)
+    }
+    if(bloom&&j===1){path('M0 0l-5 -50','none','#596444',1.5);el(-5,-50,4,4,'#ffdd75')}
+    if(!winter&&j===2){path('M0 0l9 -58','none','#ae874e',1.4);el(9,-59,2,8,'#ecd99c')}
+    close()
+  }
+  add('</defs>')
+  const count=Math.round(190*extent+6)
+  for(let i=0;i<count;i++){
+   const t=i/count
+   group(boundary(t)+(960-boundary(t))*random(),257+t*212,.50+1.1*t)
+   add('<use href="#tuft'+Math.floor(random()*5)+'"/>');close()
+  }
+ }
+ close()
+ path('M0 448H960V520H0Z','#f4f6eb')
+ note(22,478,'TUMUT    /    '+label+'    ·    '+(dry?'夏末':winter?'冬日':'花季')+'    ·    '+lawn.toFixed(1)+' m² 草坪    /    '+bed.toFixed(1)+' m² 混植带',20)
+ note(22,505,'参数化意境图 · 背景树木为借景 · 非测绘与成活预测     /     CONCEPT ONLY',14)
+ add('</svg>')
+ return parts.join('').replace(/(\d+\.\d{3})\d+/g,'$1')
+}
+
+function mountTumut(host){
+ const $=k=>document.getElementById(k)
+ const m=globalThis.Tumut,fmt=x=>Number(x.toFixed(2)).toLocaleString('zh-CN')
+ const val=k=>$(k).valueAsNumber,keys=Object.keys(m.specification)
+ const opt=k=>$(k).value
+ let last=null,zone='pending',version=0,pair=null,verified=null,variant=0,confirmed=false
+ const values=()=>Object.fromEntries(keys.map(k=>[k,val(k)]))
+ const fields=['count','then','now']
+ const weekly=['month','part','capacity','stock','dose','days']
+ function download(data,name,type){
+  const link=document.createElement('a')
+  const u=URL.createObjectURL(new Blob([data],{type}))
+  link.download=name;link.href=u;link.click();setTimeout(()=>URL.revokeObjectURL(u),5000)
+ }
+ const save=(v,n)=>download(JSON.stringify(v,null,2),n+'.json','application/json')
+ const delta=(a,b,u)=>Math.abs(a-b)<.005?'基本相同':(a>b?'减少 ':'增加 ')+fmt(Math.abs(b-a))+' '+u
+ for(const [k,[v,min,max,unit,label]] of Object.entries(m.specification)){
+  if(k==='share')continue
+  const step=k==='next'||k==='visits'?1:'any'
+  $(['area','play','cover'].includes(k)?'sizes':'parameters').insertAdjacentHTML('beforeend','<label>'+label+' <small>'+unit+'</small><input id="'+k+'" type="number" value="'+v+'" min="'+min+'" max="'+max+'" step="'+step+'"></label>')
+ }
+ for(let i=1;i<=12;i++)$('month').insertAdjacentHTML('beforeend','<option value="'+i+'">'+i+' 月</option>')
+ function ack(text){
+  $('verified').textContent=text
+ }
+ function refreshWeek(){
+  version++;verified=null;pair=null
+  ack('本地复算 · 尚未核验本组接口结果')
+  try{
+   if(!last)throw Error('先核对庭院输入')
+   const chunks=opt('days').trim().split(/[,，]/).map(v=>v.trim())
+   if(chunks.some(x=>!x||!/^(?:\d+\.?\d*|\.\d+)$/.test(x)))throw Error('七日雨量用逗号分开，每日必须有数值')
+   const w=m.gardenWeek(last.inputs,Number(opt('month')),opt('part'),{
+    stock_mm:val('stock'),capacity_mm:val('capacity'),dose_mm:val('dose'),rain_mm:chunks.map(Number),shift:false
+   })
+   pair=w
+   const {a,b}=m.localPair(w)
+   $('pair').textContent='日目标 '+w.demand_mm[0]+' mm。七日末 A / B 储量 '+fmt(a.end)+' / '+fmt(b.end)+' mm，累计蒸散 '+fmt(a.et)+' / '+fmt(b.et)+' mm，溢出 '+fmt(a.q)+' / '+fmt(b.q)+' mm，深排 '+fmt(a.d)+' / '+fmt(b.d)+' mm。'
+  }catch(e){$('pair').textContent=e.message;ack('请修正后复算。')}
+  $('save').disabled=!pair;for(const k of ['payload','reply','trace','live'])if($(k))$(k).disabled=!pair
+ }
+ function confirmResult(result,kind){
+  verified={source:kind,...result}
+  ack(kind+' · '+result.computed_at+' · 两组共 14 个日步均通过，收支偏差小于 0.000001 mm。情景数据，非现场监测。')
+ }
+ $('payload').onclick=()=>{if(pair)save(m.request(pair),'gegg-water-request')}
+ $('trace').onclick=()=>{
+  if(!pair)return
+  try{
+   if(JSON.stringify(m.request(pair))!==JSON.stringify(m.request(fixture.input)))throw Error('参数已变。样本只适用于默认 1 月混植带。请导出新请求，或恢复示例。')
+   confirmResult(m.check(pair,fixture.output),'历史实调样本 · 离线核验')
+  }catch(e){verified=null;ack(e.message)}
+ }
+ if(typeof host==='function'){
+  const live=document.createElement('button')
+  live.id='live';live.className='primary';live.textContent='调用 GEGG 七日模型'
+  $('trace').before(live)
+  live.onclick=async()=>{
+   if(!pair)return
+   const ticket=++version
+   live.disabled=true;verified=null;ack('正在调用 GEGG…')
+   try{
+    const response=await m.connect(pair,host)
+    if(ticket===version)confirmResult(response,'在线 GEGG')
+   }catch{if(ticket===version)ack('接口不可用或返回不匹配，仅保留本地试算。')}
+   finally{live.disabled=!pair}
+  }
+ }
+ $('reply').onclick=()=>$('response').click()
+ async function jsonFile(el){
+  const f=el.files[0];el.value=''
+  if(!f||f.size>150000)throw Error('仅接受 150 KB 内的 JSON')
+  return JSON.parse(await f.text())
+ }
+ $('response').onchange=async()=>{
+  const ticket=++version
+  verified=null
+  try{
+   const data=await jsonFile($('response'))
+   if(ticket!==version)return
+   confirmResult(m.check(pair,data),'用户导入 · 数值匹配')
+  }catch{if(ticket===version)ack('未通过。核对输入、结果版本与七日明细，当前只显示本地试算。')}
+ }
+ function art(){
+   if(!last)return
+   $('scene').innerHTML=landscape(last.inputs,zone,opt('season'),variant)
+ }
+ function calculate(){
+  last=null;$('scene').innerHTML='';$('out').hidden=true;$('problem').textContent='';$('svg').disabled=true
+  if(!confirmed){refreshWeek();return}
+  try{
+   const place=m.identify(opt('address'),opt('zone'),$('extent').checked)
+   if(!place)throw Error('地址未匹配')
+   const [title,description,species]=place.community
+   zone=$('extent').checked?opt('zone'):'pending'
+   $('plants').innerHTML='<b>'+title+'</b><p>'+description+'</p>'+species.map(s=>'<i>'+s+'</i>').join(' ')
+   $('risk').textContent=({unknown:'先记录一次雨后退水与土层情况。',pond:'有积水。请先排查排水和根区通气，暂缓定种。',free:'还需检查根域、酸碱度和盐分。',rapid:'核查持水能力、径流与旱季供水。'})[opt('soil')]+($('light').selectedIndex===3?' 浓荫下请先做小区试种。':'')
+   const p=values(),r=m.compute(p)
+   $('pct').value=p.share+'%'
+   last=r
+   art()
+   $('metrics').innerHTML=[['成景年补灌',fmt(r.design)+' kL','原 '+fmt(r.base)+' kL · '+delta(r.base,r.design,'kL')],
+    ['最需水月份',r.peak.design>0?r.peak.month+' 月':'无缺水',fmt(r.peak.design)+' kL / 月'],
+    ['年度人时',fmt(r.time)+' h','原 '+fmt(r.hours)+' h · '+delta(r.hours,r.time,'h')],
+    ['预计乡土覆盖',fmt(r.cover)+' m²','混植带 '+fmt(r.bed)+' m² × '+fmt(p.cover)+'%']
+   ].map(q=>'<div><span>'+q[0]+'</span><b>'+q[1]+'</b><span>'+q[2]+'</span></div>').join('')
+   $('trade').textContent=(r.playGap?'活动草坪少 '+fmt(r.playGap)+' m²。':'活动面积满足。')+
+    (r.over.length?'成景期超出月上限的月份为 '+r.over.join('、')+' 月，累计缺口 '+fmt(r.shortfall)+' kL。':'成景期各月均在上限内。')+
+    '机剪相关 '+fmt(r.mowHours)+' h，混植管理 '+fmt(r.garden)+' h。若用原频次，改后共 '+fmt(r.sameTime)+' h，比原来'+delta(r.hours,r.sameTime,'h')+'。首年按成景估算加已填额外投入为 '+fmt(r.firstWater)+' kL、'+fmt(r.firstTime)+' h。'
+   $('months').innerHTML=r.months.map((v,i)=>'<tr><td>'+v.month+' 月</td><td>'+m.climate[i].high+' / '+m.climate[i].low+'</td><td>'+fmt(v.rain)+'</td><td>'+fmt(v.et)+'</td><td>'+fmt(v.base)+'</td><td class="'+(v.shortfall>1e-8?'bad':'')+'">'+fmt(v.design)+'<i class="bar" style="width:'+(100*v.design/(r.peak.design||1))+'%"></i></td><td>'+fmt(v.shortfall)+'</td></tr>').join('')
+   $('math').textContent='1 月复算 · ET₀ '+fmt(r.months[0].et)+' mm，有效降雨 '+fmt(r.months[0].effective)+' mm。草坪补灌 '+fmt(r.months[0].grass)+' kL，混植区补灌 '+fmt(r.months[0].plants)+' kL。'
+   if(!r.lawn)$('part').value='bed'
+   if(!r.bed)$('part').value='grass'
+   $('out').hidden=false;$('svg').disabled=false
+  }catch(e){last=null;$('problem').textContent=e.message}
+  refreshWeek()
+ }
+ function locate(){
+  confirmed=Boolean(m.identify(opt('address'),'pending',false))
+  $('workspace').hidden=!confirmed
+  $('matchResult').textContent=confirmed?'已匹配 Tumut 区域 · 1991–2020 ERA5 网格常值。可继续比较，植物群落等你确认实际位置。':'未匹配 Tumut。已停止套用本地数据。请确认城镇与州，或载入示例。'
+  calculate()
+ }
+ $('address').oninput=()=>{
+  confirmed=false;$('extent').checked=false;$('zone').value='pending';$('soil').value='unknown';$('light').selectedIndex=0
+  fields.forEach(k=>$(k).value='');survey();$('feedback').textContent='';document.querySelectorAll('textarea').forEach(a=>a.value='');$('workspace').hidden=true;$('matchResult').textContent='请重新匹配地址。';calculate()
+ }
+ $('address').onkeydown=e=>{if(e.key==='Enter')locate()}
+ $('match').onclick=locate
+ function defaults(){
+  for(const k of keys)$(k).value=m.defaults[k]
+  ;['1','bed','60','41','18','4,0,3,0,0,2,0'].forEach((v,i)=>$(weekly[i]).value=v)
+  variant=0;calculate()
+ }
+ $('example').onclick=()=>{$('address').value='Tumut NSW 2720';$('address').oninput();$('season').value='bloom';defaults();locate()}
+ $('baseline').onclick=defaults
+ $('same').onclick=()=>{$('next').value=opt('visits');calculate()}
+ for(const k of [...keys,'zone','soil','light','extent'])$(k).oninput=calculate
+ for(const k of weekly)$(k).oninput=refreshWeek
+ $('season').onchange=art
+ $('roll').onclick=()=>{variant=(variant+1)%97;art()}
+ $('svg').onclick=()=>{if(last)download(landscape(last.inputs,zone,opt('season'),variant),'Tumut-concept.svg','image/svg+xml')}
+ $('print').onclick=()=>window.print()
+ function survey(){
+  try{
+   if(fields.some(k=>!opt(k)))throw Error()
+   const change=m.quadrats(...fields.map(val))
+   $('survey').textContent='复访出现频率较基期变化 '+(change>0?'+':'')+fmt(change)+' 个百分点。'
+   return fields.map(val)
+  }catch{$('survey').textContent='等待完整、有效的固定样方记录。';return null}
+ }
+ fields.forEach(k=>$(k).oninput=survey)
+ $('save').onclick=()=>{
+  if(!last)return
+  save({schema:'SLP-Tumut/1',site:'Tumut',zone,season:opt('season'),variant,soil:opt('soil'),light:$('light').selectedIndex,
+   scenario:last,weekly:pair,month:Number(opt('month')),part:opt('part'),verified,quadrats:survey(),
+   basis:'ERA5 1991–2020 grid via weather-au.com / Open-Meteo CC BY 4.0. Hargreaves screening, not advice.'},'Tumut-garden')
+ }
+ $('restore').onclick=()=>$('project').click()
+ $('project').onchange=async()=>{
+  try{
+   const f=await jsonFile($('project'))
+   if(f.schema!=='SLP-Tumut/1'||f.site!=='Tumut')throw Error()
+   const imported=m.compute(f.scenario.inputs).inputs
+   if(!['pending','plain','mid','high'].includes(f.zone)||!['bloom','dry','winter'].includes(f.season)||
+    !['unknown','free','rapid','pond'].includes(f.soil)||!Number.isInteger(f.light)||f.light<0||f.light>3||
+    !Number.isInteger(f.variant)||f.variant<0||f.variant>96)throw Error()
+   if(f.quadrats){if(!Array.isArray(f.quadrats)||f.quadrats.length!==3)throw Error();m.quadrats(...f.quadrats)}
+   const ww=m.request(f.weekly).input
+   if(ww.shift||JSON.stringify(ww)!==JSON.stringify(m.gardenWeek(imported,f.month,f.part,ww)))throw Error()
+   for(const k of keys)$(k).value=imported[k]
+   $('address').value='Tumut NSW 2720'
+   $('zone').value=f.zone;$('extent').checked=f.zone!=='pending';$('soil').value=f.soil;$('light').selectedIndex=f.light
+   $('season').value=f.season;variant=f.variant
+   ;[f.month,f.part,ww.capacity_mm,ww.stock_mm,ww.dose_mm,ww.rain_mm.join(',')].forEach((v,i)=>$(weekly[i]).value=v)
+   fields.forEach((k,i)=>$(k).value=f.quadrats?.[i]??'')
+   document.querySelectorAll('textarea').forEach(a=>a.value='')
+   survey();locate()
+   $('feedback').textContent='已导入并重新计算，接口状态需重新核验。'
+  }catch{$('feedback').textContent='文件未导入。请使用本工具保存的有效 SLP-Tumut/1 文件。'}
+ }
+ locate();survey()
+}
+
+mountTumut();
+</script></body></html>

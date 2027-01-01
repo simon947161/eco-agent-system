@@ -45,6 +45,13 @@ function selfTest(m,fixture){
  fail(()=>m.check(input,{...output,action_authorized:true}))
  fail(()=>m.check(input,{...output,model_revision:'0.2.0'}))
  fail(()=>m.gardenWeek({...m.defaults,share:0},1,'bed',input))
+ for(const area of [100.003,100.011]){
+   const job={...m.defaults,area,share:100}
+   near(calc(job).lawn,0);near(calc(job).mowHours,0)
+   fail(()=>m.gardenWeek(job,2,'grass',input))
+ }
+ fail(()=>m.check(input,{...output,computed_at:123}))
+ fail(()=>m.check(input,{...output,result:{...output.result,b:{...output.result.b,rows:{...output.result.b.rows,length:7}}}}))
  return count
 }
 require('./tumut.js')
